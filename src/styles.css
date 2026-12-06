@@ -25,7 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
 p{margin:0}
 a{color:var(--blue)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -33,7 +33,7 @@ button,input,select{font:inherit;color:inherit}
 .top{padding:14px 0;position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
-.mark i{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
+.mark i{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--blue);color:#fff;font-style:normal;font-size:14px;letter-spacing:.02em}
 .nav{display:flex;align-items:center;gap:18px}
 .nav a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
 .nav a:hover{color:var(--blue)}
@@ -51,11 +51,10 @@ button,input,select{font:inherit;color:inherit}
 
 .hero{padding:44px 0 30px}
 .hero .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted);background:var(--card);margin-bottom:18px}
-.hero h1{font-size:clamp(40px,9.5vw,78px);font-weight:800}
+.hero h1{font-size:clamp(36px,7.6vw,68px);font-weight:800}
 .hero h1 mark{background:linear-gradient(transparent 58%,var(--sun) 58% 92%,transparent 92%);color:inherit;padding:0 .08em}
 .hero .lede{margin-top:20px;max-width:34em;font-size:19px;color:var(--muted)}
 .hero .lede b{color:var(--ink);font-weight:600}
-.hero .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
 .trio div{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.35}
 .trio b{display:block;font-family:var(--display);font-size:16px;margin-bottom:2px}
@@ -324,3 +323,35 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 /* The written plan's language picker sits in the button row. */
 .aisec .go .lang{font-weight:600;font-size:15px}
 .aisec .go select{width:auto;max-width:none;padding:9px 12px}
+
+/* The situation box: the home page's one question, like opening a chat. Its parts keep fixed space (the count, the
+   status line), so nothing jumps while someone types or while it reads. */
+.ask{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 10px;box-shadow:0 12px 30px rgba(14,26,58,.07);transition:border-color .15s}
+.ask:focus-within{border-color:var(--blue)}
+.asklab{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,4.6vw,28px);line-height:1.15;margin:2px 2px 8px}
+.ask textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:18px;line-height:1.45;padding:4px 2px;min-height:4.4em;max-height:12em;field-sizing:content;outline:none}
+.ask textarea::placeholder{color:var(--muted);opacity:.85}
+.askbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:46px}
+.askbar .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.send{appearance:none;border:0;flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
+.send:disabled{opacity:.5;cursor:progress}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .send{color:#0B1226}}
+:root[data-theme="dark"] .send{color:#0B1226}
+.eg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.eg button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:14.5px;line-height:1.25;cursor:pointer}
+.eg button:hover{border-color:var(--blue);color:var(--blue)}
+.asknote{margin-top:12px;font-size:14px;color:var(--muted)}
+.askstatus{min-height:1.6em;margin-top:6px;font-size:15px;font-weight:600;color:var(--blue)}
+.reply{background:var(--human-soft);border:1.5px solid var(--human);border-radius:20px;padding:18px 18px 16px;scroll-margin:90px 0 24px}
+.reply .hello{font-family:var(--display);font-size:clamp(20px,4vw,24px);font-weight:700;line-height:1.25}
+.reply .picked{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14.5px}
+.reply .picked[hidden]{display:none}
+.reply .picked>span:first-child{color:var(--muted);margin-right:2px}
+#picked{display:contents}
+#picked span{background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:3px 11px}
+.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 14px}
+.jump a{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2.5px solid var(--sun);padding-bottom:1px}
+.jump a:hover{color:var(--blue)}
+.orlist{margin-top:16px;font-size:15.5px;color:var(--muted)}
+.linkish{appearance:none;border:0;background:none;padding:0;color:var(--blue);font-weight:600;font-size:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sheetnote{margin:12px 0 8px;background:var(--human-soft);border-left:4px solid var(--human);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15.5px}

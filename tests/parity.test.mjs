@@ -15,6 +15,8 @@ const CHANGES = [
     `L('Fundae: free digital skills training','Free online courses for workers, job seekers and small firms on Fundae’s Experiencia Fundae platform.','https://experienciafundae.es/')`],
   // 6 Dec 2026: human intelligence first, AI in support (the owner's steer), so the two halves swap and are renamed.
   [`'\\n   Power up with AI: '+t[2]+'\\n   Your craft: '+t[3]+'`, `'\\n   Your human intelligence: '+t[3]+'\\n   AI support: '+t[2]+'`],
+  // 6 Dec 2026: the brand on the page is HI AI, not Say Hi AI (the owner's steer).
+  [`'SAY HI AI: PLAN FOR A '`, `'HI AI: PLAN FOR A '`],
 ];
 
 /* A small seeded random generator, so failures repeat. */

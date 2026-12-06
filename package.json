@@ -2,7 +2,7 @@
   "name": "hi-ai",
   "private": true,
   "type": "module",
-  "description": "HI AI (Say Hi AI): a free, plain-English guide and plan builder for using AI to back your skills. Static Vite site plus one Netlify Function for the AI-written plan.",
+  "description": "HI AI: human intelligence, supported by AI. A free, multilingual guide and plan builder for using AI in your work. Static Vite site plus two Netlify Functions: the situation box and the AI-written plan.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

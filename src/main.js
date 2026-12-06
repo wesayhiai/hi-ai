@@ -1,9 +1,11 @@
-// The home page: the question sheet, the plan, the AI-written starter plan, the weekly issue, the reading list and
-// local help. Behaviour follows the prototype (docs/prototype.html); the plan itself comes from src/plan/engine.js.
+// The home page: the situation box ("What's your situation?"), the question sheet, the plan, the AI-written starter
+// plan, the weekly issue, the reading list and local help. Behaviour follows the prototype (docs/prototype.html); the
+// plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js.
 import "./fonts.js";
 import {
   OPTIONS, ROLES, PLACES, MAX_SINKS, DEFAULTS, checkAnswers, buildPlan, planText, localHelp, localPicks, placeFor, languageFor,
 } from "./plan/engine.js";
+import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 
@@ -138,7 +140,7 @@ function copyText(text, status, ok = "Copied.") {
 }
 
 /* ---------- the AI-written starter plan ---------- */
-let aiLive = false, aiText = "", aiKey = "", aiBusy = false, planShown = false;
+let aiLive = false, aiKnown = false, aiText = "", aiKey = "", aiBusy = false, planShown = false;
 const answersKey = () => JSON.stringify(answers());
 const syncAI = () => { $("aisec").hidden = !(aiLive && planShown); };
 
@@ -242,6 +244,7 @@ fetch("/api/plan", { headers: { Accept: "application/json" } })
   .then(r => (r.ok ? r.json() : null))
   .then(s => {
     aiLive = !!(s && s.live);
+    aiKnown = !!s;
     syncAI();
     const guess = (s && s.place) || guessFromLanguage();
     if (guess && !placeTouched) { setPlace(guess, false); build(); }
@@ -300,11 +303,159 @@ renderIssue();
 renderStories();
 renderFeed();
 
+/* ---------- what's your situation? ---------- */
+const sit = $("sit");
+// The fields of an answer set, so a reply's "known" list can't name anything else.
+const FIELDS = Object.keys(DEFAULTS);
+// Lists always follow the note: if it names no tools, "Adobe" shouldn't stay ticked from the sheet's defaults.
+const LISTS = ["tools", "timeSinks", "worries"];
+let asking = false, lastWelcome = "", lastLang = "";
+
+/* The character count shows only near the limit; its space is kept, so nothing moves. */
+function updateCount() {
+  const n = sit.value.length;
+  $("sitCount").textContent = n >= MAX_SITUATION - 100 ? `${n} / ${MAX_SITUATION}` : "";
+}
+/* Take the visitor to the box: every "get my plan" button on the page leads here now. */
+function focusAsk() {
+  $("ask").scrollIntoView({ behavior: "smooth", block: "center" });
+  sit.focus({ preventScroll: true });
+}
+
+/* Put answers into the question sheet (and the place and language pickers), so the plan, "Change my answers" and
+   the written plan all start from them. Only the fields in `only` change; the rest keep what's already there. */
+function setAnswers(a, only) {
+  const tick = (name, on) => document.querySelectorAll(`input[name="${name}"]`).forEach(i => { i.checked = on.includes(i.value); });
+  const set = {
+    audience: () => tick("aud", [a.audience]),
+    role: () => { $("role").value = a.role; },
+    place: () => setPlace(a.place, true),
+    tools: () => tick("tool", a.tools),
+    budget: () => tick("budget", [a.budget]),
+    experience: () => tick("exp", [a.experience]),
+    timeSinks: () => tick("sink", a.timeSinks),
+    worries: () => tick("conc", a.worries),
+    teamSize: () => tick("size", [a.teamSize]),
+    teamMix: () => tick("mix", a.teamMix),
+    learningHours: () => tick("hours", [a.learningHours]),
+    language: () => { $("aiLang").value = a.language; },
+  };
+  for (const k of new Set(only)) set[k]?.();
+}
+
+/* Pick the "This week" world and the reading-list filter that fit this plan. */
+function tailor(a) {
+  const w = $(`world-${worldFor(a)}`);
+  if (w) { w.checked = true; renderStories(); }
+  const f = $(`nf-${feedFor(a)}`);
+  if (f) { f.checked = true; renderFeed(); }
+}
+
+/* The reply under the box: the welcome line (the only text the AI wrote, set with textContent), what we picked up
+   from the note, and links to the parts of the page now shaped around it. lang: the welcome's language, "" if not
+   one we know. */
+function showReply(a, known, welcome, lang) {
+  lastWelcome = welcome;
+  lastLang = lang;
+  const hello = $("hello");
+  hello.textContent = welcome || "Thanks. Here’s a plan shaped around what you told us.";
+  if (!welcome) hello.lang = "en";
+  else if (lang) hello.lang = lang;
+  else hello.removeAttribute("lang");
+  const bits = [];
+  if (known.includes("role") && a.role !== "other") bits.push(ROLES[a.role].label);
+  if (known.includes("audience") && a.audience !== "person") bits.push(OPTIONS.audience[a.audience]);
+  if (known.includes("place") && a.place !== "other") bits.push(PLACES[a.place]);
+  for (const k of a.timeSinks) bits.push(OPTIONS.timeSinks[k]);
+  $("picked").innerHTML = bits.map(b => `<span>${esc(b)}</span>`).join("");
+  $("picked").parentNode.hidden = !bits.length;
+  const w = worldFor(a), f = feedFor(a);
+  const links = [
+    ["plan", "Your plan"],
+    ["weekly", w === "all" ? "This week in AI" : `This week: ${ISSUE.worlds[w]}`],
+    ["news", f === "all" ? "More to read" : `Reading: ${FEED.filters[f]}`],
+    ["local", place === "other" ? "Help near you" : `Help near you: ${PLACES[place]}`],
+  ];
+  $("jump").innerHTML = links.map(([id, text]) => `<a href="#${id}" data-go="${id}">${esc(text)}</a>`).join("");
+  $("reply").hidden = false;
+}
+
+/* No AI (off, over its cap, busy or failed): read what we can with the word list, here in the browser, and open the
+   question sheet on it. */
+function fallback(text) {
+  const g = readSituation(guessFromText(text), { place, language: $("aiLang").value });
+  setAnswers(g.answers, [...g.known, ...LISTS]);
+  openModal(undefined, g.known.length
+    ? "We’ve filled in what we could from what you wrote. Check these and add anything we missed."
+    : "A few quick questions will get you there.");
+}
+
+async function askSituation(e) {
+  e.preventDefault();
+  if (asking) return;
+  const text = sit.value.trim();
+  const st = $("askStatus");
+  if (!text) {
+    st.textContent = "Tell us a little about your work first.";
+    sit.focus();
+    return;
+  }
+  if (aiKnown && !aiLive) { st.textContent = ""; fallback(text); return; }
+  asking = true;
+  $("send").disabled = true;
+  $("reply").hidden = true;
+  st.textContent = "Reading…";
+  let r = null;
+  try {
+    const res = await fetch("/api/situation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+    if (res.ok) r = await res.json();
+  } catch (err) {
+    console.warn("Reading the situation failed:", err.name);
+  }
+  asking = false;
+  $("send").disabled = false;
+  st.textContent = "";
+  // The server already checked the reply; check it again here before the page uses any of it.
+  const check = r && typeof r === "object" ? checkAnswers(r.answers) : { ok: false };
+  if (!check.ok) { fallback(text); return; }
+  const a = check.answers;
+  const known = Array.isArray(r.known) ? r.known.filter(k => FIELDS.includes(k)) : [];
+  const welcome = cleanWelcome(r.welcome);
+  if (r.understood !== true) {
+    // Not enough to go on: the role and audience it picked are only guesses, so keep just where and which language.
+    setAnswers(a, known.filter(k => k === "place" || k === "language"));
+    openModal(undefined, welcome || "A few quick questions will get you there.", welcome && known.includes("language") ? a.language : "");
+    return;
+  }
+  setAnswers(a, [...known, ...LISTS]);
+  showReply(answers(), known, welcome, known.includes("language") ? a.language : "");
+  showPlan(true);
+}
+$("ask").addEventListener("submit", askSituation);
+sit.addEventListener("input", () => { updateCount(); $("askStatus").textContent = ""; });
+// Enter sends, as in a chat; Shift+Enter starts a new line. Not while an input method is still composing a word.
+sit.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("ask").requestSubmit(); }
+});
+document.querySelectorAll("[data-fill]").forEach(b => b.addEventListener("click", () => {
+  sit.value = b.getAttribute("data-fill");
+  if (b.lang) sit.lang = b.lang; else sit.removeAttribute("lang");
+  updateCount();
+  sit.focus();
+}));
+document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", focusAsk));
+
 /* ---------- the question sheet and the nudge ---------- */
 let lastFocus = null;
-function openModal(aud) {
+/* Open the question sheet. aud presets "I'm here as"; note, if given, shows above the questions (lang: its language,
+   when the AI wrote it in the visitor's). The note is only ever set as text. */
+function openModal(aud, note = "", lang = "") {
   if (aud === "new") { $("aud-person").checked = true; $("exp-never").checked = true; }
   else if (aud) { const r = $(`aud-${aud}`); if (r) r.checked = true; }
+  const sn = $("sheetNote");
+  sn.textContent = note;
+  sn.hidden = !note;
+  if (lang) sn.lang = lang; else sn.removeAttribute("lang");
   build();
   lastFocus = document.activeElement;
   $("ov").hidden = false;
@@ -317,15 +468,26 @@ function closeModal() {
   document.body.style.overflow = "";
   if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch { /* the element may have gone; focus stays put */ }
 }
-function showPlan() {
+/* Show the plan and tailor the page to it. From the box, the reply under it is where the eye already is; from the
+   sheet, close it and go to the plan. */
+function showPlan(fromBox = false) {
   build();
   planShown = true;
   $("plan").hidden = false;
   syncAI();
+  const a = answers();
+  tailor(a);
+  hideNudge(true);
+  if (fromBox) {
+    $("reply").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+  // Answers changed in the sheet after the box: keep the reply's summary in step with them.
+  if (!$("reply").hidden) showReply(a, ["audience", "role", "place"], lastWelcome, lastLang);
   closeModal();
   setTimeout(() => $("plan").scrollIntoView({ behavior: "smooth" }), 60);
 }
-$("make").onclick = showPlan;
+$("make").onclick = () => showPlan();
 $("mclose").onclick = closeModal;
 $("ov").addEventListener("click", e => { if (e.target === $("ov")) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("ov").hidden) closeModal(); });
@@ -347,7 +509,7 @@ function maybeNudge() {
   if (nudgeSeen() || planShown || !$("ov").hidden) return;
   $("nudge").hidden = false;
 }
-$("nudgeGo").onclick = () => openModal();
+$("nudgeGo").onclick = () => { hideNudge(true); focusAsk(); };
 $("nudgeNo").onclick = () => hideNudge(true);
 setTimeout(maybeNudge, 15000);
 const onScroll = () => {
@@ -361,5 +523,8 @@ document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", () => 
 }));
 
 build();
-// Links from the other pages ("Free first step") land on /#get-plan and open the questions.
-if (location.hash === "#get-plan") openModal();
+updateCount();
+// Links from the other pages ("Free first step") land on /#ask and go to the box. /#get-plan, the older link, opens
+// the question sheet.
+if (location.hash === "#ask") focusAsk();
+else if (location.hash === "#get-plan") openModal();

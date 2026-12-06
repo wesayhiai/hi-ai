@@ -1,11 +1,12 @@
-# HI AI (Say Hi AI)
+# HI AI
 
-A free, plain-English guide and plan builder for using AI to back your skills. Static site (Vite) on Netlify, plus
-one function, `/api/plan`, for the optional AI-written starter plan.
+Human intelligence, supported by AI: a free, multilingual guide and plan builder for using AI in your work. Static
+site (Vite) on Netlify, plus two functions: `/api/situation` reads the home page's "What's your situation?" box, and
+`/api/plan` writes the optional AI starter plan.
 
 ```bash
 npm install
-npm test          # engine, API (against a fake Claude) and prototype parity
+npm test          # engine, situation box, both APIs (against a fake Claude) and prototype parity
 npm run build     # dist/
 npm run links     # check every outside link
 ```

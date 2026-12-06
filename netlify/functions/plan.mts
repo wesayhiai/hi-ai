@@ -13,9 +13,9 @@ import type { Config, Context } from "@netlify/functions";
 import { checkAnswers, buildPlan, planText, aiPrompt, placeFor } from "../../src/plan/engine.js";
 import { settings, getClient, costUsd, errorKind, pageError } from "../lib/claude.mjs";
 import { meterStore, allowed, record } from "../lib/meter.mjs";
+import { json, readJsonPost } from "../lib/http.mjs";
 
 const MAX_BODY = 4096;
-const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export default async (req: Request, context: Context) => {
   const cfg = settings();
@@ -24,19 +24,9 @@ export default async (req: Request, context: Context) => {
     return json({ live: cfg.live, place: placeFor(context.geo?.country?.code, context.geo?.subdivision?.code) });
   }
 
-  // Same-site only: browsers send Origin on a POST, and other sites have no business here.
-  const origin = req.headers.get("origin");
-  if (origin) {
-    let host = "";
-    try { host = new URL(origin).host; } catch { /* a malformed Origin falls through to the mismatch below */ }
-    if (host !== new URL(req.url).host) return json({ error: "invalid" }, 403);
-  }
-  if (!(req.headers.get("content-type") || "").startsWith("application/json")) return json({ error: "invalid" }, 415);
-  const raw = await req.text();
-  if (raw.length > MAX_BODY) return json({ error: "invalid" }, 413);
-  let parsed: unknown;
-  try { parsed = JSON.parse(raw); } catch { return json({ error: "invalid" }, 400); }
-  const check = checkAnswers(parsed);
+  const read = await readJsonPost(req, MAX_BODY);
+  if (!read.ok) return read.res;
+  const check = checkAnswers(read.body);
   if (!check.ok) {
     console.warn("Plan request rejected:", check.why);
     return json({ error: "invalid" }, 400);

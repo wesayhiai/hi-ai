@@ -1,10 +1,12 @@
-// The spend meter for written plans: what they cost this month and today, and how many were written today. Netlify
+// The spend meter for the AI calls: what written plans and situation reads cost this month and today, and how many of
+// each there were today. Netlify
 // Blobs, store "ai-meter" (deploy previews and branch deploys use "ai-meter-preview"). One small JSON per month and
 // per day, updated with compare-and-swap so two plans at once can't lose each other's spend. No answers, no text,
 // no addresses: only totals. Adapted from Shake It Local's meter.
 //
-// The cap: paid calls stop once the month reaches monthlyCapUsd, today reaches dailyShare of it, or today has had
-// dailyPlanCap plans, until the next day or month. If the meter can't be read, nothing is spent.
+// The cap: paid calls stop once the month reaches monthlyCapUsd or today reaches dailyShare of it (both kinds share
+// the money), or today has had dailyPlanCap plans (dailySituationCap situations, for the home page box), until the
+// next day or month. If the meter can't be read, nothing is spent.
 
 import { getStore } from "@netlify/blobs";
 
@@ -40,13 +42,21 @@ async function read(store, key) {
   }
 }
 
-/* May we write another plan? {ok: true} or {ok: false, why: "meter" | "month" | "day" | "plans"}. */
-export async function allowed(store, cfg) {
+// What each kind of call is counted as: the per-day count, its cap in the settings, and the per-month outcome tally.
+const KINDS = {
+  plan: { count: "plans", cap: "dailyPlanCap", outcomes: "outcomes" },
+  situation: { count: "situations", cap: "dailySituationCap", outcomes: "situationOutcomes" },
+};
+
+/* May we make another call of this kind ("plan" or "situation")?
+   {ok: true} or {ok: false, why: "meter" | "month" | "day" | "plans" | "situations"}. */
+export async function allowed(store, cfg, kind = "plan") {
+  const k = KINDS[kind] || KINDS.plan;
   const [m, d] = await Promise.all([read(store, `month/${month()}`), read(store, `day/${day()}`)]);
   if (m.failed || d.failed) return { ok: false, why: "meter" };
   if ((m.data.usd || 0) >= cfg.monthlyCapUsd) return { ok: false, why: "month" };
   if ((d.data.usd || 0) >= cfg.monthlyCapUsd * cfg.dailyShare) return { ok: false, why: "day" };
-  if ((d.data.plans || 0) >= cfg.dailyPlanCap) return { ok: false, why: "plans" };
+  if ((d.data[k.count] || 0) >= (cfg[k.cap] ?? 0)) return { ok: false, why: k.count };
   return { ok: true };
 }
 
@@ -61,11 +71,19 @@ async function bump(store, key, fn) {
   return false;
 }
 
-/* Add one plan's spend. outcome: "ok" | "refused" | "cut" | "failed" (counted per month, for a quick health check). */
-export async function record(store, { usd = 0, outcome = "ok" }) {
+/* Add one call's spend. kind: "plan" | "situation". outcome: "ok" | "refused" | "cut" | "failed" (counted per month
+   and kind, for a quick health check). */
+export async function record(store, { usd = 0, outcome = "ok", kind = "plan" }) {
+  const k = KINDS[kind] || KINDS.plan;
   const addUsd = d => ({ ...d, usd: Math.round(((d.usd || 0) + usd) * 1e6) / 1e6 });
   await Promise.all([
-    bump(store, `month/${month()}`, d => { const n = addUsd(d); n.plans = (n.plans || 0) + 1; n.outcomes ||= {}; n.outcomes[outcome] = (n.outcomes[outcome] || 0) + 1; return n; }),
-    bump(store, `day/${day()}`, d => { const n = addUsd(d); n.plans = (n.plans || 0) + 1; return n; }),
+    bump(store, `month/${month()}`, d => {
+      const n = addUsd(d);
+      n[k.count] = (n[k.count] || 0) + 1;
+      n[k.outcomes] ||= {};
+      n[k.outcomes][outcome] = (n[k.outcomes][outcome] || 0) + 1;
+      return n;
+    }),
+    bump(store, `day/${day()}`, d => { const n = addUsd(d); n[k.count] = (n[k.count] || 0) + 1; return n; }),
   ]);
 }

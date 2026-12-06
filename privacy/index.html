@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy at Say Hi AI</title>
-<meta name="description" content="What happens to your answers on Say Hi AI, simply put.">
+<title>Privacy at HI AI</title>
+<meta name="description" content="What happens to your answers on HI AI, simply put.">
 <meta name="theme-color" content="#F3F6FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1226" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,30 +14,39 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <div class="wrap">
-  <a class="mark" href="/"><i aria-hidden="true">Hi</i>Say Hi AI</a>
+  <a class="mark" href="/" aria-label="HI AI home"><i aria-hidden="true">HI</i><span aria-hidden="true">AI</span></a>
   <nav class="nav" aria-label="Sections">
     <a href="/#worries">Start here</a><a href="/#plain">Simply put</a><a href="/#try">Try it</a><a href="/#weekly">This week</a><a href="/#news">Reading list</a><a href="/#local">Near you</a><a href="/#help">Official help</a>
-    <a class="btn sm" href="/#get-plan">Free first step</a>
+    <a class="btn sm" href="/#ask">Free first step</a>
   </nav>
 </div>
 </header>
 <main id="main"><div class="wrap"><article class="prose">
 
 <h1>Privacy</h1>
-<p class="lede">The short version: no accounts, no cookies, no tracking, and we don’t keep your answers.</p>
+<p class="lede">The short version: no accounts, no cookies, no tracking, and we don’t keep your answers or what you type.</p>
 
 <h2>Who runs this site</h2>
-<p>Say Hi AI is run by {{site.operator}}. Questions about your data go to <a href="mailto:{{site.contactEmail}}">{{site.contactEmail}}</a>.</p>
+<p>HI AI is run by {{site.operator}}. Questions about your data go to <a href="mailto:{{site.contactEmail}}">{{site.contactEmail}}</a>.</p>
 
 <h2>Your plan</h2>
-<p>Your plan is built in your browser from the options you pick. Those answers aren’t sent to us or stored anywhere.</p>
+<p>Your plan is built in your browser from your answers, whether you pick them yourself or the box reads them from what you type. We don’t store them anywhere.</p>
+
+<h2>What you type in the box, if you use it</h2>
+<p>When you send your situation from the box on the home page, what you typed goes to our server and on to Anthropic, whose AI model, Claude, reads it, picks the matching answers from our questions and writes a one-line hello. We use it only for that, because you asked us to.</p>
+<ul>
+  <li>Please don’t type names, contact details, health or money matters, or anything about other people. Your plan doesn’t need them.</li>
+  <li>We don’t store what you type or what comes back, and we don’t log it. Our logs only say whether something went wrong, never what you wrote.</li>
+  <li>Anthropic is a US company. It handles the request under its <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener noreferrer">commercial terms</a>, which say it doesn’t train its models on this kind of data.</li>
+  <li>If our AI is switched off or has reached its spending limit, what you typed doesn’t go to Anthropic. The page reads what it can from it in your browser instead.</li>
+</ul>
 
 <h2>The written starter plan, if you ask for it</h2>
-<p>When you press “Write my starter plan”, the options you picked (things like your kind of work, the country you work in and the tools you pay for) go to our server and on to Anthropic, whose AI model, Claude, writes the plan. We never ask for your name, email or anything you type, so none of that is sent.</p>
+<p>When you press “Write my starter plan”, the options you picked (things like your kind of work, the country you work in and the tools you pay for) go to our server and on to Anthropic, whose AI model, Claude, writes the plan. It gets the options only: what you typed in the box isn’t sent again, and we never ask for your name or email.</p>
 <ul>
   <li>We don’t store your answers or the plan that comes back, and we don’t log them.</li>
   <li>Anthropic is a US company. It handles the request under its <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener noreferrer">commercial terms</a>, which say it doesn’t train its models on this kind of data.</li>
-  <li>We keep only running totals of how many plans were written and what they cost, so we can cap spending.</li>
+  <li>We keep only running totals of how many plans were written and situations read, and what they cost, so we can cap spending.</li>
 </ul>
 
 <h2>Hosting</h2>

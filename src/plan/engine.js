@@ -2,7 +2,8 @@
 //
 // Pure data and functions (no DOM, no network), shared by the page (src/main.js) and the /api/plan function, so the
 // AI-written plan is grounded in exactly the plan the visitor already sees. Answers are only ever keys from the option
-// lists below: there is no free text anywhere, which is what lets the server reject anything it doesn't recognise.
+// lists below, which is what lets the server reject anything it doesn't recognise. The home page box takes free text,
+// but it never reaches this file: src/plan/situation.js turns it into these keys first.
 
 import OPTIONS from "../data/options.json" with { type: "json" };
 import ROLES from "../data/roles.json" with { type: "json" };
@@ -10,7 +11,7 @@ import GUARD from "../data/guardrails.json" with { type: "json" };
 import LOCAL from "../data/local.json" with { type: "json" };
 import COPY from "../data/plan-copy.json" with { type: "json" };
 
-export const BRAND = "Say Hi AI";
+export const BRAND = "HI AI";
 export { OPTIONS, ROLES, LOCAL };
 export const PLACES = LOCAL.places;
 export const MAX_SINKS = 4;
