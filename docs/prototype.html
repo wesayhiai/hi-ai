@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say Hi AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a name-badge world. Every plan splits each task in two: what AI powers up (blue) and your craft (green). */
+:root{
+  --ink:#0E1A3A; --paper:#F3F6FB; --card:#FFFFFF; --blue:#2B4BFF; --blue-soft:#E6EAFF;
+  --sun:#FFD23F; --human:#14785A; --human-soft:#DDF3EA; --line:#D5DCEB; --muted:#4E5B7B;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#EEF2FF; --paper:#0B1226; --card:#131C38; --blue:#8EA2FF; --blue-soft:#1B2756;
+    --human:#5ED1A6; --human-soft:#10302A; --line:#263257; --muted:#9AA8CF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#EEF2FF; --paper:#0B1226; --card:#131C38; --blue:#8EA2FF; --blue-soft:#1B2756;
+  --human:#5ED1A6; --human-soft:#10302A; --line:#263257; --muted:#9AA8CF; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<style>
+.top{padding:14px 0;position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.mark i{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
+.nav{display:flex;align-items:center;gap:18px}
+.nav a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
+.nav a:hover{color:var(--blue)}
+@media (max-width:700px){.nav a{display:none}}
+.btn{appearance:none;border:0;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;padding:14px 22px;border-radius:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{font-size:15px;padding:9px 16px;border-radius:12px}
+.btn.blue{background:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.blue{color:#0B1226}}
+:root[data-theme="dark"] .btn.blue{color:#0B1226}
+</style>
+<div class="wrap">
+  <div class="mark"><i>Hi</i>Say Hi AI</div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#worries" data-go="worries">Start here</a><a href="#plain" data-go="plain">Plain English</a><a href="#try" data-go="try">Try it</a><a href="#weekly" data-go="weekly">This week</a><a href="#news" data-go="news">Reading list</a><a href="#local" data-go="local">Near you</a><a href="#help" data-go="help">Official help</a>
+    <button class="btn sm" type="button" data-open="">Free first step</button>
+  </nav>
+</div>
+</header>
+
+<section class="hero">
+<style>
+.hero{padding:44px 0 30px}
+.hero .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted);background:var(--card);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,9.5vw,78px);font-weight:800}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--sun) 58% 92%,transparent 92%);color:inherit;padding:0 .08em}
+.hero .lede{margin-top:20px;max-width:34em;font-size:19px;color:var(--muted)}
+.hero .lede b{color:var(--ink);font-weight:600}
+.hero .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.trio div{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.35}
+.trio b{display:block;font-family:var(--display);font-size:16px;margin-bottom:2px}
+@media (max-width:560px){.trio{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <span class="eyebrow">Sharpen your skills. Power them up.</span>
+  <h1>Whatever your work, <mark>AI can back your skills.</mark></h1>
+  <p class="lede">Say Hi AI is a free, jargon-free guide for anyone, whether you’re curious, just starting or already using AI every day. <b>Tell us about your work and get a plan that fits.</b></p>
+    <div class="cta"><button class="btn blue" type="button" data-open="">Get my free plan</button><button class="btn alt" type="button" data-go="plain" id="readIdea">AI in plain English</button></div>
+  <div class="trio">
+    <div><b>For everyone</b>Brand new or well practised. The plan adapts to you.</div>
+    <div><b>Skills first</b>Sharpen what you do well, then power it up.</div>
+    <div><b>Money aware</b>Starts free, or with tools you already pay for.</div>
+  </div>
+</div>
+</section>
+
+<section class="plansec" id="plan" aria-live="polite" hidden>
+<style>
+.plansec{padding:34px 0 20px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sum{background:var(--ink);color:var(--paper);border-radius:22px;padding:24px 20px}
+.sum h2{font-size:clamp(28px,6vw,40px)}
+.sum p{margin-top:12px;max-width:36em;opacity:.92}
+.sum .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sum .row span{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 13px;font-size:14.5px}
+.sum mark{background:var(--sun);color:#0E1A3A;padding:0 .2em;border-radius:4px}
+.ph{margin:36px 0 12px;font-size:26px}
+.pnote{color:var(--muted);margin:-4px 0 14px;font-size:15.5px}
+.task{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.task header{padding:16px 18px 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.task h3{font-size:20px}
+.cost{flex:none;font-size:12.5px;font-weight:600;border-radius:99px;padding:3px 10px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+.cost.have{border-color:var(--human);color:var(--human)}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split>div{padding:14px 18px 16px;font-size:15.5px}
+.split b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.ai{background:var(--blue-soft)} .ai b{color:var(--blue)}
+.me{background:var(--human-soft)} .me b{color:var(--human)}
+.tool{padding:12px 18px;font-size:15px;border-top:1.5px solid var(--line)}
+.tool b{font-weight:600}
+@media (max-width:560px){.split{grid-template-columns:1fr}.task header{flex-direction:column}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.tile h3{font-size:18px;margin-bottom:6px}
+.tile p{font-size:15.5px;color:var(--muted)}
+.tile.keep{border-color:var(--human);background:var(--human-soft)}
+.tile.keep p{color:var(--ink)}
+.weeks{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:64px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.wk strong{font-family:var(--display);font-size:18px;color:var(--blue)}
+.wk p{font-size:15.5px}
+ul.tight{margin:6px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0;font-size:15.5px}
+.policy{white-space:pre-wrap;font-size:14.5px;background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;font-family:var(--body)}
+.actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--human);font-weight:600;font-size:15px}
+</style>
+<div class="wrap" id="planbody"></div>
+</section>
+<section class="aisec" id="aisec" hidden>
+<style>
+.aisec{padding:6px 0 10px}
+.aisec .card{border-color:var(--blue)}
+.aisec h2{font-size:26px;margin-bottom:6px}
+.aisec .sub{color:var(--muted);font-size:15.5px}
+.aisec .go{margin-top:16px}
+.aiout{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:16px}
+.aiout h3{font-size:19px;margin:18px 0 6px;color:var(--blue)}
+.aiout h3:first-child{margin-top:0}
+.aiout p{margin:6px 0}
+.aiout ul{margin:6px 0;padding-left:20px}
+.aiout li{margin:4px 0}
+.aiout .stale{background:var(--sun);color:#0E1A3A;border-radius:10px;padding:8px 12px;font-size:14.5px;margin-bottom:12px}
+.ainote{margin-top:14px;font-size:14px;color:var(--muted)}
+</style>
+<div class="wrap"><div class="card">
+  <h2>Want it written for you?</h2>
+  <p class="sub">Get a short, plain-English starter plan written from your answers. It builds on the plan above, so tool names and features stay grounded in what we know.</p>
+  <div class="go"><button class="btn" id="aiMake" type="button">Write my starter plan</button><button class="btn alt" id="aiCopy" type="button" hidden>Copy</button><span class="ok" id="aiStatus" role="status"></span></div>
+  <div class="aiout" id="aiOut" hidden></div>
+  <p class="ainote">Written by AI. Check anything important before you rely on it. The first time, you’ll be asked to allow it.</p>
+</div></div>
+</section>
+
+<section class="worries" id="worries">
+<style>
+.worries{padding:44px 0 10px}
+.worries h2,.plain h2,.try h2{font-size:clamp(28px,6vw,40px);margin-bottom:10px}
+.lead2{max-width:36em;color:var(--muted);font-size:18px;margin-bottom:20px}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.wg{grid-template-columns:1fr}}
+.wg div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.wg .q2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.15;margin-bottom:6px;background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%);display:inline;padding:0 .1em}
+.wg p{margin-top:10px;font-size:16px;color:var(--muted)}
+.wcta{margin-top:20px}
+</style>
+<div class="wrap">
+  <h2>Wherever you are with AI, there’s a next step.</h2>
+  <p class="lead2">Some people haven’t tried it yet. Some use it daily. Here are the questions we hear most, with straight answers.</p>
+  <div class="wg">
+    <div><span class="q2">Where do I start?</span><p>Pick one task you find tedious and try it for ten minutes. Already using AI? Pick one task to do better or faster.</p></div>
+    <div><span class="q2">Do I need to be technical?</span><p>No. You write plain sentences, the way you’d brief a colleague. No coding and no special words.</p></div>
+    <div><span class="q2">What does it mean for my job?</span><p>AI takes on tasks, and people stay responsible. Knowing your work well is what lets you direct AI and check what it makes.</p></div>
+    <div><span class="q2">Can I trust what it says?</span><p>Treat it like a keen intern. It’s quick and useful, and it can sound sure and still be wrong. Checking is a skill worth building.</p></div>
+    <div><span class="q2">What will it cost?</span><p>You can start free, or with tools you already pay for. Pay for something new only once it has saved you real time.</p></div>
+    <div><span class="q2">How do I keep up?</span><p>You don’t need to follow every launch. Pick a tool, learn it well, and skim our weekly update to stay current.</p></div>
+  </div>
+  <div class="wcta"><button class="btn blue" type="button" data-open="">Get my free plan</button></div>
+</div>
+</section>
+
+<section class="plain" id="plain">
+<style>
+.plain{padding:40px 0 6px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:700px){.pg{grid-template-columns:1fr}}
+.pg div{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--card)}
+.pg .good{background:var(--human-soft);border-color:var(--human)}
+.pg .bad{background:var(--blue-soft);border-color:var(--blue)}
+.pg h3{font-size:19px;margin-bottom:6px}
+.pg ul{margin:6px 0 0;padding-left:20px}
+.pg li{margin:3px 0;font-size:15.5px}
+.pg p{font-size:15.5px}
+.gl{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+@media (max-width:640px){.gl{grid-template-columns:1fr}}
+.gl dt{font-weight:600;font-size:16px}
+.gl dd{margin:0 0 4px;font-size:15px;color:var(--muted)}
+.gh{margin-top:26px;font-size:20px}
+</style>
+<div class="wrap">
+  <h2>AI in plain English</h2>
+  <p class="lead2">The AI tools most people mean are chat assistants. You type a request, and they write a reply.</p>
+  <div class="pg">
+    <div><h3>What it is</h3><p>A very fast, well-read assistant that predicts helpful words. It doesn’t understand your situation, and it can be confidently wrong.</p></div>
+    <div class="good"><h3>Good at</h3><ul><li>First drafts and rewording</li><li>Summaries of long text</li><li>Explaining things simply</li><li>Sorting and organising</li><li>Brainstorming options</li></ul></div>
+    <div class="bad"><h3>Not good at</h3><ul><li>Facts without sources</li><li>Maths you don’t check</li><li>Judgement and taste</li><li>Knowing your customers</li><li>Anything safety-critical</li></ul></div>
+  </div>
+  <h3 class="gh">Words people use</h3>
+  <dl class="gl">
+    <div><dt>Prompt</dt><dd>What you type to the AI. A clear request gets a better reply.</dd></div>
+    <div><dt>Model</dt><dd>The engine behind an AI tool. Different tools use different models.</dd></div>
+    <div><dt>Generative AI</dt><dd>AI that creates new text, images or audio from your request.</dd></div>
+    <div><dt>Hallucination</dt><dd>When AI states something false as if it were true. Always check.</dd></div>
+    <div><dt>Agent</dt><dd>An AI that carries out several steps for you, not just one reply.</dd></div>
+    <div><dt>Training data</dt><dd>The material an AI learned from. Not the same as what you type in.</dd></div>
+  </dl>
+</div>
+</section>
+
+<section class="try" id="try">
+<style>
+.try{padding:40px 0 6px}
+.tg{display:grid;gap:12px}
+.tp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.tp h3{font-size:19px;margin-bottom:6px}
+.tp .pr{white-space:pre-wrap;font-size:15.5px;background:var(--paper);border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px}
+.tp .keep{margin-top:8px;font-size:14.5px;color:var(--human);font-weight:500}
+.tp .row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.tnote{margin-top:14px;font-size:14.5px;color:var(--muted)}
+</style>
+<div class="wrap">
+  <h2>Your first ten minutes</h2>
+  <p class="lead2">Pick one. Paste it into any free AI assistant, swap the [brackets] for your own words, and see what comes back.</p>
+  <div class="tg">
+    <div class="tp"><h3>1. Explain it to me</h3><div class="pr" id="p1">Explain [a topic from my work] to me as if I’m new to it. Then ask me three questions to check I understood.</div><p class="keep">Stays yours: deciding what to do with what you learn.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p1">Copy</button><span class="ok" role="status"></span></div></div>
+    <div class="tp"><h3>2. Tidy my words</h3><div class="pr" id="p2">Here is a rough email I wrote: [paste it, with names removed]. Make it clearer and friendlier without changing what I mean.</div><p class="keep">Stays yours: what you mean, and pressing send.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p2">Copy</button><span class="ok" role="status"></span></div></div>
+    <div class="tp"><h3>3. Be my critic</h3><div class="pr" id="p3">Here is my work: [paste it]. Tell me the three weakest points and why. Do not rewrite it.</div><p class="keep">Stays yours: the work itself. AI only points.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p3">Copy</button><span class="ok" role="status"></span></div></div>
+  </div>
+  <p class="tnote">Keep private details out. Don’t paste customer names, health, financial or confidential information into a free tool. Always read the answer critically before you use it.</p>
+</div>
+</section>
+
+<section class="idea" id="idea">
+<style>
+.idea{padding:44px 0 10px}
+.idea h2,.how h2,.aud h2,.news h2,.help h2,.signals h2{font-size:clamp(28px,6vw,40px);margin-bottom:10px}
+.idea .lead{max-width:36em;color:var(--muted);font-size:18px;margin-bottom:22px}
+.vs{display:grid;gap:10px}
+.vs .hd,.vs .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs .hd span{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
+.vs .hd span:first-child{color:var(--muted)}
+.vs .hd span:last-child{color:var(--human)}
+.vs .r div{border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.4}
+.vs .r div:first-child{background:var(--card);border:1.5px dashed var(--line);color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.vs .r div:last-child{background:var(--human-soft);border:1.5px solid var(--human);font-weight:500}
+@media (max-width:480px){.vs .r div{font-size:15px;padding:11px 12px}}
+</style>
+<div class="wrap">
+  <h2>Sharpen first. Then power up.</h2>
+  <p class="lead">The people who get the most from AI are the ones who know their craft. So the plan is simple: build the skill, let AI take the repeatable parts, and use the time you get back to go deeper.</p>
+  <div class="steps">
+    <div><i>1</i><b>Hone</b><span>Practise the core of your work by hand. Learn to tell good from great. This is what makes you worth listening to.</span></div>
+    <div><i>2</i><b>Power up</b><span>Hand AI the repeatable tasks: drafts, resizing, sorting, summaries. You direct it, check it and finish it.</span></div>
+    <div><i>3</i><b>Go further</b><span>Spend the time you save on better work, more customers and new skills. Then sharpen again.</span></div>
+  </div>
+</div>
+</section>
+
+<section class="signals">
+<style>
+.signals{padding:40px 0 6px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+@media (max-width:700px){.sig{grid-template-columns:1fr}}
+.sig a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.sig a:hover{border-color:var(--blue)}
+.sig b{display:block;font-family:var(--display);font-size:19px;line-height:1.2;margin-bottom:6px}
+.sig span{display:block;font-size:15.5px;color:var(--muted)}
+.sig em{display:block;font-style:normal;font-size:13px;color:var(--blue);margin-top:8px;font-weight:600}
+</style>
+<div class="wrap">
+  <h2>Why this matters now</h2>
+  <div class="sig">
+    <a href="https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html" target="_blank" rel="noopener noreferrer"><b>Employers still want creative people with AI skills</b><span>Adobe’s June 2026 research reports US creative job postings up 8% in seven months.</span><em>Adobe Research · vendor research</em></a>
+    <a href="https://creativebloq.com/ai/replacing-creative-jobs-with-ai-could-have-a-hidden-cost-new-report-warns" target="_blank" rel="noopener noreferrer"><b>Learning on the job still matters</b><span>D&amp;AD’s 2026 report warns that removing entry-level work removes where judgement is learned.</span><em>Creative Bloq on D&amp;AD</em></a>
+    <a href="https://www.ncl.ac.uk/press/articles/latest/2026/05/skillsauditsforthecreativeindustriesgaps/" target="_blank" rel="noopener noreferrer"><b>Skills gaps are holding businesses back</b><span>In UK creative firms reporting skills challenges, 70% say it hinders operations and growth.</span><em>Newcastle University · UK</em></a>
+  </div>
+</div>
+</section>
+
+<section class="how" id="how">
+<style>
+.how{padding:40px 0 6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+@media (max-width:700px){.steps{grid-template-columns:1fr}}
+.steps div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;font-weight:600;font-size:14px;margin-bottom:10px}
+.steps b{display:block;font-family:var(--display);font-size:19px;margin-bottom:4px}
+.steps span{font-size:15.5px;color:var(--muted)}
+</style>
+<div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><i>1</i><b>Tell us about you</b><span>Your role, the tools you already pay for, your budget and what worries you. About two minutes.</span></div>
+    <div><i>2</i><b>Get your plan</b><span>Four tasks AI can power up, what stays your craft, guardrails and a four-week start. Optionally, an AI-written version in plain English.</span></div>
+    <div><i>3</i><b>Start small</b><span>One task, twenty minutes a day. Pay for nothing until it has proved its value.</span></div>
+  </div>
+</div>
+</section>
+
+<section class="aud">
+<style>
+.aud{padding:40px 0 6px}
+.audg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+@media (max-width:700px){.audg{grid-template-columns:1fr}}
+.audg div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.audg b{font-family:var(--display);font-size:20px}
+.audg span{font-size:15.5px;color:var(--muted);flex:1}
+</style>
+<div class="wrap">
+  <h2>Who it’s for</h2>
+  <div class="audg">
+    <div><b>Anyone at work</b><span>Designers, writers, tradespeople, admin and more. New to AI or already using it, with a plan that fits.</span><button class="btn alt sm" type="button" data-open="">My plan</button></div>
+    <div><b>People starting out</b><span>Students and early-career. Build tangible skills with AI as a coach, not a shortcut.</span><button class="btn alt sm" type="button" data-open="early">Plan for starting out</button></div>
+    <div><b>Small businesses</b><span>Upskill new and long-serving team members, with a 90-day plan and a one-page AI policy.</span><button class="btn alt sm" type="button" data-open="owner">Plan for my team</button></div>
+  </div>
+</div>
+</section>
+
+<section class="weekly" id="weekly">
+<style>
+.weekly{padding:48px 0 10px}
+.issue{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px 20px}
+.issue .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.issue .meta span{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 12px;background:var(--sun);color:#0E1A3A}
+.issue .meta em{font-style:normal;font-size:14px;color:var(--muted)}
+.issue h2{font-size:clamp(30px,6.5vw,46px);margin-bottom:12px}
+.issue .intro{max-width:36em;font-size:18px;color:var(--muted)}
+.story{margin-top:28px;padding-top:22px;border-top:1.5px dashed var(--line);max-width:40em}
+.story .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;margin-bottom:8px}
+.story h3{font-size:clamp(22px,4.6vw,28px);margin-bottom:8px}
+.story p{font-size:17px;margin-top:8px}
+.story .so{margin-top:12px;background:var(--human-soft);border-left:4px solid var(--human);border-radius:0 12px 12px 0;padding:11px 14px;font-size:16px}
+.story .so b{color:var(--human)}
+.story .src{display:inline-block;margin-top:10px;font-size:14.5px;font-weight:600}
+.after{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+@media (max-width:640px){.after{grid-template-columns:1fr}}
+.after div{border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--paper)}
+.after h3{font-size:19px;margin-bottom:6px}
+.after p,.after li{font-size:15.5px}
+.after ul{margin:6px 0 0;padding-left:20px}
+.after li{margin:4px 0}
+.mix{margin-top:20px;max-width:40em;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.mix b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.mix span{color:var(--muted)}
+.wl{margin-top:22px;margin-bottom:8px;font-weight:600;font-size:16px}
+.ty{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;letter-spacing:.04em;border:1.5px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 10px;vertical-align:middle}
+.story .keep2{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.story .keep2 b{color:var(--ink)}
+.story .src{margin-right:14px}
+.empty{margin-top:18px;color:var(--muted)}
+.byline{margin-top:22px;font-size:14px;color:var(--muted);max-width:40em}
+</style>
+<div class="wrap">
+ <article class="issue">
+  <div class="meta"><span>This week in AI</span><em>Issue 1 · Sunday 6 December 2026</em></div>
+  <h2>Less noise, more “so what does this mean for me?”</h2>
+  <p class="intro">Hi. Here’s what from the last couple of weeks is actually worth your attention, in plain English, from a mix of sources. Where a story is a bit older, I’ve dated it. No jargon without a translation.</p>
+
+  <div class="mix"><b>Where this comes from</b><span>Governments and public bodies, independent researchers, universities, unions, industry, and the press. Each story says which, and what to keep in mind. Where sources disagree, we say so.</span></div>
+  <p class="wl" id="wl">Pick your world</p>
+  <div class="chips" id="worldf" aria-labelledby="wl"></div>
+  <div id="stories"></div>
+
+  <div class="after">
+    <div><h3>Jargon buster</h3><p><b>Slop:</b> low-quality, mass-produced AI content. If it reads like nobody checked it, that’s slop.</p></div>
+    <div><h3>Try this week</h3><ul><li>Take something you wrote and ask AI, “Where is this vague?” Fix it yourself.</li><li>Start a note: what I did, what AI helped with. Future you, in an interview, says thanks.</li></ul></div>
+  </div>
+  <p class="byline">Compiled on 6 December 2026 from the sources linked in each story. Everything is summarised in our own words, so click through for the full piece. Survey figures are as reported by each source. Not financial, legal or career advice.</p>
+ </article>
+</div>
+</section>
+
+<section class="news" id="news">
+<style>
+.news{padding:44px 0 6px}
+.news .sub{color:var(--muted);font-size:15.5px;margin-bottom:12px}
+#newsf{margin-bottom:14px}
+.lk{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.lk:hover{border-color:var(--blue)}
+.lk .dt{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.lk b{display:block;font-family:var(--display);font-size:18px;line-height:1.2;margin-bottom:4px}
+.lk span{display:block;font-size:15px;color:var(--muted)}
+.lk em{display:block;font-style:normal;font-size:13px;color:var(--blue);margin-top:6px;font-weight:600}
+.stamp{font-size:13.5px;color:var(--muted);margin-top:6px}
+</style>
+<div class="wrap">
+  <h2>More to read</h2>
+  <p class="sub">Platform moves, skills research and funding. Each link opens the original source.</p>
+  <div class="chips" id="newsf"></div>
+  <div id="feed"></div>
+  <p class="stamp">Curated by hand. Last updated 6 December 2026. Items marked with a year only have no exact date shown on the source.</p>
+</div>
+</section>
+
+<section class="local" id="local">
+<style>
+.local{padding:40px 0 6px}
+.local .pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.local .pick label{font-weight:600}
+.local h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-family:var(--body);font-weight:600}
+.local .lnote{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;padding:12px 15px;font-size:15.5px;margin-top:12px}
+.local .lfine{color:var(--muted);font-size:14px;margin-top:14px}
+</style>
+<div class="wrap">
+  <h2>Help near you</h2>
+  <p class="sub" style="color:var(--muted)">Career advice, training, workplace rights and business support from official bodies where you are.</p>
+  <div class="pick"><label for="loc2">I work in</label><select id="loc2"></select></div>
+  <div id="localOut"></div>
+  <p class="lfine">General information, not legal advice. Rules differ by country and change often, so check each site, and talk to a union, an advice service or a lawyer about a real dispute. Some sites are in the local language.</p>
+</div>
+</section>
+<section class="help" id="help">
+<style>
+.help{padding:40px 0 6px}
+.help h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-family:var(--body);font-weight:600}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.hg{grid-template-columns:1fr}}
+.hg a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px}
+.hg a:hover{border-color:var(--blue)}
+.hg b{display:block;font-size:16.5px;margin-bottom:2px}
+.hg span{font-size:14.5px;color:var(--muted)}
+</style>
+<div class="wrap">
+  <h2>Official AI help and learning</h2>
+  <p class="sub" style="color:var(--muted)">Go straight to the source. Prices and free tiers change, so check each site.</p>
+  <h3>Learn the basics</h3>
+  <div class="hg">
+    <a href="https://www.elementsofai.com" target="_blank" rel="noopener noreferrer"><b>Elements of AI</b><span>A free beginner course, no coding needed.</span></a>
+    <a href="https://www.open.edu/openlearn/digital-computing/ai-fluency" target="_blank" rel="noopener noreferrer"><b>AI Fluency, The Open University</b><span>Free beginner path with a statement of participation.</span></a>
+    <a href="https://grow.google/intl/uk/ai-skills/" target="_blank" rel="noopener noreferrer"><b>Grow with Google: AI skills</b><span>Courses for beginners and workers. Some free, some paid.</span></a>
+    <a href="https://academy.openai.com" target="_blank" rel="noopener noreferrer"><b>OpenAI Academy</b><span>Free workshops, live sessions and guides.</span></a>
+  </div>
+  <h3>Help centres for the tools</h3>
+  <div class="hg">
+    <a href="https://www.adobe.com/products/firefly/features/ai-assistant.html" target="_blank" rel="noopener noreferrer"><b>Adobe Firefly AI Assistant</b><span>Adobe’s page on its AI assistant.</span></a>
+    <a href="https://support.microsoft.com/en-gb/microsoft-365-copilot/" target="_blank" rel="noopener noreferrer"><b>Microsoft Copilot support</b><span>Help for Copilot in Microsoft 365.</span></a>
+    <a href="https://support.claude.com" target="_blank" rel="noopener noreferrer"><b>Claude help centre</b><span>Guides and answers from Anthropic.</span></a>
+    <a href="https://help.openai.com" target="_blank" rel="noopener noreferrer"><b>ChatGPT help centre</b><span>Guides and answers from OpenAI.</span></a>
+    <a href="https://support.google.com/gemini" target="_blank" rel="noopener noreferrer"><b>Gemini help</b><span>Guides and answers from Google.</span></a>
+  </div>
+  <h3>Public skills programmes</h3>
+  <div class="hg">
+    <a href="https://www.gov.uk/guidance/techfirst" target="_blank" rel="noopener noreferrer"><b>UK TechFirst</b><span>Government programme for tech and AI skills, including young people.</span></a>
+    <a href="https://digital-skills-jobs.europa.eu" target="_blank" rel="noopener noreferrer"><b>EU Digital Skills and Jobs Platform</b><span>Training and funding calls across Europe.</span></a>
+  </div>
+</div>
+</section>
+<section class="pledge">
+<style>
+.pledge{padding:30px 0 10px}
+.pledge .box{border-top:3px solid var(--ink);padding-top:22px}
+.pledge h2{font-size:30px;margin-bottom:14px}
+.pledge ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
+.pledge li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:17px}
+.pledge li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#0E1A3A;font-weight:700;font-size:14px}
+</style>
+<div class="wrap"><div class="box">
+  <h2>The Say Hi AI pledge</h2>
+  <ol>
+    <li>Skills first. Build the craft, then power it up with AI.</li>
+    <li>Younger people get real reps at the craft, with AI as a coach along the way.</li>
+    <li>Start with what people already pay for. Spend only after the value is proven.</li>
+    <li>Say when AI helped. Protect other people’s data and work.</li>
+    <li>Time saved goes back into training, quality and customers first.</li>
+  </ol>
+</div></div>
+</section>
+
+<footer class="foot">
+<style>
+.foot{padding:30px 0 56px;color:var(--muted);font-size:14px}
+.foot p+p{margin-top:8px}
+</style>
+<div class="wrap">
+  <p>Say Hi AI v1 is a hand-built starter library of role guides. Tools and plans change quickly, so check what your own subscription includes before relying on a feature. Adobe details reflect Adobe’s November 2026 announcements, where several features are still in beta.</p>
+  <p>General guidance only. It is not legal, financial, HR or safety advice.</p>
+</div>
+</footer>
+
+
+<div class="ov" id="ov" hidden>
+<style>
+
+.formsec{padding:12px 0 8px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px 18px}
+.formsec h2{font-size:28px;margin-bottom:4px}
+.formsec .sub{color:var(--muted);margin-bottom:6px}
+.q{padding:18px 0 0}
+.q+.q{border-top:1px dashed var(--line);margin-top:18px}
+.q legend,.q .lab{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:17px;padding:0;margin-bottom:10px}
+.q .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;display:grid;place-items:center;font-weight:600;transform:translateY(-1px)}
+.q .hint{font-weight:400;color:var(--muted);font-size:14.5px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:99px;background:var(--paper);font-size:15.5px;line-height:1.25;transition:background .15s,border-color .15s}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chips input:checked+span{color:#0B1226}}
+:root[data-theme="dark"] .chips input:checked+span{color:#0B1226}
+.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-size:16px}
+.biz{display:none}
+.biz.on{display:block}
+.go{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:0;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;padding:14px 22px;border-radius:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.go small{color:var(--muted);font-size:14px}
+
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,14,32,.62);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px 26px}
+@media (min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet .card{border:0;padding:0;background:transparent}
+.sheet.formsec{padding:22px 18px 26px}
+.mx{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
+.nudge{position:fixed;left:12px;bottom:12px;right:12px;max-width:400px;z-index:40;background:var(--ink);color:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.nudge[hidden]{display:none}
+.nudge b{display:block;font-family:var(--display);font-size:20px;margin-bottom:4px}
+.nudge p{font-size:15px;opacity:.9}
+.nudge .row{display:flex;gap:10px;margin-top:12px}
+.nudge .btn{font-size:15px;padding:10px 16px}
+.nudge .btn.go2{background:var(--sun);color:#0E1A3A}
+.nudge .btn.no{background:transparent;color:var(--paper);border:1.5px solid rgba(255,255,255,.4)}
+</style>
+<div class="sheet formsec" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <button class="mx" id="mclose" type="button" aria-label="Close">&times;</button>
+  <div class="card">
+  <h2 id="mt">Get my free first step</h2>
+  <p class="sub">A few quick questions. Nothing is stored or sent anywhere: the plan builds in your browser.</p>
+<fieldset class="q"><legend><span class="n">1</span>I’m here as</legend><div class="chips" id="aud"></div></fieldset>
+  <div class="q"><label class="lab" for="role"><span class="n">2</span>My role or skill</label><select id="role"></select></div>
+  <div class="q"><label class="lab" for="loc"><span class="n">3</span>Where I work <span class="hint">for local advice and links</span></label><select id="loc"></select></div>
+  <fieldset class="q"><legend><span class="n">4</span>Tools I already pay for <span class="hint">pick any</span></legend><div class="chips" id="tools"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">5</span>Monthly budget for new AI tools</legend><div class="chips" id="budget"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">6</span>Where I’ve got to with AI</legend><div class="chips" id="exp"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">7</span>What eats my time <span class="hint">pick up to four</span></legend><div class="chips" id="sinks"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">8</span>What worries me <span class="hint">pick any</span></legend><div class="chips" id="concerns"></div></fieldset>
+
+  <div class="biz" id="biz">
+    <fieldset class="q"><legend><span class="n">9</span>My team</legend>
+      <div class="chips" id="size"></div>
+    </fieldset>
+    <fieldset class="q"><legend><span class="n">10</span>Who’s on it <span class="hint">pick any</span></legend><div class="chips" id="mix"></div></fieldset>
+    <fieldset class="q"><legend><span class="n">11</span>Learning time I can protect each week</legend><div class="chips" id="hours"></div></fieldset>
+  </div>
+
+  
+  <div class="go">
+    <button class="btn blue" id="make" type="button">Show my plan</button>
+    <small>You can change answers later.</small>
+  </div>
+  </div>
+</div>
+</div>
+
+<aside class="nudge" id="nudge" hidden aria-label="Free plan">
+  <b>Want a plan that fits your work?</b>
+  <p>Get a free plan in two minutes, in plain English. Whatever your experience.</p>
+  <div class="row"><button class="btn go2" id="nudgeGo" type="button">Start</button><button class="btn no" id="nudgeNo" type="button">Not now</button></div>
+</aside>
+
+<script>
+(function(){
+var SINKS={admin:'Repetitive admin',drafts:'First drafts',format:'Resizing and formatting',research:'Research',comms:'Email and messages',numbers:'Numbers and bookkeeping',customers:'Customer enquiries',learning:'Learning new skills'};
+var TOOLS={adobe:'Adobe Creative Cloud',m365:'Microsoft 365',google:'Google Workspace',canva:'Canva',accounting:'Xero or QuickBooks',assistant:'A paid AI assistant',none:'None of these'};
+var AUD={person:'A working person',early:'Starting out or a student',owner:'A small business owner or manager'};
+var BUDGET={0:'Free only',20:'Up to 20 a month',100:'20 to 100 a month',500:'100 or more'};
+var EXP={never:'Not tried it yet',dabbled:'Dabbled a bit',weekly:'Use it most weeks'};
+var CONC={jobs:'Job security',privacy:'Client or personal data',quality:'Wrong or poor answers',cost:'Cost',ethics:'Copyright and honesty',start:'Not knowing where to start'};
+var SIZE={'1-5':'1 to 5 people','6-20':'6 to 20','21-50':'21 to 50'};
+var MIX={new:'New or younger staff',vet:'Experienced or long-serving staff',mid:'People in between'};
+var HOURS={1:'About 1 hour',2:'About 2 hours',4:'Half a day'};
+
+var GENERIC=[
+['admin','Notes, summaries and follow-ups','Turns rough notes or a call transcript into a tidy summary and action list.','Deciding what matters and what you agree to.',{m365:'Copilot in Teams, Word and Outlook, if your licence includes it.',google:'Gemini in Meet, Docs and Gmail, if your plan includes it.',assistant:'Your existing assistant subscription.'},'Free tier of Claude, ChatGPT or Gemini, with names removed.'],
+['drafts','First drafts of anything written','Gives you a rough version to react to in minutes.','The point, the voice and every fact.',{assistant:'Your existing assistant subscription.'},'Any free assistant. Paste your own notes, then rewrite in your voice.'],
+['research','Quick research and comparisons','Summarises options and lists questions you had not thought of.','Checking sources and choosing.',{assistant:'Your assistant’s search mode, if it has one.'},'A free assistant with web search. Open the sources it cites.'],
+['learning','A patient tutor for any new skill','Explains, quizzes you and sets practice tasks at your level.','Doing the practice yourself, by hand.',{assistant:'Your existing assistant subscription.'},'Ask a free assistant: “Quiz me on this, one question at a time.”']
+];
+
+var ROLES={
+designer:{n:'designer',craft:'Drawing, typography, composition and critique. The eye that knows why a layout works.',t:[
+['format','Resize and adapt work for every channel','Makes size variants, extends backgrounds and batch-exports.','Which format leads with what, and checking every crop.',{adobe:'Generative expand in Photoshop, the AI Assistant (beta) in Illustrator and InDesign, and Firefly Design (beta) all aim at this. Check your plan for what is included.',canva:'Magic Resize, if your plan includes it.'},'Free background-removal and image-expand tools. Check edges and text every time.'],
+['drafts','Explore early directions','Produces rough moodboards and variations to react to.','The concept, the taste and the brief. Never ship raw generations.',{adobe:'Firefly for private exploration. Read the usage terms before client use.',canva:'Magic Media for quick moodboards.'},'Any free image generator, for private exploration only.'],
+['admin','Proposals, scopes and chasers','Turns your call notes into a proposal draft and polite follow-ups.','Pricing, promises and the tone of the relationship.',{m365:'Copilot in Word and Outlook, if your licence includes it.',google:'Gemini in Docs and Gmail, if your plan includes it.',assistant:'Your existing assistant subscription.'},'Free tier of Claude, ChatGPT or Gemini, with client names removed.'],
+['learning','Learn new software faster','Explains steps, sets practice briefs and critiques your attempts.','Making things by hand first. Use AI to speed up, not to skip.',{adobe:'Ask the in-app AI Assistant (beta) why it did something, not only to do it.'},'Ask a free assistant for a weekly practice brief and honest critique.'],
+['research','Client and market research','Summarises a sector, competitors and visual references.','Choosing references with taste, and checking facts.',{assistant:'Your existing assistant subscription.'},'A free assistant with web search. Open the sources.']]},
+creative:{n:'photographer or video maker',craft:'Seeing, framing, directing people and telling a story. The decision about which frame matters.',t:[
+['format','Cull, tag and batch-edit','Sorts selects, tags files and applies consistent edits.','Choosing the frame that tells the story.',{adobe:'AI masking, auto-tagging and transcript-based editing in Lightroom and Premiere, per your plan.'},'Free transcription and caption tools. Check names and accents.'],
+['admin','Quotes, shot lists and client emails','Drafts quotes and shot lists from a brief.','Pricing, creative direction and the client relationship.',{m365:'Copilot in Word and Outlook, if included.',google:'Gemini in Docs and Gmail, if included.',assistant:'Your existing assistant subscription.'},'Free tier of any assistant, with client details removed.'],
+['drafts','Captions, descriptions and alt text','Writes first-pass captions and accessibility text.','Your voice and accuracy about people and places.',{adobe:'Caption and transcript tools in Premiere, per your plan.'},'Any free assistant. Always read it against the image.'],
+['learning','Plan shoots and learn techniques','Builds practice plans, lighting references and kit checklists.','Shooting. No tool replaces the reps.',{assistant:'Your existing assistant subscription.'},'Ask a free assistant to set you a weekly shooting challenge.']]},
+writer:{n:'writer or marketer',craft:'Knowing the audience, finding the angle and writing in a voice people trust.',t:[
+['drafts','First drafts and outlines','Builds structure and rough copy from your notes.','The angle, the voice and every fact.',{m365:'Copilot in Word, if your licence includes it.',google:'Gemini in Docs, if your plan includes it.',canva:'Magic Write, if your plan includes it.',assistant:'Your existing assistant subscription.'},'Any free assistant. Paste your own notes, then rewrite.'],
+['format','Repurpose one piece into many','Turns an article into posts, emails and a script outline.','Choosing what each channel needs, and keeping it true.',{canva:'Magic Switch to reformat content, if included.',assistant:'Your existing assistant subscription.'},'A free assistant with the original text pasted in.'],
+['research','Background research and sources','Summarises a topic and suggests angles to check.','Verifying every claim against a real source.',{assistant:'Your assistant’s search mode, if it has one.'},'A free assistant with web search. Open every source it cites.'],
+['comms','Inbox triage and replies','Sorts mail and drafts routine replies.','Anything sensitive or relationship-critical.',{m365:'Copilot in Outlook, if included.',google:'Gemini in Gmail, if included.'},'Draft with a free assistant, then rewrite in your voice.']]},
+dev:{n:'developer',craft:'Understanding the problem, designing systems and reading code critically.',t:[
+['drafts','Boilerplate, tests and refactors','Writes repetitive code, test scaffolds and first-pass refactors.','Architecture, review and owning what ships.',{assistant:'A coding assistant in your editor, if your subscription includes one.'},'Free tiers of editor assistants. Review every diff.'],
+['research','Understand unfamiliar code','Explains a codebase, traces a bug and suggests where to look.','Verifying by running it.',{assistant:'Your existing assistant subscription.'},'A free assistant. Paste only code you are allowed to share.'],
+['admin','Docs, commit messages and PR summaries','Drafts docs and summaries from diffs.','Accuracy, and what a reader needs.',{google:'Gemini in Docs, if included.',m365:'Copilot in Word, if included.'},'Any free assistant, with secrets removed.'],
+['learning','Learn a new framework','Explains concepts, sets exercises and reviews your attempts.','Building the project yourself before checking the answer.',{assistant:'Your existing assistant subscription.'},'Ask a free assistant to quiz you and review your code.']]},
+finance:{n:'bookkeeper or accountant',craft:'Professional judgement, interpreting rules for a client and sign-off responsibility.',t:[
+['numbers','Categorise transactions and flag oddities','Suggests categories and surfaces unusual items for review.','Sign-off, judgement and the tax position.',{accounting:'Bank-feed suggestions and automation already built into Xero or QuickBooks.'},'Spreadsheet formulas plus a free assistant to explain unusual entries, with figures anonymised.'],
+['admin','Chase invoices and draft client updates','Drafts polite payment reminders and monthly summaries.','Who gets a firmer note, and the relationship.',{m365:'Copilot in Outlook and Excel, if included.',google:'Gemini in Gmail and Sheets, if included.',accounting:'Automated reminders in your accounting software.'},'Any free assistant, with client names removed.'],
+['research','Summarise new rules and guidance','Gives a plain-English first read of long guidance.','Checking the official source. Rules differ by country and change.',{assistant:'Your existing assistant subscription.'},'A free assistant, then confirm on the official government page.'],
+['customers','Explain numbers in plain language','Turns a report into a one-page explanation for the client.','What you advise, and what you will not promise.',{assistant:'Your existing assistant subscription.'},'Any free assistant, with figures anonymised.']]},
+teacher:{n:'teacher or trainer',craft:'Reading a room, knowing each learner and deciding what they need next.',t:[
+['drafts','Lesson plans, quizzes and differentiated materials','Makes a first set of materials at several levels.','Fit to your learners, and checking accuracy.',{google:'Gemini in Docs and Classroom tools, if your plan includes them.',m365:'Copilot in Word and PowerPoint, if included.',assistant:'Your existing assistant subscription.'},'Any free assistant. Never include learner names.'],
+['admin','Feedback comments and parent emails','Drafts feedback from your bullet points.','The judgement and the personal touch.',{m365:'Copilot in Outlook, if included.',google:'Gemini in Gmail, if included.'},'A free assistant, with names removed.'],
+['learning','A practice partner for learners','Quizzes, explains in different ways and gives instant practice.','Teaching learners to check AI, and when to put it down.',{assistant:'Your existing assistant subscription.'},'A free assistant set to ask questions, not give answers.'],
+['research','Find examples and explanations','Finds analogies, case studies and worked examples.','Choosing what is true, age-appropriate and relevant.',{assistant:'Your assistant’s search mode, if it has one.'},'A free assistant with web search. Check sources.']]},
+trades:{n:'tradesperson or field worker',craft:'Hands-on skill, on-site judgement and safety. Experience that no tool has.',t:[
+['admin','Quotes, invoices and job write-ups','Turns voice notes or photos into a tidy quote or job sheet.','Pricing, scope and what you sign your name to.',{accounting:'Quote and invoice automation in your accounting software.',assistant:'Your existing assistant subscription.'},'Dictate to your phone, then use a free assistant to tidy the text.'],
+['customers','Answer repeat enquiries and book jobs','Drafts replies to common questions and suggests available slots.','Site visits, promises and tone with upset customers.',{google:'Gemini in Gmail, if included.',m365:'Copilot in Outlook, if included.'},'A free assistant to write reply templates you reuse.'],
+['numbers','Estimate materials and costs','Checks your maths and builds a materials list.','Final figures. Never trust a calculation without checking it.',{assistant:'Your existing assistant subscription.'},'A free assistant to draft a checklist. Verify every quantity.'],
+['learning','Look up guidance and learn new methods','Summarises manufacturer guidance and explains terms.','Safety-critical decisions and regulations. Always confirm with the official source.',{assistant:'Your existing assistant subscription.'},'A free assistant to explain, then read the manufacturer or regulator source.']]},
+hospitality:{n:'hospitality or retail worker',craft:'Reading people, the warmth of the welcome and keeping a busy floor calm.',t:[
+['admin','Rotas, orders and supplier emails','Drafts rotas from constraints and supplier messages.','Fairness to your team, and who knows what.',{google:'Gemini in Sheets and Gmail, if included.',m365:'Copilot in Excel and Outlook, if included.'},'A free assistant for rota templates, with staff names removed.'],
+['customers','Replies to reviews and enquiries','Drafts kind, specific replies.','The final voice, and refunds or apologies.',{assistant:'Your existing assistant subscription.'},'A free assistant. Always add one personal detail.'],
+['drafts','Menus, product descriptions and social posts','Writes first versions and variations.','Truth about ingredients, allergens and prices.',{canva:'Magic Write and Magic Design, if included.'},'A free assistant. Check allergens yourself.'],
+['numbers','Spot waste and forecast demand','Finds patterns in sales and waste data.','Orders and decisions on the day.',{accounting:'Reports in your accounting or till software.',assistant:'Your existing assistant subscription.'},'Export a sheet and ask a free assistant to find patterns.']]},
+admin:{n:'admin or operations professional',craft:'Keeping a team running, knowing how things really get done and building trust.',t:[
+['comms','Triage the inbox and draft replies','Sorts mail by urgency and drafts routine replies.','Anything sensitive, and what you commit to.',{m365:'Copilot in Outlook, if included.',google:'Gemini in Gmail, if included.'},'A free assistant to draft templates, with details removed.'],
+['admin','Meeting notes and action lists','Turns a transcript into decisions and actions.','Who owns what, and chasing it.',{m365:'Copilot in Teams, if included.',google:'Gemini in Meet, if included.'},'Built-in transcription in your meeting tool plus a free assistant.'],
+['format','Documents, templates and spreadsheet formulas','Writes formulas and builds templates.','The process design, and checking the numbers.',{m365:'Copilot in Excel and Word, if included.',google:'Gemini in Sheets and Docs, if included.'},'A free assistant to explain formulas. Test them with known figures.'],
+['research','Compare suppliers and options','Builds comparison tables from public information.','Choice, negotiation and relationships.',{assistant:'Your existing assistant subscription.'},'A free assistant with web search. Open the sources.']]},
+support:{n:'sales or customer support professional',craft:'Listening, empathy, trust and solving the real problem behind the question.',t:[
+['customers','Draft replies and summarise tickets','Writes first replies and condenses long threads.','Tone, exceptions and the upset customer.',{m365:'Copilot in Outlook, if included.',google:'Gemini in Gmail, if included.',assistant:'Your existing assistant subscription.'},'A free assistant, with customer details removed.'],
+['research','Prepare for calls','Summarises a prospect’s company and likely questions.','The conversation, and honest recommendations.',{assistant:'Your assistant’s search mode, if it has one.'},'A free assistant with web search. Check sources.'],
+['drafts','Proposals and follow-ups','Drafts them from your call notes.','What you promise and the price.',{google:'Gemini in Docs, if included.',m365:'Copilot in Word, if included.'},'Any free assistant, with names removed.'],
+['learning','Practise hard conversations','Plays the customer so you can rehearse objections.','Applying it with real people.',{assistant:'Your existing assistant subscription.'},'Ask a free assistant: “Play a sceptical customer and give me feedback.”']]},
+manager:{n:'manager or people lead',craft:'Hard conversations, hiring decisions, coaching and building a team that trusts you.',t:[
+['admin','Job ads, onboarding plans and policy first drafts','Produces solid first versions to edit.','Fairness, legal checks and what you really expect.',{m365:'Copilot in Word, if included.',google:'Gemini in Docs, if included.',assistant:'Your existing assistant subscription.'},'A free assistant. Have an HR or legal adviser review final policies.'],
+['comms','Meeting and project summaries','Condenses threads and meetings into updates.','What you decide, and what you say to whom.',{m365:'Copilot in Teams, if included.',google:'Gemini in Meet, if included.'},'Built-in transcription plus a free assistant.'],
+['learning','Coaching prep and development plans','Suggests questions and development ideas.','The conversation, and knowing the person.',{assistant:'Your existing assistant subscription.'},'A free assistant, with personal details removed.'],
+['numbers','Turn reports into briefings','Summarises dashboards and spots trends.','Interpretation, and the decision.',{m365:'Copilot in Excel, if included.',google:'Gemini in Sheets, if included.'},'A free assistant, with sensitive figures removed.']]},
+other:{n:'person with a skill worth protecting',craft:'The part of your work that depends on judgement, relationships and experience.',t:GENERIC}
+};
+var ROLEORDER=['designer','creative','writer','dev','finance','teacher','trades','hospitality','admin','support','manager','other'];
+var ROLELABEL={designer:'Designer',creative:'Photographer or video maker',writer:'Writer or marketer',dev:'Developer',finance:'Bookkeeper or accountant',teacher:'Teacher or trainer',trades:'Tradesperson or field worker',hospitality:'Hospitality or retail',admin:'Admin or operations',support:'Sales or customer support',manager:'Manager or people lead',other:'Something else'};
+
+var GUARD={
+quality:['Treat AI as a keen intern','Check names, numbers, dates and quotes every time. If you cannot check it, do not use it.'],
+disclose:['Say when AI helped','Tell clients and colleagues when AI shaped the work. Honesty protects your reputation.'],
+jobs:['Protect the part that is yours','Write a short “human-only” list: judgement calls, relationships, final sign-off. Hand AI tasks, never responsibility.'],
+privacy:['Keep private data out','Never paste customer names, health, financial or confidential material into a free tool. Use a business plan with data protection, or anonymise first.'],
+cost:['Start free, pay for proof','Use what you already own, then free tiers. Pay for a tool only after it has saved real hours for four weeks.'],
+ethics:['Respect other people’s work','Check licences for generated images and text. Do not copy a living artist’s style for paid work. Credit sources.'],
+start:['One task, twenty minutes','Pick one task from the plan below. Try it for twenty minutes a day for a week. That is the whole start.']
+};
+
+function $(id){return document.getElementById(id)}
+function chips(id,name,type,opts,defs){
+  var h='';
+  Object.keys(opts).forEach(function(k){
+    var on=defs.indexOf(k)>-1;
+    h+='<label><input type="'+type+'" name="'+name+'" id="'+name+'-'+k+'" value="'+k+'"'+(on?' checked':'')+'><span>'+opts[k]+'</span></label>';
+  });
+  $(id).innerHTML=h;
+}
+function vals(name){return Array.prototype.map.call(document.querySelectorAll('input[name="'+name+'"]:checked'),function(e){return e.value})}
+function val(name,d){var v=vals(name);return v.length?v[0]:d}
+
+chips('aud','aud','radio',AUD,['person']);
+chips('tools','tool','checkbox',TOOLS,['adobe']);
+chips('budget','budget','radio',BUDGET,['0']);
+chips('exp','exp','radio',EXP,['dabbled']);
+chips('sinks','sink','checkbox',SINKS,['format','drafts']);
+chips('concerns','conc','checkbox',CONC,['jobs','quality']);
+chips('size','size','radio',SIZE,['6-20']);
+chips('mix','mix','checkbox',MIX,['new','vet']);
+chips('hours','hours','radio',HOURS,['2']);
+$('role').innerHTML=ROLEORDER.map(function(k){return '<option value="'+k+'"'+(k==='designer'?' selected':'')+'>'+ROLELABEL[k]+'</option>'}).join('');
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+var LOCS={uk:'United Kingdom',es:'Spain',pm:'Spain: Balearic Islands',fr:'France',us:'United States',eu:'Elsewhere in the EU',other:'Somewhere else'};
+function L(t,d,u){return [t,d,u]}
+var EUG=['Europe-wide',[
+ L('EURES: jobseekers, know your rights','An EU explainer on your rights when AI is used in hiring.','https://eures.europa.eu/index.php/jobseekers-know-your-rights-age-ai-hiring-2026-08-27_en'),
+ L('Your Europe: rights at work','Official guide to working rights across the EU.','https://europa.eu/youreurope'),
+ L('AI Act Service Desk','Ask the European Commission’s AI Office a question, in any EU language.','https://ai-act-service-desk.ec.europa.eu/en'),
+ L('EU Digital Skills and Jobs Platform','Training and funding calls across Europe.','https://digital-skills-jobs.europa.eu')
+]];
+var EUNOTE='The EU AI Act treats AI used in hiring and managing workers as high risk. Some start dates were pushed back, so check the latest.';
+var LOCAL={
+uk:{note:'The UK government says every adult is eligible for free AI foundations training. FE Week reported some modules ask for payment, so check before you start.',g:[
+ ['Careers and training',[
+  L('Free AI foundations training','Short, practical courses for work through the government’s AI Skills Hub, open to every UK adult.','https://gov.uk/government/news/free-ai-training-for-all-as-government-and-industry-programme-expands-to-provide-10-million-workers-with-key-ai-skills-by-2030'),
+  L('National Careers Service','Free, impartial careers advice from the government.','https://nationalcareers.service.gov.uk'),
+  L('UK TechFirst','Government programme for tech and AI skills, including young people.','https://www.gov.uk/guidance/techfirst')]],
+ ['Your rights at work',[
+  L('Acas','Free, impartial workplace advice. Its guidance says employers should have clear AI policies and talk to staff early.','https://www.acas.org.uk'),
+  L('Citizens Advice: work','Free advice on problems at work.','https://www.citizensadvice.org.uk/work/'),
+  L('ICO','The data protection regulator, with guidance on AI and personal data.','https://ico.org.uk')]],
+ ['Small business',[
+  L('What free AI training means for small firms','Enterprise Nation’s explainer, with the SME angle.','https://www.enterprisenation.com/learn-something/free-ai-training-government-launch/'),
+  L('Business Support Helpline','Government helpline and guidance for UK businesses.','https://www.gov.uk/business-support-helpline')]]]},
+es:{note:'Spain set up AESIA, the first state agency in Europe dedicated to supervising AI. Many official pages are in Spanish.',g:[
+ ['Careers and training',[
+  L('Fundae: free digital skills training','Free courses, including AI, on the Experiencia Fundae platform.','https://espanadigital.gob.es/medida/fundacion-estatal-para-la-formacion-en-el-empleo'),
+  L('SEPE','The state employment service: job search, training and benefits.','https://www.sepe.es')]],
+ ['Your rights at work',[
+  L('Ministerio de Trabajo y Economía Social','The labour ministry, for rules and guidance on working rights.','https://www.mites.gob.es'),
+  L('AESIA','Spain’s AI supervision agency, with guides to responsible AI and the EU rules.','https://aesia.digital.gob.es'),
+  L('AEPD','The data protection agency, for how your data can be used.','https://www.aepd.es')]],
+ ['Small business and self-employed',[
+  L('Acelera Pyme','Government support for small firms and the self-employed, including Kit Digital. Check whether grants are still open.','https://www.acelerapyme.gob.es')]]]},
+pm:{note:'Spain’s national help applies too. These are the Balearic extras.',g:[
+ ['In the Balearic Islands',[
+  L('SOIB','The Balearic employment service. Offers subsidised training, some for people already in work.','https://soib.es'),
+  L('Training for businesses (Govern)','Listings of local events, including a digital transformation and AI programme for the self-employed and SME managers.','https://caib.es/sites/oie/es/in_formatiu/')]]]},
+fr:{note:'France has a national goal to train 15 million professionals in AI by 2030. One plan would add AI skills to the priorities for the personal training account (CPF), but that depends on the 2027 budget law, so check what is eligible today.',g:[
+ ['Careers and training',[
+  L('France Travail','The public employment service, which is building AI tools and training for job seekers.','https://www.francetravail.fr'),
+  L('Mon compte formation','Use your personal training account to book courses.','https://www.moncompteformation.gouv.fr'),
+  L('Government plan for AI at work','Juritravail’s summary of the “Impulsion IA 2027” plan.','https://www.juritravail.com/Actualite/lia-dans-le-monde-du-travail-ce-que-prevoit-le-gouvernement-dans-son-plan-impulsion-ia-2027/Id/378600')]],
+ ['Your rights at work',[
+  L('CNIL: your rights at work','Practical advice on how your employer can use your data.','https://cnil.fr/fr/travail-particuliers'),
+  L('Service-Public','The official guide to your rights and procedures.','https://www.service-public.fr')]],
+ ['Small business',[
+  L('Bpifrance','The public bank, with support and funding for small firms.','https://www.bpifrance.fr')]]]},
+us:{note:'Workplace rules on AI, especially in hiring, vary a lot by state. Check yours.',g:[
+ ['Careers and training',[
+  L('Make America AI-Ready','A free AI basics course from the Department of Labor. Text READY to 20202.','https://www.dol.gov/index.php/newsroom/releases/osec/osec20260324'),
+  L('CareerOneStop','Career, training and job-search tools sponsored by the Department of Labor.','https://www.careeronestop.org'),
+  L('AI in Registered Apprenticeship','The Department of Labor’s portal for AI skills and apprenticeships.','https://www.apprenticeship.gov/ai-in-registered-apprenticeships')]],
+ ['Your rights at work',[
+  L('EEOC','The federal body for workplace discrimination complaints.','https://www.eeoc.gov'),
+  L('Your state labor department','Rules and complaints differ by state. Search for your state’s labor department.','https://www.usa.gov/state-labor-offices')]],
+ ['Small business',[
+  L('Small Business Administration','Federal guidance, loans and local advisers.','https://www.sba.gov'),
+  L('America’s SBDCs','Free local advising for small businesses.','https://americassbdc.org')]]]},
+eu:{note:'',g:[]},
+other:{note:'We cover the UK, Spain, France, the US and the EU first. Elsewhere, start with your public employment service, a union or your chamber of commerce. The free courses in “Official AI help and learning” below work from anywhere.',g:[]}
+};
+function localFor(k){
+  var r=LOCAL[k]||LOCAL.other,g=r.g.slice();
+  if(k==='pm')g=g.concat(LOCAL.es.g).slice(0);
+  var eu=(k==='es'||k==='pm'||k==='fr'||k==='eu');
+  return {note:(k==='pm'?LOCAL.pm.note+' ':'')+(k==='pm'?LOCAL.es.note:r.note),g:k==='pm'?LOCAL.pm.g.concat(LOCAL.es.g):r.g,eu:eu};
+}
+function renderLocal(){
+  var k=LOCVAL,d=localFor(k),o=$('localOut'),h='';
+  if(d.note)h+='<p class="lnote">'+esc(d.note)+'</p>';
+  var gs=d.g.slice();if(d.eu)gs.push(EUG);
+  gs.forEach(function(g){
+    h+='<h3>'+esc(g[0])+'</h3><div class="hg">'+g[1].map(function(x){return '<a href="'+x[2]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></a>'}).join('')+'</div>';
+  });
+  if(d.eu)h+='<p class="lnote">'+esc(EUNOTE)+'</p>';
+  o.innerHTML=h;
+}
+var LOCVAL='uk';
+function val_loc(){return LOCVAL}
+function setLoc(v){
+  LOCVAL=v;$('loc').value=v;$('loc2').value=v;renderLocal();
+}
+(function(){
+  var o=Object.keys(LOCS).map(function(k){return '<option value="'+k+'">'+LOCS[k]+'</option>'}).join('');
+  $('loc').innerHTML=o;$('loc2').innerHTML=o;
+  $('loc2').addEventListener('change',function(){setLoc($('loc2').value);if(planShown)build()});
+  $('loc').addEventListener('change',function(){setLoc($('loc').value)});
+  renderLocal();
+})();
+
+
+function build(){
+  var aud=val('aud','person'), roleKey=$('role').value, role=ROLES[roleKey];
+  var tools=vals('tool'), budget=+val('budget','0'), exp=val('exp','dabbled');
+  var sinks=vals('sink'), conc=vals('conc');
+  var H='',T='';
+  function add(h,t){H+=h;T+=t}
+
+  /* pick tasks: selected time sinks first */
+  var scored=role.t.map(function(t,i){return {t:t,s:(sinks.indexOf(t[0])>-1?2:0),i:i}});
+  scored.sort(function(a,b){return b.s-a.s||a.i-b.i});
+  var picks=scored.slice(0,4).map(function(x){return x.t});
+
+  function toolFor(t){
+    for(var i=0;i<tools.length;i++){if(t[4][tools[i]])return {own:true,text:t[4][tools[i]]}}
+    return {own:false,text:t[5]};
+  }
+  var haveCount=picks.filter(function(t){return toolFor(t).own}).length;
+
+  var spend=budget===0?'Stay on tools you already pay for and free tiers.':budget<=20?'One assistant subscription is plenty, and only after four weeks of proof.':budget<=100?'Spend on one or two tools and on training time, not more tools.':'Spend the first slice on training time and a shared AI policy, then tools.';
+  var who=aud==='owner'?'your business':aud==='early'?'you as you start out':'you';
+
+  add('<div class="sum"><span class="tag" style="color:inherit;opacity:.75">Your plan</span><h2>Hi, '+esc(role.n)+'. Here’s what AI can take off your plate.</h2>'+
+      '<p>'+(exp==='never'?'Starting from zero is fine. ':'')+'Four tasks for '+who+', each split into what AI can <mark>power up</mark> and what stays your craft. '+haveCount+' of them can start with something you already pay for.</p>'+
+      '<div class="row"><span>'+spend+'</span><span>Start with 20 minutes a day</span></div></div>',
+      'SAY HI AI: PLAN FOR A '+role.n.toUpperCase()+'\n'+spend+'\n\n');
+
+  add('<h2 class="ph">Your tasks, powered up</h2><p class="pnote">Ordered by the time sinks you picked.</p>','TASKS\n');
+  picks.forEach(function(t,i){
+    var tf=toolFor(t);
+    add('<article class="task"><header><h3>'+(i+1)+'. '+esc(t[1])+'</h3><span class="cost'+(tf.own?' have':'')+'">'+(tf.own?'Likely in your plan':'Free tier')+'</span></header>'+
+      '<div class="split"><div class="ai"><b>Power up with AI</b>'+esc(t[2])+'</div><div class="me"><b>Your craft</b>'+esc(t[3])+'</div></div>'+
+      '<div class="tool"><b>'+(tf.own?'You already have: ':'Free way in: ')+'</b>'+esc(tf.text)+'</div></article>',
+      (i+1)+'. '+t[1]+'\n   Power up with AI: '+t[2]+'\n   Your craft: '+t[3]+'\n   '+(tf.own?'You already have: ':'Free way in: ')+tf.text+'\n');
+  });
+
+  add('<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your craft</h3><p>'+esc(role.craft)+' Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>',
+      '\nSKILL TO KEEP GROWING\n'+role.craft+'\n');
+
+  var cs=['quality','disclose'];
+  conc.forEach(function(c){if(cs.indexOf(c)<0&&GUARD[c])cs.push(c)});
+  add('<h2 class="ph">Guardrails</h2><div class="grid2">'+cs.map(function(c){return '<div class="tile"><h3>'+GUARD[c][0]+'</h3><p>'+GUARD[c][1]+'</p></div>'}).join('')+'</div>','\nGUARDRAILS\n'+cs.map(function(c){return '- '+GUARD[c][0]+': '+GUARD[c][1]}).join('\n')+'\n');
+
+  var f=picks[0][1].toLowerCase();
+  var W={
+    never:[['Week 1','Pick one task: “'+f+'”. Try it for 20 minutes on a non-sensitive example. Notice what it gets wrong.'],['Week 2','Use it on one real piece of work. Time yourself against doing it the old way.'],['Week 3','Write down the instructions that worked as a reusable template. Share it with one person.'],['Week 4','Decide: keep, drop or adjust. Only then decide whether to spend anything.']],
+    dabbled:[['Week 1','List what you already use AI for. Add “'+f+'” and set a baseline time for it.'],['Week 2','Build a reusable template for it, with a checklist for what you verify.'],['Week 3','Try a second task from the plan. Compare hours saved against hours spent checking.'],['Week 4','Show someone else your template. Decide what stays human-only in your week.']],
+    weekly:[['Week 1','Audit your habits. Where does AI save time, and where do you just trust it too much?'],['Week 2','Turn your best prompts into shared templates with a verification checklist.'],['Week 3','Teach one person your workflow. Teaching exposes the gaps.'],['Week 4','Measure hours saved and errors caught. Decide where the saved time goes.']]
+  }[exp];
+  add('<h2 class="ph">Your first four weeks</h2><div class="weeks">'+W.map(function(w){return '<div class="wk"><strong>'+w[0]+'</strong><p>'+esc(w[1])+'</p></div>'}).join('')+'</div>',
+      '\nFIRST FOUR WEEKS\n'+W.map(function(w){return w[0]+': '+w[1]}).join('\n')+'\n');
+
+  if(aud==='early'){
+    var E=['Do it by hand first, then compare with AI. Write down what differed and why.','Ask AI to critique, not create: “What is weakest in this and why?”','Keep a proof-of-work portfolio: drafts, decisions and what you changed. Employers hire judgement they can see.','Practise verifying. Pick three claims from any AI answer and find the real source.','Find a human mentor in your field. AI cannot give you introductions or references.','Protect the reps. Do the core tasks of your craft manually for six months before automating them.'];
+    add('<h2 class="ph">Building real skills as you start</h2><p class="pnote">AI works best for you as a coach, not a shortcut.</p><div class="tile"><ul class="tight">'+E.map(function(e){return '<li>'+e+'</li>'}).join('')+'</ul></div>',
+        '\nBUILDING REAL SKILLS\n'+E.map(function(e){return '- '+e}).join('\n')+'\n');
+  }
+
+  if(aud==='owner'){
+    var size=val('size','6-20'), mix=vals('mix'), hrs=+val('hours','2');
+    var cards=[];
+    if(mix.indexOf('new')>-1)cards.push(['New or younger staff','Give them real tasks with AI as a coach, and ask them to explain every output. Do not hand all entry-level work to AI: juniors need the reps to become seniors.']);
+    if(mix.indexOf('vet')>-1)cards.push(['Experienced staff','Start from their expertise. They are best placed to spot errors. Use their real documents, small groups and hands-on sessions. Their caution is reasonable, so make tools optional at first.']);
+    if(mix.length>1||mix.indexOf('mid')>-1)cards.push(['Pair people up','Reverse mentoring works: newer staff share tool fluency, experienced staff share judgement and context. One pair, one real task, once a week.']);
+    var M=[['Month 1: Listen and choose','Ask each person for their most tedious task. Agree two pilot tasks. Write the one-page policy below.'],['Month 2: Pair and practise','Run '+hrs+' hour'+(hrs>1?'s':'')+' a week of protected learning time. Pairs work on real tasks. Share what works in a short weekly show-and-tell.'],['Month 3: Measure and share','Count hours saved, errors caught and confidence (score 1 to 5). Decide where saved time goes: training, quality, customers.']];
+    var pol='AI USE POLICY (DRAFT)\n1. We use AI to take on tasks, not to replace people’s roles.\n2. Customer names, health, financial and confidential data stay out of tools we have not approved.\n3. A person checks every AI output before a customer sees it or we rely on it.\n4. We tell clients when AI materially shaped their work.\n5. Approved tools: [list them].\n6. Time saved goes back into training, quality and customers first.\n7. Questions or mistakes go to [name]. No blame.\nReview every quarter.';
+    add('<h2 class="ph">Upskilling a team of '+SIZE[size]+'</h2><p class="pnote">A 90-day plan with '+hrs+' hour'+(hrs>1?'s':'')+' a week of protected learning time.</p><div class="weeks">'+M.map(function(m){return '<div class="wk" style="grid-template-columns:1fr"><div><strong>'+m[0]+'</strong><p>'+esc(m[1])+'</p></div></div>'}).join('')+'</div>'+
+        (cards.length?'<div class="grid2" style="margin-top:12px">'+cards.map(function(c){return '<div class="tile"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join('')+'</div>':'')+
+        '<div class="tile" style="margin-top:12px"><h3>A one-page AI policy to start from</h3><p>Edit the brackets, then share it.</p><div class="policy">'+esc(pol)+'</div></div>'+
+        '<div class="tile" style="margin-top:12px"><h3>Paying for it</h3><p>Check your local business support body or chamber of commerce for co-funded training. Some regions subsidise AI skills for small firms, and schemes change often.</p></div>',
+        '\nTEAM PLAN ('+SIZE[size]+', '+hrs+'h/week)\n'+M.map(function(m){return m[0]+': '+m[1]}).join('\n')+'\n'+cards.map(function(c){return '- '+c[0]+': '+c[1]}).join('\n')+'\n\n'+pol+'\n');
+  }
+
+  (function(){
+    var d=localFor(LOCVAL);
+    if(LOCVAL==='other'){
+      add('<h2 class="ph">Help near you</h2><div class="tile"><p>'+esc(d.note)+'</p></div>','\nHELP NEAR YOU\n'+d.note+'\n');
+      return;
+    }
+    var gs=d.g.slice();if(d.eu)gs.push(EUG);
+    var picks2=[];gs.forEach(function(g){picks2.push([g[0],g[1][0]])});
+    add('<h2 class="ph">Help near you: '+esc(LOCS[LOCVAL])+'</h2><p class="pnote">Official sources first. <a href="#local" data-go="local" id="seeLocal">See all local links</a>.</p><div class="hg">'+
+      picks2.map(function(x){return '<a href="'+x[1][2]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[1][0])+'</b><span>'+esc(x[0])+': '+esc(x[1][1])+'</span></a>'}).join('')+'</div>',
+      '\nHELP NEAR YOU ('+LOCS[LOCVAL]+')\n'+picks2.map(function(x){return '- '+x[1][0]+' ('+x[0]+'): '+x[1][2]}).join('\n')+'\n');
+  })();
+
+  add('<div class="actions"><button class="btn" id="copy" type="button">Copy my plan</button><button class="btn alt" id="top" type="button">Change my answers</button><span class="ok" id="copied" role="status"></span></div>','');
+  $('planbody').innerHTML=H;
+  window.__txt=T;
+  $('biz').className='biz'+(aud==='owner'?' on':'');
+  $('copy').onclick=function(){
+    var m=$('copied');
+    function done(ok){m.textContent=ok?'Copied.':'Select the text and copy it manually.'}
+    try{navigator.clipboard.writeText(window.__txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  };
+  $('top').onclick=function(){openModal()};
+  staleAI();
+}
+
+/* AI-written starter plan, grounded in the plan built above */
+var aiText='', aiAnswersKey='', aiBusy=false;
+function answersKey(){return JSON.stringify([LOCVAL,val('aud',''),$('role').value,vals('tool'),val('budget',''),val('exp',''),vals('sink'),vals('conc'),val('size',''),vals('mix'),val('hours','')])}
+function staleAI(){
+  var out=$('aiOut');
+  if(aiText&&aiAnswersKey!==answersKey()&&!out.querySelector('.stale')){
+    var s=document.createElement('div');s.className='stale';
+    s.textContent='Your answers have changed. Write a new starter plan to match.';
+    out.insertBefore(s,out.firstChild);
+  }
+}
+function showAI(text){
+  var out=$('aiOut');out.hidden=false;out.textContent='';
+  var ul=null;
+  text.split('\n').forEach(function(line){
+    line=line.replace(/\s+$/,'');
+    if(!line.trim()){ul=null;return}
+    if(/^##\s+/.test(line)){ul=null;var h=document.createElement('h3');h.textContent=line.replace(/^##\s+/,'');out.appendChild(h)}
+    else if(/^[-*]\s+/.test(line)){if(!ul){ul=document.createElement('ul');out.appendChild(ul)}var li=document.createElement('li');li.textContent=line.replace(/^[-*]\s+/,'').replace(/\*\*/g,'');ul.appendChild(li)}
+    else{ul=null;var p=document.createElement('p');p.textContent=line.replace(/\*\*/g,'');out.appendChild(p)}
+  });
+}
+function aiPrompt(){
+  var roleKey=$('role').value;
+  var facts=[
+    'Reader is: '+AUD[val('aud','person')],
+    'Role: '+ROLELABEL[roleKey],
+    'Location: '+LOCS[LOCVAL],
+    'Tools already paid for: '+(vals('tool').map(function(k){return TOOLS[k]}).join(', ')||'none stated'),
+    'Monthly budget for new AI tools: '+BUDGET[val('budget','0')],
+    'Experience with AI: '+EXP[val('exp','dabbled')],
+    'Biggest time sinks: '+(vals('sink').map(function(k){return SINKS[k]}).join(', ')||'not stated'),
+    'Worries: '+(vals('conc').map(function(k){return CONC[k]}).join(', ')||'none stated')
+  ];
+  if(val('aud','')==='owner'){facts.push('Team size: '+SIZE[val('size','6-20')],'Team mix: '+(vals('mix').map(function(k){return MIX[k]}).join(', ')||'not stated'),'Protected learning time: '+HOURS[val('hours','2')])}
+  return 'You are writing a free starter plan for Say Hi AI, a human-first resource that helps people use AI to strengthen their skills and work, never to replace people. Do not assume the reader is anxious, behind or an expert; take their level from ABOUT THE READER. Frame it as sharpening the person’s own skills first, then powering them up with AI. Never lecture about humans versus AI.\n\n'+
+  'The reader may know very little about AI. Write in warm, plain English with no jargon. Speak to them as "you".\n\n'+
+  'RULES\n- If GROUNDING has a HELP NEAR YOU section, point to those named sources only and add no other links, laws or legal claims. Say it is general information, not legal advice.\n- Use only the tool names and features in GROUNDING. Do not invent features, prices, statistics or links. If unsure, say "check what your plan includes".\n- Always make clear what stays human. Never suggest replacing a person.\n- Never suggest putting private customer, health, financial or confidential data into free tools.\n- Be concrete and brief. 330 words at most.\n\n'+
+  'FORMAT: plain text only. Headings are lines that start with "## ". Bullets start with "- ". No other markdown.\nSections, in this order:\n## Where you are now (2 sentences)\n## Your first week (5 bullets, one per day, each under 25 words; on day 2 include an example instruction to type in quotes)\n## A prompt to copy (one paragraph they can paste, tailored to their top task, with placeholders in [brackets])\n## Watch-outs (3 bullets)\n## Skills to keep building (2 bullets)\n## Ask yourself in a month (one question)\n\n'+
+  'ABOUT THE READER\n- '+facts.join('\n- ')+'\n\nGROUNDING (the plan already shown to them)\n'+(window.__txt||'');
+}
+var sampleFn=null;
+function initAI(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    window.claude.use('sample').then(function(s){
+      if(!s)return;
+      sampleFn=s;syncAI();
+    },function(){});
+  }catch(e){}
+}
+$('aiMake').onclick=function(){
+  if(!sampleFn||aiBusy)return;
+  aiBusy=true;var st=$('aiStatus');st.textContent='Writing…';$('aiMake').disabled=true;
+  var key=answersKey();
+  sampleFn(aiPrompt(),{modelTier:'default',cache:false,onText:function(e){aiText=e.text;aiAnswersKey=key;showAI(e.text)}}).then(function(r){
+    aiText=r.text;aiAnswersKey=key;showAI(r.text);$('aiCopy').hidden=false;st.textContent='';
+  },function(err){
+    st.textContent=(err&&err.code==='rate_limited')?'Busy right now. Try again in a minute.':(err&&err.code==='not_granted')?'Permission was not given, so no plan was written.':'Something went wrong. Please try again.';
+  }).then(function(){aiBusy=false;$('aiMake').disabled=false});
+};
+$('aiCopy').onclick=function(){
+  var st=$('aiStatus');
+  try{navigator.clipboard.writeText(aiText).then(function(){st.textContent='Copied.'},function(){st.textContent='Select the text and copy it manually.'})}catch(e){st.textContent='Select the text and copy it manually.'}
+};
+initAI();
+
+document.addEventListener('change',function(e){
+  if(e.target.name==='nf'){renderFeed();return}
+  if(e.target.name==='world'){renderStories();return}
+  if(e.target.name==='sink'){
+    var on=vals('sink');
+    if(on.length>4){e.target.checked=false}
+  }
+  if(e.target.name==='tool'&&e.target.value==='none'&&e.target.checked){
+    document.querySelectorAll('input[name="tool"]').forEach(function(x){if(x.value!=='none')x.checked=false});
+  } else if(e.target.name==='tool'&&e.target.checked){
+    var n=$('tool-none'); if(n)n.checked=false;
+  }
+  build();
+});
+
+
+var planShown=false;
+function syncAI(){$('aisec').hidden=!(sampleFn&&planShown)}
+
+/* news feed */
+var FEEDF={all:'All',design:'Design and creative',business:'Small business',skills:'Skills and jobs'};
+var FEED=[
+{d:'2026-11-25',l:'25 Nov 2026',t:'Adobe’s creative agent now powers assistants across Creative Cloud',b:'The AI assistant now sits inside Premiere, Illustrator, InDesign and more, and previews let other AI agents work inside Photoshop and Illustrator.',u:'https://dezeen.com/2026/11/25/adobes-creative-agent-now-in-creative-cloud-tools-and-firefly',s:'Dezeen',g:['design']},
+{d:'2026-11-10',l:'10 Nov 2026',t:'Adobe’s November release: built-in AI assistants and new editing tools',b:'Includes generative restyle in Photoshop and co-editing in InDesign (beta). Adobe notes that several features are still in beta.',u:'https://news.adobe.com/news/2026/11/adobe-transforms-creative-cloud-tools',s:'Adobe',g:['design']},
+{d:'2026-06-18',l:'18 Jun 2026',t:'Adobe launches its creative agent in public beta',b:'Describe the outcome you want and the assistant runs a multi-step workflow. First in Premiere, Photoshop, Illustrator, InDesign and Frame.io.',u:'https://blog.adobe.com/en/publish/2026/06/18/more-time-spend-on-your-craft-adobe-brings-power-creative-agent-creative-cloud-apps',s:'Adobe blog',g:['design']},
+{d:'2026-06-01',l:'Jun 2026',t:'How AI is redistributing creative work',b:'Adobe’s own research, so read it as vendor research. It reports US creative job postings rose 8% between September 2025 and April 2026.',u:'https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html',s:'Adobe Research',g:['design','skills']},
+{d:'2026-05-12',l:'12 May 2026',t:'UK creative industries face a skills gap',b:'A study of 11 creative sub-sectors found 70% of employers reporting skills challenges say it hinders their business.',u:'https://www.ncl.ac.uk/press/articles/latest/2026/05/skillsauditsforthecreativeindustriesgaps/',s:'Newcastle University · UK',g:['skills','design']},
+{d:'2026-04-29',l:'29 Apr 2026',t:'Free AI training courses for small businesses',b:'Self-paced online courses and local workshops, backed by Google.org, aiming to reach 40,000 small businesses.',u:'https://www.uschamber.com/small-business/u-s-chamber-of-commerce-and-u-s-chamber-foundation-launch-free-ai-training-courses-for-small-businesses-nationwide',s:'US Chamber of Commerce Foundation · US',g:['business','skills']},
+{d:'2026-01-03',l:'2026',t:'Replacing creative jobs with AI has a hidden cost',b:'The D&AD report warns that cutting entry-level roles removes the place where creative judgement is learned.',u:'https://creativebloq.com/ai/replacing-creative-jobs-with-ai-could-have-a-hidden-cost-new-report-warns',s:'Creative Bloq',g:['design','skills']},
+{d:'2026-01-02',l:'2026',t:'OpenAI partners with small business advisers',b:'Training for business advisers and hands-on workshops for owners through America’s SBDC network.',u:'https://openai.com/index/helping-small-businesses-put-ai-to-work/',s:'OpenAI · US',g:['business']},
+{d:'2026-01-01',l:'2026',t:'Designers now use seven AI tools on average',b:'A survey of 900+ designers in 60+ countries found the average rose from three tools in 2025 to seven.',u:'https://www.fastcompany.com/91543989/ai-in-design-design-jobs-2026',s:'Fast Company',g:['design']}
+];
+function renderFeed(){
+  var f=val('nf','all');
+  $('feed').innerHTML=FEED.filter(function(n){return f==='all'||n.g.indexOf(f)>-1}).map(function(n){
+    return '<a class="lk" href="'+n.u+'" target="_blank" rel="noopener noreferrer"><span class="dt">'+esc(n.l)+'</span><b>'+esc(n.t)+'</b><span>'+esc(n.b)+'</span><em>'+esc(n.s)+'</em></a>';
+  }).join('');
+}
+chips('newsf','nf','radio',FEEDF,['all']);
+renderFeed();
+
+/* modal and prompt */
+var lastFocus=null;
+function openModal(aud){
+  if(aud==='new'){$('aud-person').checked=true;$('exp-never').checked=true}
+  else if(aud){var r=$('aud-'+aud);if(r){r.checked=true}}
+  build();
+  lastFocus=document.activeElement;
+  $('ov').hidden=false;document.body.style.overflow='hidden';
+  hideNudge(true);
+  var c=$('mclose');if(c)c.focus();
+}
+function closeModal(){
+  $('ov').hidden=true;document.body.style.overflow='';
+  if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}
+}
+function showPlan(){
+  build();planShown=true;
+  $('plan').hidden=false;syncAI();
+  closeModal();
+  setTimeout(function(){$('plan').scrollIntoView({behavior:'smooth'})},60);
+}
+$('make').onclick=showPlan;
+$('mclose').onclick=closeModal;
+$('ov').addEventListener('click',function(e){if(e.target===$('ov'))closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('ov').hidden)closeModal()});
+Array.prototype.forEach.call(document.querySelectorAll('[data-open]'),function(b){
+  b.addEventListener('click',function(){openModal(b.getAttribute('data-open')||undefined)});
+});
+Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(a){
+  a.addEventListener('click',function(e){e.preventDefault();var t=$(a.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth'})});
+});
+function nudgeSeen(){try{return sessionStorage.getItem('shaiNudge')==='1'}catch(e){return false}}
+function hideNudge(remember){
+  $('nudge').hidden=true;
+  if(remember){try{sessionStorage.setItem('shaiNudge','1')}catch(e){}}
+}
+function maybeNudge(){
+  if(nudgeSeen()||planShown||!$('ov').hidden)return;
+  $('nudge').hidden=false;
+}
+$('nudgeGo').onclick=function(){openModal()};
+$('nudgeNo').onclick=function(){hideNudge(true)};
+var nudgeTimer=setTimeout(maybeNudge,15000);
+var onScr=function(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  if(max>0&&window.scrollY/max>0.45){maybeNudge();window.removeEventListener('scroll',onScr)}
+};
+window.addEventListener('scroll',onScr,{passive:true});
+Array.prototype.forEach.call(document.querySelectorAll('.cp'),function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-src')).textContent,m=b.parentNode.querySelector('.ok');
+    function done(ok){m.textContent=ok?'Copied.':'Select the text and copy it.'}
+    try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+});
+
+/* weekly issue: stories by world */
+var WORLDS={all:'Everyone',creative:'Creative',trades:'Hands-on and trades',office:'Office and admin',business:'Small business',early:'Starting out'};
+var STORIES=[
+{t:'It’s official: we’re all sick of AI slop',ty:'News',w:['creative','office','early'],
+ p:'Oxford University Press picked “slopaganda” as its 2026 word of the year. It’s a mash-up of “AI slop” (low-effort AI-made content) and propaganda.',
+ so:'As AI content floods everything, people who check, edit and add real judgement stand out. Never post AI output you haven’t read properly.',
+ k:'This comes from a daily round-up that summarises a BBC report.',
+ l:[['Read the 1 December round-up (AI Weekly)','https://aiweekly.co/ai-news-today/edition/2026-12-01']]},
+{t:'Europe sets a date for labelling AI-made content',ty:'News',w:['creative','office','business'],
+ p:'Under a political deal reached in May, firms in the EU were due to mark AI-generated content in a machine-readable way by 2 December 2026. The stricter “high-risk” rules, which cover areas like hiring and education, were pushed back to December 2027.',
+ so:'If you make content or use AI near hiring, expect “say when AI helped” to become normal. It’s a good habit now.',
+ k:'This was a political agreement. Rules differ by country, so check the final version for yours.',
+ l:[['Brussels Times on the deal','https://www.brusselstimes.com/eu-affairs/2118758/eu-pushes-back-start-date-for-high-risk-ai-rules-in-surprise-deal/']]},
+{t:'Why a new AI model seems to drop every week',ty:'News',w:['creative','trades','office','business','early'],
+ p:'Fast Company counted. Anthropic went from a new model every 46 days in the first half of 2026 to every 26 days in the second. OpenAI stayed roughly the same. But the gap between genuinely new flagship models has barely changed, and a lot of releases are existing tech repackaged at new prices.',
+ so:'You don’t have to chase every launch. Pick one tool, get good at it, and check the headlines once a week. That’s what this page is for.',
+ k:'The counts come from the outlet’s own tally of release dates.',
+ l:[['Fast Company on release speed','https://fastcompany.com/91611158/why-ai-model-releases-feel-nonstop']]},
+{t:'Gen Z uses AI at work, and worries about looking lazy',ty:'News on a survey',w:['early','office'],
+ p:'A Seramount survey (reported 21 November) found 58% of Gen Z workers use AI in their jobs, close to other generations. Yet only 18% say they want to build their AI skills, against 36% of millennials. A Wharton professor says using AI carries extra risk early in a career, partly because of fear of being judged.',
+ so:'Be open about how you use it, and show your own thinking too. “Here’s what I did, and here’s what AI helped with” is a strong line in an interview.',
+ k:'One firm’s survey. It counts Gen Z as workers aged 29 and under.',
+ l:[['Fortune on the survey','https://fortune.com/2026/11/21/gen-z-workers-ai-skills-seramount-survey/']]},
+{t:'Entry-level jobs: is it AI, or just a slow market?',ty:'News on job data',w:['early'],
+ p:'LinkedIn data showed entry-level hiring down 6% between December 2025 and February 2026, and Indeed saw junior postings fall about 7% in 2025. But many economists say the bigger driver is a “low hire, low fire” market, and there’s not much proof AI is the main reason yet.',
+ so:'Don’t blame yourself, and don’t panic-blame AI. Build proof you can do the work: projects, a portfolio, a short note on how you use AI responsibly.',
+ k:'Experts disagree on how much is AI. Both views are in the coverage.',
+ l:[['Entrepreneur on the graduate market','https://www.entrepreneur.com/business-news/new-graduates-facing-toughest-job-market-since-pandemic']]},
+{t:'Tool watch: Adobe’s AI assistant spreads',ty:'Industry',w:['creative','business'],
+ p:'Adobe’s creative agent now powers assistants across Premiere, Illustrator, InDesign and more, with previews of other AI agents working inside its apps. Several features are still in beta.',
+ so:'If you pay for Creative Cloud, you may already have tools to try. Start with one small task, like resizing a design for different channels.',
+ k:'Adobe sells these tools. The report is from independent press, but check what your plan includes.',
+ l:[['Dezeen on Adobe (25 November)','https://dezeen.com/2026/11/25/adobes-creative-agent-now-in-creative-cloud-tools-and-firefly']]},
+{t:'The big independent check: AI isn’t the job-killer people fear, so far',ty:'Independent research',w:['creative','trades','office','business','early'],
+ p:'The OECD ran 2026 surveys of employers and workers. Employers using AI were more than three times as likely to report growing their headcount (39%) as cutting it (11%). Today it’s the people who don’t use AI who worry more than those who do. The OECD still says early-career workers need clear paths to build expertise.',
+ so:'People who haven’t tried AI tend to be the most concerned about it. Starting small is a good way to find out for yourself.',
+ k:'Employers’ own reports at one point in time. It doesn’t prove AI causes hiring, and things could change.',
+ l:[['OECD: the employment impact of AI','https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html']]},
+{t:'What workers and unions are saying',ty:'Workers and unions',w:['trades','office'],
+ p:'A TUC poll of 2,600 UK adults found deep concern about AI’s impact on work, and most workers want a say in how it’s used. Separately, GMB reports that 48% of UK workers worry AI will take their job. The TUC also notes the UK government relaunched its AI Skills Hub in February, aiming to give 10 million workers free AI training.',
+ so:'Worry is normal and widespread. Ask your employer or union what training exists, and look up the free UK AI Skills Hub if you’re in the UK.',
+ k:'Union polling comes from groups that argue for workers having a say. It’s the worker side of the story.',
+ l:[['Personnel Today on the TUC poll','https://www.personneltoday.com/?p=338082'],['TUC briefing','https://www.tuc.org.uk/node/532119']]},
+{t:'Trades: AI is creating work for people with tools',ty:'Industry data',w:['trades','early'],
+ p:'Recruiter Randstad says postings are up for robotics technicians (107%), HVAC engineers (67%), construction roles (30%) and electricians (18%) as AI infrastructure grows. Its report adds that digital skills are becoming a must even in hands-on trades.',
+ so:'Hands-on skill plus comfort with digital tools is a strong combination. AI can help with quotes, paperwork and learning new methods.',
+ k:'Randstad is a recruitment firm, and the figures are mostly US. Other coverage quotes slightly different percentages.',
+ l:[['Randstad’s report','https://www.randstad.com/press/2026/ai-cant-build-data-centers-global-demand-for-skilled-trades-soars-in-the-ai-era/'],['Construction Dive','https://www.constructiondive.com/news/ai-data-center-construction-workers-skilled-trades/815660/']]},
+{t:'Small businesses: adoption is jumping, and the numbers differ',ty:'Government and public bodies',w:['business'],
+ p:'The UK government’s 2026 survey (29 October) found 32% of UK businesses using at least one AI technology, up from 16% the year before, and 52% among larger firms. Simply Business found 47% of UK small businesses use AI, up from 22%, with adoption outpacing understanding. The British Chambers of Commerce put SMEs at 54%.',
+ so:'Roughly a third to a half of firms use AI, often lightly. Start with one task and build from there.',
+ k:'Surveys define “using AI” differently, which explains the spread. The direction is clear even when the numbers aren’t.',
+ l:[['UK government survey summary','https://www.gov.uk/government/publications/ai-adoption-survey-2026/ai-adoption-survey-report-2026-executive-summary'],['Simply Business report','https://www.simplybusiness.co.uk/knowledge/business-news/small-business-ai-usage-doubles/']]},
+{t:'The hidden cost: checking AI’s work',ty:'Industry and university',w:['creative','office','business'],
+ p:'A January Workday study of 3,200 employees found over a third of the time saved by AI was lost to fixing and rewriting its output. In a University of Pennsylvania lab study, 73% of people accepted a confident but wrong AI answer. Researchers call it “cognitive surrender”.',
+ so:'Checking is a real skill and part of the job. Leave time for it, and don’t trust an answer just because it reads smoothly.',
+ k:'Workday sells workplace software, and lab studies don’t always match real life.',
+ l:[['Fast Company on the Workday study','https://www.fastcompany.com/91519557/managing-ai-has-become-its-own-job'],['Coverage of the Penn study','https://abc17news.com/?p=1648959']]},
+{t:'Students: nearly everyone uses AI, but is it making them sharper?',ty:'Universities',w:['early'],
+ p:'HEPI’s 2026 UK survey found AI use is near universal among undergraduates. 68% say AI skills are essential, but fewer than half (48%) feel their teachers help them build those skills. A University of the Basque Country study (18 November) found that among high-achieving students, more AI use went with weaker critical thinking.',
+ so:'Use AI to quiz you and critique your work, not to do your thinking. Keep proof of your own work.',
+ k:'The Basque study shows a link, not a cause. HEPI’s report is sponsored by Kortext.',
+ l:[['HEPI Student AI Survey 2026','https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/'],['Basque Country study','https://www.ehu.eus/web/campusa-magazine/-/greater-use-of-artificial-intelligence-among-high-achieving-students-linked-to-poorer-critical-thinking-skills']]}
+];
+function renderStories(){
+  var w=val('world','all'),n=0,h='';
+  STORIES.forEach(function(st){
+    if(w!=='all'&&st.w.indexOf(w)<0)return;
+    n++;
+    h+='<div class="story"><span class="no">'+n+'</span><h3>'+esc(st.t)+'<span class="ty">'+esc(st.ty)+'</span></h3><p>'+esc(st.p)+'</p><div class="so"><b>So what for you:</b> '+esc(st.so)+'</div><p class="keep2"><b>Keep in mind:</b> '+esc(st.k)+'</p>'+
+       st.l.map(function(x){return '<a class="src" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>'}).join('')+'</div>';
+  });
+  $('stories').innerHTML=h||'<p class="empty">Nothing for this world this week.</p>';
+}
+chips('worldf','world','radio',WORLDS,['all']);
+renderStories();
+build();
+})();
+</script>
+</body>
+</html>

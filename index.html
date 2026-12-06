@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say Hi AI: a free, plain-English plan for using AI in your work</title>
+<meta name="description" content="Tell us about your work and get a free, plain-English plan: what AI can take on, what stays your craft, and how to start with tools you already have.">
+<meta property="og:title" content="Say Hi AI">
+<meta property="og:description" content="A free, jargon-free plan for using AI to back your skills. Whatever your work.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F3F6FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1226" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+  <a class="mark" href="/"><i aria-hidden="true">Hi</i>Say Hi AI</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#worries" data-go="worries">Start here</a><a href="#plain" data-go="plain">Plain English</a><a href="#try" data-go="try">Try it</a><a href="#weekly" data-go="weekly">This week</a><a href="#news" data-go="news">Reading list</a><a href="#local" data-go="local">Near you</a><a href="#help" data-go="help">Official help</a>
+    <button class="btn sm" type="button" data-open="">Free first step</button>
+  </nav>
+</div>
+</header>
+<main id="main">
+
+<section class="hero">
+<div class="wrap">
+  <span class="eyebrow">Sharpen your skills. Power them up.</span>
+  <h1>Whatever your work, <mark>AI can back your skills.</mark></h1>
+  <p class="lede">Say Hi AI is a free, jargon-free guide for anyone, whether you’re curious, just starting or already using AI every day. <b>Tell us about your work and get a plan that fits.</b></p>
+    <div class="cta"><button class="btn blue" type="button" data-open="">Get my free plan</button><button class="btn alt" type="button" data-go="plain" id="readIdea">AI in plain English</button></div>
+  <div class="trio">
+    <div><b>For everyone</b>Brand new or well practised. The plan adapts to you.</div>
+    <div><b>Skills first</b>Sharpen what you do well, then power it up.</div>
+    <div><b>Money aware</b>Starts free, or with tools you already pay for.</div>
+  </div>
+</div>
+</section>
+
+<section class="plansec" id="plan" aria-live="polite" hidden>
+<div class="wrap" id="planbody"></div>
+</section>
+<section class="aisec" id="aisec" hidden>
+<div class="wrap"><div class="card">
+  <h2>Want it written for you?</h2>
+  <p class="sub">Get a short, plain-English starter plan written from your answers. It builds on the plan above, so tool names and features stay grounded in what we know.</p>
+  <div class="go"><button class="btn" id="aiMake" type="button">Write my starter plan</button><button class="btn alt" id="aiCopy" type="button" hidden>Copy</button><span class="ok" id="aiStatus" role="status"></span></div>
+  <div class="aiout" id="aiOut" hidden></div>
+  <p class="ainote">Written by AI (Claude, by Anthropic). We send it your answers, never your name or anything you type, and we don’t keep them. Check anything important before you rely on it. <a href="/how-it-works/">How this works</a>.</p>
+</div></div>
+</section>
+
+<section class="worries" id="worries">
+<div class="wrap">
+  <h2>Wherever you are with AI, there’s a next step.</h2>
+  <p class="lead2">Some people haven’t tried it yet. Some use it daily. Here are the questions we hear most, with straight answers.</p>
+  <div class="wg">
+    <div><span class="q2">Where do I start?</span><p>Pick one task you find tedious and try it for ten minutes. Already using AI? Pick one task to do better or faster.</p></div>
+    <div><span class="q2">Do I need to be technical?</span><p>No. You write plain sentences, the way you’d brief a colleague. No coding and no special words.</p></div>
+    <div><span class="q2">What does it mean for my job?</span><p>AI takes on tasks, and people stay responsible. Knowing your work well is what lets you direct AI and check what it makes.</p></div>
+    <div><span class="q2">Can I trust what it says?</span><p>Treat it like a keen intern. It’s quick and useful, and it can sound sure and still be wrong. Checking is a skill worth building.</p></div>
+    <div><span class="q2">What will it cost?</span><p>You can start free, or with tools you already pay for. Pay for something new only once it has saved you real time.</p></div>
+    <div><span class="q2">How do I keep up?</span><p>You don’t need to follow every launch. Pick a tool, learn it well, and skim our weekly update to stay current.</p></div>
+  </div>
+  <div class="wcta"><button class="btn blue" type="button" data-open="">Get my free plan</button></div>
+</div>
+</section>
+
+<section class="plain" id="plain">
+<div class="wrap">
+  <h2>AI in plain English</h2>
+  <p class="lead2">The AI tools most people mean are chat assistants. You type a request, and they write a reply.</p>
+  <div class="pg">
+    <div><h3>What it is</h3><p>A very fast, well-read assistant that predicts helpful words. It doesn’t understand your situation, and it can be confidently wrong.</p></div>
+    <div class="good"><h3>Good at</h3><ul><li>First drafts and rewording</li><li>Summaries of long text</li><li>Explaining things simply</li><li>Sorting and organising</li><li>Brainstorming options</li></ul></div>
+    <div class="bad"><h3>Not good at</h3><ul><li>Facts without sources</li><li>Maths you don’t check</li><li>Judgement and taste</li><li>Knowing your customers</li><li>Anything safety-critical</li></ul></div>
+  </div>
+  <h3 class="gh">Words people use</h3>
+  <dl class="gl">
+    <div><dt>Prompt</dt><dd>What you type to the AI. A clear request gets a better reply.</dd></div>
+    <div><dt>Model</dt><dd>The engine behind an AI tool. Different tools use different models.</dd></div>
+    <div><dt>Generative AI</dt><dd>AI that creates new text, images or audio from your request.</dd></div>
+    <div><dt>Hallucination</dt><dd>When AI states something false as if it were true. Always check.</dd></div>
+    <div><dt>Agent</dt><dd>An AI that carries out several steps for you, not just one reply.</dd></div>
+    <div><dt>Training data</dt><dd>The material an AI learned from. Not the same as what you type in.</dd></div>
+  </dl>
+</div>
+</section>
+
+<section class="try" id="try">
+<div class="wrap">
+  <h2>Your first ten minutes</h2>
+  <p class="lead2">Pick one. Paste it into any free AI assistant, swap the [brackets] for your own words, and see what comes back.</p>
+  <div class="tg">
+    <div class="tp"><h3>1. Explain it to me</h3><div class="pr" id="p1">Explain [a topic from my work] to me as if I’m new to it. Then ask me three questions to check I understood.</div><p class="keep">Stays yours: deciding what to do with what you learn.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p1">Copy</button><span class="ok" role="status"></span></div></div>
+    <div class="tp"><h3>2. Tidy my words</h3><div class="pr" id="p2">Here is a rough email I wrote: [paste it, with names removed]. Make it clearer and friendlier without changing what I mean.</div><p class="keep">Stays yours: what you mean, and pressing send.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p2">Copy</button><span class="ok" role="status"></span></div></div>
+    <div class="tp"><h3>3. Be my critic</h3><div class="pr" id="p3">Here is my work: [paste it]. Tell me the three weakest points and why. Do not rewrite it.</div><p class="keep">Stays yours: the work itself. AI only points.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p3">Copy</button><span class="ok" role="status"></span></div></div>
+  </div>
+  <p class="tnote">Keep private details out. Don’t paste customer names, health, financial or confidential information into a free tool. Always read the answer critically before you use it.</p>
+</div>
+</section>
+
+<section class="idea" id="idea">
+<div class="wrap">
+  <h2>Sharpen first. Then power up.</h2>
+  <p class="lead">The people who get the most from AI are the ones who know their craft. So the plan is simple: build the skill, let AI take the repeatable parts, and use the time you get back to go deeper.</p>
+  <div class="steps">
+    <div><i>1</i><b>Hone</b><span>Practise the core of your work by hand. Learn to tell good from great. This is what makes you worth listening to.</span></div>
+    <div><i>2</i><b>Power up</b><span>Hand AI the repeatable tasks: drafts, resizing, sorting, summaries. You direct it, check it and finish it.</span></div>
+    <div><i>3</i><b>Go further</b><span>Spend the time you save on better work, more customers and new skills. Then sharpen again.</span></div>
+  </div>
+</div>
+</section>
+
+<section class="signals">
+<div class="wrap">
+  <h2>Why this matters now</h2>
+  <div class="sig">
+    <a href="https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html" target="_blank" rel="noopener noreferrer"><b>Employers still want creative people with AI skills</b><span>Adobe’s June 2026 research reports US creative job postings up 8% in seven months.</span><em>Adobe Research · vendor research</em></a>
+    <a href="https://creativebloq.com/ai/replacing-creative-jobs-with-ai-could-have-a-hidden-cost-new-report-warns" target="_blank" rel="noopener noreferrer"><b>Learning on the job still matters</b><span>D&amp;AD’s 2026 report warns that removing entry-level work removes where judgement is learned.</span><em>Creative Bloq on D&amp;AD</em></a>
+    <a href="https://www.ncl.ac.uk/press/articles/latest/2026/05/skillsauditsforthecreativeindustriesgaps/" target="_blank" rel="noopener noreferrer"><b>Skills gaps are holding businesses back</b><span>In UK creative firms reporting skills challenges, 70% say it hinders operations and growth.</span><em>Newcastle University · UK</em></a>
+  </div>
+</div>
+</section>
+
+<section class="how" id="how">
+<div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><i>1</i><b>Tell us about you</b><span>Your role, the tools you already pay for, your budget and what worries you. About two minutes.</span></div>
+    <div><i>2</i><b>Get your plan</b><span>Four tasks AI can power up, what stays your craft, guardrails and a four-week start. Optionally, an AI-written version in plain English.</span></div>
+    <div><i>3</i><b>Start small</b><span>One task, twenty minutes a day. Pay for nothing until it has proved its value.</span></div>
+  </div>
+</div>
+</section>
+
+<section class="aud">
+<div class="wrap">
+  <h2>Who it’s for</h2>
+  <div class="audg">
+    <div><b>Anyone at work</b><span>Designers, writers, tradespeople, admin and more. New to AI or already using it, with a plan that fits.</span><button class="btn alt sm" type="button" data-open="">My plan</button></div>
+    <div><b>People starting out</b><span>Students and early-career. Build tangible skills with AI as a coach, not a shortcut.</span><button class="btn alt sm" type="button" data-open="early">Plan for starting out</button></div>
+    <div><b>Small businesses</b><span>Upskill new and long-serving team members, with a 90-day plan and a one-page AI policy.</span><button class="btn alt sm" type="button" data-open="owner">Plan for my team</button></div>
+  </div>
+</div>
+</section>
+
+<section class="weekly" id="weekly">
+<div class="wrap">
+ <article class="issue">
+  <div class="meta"><span>This week in AI</span><em id="issueMeta"></em></div>
+  <h2 id="issueTitle"></h2>
+  <p class="intro" id="issueIntro"></p>
+
+  <div class="mix"><b>Where this comes from</b><span>Governments and public bodies, independent researchers, universities, unions, industry, and the press. Each story says which, and what to keep in mind. Where sources disagree, we say so.</span></div>
+  <p class="wl" id="wl">Pick your world</p>
+  <div class="chips" id="worldf" aria-labelledby="wl"></div>
+  <div id="stories"></div>
+
+  <div class="after">
+    <div><h3>Jargon buster</h3><p id="jargon"></p></div>
+    <div><h3>Try this week</h3><ul id="tryWeek"></ul></div>
+  </div>
+  <p class="byline">Compiled on <span id="issueDate"></span> from the sources linked in each story. Everything is summarised in our own words, so click through for the full piece. Survey figures are as reported by each source. Not financial, legal or career advice.</p>
+ </article>
+</div>
+</section>
+
+<section class="news" id="news">
+<div class="wrap">
+  <h2>More to read</h2>
+  <p class="sub">Platform moves, skills research and funding. Each link opens the original source.</p>
+  <div class="chips" id="newsf"></div>
+  <div id="feed"></div>
+  <p class="stamp">Curated by hand. Last updated <span id="feedDate"></span>. Items marked with a year only have no exact date shown on the source.</p>
+</div>
+</section>
+
+<section class="local" id="local">
+<div class="wrap">
+  <h2>Help near you</h2>
+  <p class="sub">Career advice, training, workplace rights and business support from official bodies where you are.</p>
+  <div class="pick"><label for="loc2">I work in</label><select id="loc2"></select></div>
+  <div id="localOut"></div>
+  <p class="lfine">General information, not legal advice. Rules differ by country and change often, so check each site, and talk to a union, an advice service or a lawyer about a real dispute. Some sites are in the local language.</p>
+</div>
+</section>
+<section class="help" id="help">
+<div class="wrap">
+  <h2>Official AI help and learning</h2>
+  <p class="sub">Go straight to the source. Prices and free tiers change, so check each site.</p>
+  <h3>Learn the basics</h3>
+  <div class="hg">
+    <a href="https://www.elementsofai.com" target="_blank" rel="noopener noreferrer"><b>Elements of AI</b><span>A free beginner course, no coding needed.</span></a>
+    <a href="https://www.open.edu/openlearn/digital-computing/ai-fluency" target="_blank" rel="noopener noreferrer"><b>AI Fluency, The Open University</b><span>Free beginner path with a statement of participation.</span></a>
+    <a href="https://grow.google/intl/uk/ai-skills/" target="_blank" rel="noopener noreferrer"><b>Grow with Google: AI skills</b><span>Courses for beginners and workers. Some free, some paid.</span></a>
+    <a href="https://academy.openai.com" target="_blank" rel="noopener noreferrer"><b>OpenAI Academy</b><span>Free workshops, live sessions and guides.</span></a>
+  </div>
+  <h3>Help centres for the tools</h3>
+  <div class="hg">
+    <a href="https://www.adobe.com/products/firefly/features/ai-assistant.html" target="_blank" rel="noopener noreferrer"><b>Adobe Firefly AI Assistant</b><span>Adobe’s page on its AI assistant.</span></a>
+    <a href="https://support.microsoft.com/en-gb/microsoft-365-copilot/" target="_blank" rel="noopener noreferrer"><b>Microsoft Copilot support</b><span>Help for Copilot in Microsoft 365.</span></a>
+    <a href="https://support.claude.com" target="_blank" rel="noopener noreferrer"><b>Claude help centre</b><span>Guides and answers from Anthropic.</span></a>
+    <a href="https://help.openai.com" target="_blank" rel="noopener noreferrer"><b>ChatGPT help centre</b><span>Guides and answers from OpenAI.</span></a>
+    <a href="https://support.google.com/gemini" target="_blank" rel="noopener noreferrer"><b>Gemini help</b><span>Guides and answers from Google.</span></a>
+  </div>
+  <h3>Public skills programmes</h3>
+  <div class="hg">
+    <a href="https://www.gov.uk/guidance/techfirst" target="_blank" rel="noopener noreferrer"><b>UK TechFirst</b><span>Government programme for tech and AI skills, including young people.</span></a>
+    <a href="https://digital-skills-jobs.europa.eu" target="_blank" rel="noopener noreferrer"><b>EU Digital Skills and Jobs Platform</b><span>Training and funding calls across Europe.</span></a>
+  </div>
+</div>
+</section>
+<section class="pledge">
+<div class="wrap"><div class="box">
+  <h2>The Say Hi AI pledge</h2>
+  <ol>
+    <li>Skills first. Build the craft, then power it up with AI.</li>
+    <li>Younger people get real reps at the craft, with AI as a coach along the way.</li>
+    <li>Start with what people already pay for. Spend only after the value is proven.</li>
+    <li>Say when AI helped. Protect other people’s data and work.</li>
+    <li>Time saved goes back into training, quality and customers first.</li>
+  </ol>
+</div></div>
+</section>
+
+</main>
+
+<footer class="foot">
+<div class="wrap">
+  <nav aria-label="More"><a href="/how-it-works/">How this works</a><a href="/privacy/">Privacy</a></nav>
+  <p>Say Hi AI v1 is a hand-built starter library of role guides. Tools and plans change quickly, so check what your own subscription includes before relying on a feature. Adobe details reflect Adobe’s November 2026 announcements, where several features are still in beta.</p>
+  <p>General guidance only. It is not legal, financial, HR or safety advice.</p>
+</div>
+</footer>
+
+
+<div class="ov" id="ov" hidden>
+<div class="sheet formsec" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <button class="mx" id="mclose" type="button" aria-label="Close">&times;</button>
+  <div class="card">
+  <h2 id="mt">Get my free first step</h2>
+  <p class="sub">A few quick questions. Nothing is stored. Your plan builds right here in your browser.</p>
+<fieldset class="q"><legend><span class="n">1</span>I’m here as</legend><div class="chips" id="aud"></div></fieldset>
+  <div class="q"><label class="lab" for="role"><span class="n">2</span>My role or skill</label><select id="role"></select></div>
+  <div class="q"><label class="lab" for="loc"><span class="n">3</span>Where I work <span class="hint">for local advice and links</span></label><select id="loc"></select></div>
+  <fieldset class="q"><legend><span class="n">4</span>Tools I already pay for <span class="hint">pick any</span></legend><div class="chips" id="tools"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">5</span>Monthly budget for new AI tools</legend><div class="chips" id="budget"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">6</span>Where I’ve got to with AI</legend><div class="chips" id="exp"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">7</span>What eats my time <span class="hint">pick up to four</span></legend><div class="chips" id="sinks"></div></fieldset>
+  <fieldset class="q"><legend><span class="n">8</span>What worries me <span class="hint">pick any</span></legend><div class="chips" id="concerns"></div></fieldset>
+
+  <div class="biz" id="biz">
+    <fieldset class="q"><legend><span class="n">9</span>My team</legend>
+      <div class="chips" id="size"></div>
+    </fieldset>
+    <fieldset class="q"><legend><span class="n">10</span>Who’s on it <span class="hint">pick any</span></legend><div class="chips" id="mix"></div></fieldset>
+    <fieldset class="q"><legend><span class="n">11</span>Learning time I can protect each week</legend><div class="chips" id="hours"></div></fieldset>
+  </div>
+
+  
+  <div class="go">
+    <button class="btn blue" id="make" type="button">Show my plan</button>
+    <small>You can change answers later.</small>
+  </div>
+  </div>
+</div>
+</div>
+
+<aside class="nudge" id="nudge" hidden aria-label="Free plan">
+  <b>Want a plan that fits your work?</b>
+  <p>Get a free plan in two minutes, in plain English. Whatever your experience.</p>
+  <div class="row"><button class="btn go2" id="nudgeGo" type="button">Start</button><button class="btn no" id="nudgeNo" type="button">Not now</button></div>
+</aside>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+{
+ "places": {
+  "uk": "United Kingdom",
+  "es": "Spain",
+  "pm": "Spain: Balearic Islands",
+  "fr": "France",
+  "us": "United States",
+  "eu": "Elsewhere in the EU",
+  "other": "Somewhere else"
+ },
+ "europe": {
+  "heading": "Europe-wide",
+  "links": [
+   {
+    "title": "EURES: jobseekers, know your rights",
+    "text": "An EU explainer on your rights when AI is used in hiring.",
+    "url": "https://eures.europa.eu/index.php/jobseekers-know-your-rights-age-ai-hiring-2026-08-27_en"
+   },
+   {
+    "title": "Your Europe: rights at work",
+    "text": "Official guide to working rights across the EU.",
+    "url": "https://europa.eu/youreurope"
+   },
+   {
+    "title": "AI Act Service Desk",
+    "text": "Ask the European Commission’s AI Office a question, in any EU language.",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en"
+   },
+   {
+    "title": "EU Digital Skills and Jobs Platform",
+    "text": "Training and funding calls across Europe.",
+    "url": "https://digital-skills-jobs.europa.eu"
+   }
+  ]
+ },
+ "europeNote": "The EU AI Act treats AI used in hiring and managing workers as high risk. Some start dates were pushed back, so check the latest.",
+ "help": {
+  "uk": {
+   "note": "The UK government says every adult is eligible for free AI foundations training. FE Week reported some modules ask for payment, so check before you start.",
+   "groups": [
+    {
+     "heading": "Careers and training",
+     "links": [
+      {
+       "title": "Free AI foundations training",
+       "text": "Short, practical courses for work through the government’s AI Skills Hub, open to every UK adult.",
+       "url": "https://gov.uk/government/news/free-ai-training-for-all-as-government-and-industry-programme-expands-to-provide-10-million-workers-with-key-ai-skills-by-2030"
+      },
+      {
+       "title": "National Careers Service",
+       "text": "Free, impartial careers advice from the government.",
+       "url": "https://nationalcareers.service.gov.uk"
+      },
+      {
+       "title": "UK TechFirst",
+       "text": "Government programme for tech and AI skills, including young people.",
+       "url": "https://www.gov.uk/guidance/techfirst"
+      }
+     ]
+    },
+    {
+     "heading": "Your rights at work",
+     "links": [
+      {
+       "title": "Acas",
+       "text": "Free, impartial workplace advice. Its guidance says employers should have clear AI policies and talk to staff early.",
+       "url": "https://www.acas.org.uk"
+      },
+      {
+       "title": "Citizens Advice: work",
+       "text": "Free advice on problems at work.",
+       "url": "https://www.citizensadvice.org.uk/work/"
+      },
+      {
+       "title": "ICO",
+       "text": "The data protection regulator, with guidance on AI and personal data.",
+       "url": "https://ico.org.uk"
+      }
+     ]
+    },
+    {
+     "heading": "Small business",
+     "links": [
+      {
+       "title": "What free AI training means for small firms",
+       "text": "Enterprise Nation’s explainer, with the SME angle.",
+       "url": "https://www.enterprisenation.com/learn-something/free-ai-training-government-launch/"
+      },
+      {
+       "title": "Business Support Helpline",
+       "text": "Government helpline and guidance for UK businesses.",
+       "url": "https://www.gov.uk/business-support-helpline"
+      }
+     ]
+    }
+   ]
+  },
+  "es": {
+   "note": "Spain set up AESIA, the first state agency in Europe dedicated to supervising AI. Many official pages are in Spanish.",
+   "groups": [
+    {
+     "heading": "Careers and training",
+     "links": [
+      {
+       "title": "Fundae: free digital skills training",
+       "text": "Free online courses for workers, job seekers and small firms on Fundae’s Experiencia Fundae platform.",
+       "url": "https://experienciafundae.es/"
+      },
+      {
+       "title": "SEPE",
+       "text": "The state employment service: job search, training and benefits.",
+       "url": "https://www.sepe.es"
+      }
+     ]
+    },
+    {
+     "heading": "Your rights at work",
+     "links": [
+      {
+       "title": "Ministerio de Trabajo y Economía Social",
+       "text": "The labour ministry, for rules and guidance on working rights.",
+       "url": "https://www.mites.gob.es"
+      },
+      {
+       "title": "AESIA",
+       "text": "Spain’s AI supervision agency, with guides to responsible AI and the EU rules.",
+       "url": "https://aesia.digital.gob.es"
+      },
+      {
+       "title": "AEPD",
+       "text": "The data protection agency, for how your data can be used.",
+       "url": "https://www.aepd.es"
+      }
+     ]
+    },
+    {
+     "heading": "Small business and self-employed",
+     "links": [
+      {
+       "title": "Acelera Pyme",
+       "text": "Government support for small firms and the self-employed, including Kit Digital. Check whether grants are still open.",
+       "url": "https://www.acelerapyme.gob.es"
+      }
+     ]
+    }
+   ]
+  },
+  "pm": {
+   "note": "Spain’s national help applies too. These are the Balearic extras.",
+   "groups": [
+    {
+     "heading": "In the Balearic Islands",
+     "links": [
+      {
+       "title": "SOIB",
+       "text": "The Balearic employment service. Offers subsidised training, some for people already in work.",
+       "url": "https://soib.es"
+      },
+      {
+       "title": "Training for businesses (Govern)",
+       "text": "Listings of local events, including a digital transformation and AI programme for the self-employed and SME managers.",
+       "url": "https://caib.es/sites/oie/es/in_formatiu/"
+      }
+     ]
+    }
+   ]
+  },
+  "fr": {
+   "note": "France has a national goal to train 15 million professionals in AI by 2030. One plan would add AI skills to the priorities for the personal training account (CPF), but that depends on the 2027 budget law, so check what is eligible today.",
+   "groups": [
+    {
+     "heading": "Careers and training",
+     "links": [
+      {
+       "title": "France Travail",
+       "text": "The public employment service, which is building AI tools and training for job seekers.",
+       "url": "https://www.francetravail.fr"
+      },
+      {
+       "title": "Mon compte formation",
+       "text": "Use your personal training account to book courses.",
+       "url": "https://www.moncompteformation.gouv.fr"
+      },
+      {
+       "title": "Government plan for AI at work",
+       "text": "Juritravail’s summary of the “Impulsion IA 2027” plan.",
+       "url": "https://www.juritravail.com/Actualite/lia-dans-le-monde-du-travail-ce-que-prevoit-le-gouvernement-dans-son-plan-impulsion-ia-2027/Id/378600"
+      }
+     ]
+    },
+    {
+     "heading": "Your rights at work",
+     "links": [
+      {
+       "title": "CNIL: your rights at work",
+       "text": "Practical advice on how your employer can use your data.",
+       "url": "https://cnil.fr/fr/travail-particuliers"
+      },
+      {
+       "title": "Service-Public",
+       "text": "The official guide to your rights and procedures.",
+       "url": "https://www.service-public.fr"
+      }
+     ]
+    },
+    {
+     "heading": "Small business",
+     "links": [
+      {
+       "title": "Bpifrance",
+       "text": "The public bank, with support and funding for small firms.",
+       "url": "https://www.bpifrance.fr"
+      }
+     ]
+    }
+   ]
+  },
+  "us": {
+   "note": "Workplace rules on AI, especially in hiring, vary a lot by state. Check yours.",
+   "groups": [
+    {
+     "heading": "Careers and training",
+     "links": [
+      {
+       "title": "Make America AI-Ready",
+       "text": "A free AI basics course from the Department of Labor. Text READY to 20202.",
+       "url": "https://www.dol.gov/index.php/newsroom/releases/osec/osec20260324"
+      },
+      {
+       "title": "CareerOneStop",
+       "text": "Career, training and job-search tools sponsored by the Department of Labor.",
+       "url": "https://www.careeronestop.org"
+      },
+      {
+       "title": "AI in Registered Apprenticeship",
+       "text": "The Department of Labor’s portal for AI skills and apprenticeships.",
+       "url": "https://www.apprenticeship.gov/ai-in-registered-apprenticeships"
+      }
+     ]
+    },
+    {
+     "heading": "Your rights at work",
+     "links": [
+      {
+       "title": "EEOC",
+       "text": "The federal body for workplace discrimination complaints.",
+       "url": "https://www.eeoc.gov"
+      },
+      {
+       "title": "Your state labor office",
+       "text": "Rules and complaints differ by state. The Department of Labor lists every state’s labor office.",
+       "url": "https://www.dol.gov/agencies/whd/state/contacts"
+      }
+     ]
+    },
+    {
+     "heading": "Small business",
+     "links": [
+      {
+       "title": "Small Business Administration",
+       "text": "Federal guidance, loans and local advisers.",
+       "url": "https://www.sba.gov"
+      },
+      {
+       "title": "America’s SBDCs",
+       "text": "Free local advising for small businesses.",
+       "url": "https://americassbdc.org"
+      }
+     ]
+    }
+   ]
+  },
+  "eu": {
+   "note": "",
+   "groups": []
+  },
+  "other": {
+   "note": "We cover the UK, Spain, France, the US and the EU first. Elsewhere, start with your public employment service, a union or your chamber of commerce. The free courses in “Official AI help and learning” below work from anywhere.",
+   "groups": []
+  }
+ }
+}

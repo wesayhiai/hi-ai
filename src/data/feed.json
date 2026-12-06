@@ -1,0 +1,114 @@
+{
+ "lastUpdated": "2026-12-06",
+ "filters": {
+  "all": "All",
+  "design": "Design and creative",
+  "business": "Small business",
+  "skills": "Skills and jobs"
+ },
+ "items": [
+  {
+   "date": "2026-11-25",
+   "label": "25 Nov 2026",
+   "title": "Adobe’s creative agent now powers assistants across Creative Cloud",
+   "summary": "The AI assistant now sits inside Premiere, Illustrator, InDesign and more, and previews let other AI agents work inside Photoshop and Illustrator.",
+   "url": "https://dezeen.com/2026/11/25/adobes-creative-agent-now-in-creative-cloud-tools-and-firefly",
+   "source": "Dezeen",
+   "tags": [
+    "design"
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "label": "10 Nov 2026",
+   "title": "Adobe’s November release: built-in AI assistants and new editing tools",
+   "summary": "Includes generative restyle in Photoshop and co-editing in InDesign (beta). Adobe notes that several features are still in beta.",
+   "url": "https://news.adobe.com/news/2026/11/adobe-transforms-creative-cloud-tools",
+   "source": "Adobe",
+   "tags": [
+    "design"
+   ]
+  },
+  {
+   "date": "2026-06-18",
+   "label": "18 Jun 2026",
+   "title": "Adobe launches its creative agent in public beta",
+   "summary": "Describe the outcome you want and the assistant runs a multi-step workflow. First in Premiere, Photoshop, Illustrator, InDesign and Frame.io.",
+   "url": "https://blog.adobe.com/en/publish/2026/06/18/more-time-spend-on-your-craft-adobe-brings-power-creative-agent-creative-cloud-apps",
+   "source": "Adobe blog",
+   "tags": [
+    "design"
+   ]
+  },
+  {
+   "date": "2026-06-01",
+   "label": "Jun 2026",
+   "title": "How AI is redistributing creative work",
+   "summary": "Adobe’s own research, so read it as vendor research. It reports US creative job postings rose 8% between September 2025 and April 2026.",
+   "url": "https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html",
+   "source": "Adobe Research",
+   "tags": [
+    "design",
+    "skills"
+   ]
+  },
+  {
+   "date": "2026-05-12",
+   "label": "12 May 2026",
+   "title": "UK creative industries face a skills gap",
+   "summary": "A study of 11 creative sub-sectors found 70% of employers reporting skills challenges say it hinders their business.",
+   "url": "https://www.ncl.ac.uk/press/articles/latest/2026/05/skillsauditsforthecreativeindustriesgaps/",
+   "source": "Newcastle University · UK",
+   "tags": [
+    "skills",
+    "design"
+   ]
+  },
+  {
+   "date": "2026-04-29",
+   "label": "29 Apr 2026",
+   "title": "Free AI training courses for small businesses",
+   "summary": "Self-paced online courses and local workshops, backed by Google.org, aiming to reach 40,000 small businesses.",
+   "url": "https://www.uschamber.com/small-business/u-s-chamber-of-commerce-and-u-s-chamber-foundation-launch-free-ai-training-courses-for-small-businesses-nationwide",
+   "source": "US Chamber of Commerce Foundation · US",
+   "tags": [
+    "business",
+    "skills"
+   ]
+  },
+  {
+   "date": "2026-01-03",
+   "label": "2026",
+   "title": "Replacing creative jobs with AI has a hidden cost",
+   "summary": "The D&AD report warns that cutting entry-level roles removes the place where creative judgement is learned.",
+   "url": "https://creativebloq.com/ai/replacing-creative-jobs-with-ai-could-have-a-hidden-cost-new-report-warns",
+   "source": "Creative Bloq",
+   "tags": [
+    "design",
+    "skills"
+   ]
+  },
+  {
+   "date": "2026-01-02",
+   "label": "2026",
+   "title": "OpenAI partners with small business advisers",
+   "summary": "Training for business advisers and hands-on workshops for owners through America’s SBDC network.",
+   "url": "https://openai.com/index/helping-small-businesses-put-ai-to-work/",
+   "source": "OpenAI · US",
+   "tags": [
+    "business"
+   ]
+  },
+  {
+   "date": "2026-01-01",
+   "label": "2026",
+   "title": "Designers now use seven AI tools on average",
+   "summary": "A survey of 900+ designers in 60+ countries found the average rose from three tools in 2025 to seven.",
+   "url": "https://www.fastcompany.com/91543989/ai-in-design-design-jobs-2026",
+   "source": "Fast Company",
+   "tags": [
+    "design"
+   ]
+  }
+ ]
+}

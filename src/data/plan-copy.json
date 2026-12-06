@@ -1,0 +1,51 @@
+{
+ "note": "Fixed wording for the plan. {task} is the first task's title in lower case; {hours} is the protected learning time, e.g. \"2 hours\".",
+ "spend": {
+  "free": "Stay on tools you already pay for and free tiers.",
+  "low": "One assistant subscription is plenty, and only after four weeks of proof.",
+  "mid": "Spend on one or two tools and on training time, not more tools.",
+  "high": "Spend the first slice on training time and a shared AI policy, then tools."
+ },
+ "weeks": {
+  "never": [
+   ["Week 1", "Pick one task: “{task}”. Try it for 20 minutes on a non-sensitive example. Notice what it gets wrong."],
+   ["Week 2", "Use it on one real piece of work. Time yourself against doing it the old way."],
+   ["Week 3", "Write down the instructions that worked as a reusable template. Share it with one person."],
+   ["Week 4", "Decide: keep, drop or adjust. Only then decide whether to spend anything."]
+  ],
+  "dabbled": [
+   ["Week 1", "List what you already use AI for. Add “{task}” and set a baseline time for it."],
+   ["Week 2", "Build a reusable template for it, with a checklist for what you verify."],
+   ["Week 3", "Try a second task from the plan. Compare hours saved against hours spent checking."],
+   ["Week 4", "Show someone else your template. Decide what stays human-only in your week."]
+  ],
+  "weekly": [
+   ["Week 1", "Audit your habits. Where does AI save time, and where do you just trust it too much?"],
+   ["Week 2", "Turn your best prompts into shared templates with a verification checklist."],
+   ["Week 3", "Teach one person your workflow. Teaching exposes the gaps."],
+   ["Week 4", "Measure hours saved and errors caught. Decide where the saved time goes."]
+  ]
+ },
+ "startingOut": [
+  "Do it by hand first, then compare with AI. Write down what differed and why.",
+  "Ask AI to critique, not create: “What is weakest in this and why?”",
+  "Keep a proof-of-work portfolio: drafts, decisions and what you changed. Employers hire judgement they can see.",
+  "Practise verifying. Pick three claims from any AI answer and find the real source.",
+  "Find a human mentor in your field. AI cannot give you introductions or references.",
+  "Protect the reps. Do the core tasks of your craft manually for six months before automating them."
+ ],
+ "team": {
+  "months": [
+   ["Month 1: Listen and choose", "Ask each person for their most tedious task. Agree two pilot tasks. Write the one-page policy below."],
+   ["Month 2: Pair and practise", "Run {hours} a week of protected learning time. Pairs work on real tasks. Share what works in a short weekly show-and-tell."],
+   ["Month 3: Measure and share", "Count hours saved, errors caught and confidence (score 1 to 5). Decide where saved time goes: training, quality, customers."]
+  ],
+  "cards": {
+   "new": ["New or younger staff", "Give them real tasks with AI as a coach, and ask them to explain every output. Do not hand all entry-level work to AI: juniors need the reps to become seniors."],
+   "vet": ["Experienced staff", "Start from their expertise. They are best placed to spot errors. Use their real documents, small groups and hands-on sessions. Their caution is reasonable, so make tools optional at first."],
+   "pair": ["Pair people up", "Reverse mentoring works: newer staff share tool fluency, experienced staff share judgement and context. One pair, one real task, once a week."]
+  },
+  "policy": "AI USE POLICY (DRAFT)\n1. We use AI to take on tasks, not to replace people’s roles.\n2. Customer names, health, financial and confidential data stay out of tools we have not approved.\n3. A person checks every AI output before a customer sees it or we rely on it.\n4. We tell clients when AI materially shaped their work.\n5. Approved tools: [list them].\n6. Time saved goes back into training, quality and customers first.\n7. Questions or mistakes go to [name]. No blame.\nReview every quarter.",
+  "funding": "Check your local business support body or chamber of commerce for co-funded training. Some regions subsidise AI skills for small firms, and schemes change often."
+ }
+}

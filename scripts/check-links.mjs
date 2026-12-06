@@ -1,0 +1,73 @@
+// Checks every outside link on the site: the data files (local help, stories, reading list) and the pages.
+// Fails (exit 1) on a dead link, or on one that now redirects to a site's home page, which usually means the page
+// it pointed at has gone. Sites that turn away automated checks (401/403/429, or a certificate chain only browsers
+// complete) are listed as warnings to look at by hand, not failures. Checked by hand on 6 Dec 2026: Dezeen, Fast
+// Company, OECD, CareerOneStop, OpenLearn, the DOL state offices page and mites.gob.es all open in a browser; the
+// TUC shows a Cloudflare check.
+//
+//   node scripts/check-links.mjs            all links
+//   node scripts/check-links.mjs --json     the same, as JSON (for CI logs)
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.resolve(import.meta.dirname, "..");
+const files = [
+  ...fs.readdirSync(path.join(root, "src/data")).filter(f => f.endsWith(".json")).map(f => path.join("src/data", f)),
+  "index.html", "how-it-works/index.html", "privacy/index.html",
+];
+
+/* Every http(s) URL in a file, with where it came from. */
+function urlsIn(file) {
+  const text = fs.readFileSync(path.join(root, file), "utf8");
+  return [...text.matchAll(/https?:\/\/[^\s"'<>)]+/g)].map(m => m[0].replace(/[.,]$/, ""));
+}
+const found = new Map();
+for (const f of files) for (const u of urlsIn(f)) if (!found.has(u)) found.set(u, f);
+
+const HOMEISH = /^\/?([a-z]{2}([-_][a-z]{2})?\/?)?(index\.html?)?$/i;
+const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15 HI-AI-link-check";
+
+/* Follow redirects by hand (up to 6) so we can see where a link really ends up. */
+async function check(url) {
+  let current = url;
+  for (let hop = 0; hop < 6; hop++) {
+    let res;
+    try {
+      res = await fetch(current, { redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "user-agent": UA, accept: "text/html,*/*" } });
+    } catch (err) {
+      const code = err.cause?.code || err.name;
+      // Some government sites send an incomplete certificate chain: browsers fill the gap, Node doesn't.
+      if (/CERT|SIGNATURE|SELF_SIGNED/.test(code)) return { url, status: "blocked", detail: `certificate: ${code}` };
+      return { url, status: "dead", detail: code };
+    }
+    res.body?.cancel().catch(() => {});
+    if ([301, 302, 303, 307, 308].includes(res.status)) {
+      const next = res.headers.get("location");
+      if (!next) return { url, status: "dead", detail: `${res.status} with no location` };
+      current = new URL(next, current).href;
+      continue;
+    }
+    const was = new URL(url), now = new URL(current);
+    const movedHome = current !== url && !HOMEISH.test(was.pathname) && HOMEISH.test(now.pathname) && !now.search;
+    if (res.status >= 200 && res.status < 300) return { url, status: movedHome ? "home" : "ok", detail: current === url ? "" : `→ ${current}` };
+    if ([401, 403, 429, 999].includes(res.status)) return { url, status: "blocked", detail: `${res.status}${current === url ? "" : ` at ${current}`}` };
+    return { url, status: "dead", detail: `${res.status}${current === url ? "" : ` at ${current}`}` };
+  }
+  return { url, status: "dead", detail: "too many redirects" };
+}
+
+const urls = [...found.keys()];
+const results = [];
+for (let i = 0; i < urls.length; i += 8) results.push(...await Promise.all(urls.slice(i, i + 8).map(check)));
+for (const r of results) r.file = found.get(r.url);
+
+if (process.argv.includes("--json")) console.log(JSON.stringify(results, null, 1));
+else {
+  const show = s => results.filter(r => r.status === s);
+  for (const [s, title] of [["dead", "Dead"], ["home", "Now redirect to a home page"], ["blocked", "Blocked automated checks (check by hand)"]]) {
+    const list = show(s);
+    if (list.length) console.log(`\n${title}:\n${list.map(r => `  ${r.url}  ${r.detail}  (${r.file})`).join("\n")}`);
+  }
+  console.log(`\n${results.length} links: ${show("ok").length} fine, ${show("dead").length} dead, ${show("home").length} to a home page, ${show("blocked").length} blocked.`);
+}
+process.exit(results.some(r => r.status === "dead" || r.status === "home") ? 1 : 0);

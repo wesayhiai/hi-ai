@@ -1,0 +1,257 @@
+{
+ "issue": {
+  "number": 1,
+  "date": "2026-12-06",
+  "dateLabel": "Sunday 6 December 2026",
+  "headline": "Less noise, more “so what does this mean for me?”",
+  "intro": "Hi. Here’s what from the last couple of weeks is actually worth your attention, in plain English, from a mix of sources. Where a story is a bit older, I’ve dated it. No jargon without a translation.",
+  "jargon": {
+   "term": "Slop",
+   "text": "low-quality, mass-produced AI content. If it reads like nobody checked it, that’s slop."
+  },
+  "tryThisWeek": [
+   "Take something you wrote and ask AI, “Where is this vague?” Fix it yourself.",
+   "Start a note: what I did, what AI helped with. Future you, in an interview, says thanks."
+  ]
+ },
+ "worlds": {
+  "all": "Everyone",
+  "creative": "Creative",
+  "trades": "Hands-on and trades",
+  "office": "Office and admin",
+  "business": "Small business",
+  "early": "Starting out"
+ },
+ "stories": [
+  {
+   "title": "It’s official: we’re all sick of AI slop",
+   "type": "News",
+   "worlds": [
+    "creative",
+    "office",
+    "early"
+   ],
+   "story": "Oxford University Press picked “slopaganda” as its 2026 word of the year. It’s a mash-up of “AI slop” (low-effort AI-made content) and propaganda.",
+   "soWhat": "As AI content floods everything, people who check, edit and add real judgement stand out. Never post AI output you haven’t read properly.",
+   "keepInMind": "This comes from a daily round-up that summarises a BBC report.",
+   "links": [
+    {
+     "text": "Read the 1 December round-up (AI Weekly)",
+     "url": "https://aiweekly.co/ai-news-today/edition/2026-12-01"
+    }
+   ]
+  },
+  {
+   "title": "Europe sets a date for labelling AI-made content",
+   "type": "News",
+   "worlds": [
+    "creative",
+    "office",
+    "business"
+   ],
+   "story": "Under a political deal reached in May, firms in the EU were due to mark AI-generated content in a machine-readable way by 2 December 2026. The stricter “high-risk” rules, which cover areas like hiring and education, were pushed back to December 2027.",
+   "soWhat": "If you make content or use AI near hiring, expect “say when AI helped” to become normal. It’s a good habit now.",
+   "keepInMind": "This was a political agreement. Rules differ by country, so check the final version for yours.",
+   "links": [
+    {
+     "text": "Brussels Times on the deal",
+     "url": "https://www.brusselstimes.com/eu-affairs/2118758/eu-pushes-back-start-date-for-high-risk-ai-rules-in-surprise-deal/"
+    }
+   ]
+  },
+  {
+   "title": "Why a new AI model seems to drop every week",
+   "type": "News",
+   "worlds": [
+    "creative",
+    "trades",
+    "office",
+    "business",
+    "early"
+   ],
+   "story": "Fast Company counted. Anthropic went from a new model every 46 days in the first half of 2026 to every 26 days in the second. OpenAI stayed roughly the same. But the gap between genuinely new flagship models has barely changed, and a lot of releases are existing tech repackaged at new prices.",
+   "soWhat": "You don’t have to chase every launch. Pick one tool, get good at it, and check the headlines once a week. That’s what this page is for.",
+   "keepInMind": "The counts come from the outlet’s own tally of release dates.",
+   "links": [
+    {
+     "text": "Fast Company on release speed",
+     "url": "https://fastcompany.com/91611158/why-ai-model-releases-feel-nonstop"
+    }
+   ]
+  },
+  {
+   "title": "Gen Z uses AI at work, and worries about looking lazy",
+   "type": "News on a survey",
+   "worlds": [
+    "early",
+    "office"
+   ],
+   "story": "A Seramount survey (reported 21 November) found 58% of Gen Z workers use AI in their jobs, close to other generations. Yet only 18% say they want to build their AI skills, against 36% of millennials. A Wharton professor says using AI carries extra risk early in a career, partly because of fear of being judged.",
+   "soWhat": "Be open about how you use it, and show your own thinking too. “Here’s what I did, and here’s what AI helped with” is a strong line in an interview.",
+   "keepInMind": "One firm’s survey. It counts Gen Z as workers aged 29 and under.",
+   "links": [
+    {
+     "text": "Fortune on the survey",
+     "url": "https://fortune.com/2026/11/21/gen-z-workers-ai-skills-seramount-survey/"
+    }
+   ]
+  },
+  {
+   "title": "Entry-level jobs: is it AI, or just a slow market?",
+   "type": "News on job data",
+   "worlds": [
+    "early"
+   ],
+   "story": "LinkedIn data showed entry-level hiring down 6% between December 2025 and February 2026, and Indeed saw junior postings fall about 7% in 2025. But many economists say the bigger driver is a “low hire, low fire” market, and there’s not much proof AI is the main reason yet.",
+   "soWhat": "Don’t blame yourself, and don’t panic-blame AI. Build proof you can do the work: projects, a portfolio, a short note on how you use AI responsibly.",
+   "keepInMind": "Experts disagree on how much is AI. Both views are in the coverage.",
+   "links": [
+    {
+     "text": "Entrepreneur on the graduate market",
+     "url": "https://www.entrepreneur.com/business-news/new-graduates-facing-toughest-job-market-since-pandemic"
+    }
+   ]
+  },
+  {
+   "title": "Tool watch: Adobe’s AI assistant spreads",
+   "type": "Industry",
+   "worlds": [
+    "creative",
+    "business"
+   ],
+   "story": "Adobe’s creative agent now powers assistants across Premiere, Illustrator, InDesign and more, with previews of other AI agents working inside its apps. Several features are still in beta.",
+   "soWhat": "If you pay for Creative Cloud, you may already have tools to try. Start with one small task, like resizing a design for different channels.",
+   "keepInMind": "Adobe sells these tools. The report is from independent press, but check what your plan includes.",
+   "links": [
+    {
+     "text": "Dezeen on Adobe (25 November)",
+     "url": "https://dezeen.com/2026/11/25/adobes-creative-agent-now-in-creative-cloud-tools-and-firefly"
+    }
+   ]
+  },
+  {
+   "title": "The big independent check: AI isn’t the job-killer people fear, so far",
+   "type": "Independent research",
+   "worlds": [
+    "creative",
+    "trades",
+    "office",
+    "business",
+    "early"
+   ],
+   "story": "The OECD ran 2026 surveys of employers and workers. Employers using AI were more than three times as likely to report growing their headcount (39%) as cutting it (11%). Today it’s the people who don’t use AI who worry more than those who do. The OECD still says early-career workers need clear paths to build expertise.",
+   "soWhat": "People who haven’t tried AI tend to be the most concerned about it. Starting small is a good way to find out for yourself.",
+   "keepInMind": "Employers’ own reports at one point in time. It doesn’t prove AI causes hiring, and things could change.",
+   "links": [
+    {
+     "text": "OECD: the employment impact of AI",
+     "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html"
+    }
+   ]
+  },
+  {
+   "title": "What workers and unions are saying",
+   "type": "Workers and unions",
+   "worlds": [
+    "trades",
+    "office"
+   ],
+   "story": "A TUC poll of 2,600 UK adults found deep concern about AI’s impact on work, and most workers want a say in how it’s used. Separately, GMB reports that 48% of UK workers worry AI will take their job. The TUC also notes the UK government relaunched its AI Skills Hub in February, aiming to give 10 million workers free AI training.",
+   "soWhat": "Worry is normal and widespread. Ask your employer or union what training exists, and look up the free UK AI Skills Hub if you’re in the UK.",
+   "keepInMind": "Union polling comes from groups that argue for workers having a say. It’s the worker side of the story.",
+   "links": [
+    {
+     "text": "Personnel Today on the TUC poll",
+     "url": "https://www.personneltoday.com/?p=338082"
+    },
+    {
+     "text": "TUC briefing",
+     "url": "https://www.tuc.org.uk/node/532119"
+    }
+   ]
+  },
+  {
+   "title": "Trades: AI is creating work for people with tools",
+   "type": "Industry data",
+   "worlds": [
+    "trades",
+    "early"
+   ],
+   "story": "Recruiter Randstad says postings are up for robotics technicians (107%), HVAC engineers (67%), construction roles (30%) and electricians (18%) as AI infrastructure grows. Its report adds that digital skills are becoming a must even in hands-on trades.",
+   "soWhat": "Hands-on skill plus comfort with digital tools is a strong combination. AI can help with quotes, paperwork and learning new methods.",
+   "keepInMind": "Randstad is a recruitment firm, and the figures are mostly US. Other coverage quotes slightly different percentages.",
+   "links": [
+    {
+     "text": "Randstad’s report",
+     "url": "https://www.randstad.com/press/2026/ai-cant-build-data-centers-global-demand-for-skilled-trades-soars-in-the-ai-era/"
+    },
+    {
+     "text": "Construction Dive",
+     "url": "https://www.constructiondive.com/news/ai-data-center-construction-workers-skilled-trades/815660/"
+    }
+   ]
+  },
+  {
+   "title": "Small businesses: adoption is jumping, and the numbers differ",
+   "type": "Government and public bodies",
+   "worlds": [
+    "business"
+   ],
+   "story": "The UK government’s 2026 survey (29 October) found 32% of UK businesses using at least one AI technology, up from 16% the year before, and 52% among larger firms. Simply Business found 47% of UK small businesses use AI, up from 22%, with adoption outpacing understanding. The British Chambers of Commerce put SMEs at 54%.",
+   "soWhat": "Roughly a third to a half of firms use AI, often lightly. Start with one task and build from there.",
+   "keepInMind": "Surveys define “using AI” differently, which explains the spread. The direction is clear even when the numbers aren’t.",
+   "links": [
+    {
+     "text": "UK government survey summary",
+     "url": "https://www.gov.uk/government/publications/ai-adoption-survey-2026/ai-adoption-survey-report-2026-executive-summary"
+    },
+    {
+     "text": "Simply Business report",
+     "url": "https://www.simplybusiness.co.uk/knowledge/business-news/small-business-ai-usage-doubles/"
+    }
+   ]
+  },
+  {
+   "title": "The hidden cost: checking AI’s work",
+   "type": "Industry and university",
+   "worlds": [
+    "creative",
+    "office",
+    "business"
+   ],
+   "story": "A January Workday study of 3,200 employees found over a third of the time saved by AI was lost to fixing and rewriting its output. In a University of Pennsylvania lab study, 73% of people accepted a confident but wrong AI answer. Researchers call it “cognitive surrender”.",
+   "soWhat": "Checking is a real skill and part of the job. Leave time for it, and don’t trust an answer just because it reads smoothly.",
+   "keepInMind": "Workday sells workplace software, and lab studies don’t always match real life.",
+   "links": [
+    {
+     "text": "Fast Company on the Workday study",
+     "url": "https://www.fastcompany.com/91519557/managing-ai-has-become-its-own-job"
+    },
+    {
+     "text": "Coverage of the Penn study",
+     "url": "https://abc17news.com/?p=1648959"
+    }
+   ]
+  },
+  {
+   "title": "Students: nearly everyone uses AI, but is it making them sharper?",
+   "type": "Universities",
+   "worlds": [
+    "early"
+   ],
+   "story": "HEPI’s 2026 UK survey found AI use is near universal among undergraduates. 68% say AI skills are essential, but fewer than half (48%) feel their teachers help them build those skills. A University of the Basque Country study (18 November) found that among high-achieving students, more AI use went with weaker critical thinking.",
+   "soWhat": "Use AI to quiz you and critique your work, not to do your thinking. Keep proof of your own work.",
+   "keepInMind": "The Basque study shows a link, not a cause. HEPI’s report is sponsored by Kortext.",
+   "links": [
+    {
+     "text": "HEPI Student AI Survey 2026",
+     "url": "https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/"
+    },
+    {
+     "text": "Basque Country study",
+     "url": "https://www.ehu.eus/web/campusa-magazine/-/greater-use-of-artificial-intelligence-among-high-achieving-students-linked-to-poorer-critical-thinking-skills"
+    }
+   ]
+  }
+ ]
+}

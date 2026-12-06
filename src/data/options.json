@@ -1,0 +1,60 @@
+{
+ "audience": {
+  "person": "A working person",
+  "early": "Starting out or a student",
+  "owner": "A small business owner or manager"
+ },
+ "tools": {
+  "adobe": "Adobe Creative Cloud",
+  "m365": "Microsoft 365",
+  "google": "Google Workspace",
+  "canva": "Canva",
+  "accounting": "Xero or QuickBooks",
+  "assistant": "A paid AI assistant",
+  "none": "None of these"
+ },
+ "budget": {
+  "0": "Free only",
+  "20": "Up to 20 a month",
+  "100": "20 to 100 a month",
+  "500": "100 or more"
+ },
+ "experience": {
+  "never": "Not tried it yet",
+  "dabbled": "Dabbled a bit",
+  "weekly": "Use it most weeks"
+ },
+ "timeSinks": {
+  "admin": "Repetitive admin",
+  "drafts": "First drafts",
+  "format": "Resizing and formatting",
+  "research": "Research",
+  "comms": "Email and messages",
+  "numbers": "Numbers and bookkeeping",
+  "customers": "Customer enquiries",
+  "learning": "Learning new skills"
+ },
+ "worries": {
+  "jobs": "Job security",
+  "privacy": "Client or personal data",
+  "quality": "Wrong or poor answers",
+  "cost": "Cost",
+  "ethics": "Copyright and honesty",
+  "start": "Not knowing where to start"
+ },
+ "teamSize": {
+  "1-5": "1 to 5 people",
+  "6-20": "6 to 20",
+  "21-50": "21 to 50"
+ },
+ "teamMix": {
+  "new": "New or younger staff",
+  "vet": "Experienced or long-serving staff",
+  "mid": "People in between"
+ },
+ "learningHours": {
+  "1": "About 1 hour",
+  "2": "About 2 hours",
+  "4": "Half a day"
+ }
+}

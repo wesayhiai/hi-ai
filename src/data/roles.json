@@ -1,0 +1,609 @@
+{
+ "designer": {
+  "label": "Designer",
+  "name": "designer",
+  "craft": "Drawing, typography, composition and critique. The eye that knows why a layout works.",
+  "tasks": [
+   {
+    "sink": "format",
+    "title": "Resize and adapt work for every channel",
+    "ai": "Makes size variants, extends backgrounds and batch-exports.",
+    "craft": "Which format leads with what, and checking every crop.",
+    "tools": {
+     "adobe": "Generative expand in Photoshop, the AI Assistant (beta) in Illustrator and InDesign, and Firefly Design (beta) all aim at this. Check your plan for what is included.",
+     "canva": "Magic Resize, if your plan includes it."
+    },
+    "free": "Free background-removal and image-expand tools. Check edges and text every time."
+   },
+   {
+    "sink": "drafts",
+    "title": "Explore early directions",
+    "ai": "Produces rough moodboards and variations to react to.",
+    "craft": "The concept, the taste and the brief. Never ship raw generations.",
+    "tools": {
+     "adobe": "Firefly for private exploration. Read the usage terms before client use.",
+     "canva": "Magic Media for quick moodboards."
+    },
+    "free": "Any free image generator, for private exploration only."
+   },
+   {
+    "sink": "admin",
+    "title": "Proposals, scopes and chasers",
+    "ai": "Turns your call notes into a proposal draft and polite follow-ups.",
+    "craft": "Pricing, promises and the tone of the relationship.",
+    "tools": {
+     "m365": "Copilot in Word and Outlook, if your licence includes it.",
+     "google": "Gemini in Docs and Gmail, if your plan includes it.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Free tier of Claude, ChatGPT or Gemini, with client names removed."
+   },
+   {
+    "sink": "learning",
+    "title": "Learn new software faster",
+    "ai": "Explains steps, sets practice briefs and critiques your attempts.",
+    "craft": "Making things by hand first. Use AI to speed up, not to skip.",
+    "tools": {
+     "adobe": "Ask the in-app AI Assistant (beta) why it did something, not only to do it."
+    },
+    "free": "Ask a free assistant for a weekly practice brief and honest critique."
+   },
+   {
+    "sink": "research",
+    "title": "Client and market research",
+    "ai": "Summarises a sector, competitors and visual references.",
+    "craft": "Choosing references with taste, and checking facts.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant with web search. Open the sources."
+   }
+  ]
+ },
+ "creative": {
+  "label": "Photographer or video maker",
+  "name": "photographer or video maker",
+  "craft": "Seeing, framing, directing people and telling a story. The decision about which frame matters.",
+  "tasks": [
+   {
+    "sink": "format",
+    "title": "Cull, tag and batch-edit",
+    "ai": "Sorts selects, tags files and applies consistent edits.",
+    "craft": "Choosing the frame that tells the story.",
+    "tools": {
+     "adobe": "AI masking, auto-tagging and transcript-based editing in Lightroom and Premiere, per your plan."
+    },
+    "free": "Free transcription and caption tools. Check names and accents."
+   },
+   {
+    "sink": "admin",
+    "title": "Quotes, shot lists and client emails",
+    "ai": "Drafts quotes and shot lists from a brief.",
+    "craft": "Pricing, creative direction and the client relationship.",
+    "tools": {
+     "m365": "Copilot in Word and Outlook, if included.",
+     "google": "Gemini in Docs and Gmail, if included.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Free tier of any assistant, with client details removed."
+   },
+   {
+    "sink": "drafts",
+    "title": "Captions, descriptions and alt text",
+    "ai": "Writes first-pass captions and accessibility text.",
+    "craft": "Your voice and accuracy about people and places.",
+    "tools": {
+     "adobe": "Caption and transcript tools in Premiere, per your plan."
+    },
+    "free": "Any free assistant. Always read it against the image."
+   },
+   {
+    "sink": "learning",
+    "title": "Plan shoots and learn techniques",
+    "ai": "Builds practice plans, lighting references and kit checklists.",
+    "craft": "Shooting. No tool replaces the reps.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Ask a free assistant to set you a weekly shooting challenge."
+   }
+  ]
+ },
+ "writer": {
+  "label": "Writer or marketer",
+  "name": "writer or marketer",
+  "craft": "Knowing the audience, finding the angle and writing in a voice people trust.",
+  "tasks": [
+   {
+    "sink": "drafts",
+    "title": "First drafts and outlines",
+    "ai": "Builds structure and rough copy from your notes.",
+    "craft": "The angle, the voice and every fact.",
+    "tools": {
+     "m365": "Copilot in Word, if your licence includes it.",
+     "google": "Gemini in Docs, if your plan includes it.",
+     "canva": "Magic Write, if your plan includes it.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Any free assistant. Paste your own notes, then rewrite."
+   },
+   {
+    "sink": "format",
+    "title": "Repurpose one piece into many",
+    "ai": "Turns an article into posts, emails and a script outline.",
+    "craft": "Choosing what each channel needs, and keeping it true.",
+    "tools": {
+     "canva": "Magic Switch to reformat content, if included.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant with the original text pasted in."
+   },
+   {
+    "sink": "research",
+    "title": "Background research and sources",
+    "ai": "Summarises a topic and suggests angles to check.",
+    "craft": "Verifying every claim against a real source.",
+    "tools": {
+     "assistant": "Your assistant’s search mode, if it has one."
+    },
+    "free": "A free assistant with web search. Open every source it cites."
+   },
+   {
+    "sink": "comms",
+    "title": "Inbox triage and replies",
+    "ai": "Sorts mail and drafts routine replies.",
+    "craft": "Anything sensitive or relationship-critical.",
+    "tools": {
+     "m365": "Copilot in Outlook, if included.",
+     "google": "Gemini in Gmail, if included."
+    },
+    "free": "Draft with a free assistant, then rewrite in your voice."
+   }
+  ]
+ },
+ "dev": {
+  "label": "Developer",
+  "name": "developer",
+  "craft": "Understanding the problem, designing systems and reading code critically.",
+  "tasks": [
+   {
+    "sink": "drafts",
+    "title": "Boilerplate, tests and refactors",
+    "ai": "Writes repetitive code, test scaffolds and first-pass refactors.",
+    "craft": "Architecture, review and owning what ships.",
+    "tools": {
+     "assistant": "A coding assistant in your editor, if your subscription includes one."
+    },
+    "free": "Free tiers of editor assistants. Review every diff."
+   },
+   {
+    "sink": "research",
+    "title": "Understand unfamiliar code",
+    "ai": "Explains a codebase, traces a bug and suggests where to look.",
+    "craft": "Verifying by running it.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant. Paste only code you are allowed to share."
+   },
+   {
+    "sink": "admin",
+    "title": "Docs, commit messages and PR summaries",
+    "ai": "Drafts docs and summaries from diffs.",
+    "craft": "Accuracy, and what a reader needs.",
+    "tools": {
+     "google": "Gemini in Docs, if included.",
+     "m365": "Copilot in Word, if included."
+    },
+    "free": "Any free assistant, with secrets removed."
+   },
+   {
+    "sink": "learning",
+    "title": "Learn a new framework",
+    "ai": "Explains concepts, sets exercises and reviews your attempts.",
+    "craft": "Building the project yourself before checking the answer.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Ask a free assistant to quiz you and review your code."
+   }
+  ]
+ },
+ "finance": {
+  "label": "Bookkeeper or accountant",
+  "name": "bookkeeper or accountant",
+  "craft": "Professional judgement, interpreting rules for a client and sign-off responsibility.",
+  "tasks": [
+   {
+    "sink": "numbers",
+    "title": "Categorise transactions and flag oddities",
+    "ai": "Suggests categories and surfaces unusual items for review.",
+    "craft": "Sign-off, judgement and the tax position.",
+    "tools": {
+     "accounting": "Bank-feed suggestions and automation already built into Xero or QuickBooks."
+    },
+    "free": "Spreadsheet formulas plus a free assistant to explain unusual entries, with figures anonymised."
+   },
+   {
+    "sink": "admin",
+    "title": "Chase invoices and draft client updates",
+    "ai": "Drafts polite payment reminders and monthly summaries.",
+    "craft": "Who gets a firmer note, and the relationship.",
+    "tools": {
+     "m365": "Copilot in Outlook and Excel, if included.",
+     "google": "Gemini in Gmail and Sheets, if included.",
+     "accounting": "Automated reminders in your accounting software."
+    },
+    "free": "Any free assistant, with client names removed."
+   },
+   {
+    "sink": "research",
+    "title": "Summarise new rules and guidance",
+    "ai": "Gives a plain-English first read of long guidance.",
+    "craft": "Checking the official source. Rules differ by country and change.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant, then confirm on the official government page."
+   },
+   {
+    "sink": "customers",
+    "title": "Explain numbers in plain language",
+    "ai": "Turns a report into a one-page explanation for the client.",
+    "craft": "What you advise, and what you will not promise.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Any free assistant, with figures anonymised."
+   }
+  ]
+ },
+ "teacher": {
+  "label": "Teacher or trainer",
+  "name": "teacher or trainer",
+  "craft": "Reading a room, knowing each learner and deciding what they need next.",
+  "tasks": [
+   {
+    "sink": "drafts",
+    "title": "Lesson plans, quizzes and differentiated materials",
+    "ai": "Makes a first set of materials at several levels.",
+    "craft": "Fit to your learners, and checking accuracy.",
+    "tools": {
+     "google": "Gemini in Docs and Classroom tools, if your plan includes them.",
+     "m365": "Copilot in Word and PowerPoint, if included.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Any free assistant. Never include learner names."
+   },
+   {
+    "sink": "admin",
+    "title": "Feedback comments and parent emails",
+    "ai": "Drafts feedback from your bullet points.",
+    "craft": "The judgement and the personal touch.",
+    "tools": {
+     "m365": "Copilot in Outlook, if included.",
+     "google": "Gemini in Gmail, if included."
+    },
+    "free": "A free assistant, with names removed."
+   },
+   {
+    "sink": "learning",
+    "title": "A practice partner for learners",
+    "ai": "Quizzes, explains in different ways and gives instant practice.",
+    "craft": "Teaching learners to check AI, and when to put it down.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant set to ask questions, not give answers."
+   },
+   {
+    "sink": "research",
+    "title": "Find examples and explanations",
+    "ai": "Finds analogies, case studies and worked examples.",
+    "craft": "Choosing what is true, age-appropriate and relevant.",
+    "tools": {
+     "assistant": "Your assistant’s search mode, if it has one."
+    },
+    "free": "A free assistant with web search. Check sources."
+   }
+  ]
+ },
+ "trades": {
+  "label": "Tradesperson or field worker",
+  "name": "tradesperson or field worker",
+  "craft": "Hands-on skill, on-site judgement and safety. Experience that no tool has.",
+  "tasks": [
+   {
+    "sink": "admin",
+    "title": "Quotes, invoices and job write-ups",
+    "ai": "Turns voice notes or photos into a tidy quote or job sheet.",
+    "craft": "Pricing, scope and what you sign your name to.",
+    "tools": {
+     "accounting": "Quote and invoice automation in your accounting software.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Dictate to your phone, then use a free assistant to tidy the text."
+   },
+   {
+    "sink": "customers",
+    "title": "Answer repeat enquiries and book jobs",
+    "ai": "Drafts replies to common questions and suggests available slots.",
+    "craft": "Site visits, promises and tone with upset customers.",
+    "tools": {
+     "google": "Gemini in Gmail, if included.",
+     "m365": "Copilot in Outlook, if included."
+    },
+    "free": "A free assistant to write reply templates you reuse."
+   },
+   {
+    "sink": "numbers",
+    "title": "Estimate materials and costs",
+    "ai": "Checks your maths and builds a materials list.",
+    "craft": "Final figures. Never trust a calculation without checking it.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant to draft a checklist. Verify every quantity."
+   },
+   {
+    "sink": "learning",
+    "title": "Look up guidance and learn new methods",
+    "ai": "Summarises manufacturer guidance and explains terms.",
+    "craft": "Safety-critical decisions and regulations. Always confirm with the official source.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant to explain, then read the manufacturer or regulator source."
+   }
+  ]
+ },
+ "hospitality": {
+  "label": "Hospitality or retail",
+  "name": "hospitality or retail worker",
+  "craft": "Reading people, the warmth of the welcome and keeping a busy floor calm.",
+  "tasks": [
+   {
+    "sink": "admin",
+    "title": "Rotas, orders and supplier emails",
+    "ai": "Drafts rotas from constraints and supplier messages.",
+    "craft": "Fairness to your team, and who knows what.",
+    "tools": {
+     "google": "Gemini in Sheets and Gmail, if included.",
+     "m365": "Copilot in Excel and Outlook, if included."
+    },
+    "free": "A free assistant for rota templates, with staff names removed."
+   },
+   {
+    "sink": "customers",
+    "title": "Replies to reviews and enquiries",
+    "ai": "Drafts kind, specific replies.",
+    "craft": "The final voice, and refunds or apologies.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant. Always add one personal detail."
+   },
+   {
+    "sink": "drafts",
+    "title": "Menus, product descriptions and social posts",
+    "ai": "Writes first versions and variations.",
+    "craft": "Truth about ingredients, allergens and prices.",
+    "tools": {
+     "canva": "Magic Write and Magic Design, if included."
+    },
+    "free": "A free assistant. Check allergens yourself."
+   },
+   {
+    "sink": "numbers",
+    "title": "Spot waste and forecast demand",
+    "ai": "Finds patterns in sales and waste data.",
+    "craft": "Orders and decisions on the day.",
+    "tools": {
+     "accounting": "Reports in your accounting or till software.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Export a sheet and ask a free assistant to find patterns."
+   }
+  ]
+ },
+ "admin": {
+  "label": "Admin or operations",
+  "name": "admin or operations professional",
+  "craft": "Keeping a team running, knowing how things really get done and building trust.",
+  "tasks": [
+   {
+    "sink": "comms",
+    "title": "Triage the inbox and draft replies",
+    "ai": "Sorts mail by urgency and drafts routine replies.",
+    "craft": "Anything sensitive, and what you commit to.",
+    "tools": {
+     "m365": "Copilot in Outlook, if included.",
+     "google": "Gemini in Gmail, if included."
+    },
+    "free": "A free assistant to draft templates, with details removed."
+   },
+   {
+    "sink": "admin",
+    "title": "Meeting notes and action lists",
+    "ai": "Turns a transcript into decisions and actions.",
+    "craft": "Who owns what, and chasing it.",
+    "tools": {
+     "m365": "Copilot in Teams, if included.",
+     "google": "Gemini in Meet, if included."
+    },
+    "free": "Built-in transcription in your meeting tool plus a free assistant."
+   },
+   {
+    "sink": "format",
+    "title": "Documents, templates and spreadsheet formulas",
+    "ai": "Writes formulas and builds templates.",
+    "craft": "The process design, and checking the numbers.",
+    "tools": {
+     "m365": "Copilot in Excel and Word, if included.",
+     "google": "Gemini in Sheets and Docs, if included."
+    },
+    "free": "A free assistant to explain formulas. Test them with known figures."
+   },
+   {
+    "sink": "research",
+    "title": "Compare suppliers and options",
+    "ai": "Builds comparison tables from public information.",
+    "craft": "Choice, negotiation and relationships.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant with web search. Open the sources."
+   }
+  ]
+ },
+ "support": {
+  "label": "Sales or customer support",
+  "name": "sales or customer support professional",
+  "craft": "Listening, empathy, trust and solving the real problem behind the question.",
+  "tasks": [
+   {
+    "sink": "customers",
+    "title": "Draft replies and summarise tickets",
+    "ai": "Writes first replies and condenses long threads.",
+    "craft": "Tone, exceptions and the upset customer.",
+    "tools": {
+     "m365": "Copilot in Outlook, if included.",
+     "google": "Gemini in Gmail, if included.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant, with customer details removed."
+   },
+   {
+    "sink": "research",
+    "title": "Prepare for calls",
+    "ai": "Summarises a prospect’s company and likely questions.",
+    "craft": "The conversation, and honest recommendations.",
+    "tools": {
+     "assistant": "Your assistant’s search mode, if it has one."
+    },
+    "free": "A free assistant with web search. Check sources."
+   },
+   {
+    "sink": "drafts",
+    "title": "Proposals and follow-ups",
+    "ai": "Drafts them from your call notes.",
+    "craft": "What you promise and the price.",
+    "tools": {
+     "google": "Gemini in Docs, if included.",
+     "m365": "Copilot in Word, if included."
+    },
+    "free": "Any free assistant, with names removed."
+   },
+   {
+    "sink": "learning",
+    "title": "Practise hard conversations",
+    "ai": "Plays the customer so you can rehearse objections.",
+    "craft": "Applying it with real people.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Ask a free assistant: “Play a sceptical customer and give me feedback.”"
+   }
+  ]
+ },
+ "manager": {
+  "label": "Manager or people lead",
+  "name": "manager or people lead",
+  "craft": "Hard conversations, hiring decisions, coaching and building a team that trusts you.",
+  "tasks": [
+   {
+    "sink": "admin",
+    "title": "Job ads, onboarding plans and policy first drafts",
+    "ai": "Produces solid first versions to edit.",
+    "craft": "Fairness, legal checks and what you really expect.",
+    "tools": {
+     "m365": "Copilot in Word, if included.",
+     "google": "Gemini in Docs, if included.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant. Have an HR or legal adviser review final policies."
+   },
+   {
+    "sink": "comms",
+    "title": "Meeting and project summaries",
+    "ai": "Condenses threads and meetings into updates.",
+    "craft": "What you decide, and what you say to whom.",
+    "tools": {
+     "m365": "Copilot in Teams, if included.",
+     "google": "Gemini in Meet, if included."
+    },
+    "free": "Built-in transcription plus a free assistant."
+   },
+   {
+    "sink": "learning",
+    "title": "Coaching prep and development plans",
+    "ai": "Suggests questions and development ideas.",
+    "craft": "The conversation, and knowing the person.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant, with personal details removed."
+   },
+   {
+    "sink": "numbers",
+    "title": "Turn reports into briefings",
+    "ai": "Summarises dashboards and spots trends.",
+    "craft": "Interpretation, and the decision.",
+    "tools": {
+     "m365": "Copilot in Excel, if included.",
+     "google": "Gemini in Sheets, if included."
+    },
+    "free": "A free assistant, with sensitive figures removed."
+   }
+  ]
+ },
+ "other": {
+  "label": "Something else",
+  "name": "person with a skill worth protecting",
+  "craft": "The part of your work that depends on judgement, relationships and experience.",
+  "tasks": [
+   {
+    "sink": "admin",
+    "title": "Notes, summaries and follow-ups",
+    "ai": "Turns rough notes or a call transcript into a tidy summary and action list.",
+    "craft": "Deciding what matters and what you agree to.",
+    "tools": {
+     "m365": "Copilot in Teams, Word and Outlook, if your licence includes it.",
+     "google": "Gemini in Meet, Docs and Gmail, if your plan includes it.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Free tier of Claude, ChatGPT or Gemini, with names removed."
+   },
+   {
+    "sink": "drafts",
+    "title": "First drafts of anything written",
+    "ai": "Gives you a rough version to react to in minutes.",
+    "craft": "The point, the voice and every fact.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Any free assistant. Paste your own notes, then rewrite in your voice."
+   },
+   {
+    "sink": "research",
+    "title": "Quick research and comparisons",
+    "ai": "Summarises options and lists questions you had not thought of.",
+    "craft": "Checking sources and choosing.",
+    "tools": {
+     "assistant": "Your assistant’s search mode, if it has one."
+    },
+    "free": "A free assistant with web search. Open the sources it cites."
+   },
+   {
+    "sink": "learning",
+    "title": "A patient tutor for any new skill",
+    "ai": "Explains, quizzes you and sets practice tasks at your level.",
+    "craft": "Doing the practice yourself, by hand.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "Ask a free assistant: “Quiz me on this, one question at a time.”"
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "quality": {
+  "title": "Treat AI as a keen intern",
+  "text": "Check names, numbers, dates and quotes every time. If you cannot check it, do not use it."
+ },
+ "disclose": {
+  "title": "Say when AI helped",
+  "text": "Tell clients and colleagues when AI shaped the work. Honesty protects your reputation."
+ },
+ "jobs": {
+  "title": "Protect the part that is yours",
+  "text": "Write a short “human-only” list: judgement calls, relationships, final sign-off. Hand AI tasks, never responsibility."
+ },
+ "privacy": {
+  "title": "Keep private data out",
+  "text": "Never paste customer names, health, financial or confidential material into a free tool. Use a business plan with data protection, or anonymise first."
+ },
+ "cost": {
+  "title": "Start free, pay for proof",
+  "text": "Use what you already own, then free tiers. Pay for a tool only after it has saved real hours for four weeks."
+ },
+ "ethics": {
+  "title": "Respect other people’s work",
+  "text": "Check licences for generated images and text. Do not copy a living artist’s style for paid work. Credit sources."
+ },
+ "start": {
+  "title": "One task, twenty minutes",
+  "text": "Pick one task from the plan below. Try it for twenty minutes a day for a week. That is the whole start."
+ }
+}

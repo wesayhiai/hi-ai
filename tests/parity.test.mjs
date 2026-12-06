@@ -1,0 +1,70 @@
+// The new engine must build exactly the prototype's plan. Loads docs/prototype.html in jsdom, ticks the same answers
+// in both, and compares the plan text (what is copied and what grounds the AI) and the AI prompt.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { JSDOM } from "jsdom";
+import { OPTIONS, ROLES, PLACES, MAX_SINKS, checkAnswers, buildPlan, planText, aiPrompt } from "../src/plan/engine.js";
+
+// Deliberate content changes since the prototype, applied to it before comparing, so the test still checks
+// everything else. Add a line here whenever a role, link or wording changes on purpose.
+const CHANGES = [
+  [`L('Your state labor department','Rules and complaints differ by state. Search for your state’s labor department.','https://www.usa.gov/state-labor-offices')`,
+    `L('Your state labor office','Rules and complaints differ by state. The Department of Labor lists every state’s labor office.','https://www.dol.gov/agencies/whd/state/contacts')`],
+  [`L('Fundae: free digital skills training','Free courses, including AI, on the Experiencia Fundae platform.','https://espanadigital.gob.es/medida/fundacion-estatal-para-la-formacion-en-el-empleo')`,
+    `L('Fundae: free digital skills training','Free online courses for workers, job seekers and small firms on Fundae’s Experiencia Fundae platform.','https://experienciafundae.es/')`],
+];
+
+/* A small seeded random generator, so failures repeat. */
+function rng(seed) {
+  return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+}
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+const some = (r, arr, max = arr.length) => arr.filter(() => r() < 0.4).slice(0, max);
+
+/* Random but valid answers. */
+function randomAnswers(r) {
+  return {
+    audience: pick(r, Object.keys(OPTIONS.audience)), role: pick(r, Object.keys(ROLES)), place: pick(r, Object.keys(PLACES)),
+    tools: some(r, Object.keys(OPTIONS.tools).filter(k => k !== "none")), budget: pick(r, Object.keys(OPTIONS.budget)),
+    experience: pick(r, Object.keys(OPTIONS.experience)), timeSinks: some(r, Object.keys(OPTIONS.timeSinks), MAX_SINKS),
+    worries: some(r, Object.keys(OPTIONS.worries)), teamSize: pick(r, Object.keys(OPTIONS.teamSize)),
+    teamMix: some(r, Object.keys(OPTIONS.teamMix)), learningHours: pick(r, Object.keys(OPTIONS.learningHours)),
+  };
+}
+
+test("the engine matches the prototype on 400 random sets of answers", () => {
+  /** Guards the move from one HTML file to data files: same tasks, tools, wording, links and prompt. */
+  let html = fs.readFileSync(new URL("../docs/prototype.html", import.meta.url), "utf8");
+  for (const [was, now] of CHANGES) {
+    assert.ok(html.includes(was), `prototype no longer has: ${was.slice(0, 60)}`);
+    html = html.replace(was, now);
+  }
+  html = html.replace("initAI();", "window.__aiPrompt=aiPrompt;initAI();");
+  const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true });
+  const { window } = dom;
+  const doc = window.document;
+  /* Tick a set of answers in the prototype and let it rebuild, as a visitor's change would. */
+  const set = a => {
+    const names = { aud: [a.audience], tool: a.tools, budget: [a.budget], exp: [a.experience], sink: a.timeSinks, conc: a.worries, size: [a.teamSize], mix: a.teamMix, hours: [a.learningHours] };
+    for (const [name, on] of Object.entries(names)) doc.querySelectorAll(`input[name="${name}"]`).forEach(i => { i.checked = on.includes(i.value); });
+    doc.getElementById("role").value = a.role;
+    const loc = doc.getElementById("loc");
+    loc.value = a.place;
+    loc.dispatchEvent(new window.Event("change", { bubbles: true }));
+  };
+  try {
+    const r = rng(42);
+    for (let i = 0; i < 400; i++) {
+      const a = checkAnswers(randomAnswers(r));
+      assert.equal(a.ok, true, a.why);
+      set(a.answers);
+      const text = planText(buildPlan(a.answers));
+      assert.equal(text, window.__txt, `plan text differs for ${JSON.stringify(a.answers)}`);
+      const { system, user } = aiPrompt(a.answers, text);
+      assert.equal(`${system}\n\n${user}`, window.__aiPrompt(), `prompt differs for ${JSON.stringify(a.answers)}`);
+    }
+  } finally {
+    window.close();
+  }
+});
