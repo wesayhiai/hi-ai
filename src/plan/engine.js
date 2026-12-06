@@ -18,13 +18,24 @@ export const MAX_SINKS = 4;
 export const DEFAULTS = Object.freeze({
   audience: "person", role: "designer", place: "uk", tools: ["adobe"], budget: "0", experience: "dabbled",
   timeSinks: ["format", "drafts"], worries: ["jobs", "quality"], teamSize: "6-20", teamMix: ["new", "vet"], learningHours: "2",
+  language: "en",
 });
 
-// One choice each, and the option list it must come from.
+// One choice each, and the option list it must come from. language is the one the written plan comes back in.
 const ONE = {
   audience: OPTIONS.audience, role: ROLES, place: PLACES, budget: OPTIONS.budget, experience: OPTIONS.experience,
-  teamSize: OPTIONS.teamSize, learningHours: OPTIONS.learningHours,
+  teamSize: OPTIONS.teamSize, learningHours: OPTIONS.learningHours, language: OPTIONS.language,
 };
+
+/* The best language for a visitor from their browser's list (navigator.languages), or English. Catalan before
+   Spanish only if the browser puts it first. */
+export function languageFor(prefs = []) {
+  for (const tag of prefs) {
+    const k = String(tag || "").toLowerCase().split("-")[0];
+    if (Object.hasOwn(OPTIONS.language, k)) return k;
+  }
+  return "en";
+}
 // Any number of choices each.
 const MANY = { tools: OPTIONS.tools, timeSinks: OPTIONS.timeSinks, worries: OPTIONS.worries, teamMix: OPTIONS.teamMix };
 
@@ -131,7 +142,7 @@ export function localPicks(local) {
 export function planText(p) {
   let t = `${BRAND.toUpperCase()}: PLAN FOR A ${p.roleName.toUpperCase()}\n${p.spend}\n\nTASKS\n`;
   p.tasks.forEach((k, i) => {
-    t += `${i + 1}. ${k.title}\n   Power up with AI: ${k.ai}\n   Your craft: ${k.craft}\n   ${k.own ? "You already have: " : "Free way in: "}${k.tool}\n`;
+    t += `${i + 1}. ${k.title}\n   Your human intelligence: ${k.craft}\n   AI support: ${k.ai}\n   ${k.own ? "You already have: " : "Free way in: "}${k.tool}\n`;
   });
   t += `\nSKILL TO KEEP GROWING\n${p.craft}\n`;
   t += `\nGUARDRAILS\n${p.guardrails.map(g => `- ${g.title}: ${g.text}`).join("\n")}\n`;
@@ -148,9 +159,11 @@ export function planText(p) {
 
 const label = (opts, keys, none) => keys.map(k => opts[k]).join(", ") || none;
 
-/* What the AI is asked. system holds the fixed rules (the same for everyone); user holds this reader's answers and
-   their plan. Kept as the prototype's aiPrompt() worded it. */
+/* What the AI is asked. system holds the rules (the same for everyone but for the language); user holds this reader's
+   answers and their plan, worded as the prototype's aiPrompt() had them. The plan it grounds on is in English; the
+   written plan comes back in the reader's language. */
 export function aiPrompt(a, text) {
+  const code = Object.hasOwn(OPTIONS.language, a.language || "") ? a.language : "en";
   const facts = [
     `Reader is: ${OPTIONS.audience[a.audience]}`,
     `Role: ${ROLES[a.role].label}`,
@@ -168,9 +181,11 @@ export function aiPrompt(a, text) {
       `Protected learning time: ${OPTIONS.learningHours[a.learningHours]}`,
     );
   }
-  const system = `You are writing a free starter plan for ${BRAND}, a human-first resource that helps people use AI to strengthen their skills and work, never to replace people. Do not assume the reader is anxious, behind or an expert; take their level from ABOUT THE READER. Frame it as sharpening the person’s own skills first, then powering them up with AI. Never lecture about humans versus AI.
+  const system = `You are writing a free starter plan for ${BRAND}, a human-first resource: human intelligence first, with AI in support, never replacing people. Do not assume the reader is anxious, behind or an expert; take their level from ABOUT THE READER. Frame it as the reader’s own human intelligence leading (their skills, judgement and taste), sharpened first, with AI supporting it. Never lecture about humans versus AI.
 
-The reader may know very little about AI. Write in warm, plain English with no jargon. Speak to them as "you".
+The reader may know very little about AI. Write warmly, in simple everyday words, with no jargon. Speak to them as "you".
+
+LANGUAGE: write the whole plan in ${OPTIONS.language[code]} (language code ${code}), section headings included, even though GROUNDING is in English. Keep tool, product and organisation names as they are, and keep links exactly as written.
 
 RULES
 - If GROUNDING has a HELP NEAR YOU section, point to those named sources only and add no other links, laws or legal claims. Say it is general information, not legal advice.

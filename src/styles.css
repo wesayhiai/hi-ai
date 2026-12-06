@@ -1,7 +1,7 @@
 /* HI AI styles, lifted from the prototype (docs/prototype.html) in page order. Design tokens are the :root block.
    Fonts are self-hosted (src/fonts.js), so nothing loads from Google. */
 
-/* Layout idea: a name-badge world. Every plan splits each task in two: what AI powers up (blue) and your craft (green). */
+/* Layout idea: a name-badge world. Every plan splits each task in two: your human intelligence (green) and where AI supports it (blue). */
 :root{
   --ink:#0E1A3A; --paper:#F3F6FB; --card:#FFFFFF; --blue:#2B4BFF; --blue-soft:#E6EAFF;
   --sun:#FFD23F; --human:#14785A; --human-soft:#DDF3EA; --line:#D5DCEB; --muted:#4E5B7B;
@@ -321,3 +321,6 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .skip:focus{left:8px}
 /* "Free first step" is a link on the plain pages: keep the button's colours, not the nav link's. */
 .nav a.btn,.nav a.btn:hover{color:var(--paper);text-decoration:none}
+/* The written plan's language picker sits in the button row. */
+.aisec .go .lang{font-weight:600;font-size:15px}
+.aisec .go select{width:auto;max-width:none;padding:9px 12px}

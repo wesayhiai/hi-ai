@@ -1,5 +1,5 @@
 // The new engine must build exactly the prototype's plan. Loads docs/prototype.html in jsdom, ticks the same answers
-// in both, and compares the plan text (what is copied and what grounds the AI) and the AI prompt.
+// in both, and compares the plan text (what is copied and what grounds the AI) and what the AI is told about the reader.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -13,6 +13,8 @@ const CHANGES = [
     `L('Your state labor office','Rules and complaints differ by state. The Department of Labor lists every state’s labor office.','https://www.dol.gov/agencies/whd/state/contacts')`],
   [`L('Fundae: free digital skills training','Free courses, including AI, on the Experiencia Fundae platform.','https://espanadigital.gob.es/medida/fundacion-estatal-para-la-formacion-en-el-empleo')`,
     `L('Fundae: free digital skills training','Free online courses for workers, job seekers and small firms on Fundae’s Experiencia Fundae platform.','https://experienciafundae.es/')`],
+  // 6 Dec 2026: human intelligence first, AI in support (the owner's steer), so the two halves swap and are renamed.
+  [`'\\n   Power up with AI: '+t[2]+'\\n   Your craft: '+t[3]+'`, `'\\n   Your human intelligence: '+t[3]+'\\n   AI support: '+t[2]+'`],
 ];
 
 /* A small seeded random generator, so failures repeat. */
@@ -30,6 +32,7 @@ function randomAnswers(r) {
     experience: pick(r, Object.keys(OPTIONS.experience)), timeSinks: some(r, Object.keys(OPTIONS.timeSinks), MAX_SINKS),
     worries: some(r, Object.keys(OPTIONS.worries)), teamSize: pick(r, Object.keys(OPTIONS.teamSize)),
     teamMix: some(r, Object.keys(OPTIONS.teamMix)), learningHours: pick(r, Object.keys(OPTIONS.learningHours)),
+    language: pick(r, Object.keys(OPTIONS.language)),
   };
 }
 
@@ -61,8 +64,11 @@ test("the engine matches the prototype on 400 random sets of answers", () => {
       set(a.answers);
       const text = planText(buildPlan(a.answers));
       assert.equal(text, window.__txt, `plan text differs for ${JSON.stringify(a.answers)}`);
-      const { system, user } = aiPrompt(a.answers, text);
-      assert.equal(`${system}\n\n${user}`, window.__aiPrompt(), `prompt differs for ${JSON.stringify(a.answers)}`);
+      // The rules (system) were rewritten on purpose on 6 Dec 2026 and are pinned in engine.test.mjs; what we tell
+      // the AI about the reader and their plan must still match.
+      const { user } = aiPrompt(a.answers, text);
+      const proto = window.__aiPrompt();
+      assert.equal(user, proto.slice(proto.indexOf("ABOUT THE READER\n")), `prompt differs for ${JSON.stringify(a.answers)}`);
     }
   } finally {
     window.close();

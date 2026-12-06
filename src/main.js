@@ -2,7 +2,7 @@
 // local help. Behaviour follows the prototype (docs/prototype.html); the plan itself comes from src/plan/engine.js.
 import "./fonts.js";
 import {
-  OPTIONS, ROLES, PLACES, MAX_SINKS, DEFAULTS, checkAnswers, buildPlan, planText, localHelp, localPicks, placeFor,
+  OPTIONS, ROLES, PLACES, MAX_SINKS, DEFAULTS, checkAnswers, buildPlan, planText, localHelp, localPicks, placeFor, languageFor,
 } from "./plan/engine.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
@@ -32,6 +32,9 @@ chips("concerns", "conc", "checkbox", OPTIONS.worries, DEFAULTS.worries);
 chips("size", "size", "radio", OPTIONS.teamSize, [DEFAULTS.teamSize]);
 chips("mix", "mix", "checkbox", OPTIONS.teamMix, DEFAULTS.teamMix);
 chips("hours", "hours", "radio", OPTIONS.learningHours, [DEFAULTS.learningHours]);
+/* The written plan's language: the visitor's own if we have it, and they can change it. */
+const lang0 = languageFor(navigator.languages || [navigator.language]);
+$("aiLang").innerHTML = Object.entries(OPTIONS.language).map(([k, v]) => `<option value="${k}" lang="${k}"${k === lang0 ? " selected" : ""}>${esc(v)}</option>`).join("");
 $("role").innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === DEFAULTS.role ? " selected" : ""}>${esc(r.label)}</option>`).join("");
 
 /* ---------- where you work ---------- */
@@ -79,7 +82,7 @@ function answers() {
   const raw = {
     audience: val("aud", DEFAULTS.audience), role: $("role").value, place, tools: vals("tool"), budget: val("budget", DEFAULTS.budget),
     experience: val("exp", DEFAULTS.experience), timeSinks: vals("sink"), worries: vals("conc"), teamSize: val("size", DEFAULTS.teamSize),
-    teamMix: vals("mix"), learningHours: val("hours", DEFAULTS.learningHours),
+    teamMix: vals("mix"), learningHours: val("hours", DEFAULTS.learningHours), language: $("aiLang").value,
   };
   const r = checkAnswers(raw);
   if (!r.ok) console.warn("Answers didn't check out, using defaults:", r.why);
@@ -90,16 +93,16 @@ let planTxt = "";
 function build() {
   const a = answers();
   const p = buildPlan(a);
-  let h = `<div class="sum"><span class="tag on-ink">Your plan</span><h2>Hi, ${esc(p.roleName)}. Here’s what AI can take off your plate.</h2>`
-    + `<p>${p.experience === "never" ? "Starting from zero is fine. " : ""}Four tasks for ${p.who}, each split into what AI can <mark>power up</mark> and what stays your craft. ${p.haveCount} of them can start with something you already pay for.</p>`
+  let h = `<div class="sum"><span class="tag on-ink">Your plan</span><h2>Hi, ${esc(p.roleName)}. You lead, and AI supports.</h2>`
+    + `<p>${p.experience === "never" ? "Starting from zero is fine. " : ""}Four tasks for ${p.who}, each split into what stays your human intelligence and where <mark>AI can support you</mark>. ${p.haveCount} of them can start with something you already pay for.</p>`
     + `<div class="row"><span>${esc(p.spend)}</span><span>Start with 20 minutes a day</span></div></div>`;
-  h += `<h2 class="ph">Your tasks, powered up</h2><p class="pnote">Ordered by the time sinks you picked.</p>`;
+  h += `<h2 class="ph">Your tasks, with AI in support</h2><p class="pnote">Ordered by the time sinks you picked.</p>`;
   p.tasks.forEach((t, i) => {
     h += `<article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3><span class="cost${t.own ? " have" : ""}">${t.own ? "Likely in your plan" : "Free tier"}</span></header>`
-      + `<div class="split"><div class="ai"><b>Power up with AI</b>${esc(t.ai)}</div><div class="me"><b>Your craft</b>${esc(t.craft)}</div></div>`
+      + `<div class="split"><div class="me"><b>Your human intelligence</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
       + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}</div></article>`;
   });
-  h += `<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your craft</h3><p>${esc(p.craft)} Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>`;
+  h += `<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your human intelligence</h3><p>${esc(p.craft)} Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>`;
   h += `<h2 class="ph">Guardrails</h2><div class="grid2">${p.guardrails.map(g => `<div class="tile"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>`).join("")}</div>`;
   h += `<h2 class="ph">Your first four weeks</h2><div class="weeks">${p.weeks.map(w => `<div class="wk"><strong>${esc(w.when)}</strong><p>${esc(w.text)}</p></div>`).join("")}</div>`;
   if (p.startingOut) {

@@ -1,7 +1,7 @@
 // Unit tests for the plan engine: what the server accepts, and what plans it builds.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULTS, checkAnswers, buildPlan, planText, aiPrompt, placeFor, localHelp } from "../src/plan/engine.js";
+import { DEFAULTS, checkAnswers, buildPlan, planText, aiPrompt, placeFor, localHelp, languageFor } from "../src/plan/engine.js";
 
 /* A valid set of answers with some fields changed. */
 const answers = (over = {}) => ({ ...DEFAULTS, ...over });
@@ -72,6 +72,26 @@ test("the prompt carries the reader and their plan, and nothing they typed", () 
   assert.match(user, /Location: France/);
   assert.ok(user.endsWith(text));
   assert.match(text, /HELP NEAR YOU \(France\)/);
+});
+
+test("the written plan comes back in the reader's language, human intelligence first", () => {
+  /** The site is multilingual: the plan it grounds on is English, the written plan is in the language they pick. */
+  const es = checkAnswers(answers({ language: "es" })).answers;
+  const { system } = aiPrompt(es, planText(buildPlan(es)));
+  assert.match(system, /write the whole plan in Español \(language code es\), section headings included/);
+  assert.match(system, /human intelligence first, with AI in support/);
+  assert.doesNotMatch(system, /plain English/);
+  assert.match(planText(buildPlan(es)), /Your human intelligence: .+\n {3}AI support: /);
+  assert.equal(checkAnswers(answers({ language: "xx" })).ok, false);
+  assert.equal(checkAnswers(answers({ language: undefined })).ok, false);
+});
+
+test("the browser's languages pick the written plan's language", () => {
+  /** First supported language wins; anything else falls back to English. */
+  assert.equal(languageFor(["ca-ES", "es-ES", "en"]), "ca");
+  assert.equal(languageFor(["ja-JP", "de-DE"]), "de");
+  assert.equal(languageFor(["ja"]), "en");
+  assert.equal(languageFor([]), "en");
 });
 
 test("countries map to the places we cover", () => {

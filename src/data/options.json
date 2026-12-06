@@ -56,5 +56,15 @@
   "1": "About 1 hour",
   "2": "About 2 hours",
   "4": "Half a day"
+ },
+ "language": {
+  "en": "English",
+  "es": "Español",
+  "ca": "Català",
+  "fr": "Français",
+  "de": "Deutsch",
+  "it": "Italiano",
+  "pt": "Português",
+  "nl": "Nederlands"
  }
 }

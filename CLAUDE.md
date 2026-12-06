@@ -2,7 +2,8 @@
 
 A free resource and movement site: anyone tells us their role, tools, budget, location and goals and gets a
 rules-based plan in the browser, plus an optional AI-written starter plan. "Hi AI" means human intelligence plus
-artificial intelligence; it is implied in tone, never explained on the page. The project is called HI AI (folder
+artificial intelligence. The handoff kept that implied; on 6 Dec 2026 the owner asked for it to be woven in: human
+intelligence first, with AI in support, said on the page. The site is multilingual. The project is called HI AI (folder
 and repo `hi-ai`); the page itself still says "Say Hi AI" (one `BRAND` constant in `src/plan/engine.js` for the
 generated text, plus the HTML).
 
@@ -12,9 +13,11 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 ## Tone rules (from the handoff, do not break)
 
 - Broad, warm, informal but trustworthy. Never assume the reader is anxious, behind or an expert.
-- Skills first, then power up with AI. Never humans versus AI.
+- Human intelligence first, with AI in support. Each task card reads "Your human intelligence" then "AI support", in
+  that order. Never humans versus AI, and no "power up" wording.
 - Everything factual has a source link, a date and a "Keep in mind" caveat. No invented stats, prices or features.
-- Plain English, no jargon. Start free or with tools people already pay for.
+- Simple everyday words, no jargon, in every language. The site is multilingual, so never write "plain English". Start
+  free or with tools people already pay for.
 
 ## Layout
 
@@ -43,6 +46,8 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 
 ## The written plan (`/api/plan`)
 
+- The written plan comes back in the language the visitor picks (`language`, from `options.json`; the picker starts
+  on the browser's language). The plan it grounds on stays in English for now.
 - POST takes option keys only (`checkAnswers` in the engine rejects anything else); the server rebuilds the plan and
   the prompt itself. Answers are never logged or stored; logs carry only the kind of failure.
 - Guards: Netlify rate limit 10/min per IP, same-site Origin, 4 KB body, `max_tokens` 3000, spend meter with
