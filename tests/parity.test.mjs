@@ -13,8 +13,8 @@ const CHANGES = [
     `L('Your state labor office','Rules and complaints differ by state. The Department of Labor lists every state’s labor office.','https://www.dol.gov/agencies/whd/state/contacts')`],
   [`L('Fundae: free digital skills training','Free courses, including AI, on the Experiencia Fundae platform.','https://espanadigital.gob.es/medida/fundacion-estatal-para-la-formacion-en-el-empleo')`,
     `L('Fundae: free digital skills training','Free online courses for workers, job seekers and small firms on Fundae’s Experiencia Fundae platform.','https://experienciafundae.es/')`],
-  // 6 Dec 2026: human intelligence first, AI in support (the owner's steer), so the two halves swap and are renamed.
-  [`'\\n   Power up with AI: '+t[2]+'\\n   Your craft: '+t[3]+'`, `'\\n   Your human intelligence: '+t[3]+'\\n   AI support: '+t[2]+'`],
+  // 6 Dec 2026: your skills first, AI in support (the owner's steer), so the two halves swap and are renamed.
+  [`'\\n   Power up with AI: '+t[2]+'\\n   Your craft: '+t[3]+'`, `'\\n   Your skills: '+t[3]+'\\n   AI support: '+t[2]+'`],
   // 6 Dec 2026: the brand on the page is HI AI, not Say Hi AI (the owner's steer).
   [`'SAY HI AI: PLAN FOR A '`, `'HI AI: PLAN FOR A '`],
 ];

@@ -74,14 +74,15 @@ test("the prompt carries the reader and their plan, and nothing they typed", () 
   assert.match(text, /HELP NEAR YOU \(France\)/);
 });
 
-test("the written plan comes back in the reader's language, human intelligence first", () => {
+test("the written plan comes back in the reader's language, your skills first", () => {
   /** The site is multilingual: the plan it grounds on is English, the written plan is in the language they pick. */
   const es = checkAnswers(answers({ language: "es" })).answers;
   const { system } = aiPrompt(es, planText(buildPlan(es)));
   assert.match(system, /write the whole plan in Español \(language code es\), section headings included/);
-  assert.match(system, /human intelligence first, with AI in support/);
+  assert.match(system, /your skills first, with AI in support/);
+  assert.doesNotMatch(system, /human intelligence/);
   assert.doesNotMatch(system, /plain English/);
-  assert.match(planText(buildPlan(es)), /Your human intelligence: .+\n {3}AI support: /);
+  assert.match(planText(buildPlan(es)), /Your skills: .+\n {3}AI support: /);
   assert.equal(checkAnswers(answers({ language: "xx" })).ok, false);
   assert.equal(checkAnswers(answers({ language: undefined })).ok, false);
 });

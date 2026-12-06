@@ -96,15 +96,15 @@ function build() {
   const a = answers();
   const p = buildPlan(a);
   let h = `<div class="sum"><span class="tag on-ink">Your plan</span><h2>Hi, ${esc(p.roleName)}. You lead, and AI supports.</h2>`
-    + `<p>${p.experience === "never" ? "Starting from zero is fine. " : ""}Four tasks for ${p.who}, each split into what stays your human intelligence and where <mark>AI can support you</mark>. ${p.haveCount} of them can start with something you already pay for.</p>`
+    + `<p>${p.experience === "never" ? "Starting from zero is fine. " : ""}Four tasks for ${p.who}, each split into what your skills bring and where <mark>AI can support you</mark>. ${p.haveCount} of them can start with something you already pay for.</p>`
     + `<div class="row"><span>${esc(p.spend)}</span><span>Start with 20 minutes a day</span></div></div>`;
   h += `<h2 class="ph">Your tasks, with AI in support</h2><p class="pnote">Ordered by the time sinks you picked.</p>`;
   p.tasks.forEach((t, i) => {
     h += `<article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3><span class="cost${t.own ? " have" : ""}">${t.own ? "Likely in your plan" : "Free tier"}</span></header>`
-      + `<div class="split"><div class="me"><b>Your human intelligence</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
+      + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
       + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}</div></article>`;
   });
-  h += `<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your human intelligence</h3><p>${esc(p.craft)} Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>`;
+  h += `<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your craft</h3><p>${esc(p.craft)} Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>`;
   h += `<h2 class="ph">Guardrails</h2><div class="grid2">${p.guardrails.map(g => `<div class="tile"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>`).join("")}</div>`;
   h += `<h2 class="ph">Your first four weeks</h2><div class="weeks">${p.weeks.map(w => `<div class="wk"><strong>${esc(w.when)}</strong><p>${esc(w.text)}</p></div>`).join("")}</div>`;
   if (p.startingOut) {

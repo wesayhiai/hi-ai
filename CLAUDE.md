@@ -1,8 +1,8 @@
 # HI AI
 
 A free resource and movement site: anyone tells us their situation and gets a rules-based plan in the browser, plus
-an optional AI-written starter plan. HI AI means human intelligence, supported by AI. The handoff kept that implied;
-on 6 Dec 2026 the owner asked for it to be said on the page, and for the brand to be HI AI everywhere (it was "Say Hi
+an optional AI-written starter plan. HI AI means human intelligence plus AI, but the page says "your skills", never
+"human intelligence" (the owner's call, 6 Dec 2026). The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the "HI"
 badge followed by "AI". The site is multilingual.
 
@@ -16,8 +16,8 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 ## Tone rules (from the handoff, do not break)
 
 - Broad, warm, informal but trustworthy. Never assume the reader is anxious, behind or an expert.
-- Human intelligence first, with AI in support. Each task card reads "Your human intelligence" then "AI support", in
-  that order. Never humans versus AI, and no "power up" wording.
+- Your skills first, with AI in support. Each task card reads "Your skills" then "AI support", in that order. Say
+  "your skills", not "human intelligence". Never humans versus AI, and no "power up" wording.
 - Everything factual has a source link, a date and a "Keep in mind" caveat. No invented stats, prices or features.
 - Simple everyday words, no jargon, in every language. The site is multilingual, so never write "plain English". Start
   free or with tools people already pay for.

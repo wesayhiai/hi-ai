@@ -143,7 +143,7 @@ export function localPicks(local) {
 export function planText(p) {
   let t = `${BRAND.toUpperCase()}: PLAN FOR A ${p.roleName.toUpperCase()}\n${p.spend}\n\nTASKS\n`;
   p.tasks.forEach((k, i) => {
-    t += `${i + 1}. ${k.title}\n   Your human intelligence: ${k.craft}\n   AI support: ${k.ai}\n   ${k.own ? "You already have: " : "Free way in: "}${k.tool}\n`;
+    t += `${i + 1}. ${k.title}\n   Your skills: ${k.craft}\n   AI support: ${k.ai}\n   ${k.own ? "You already have: " : "Free way in: "}${k.tool}\n`;
   });
   t += `\nSKILL TO KEEP GROWING\n${p.craft}\n`;
   t += `\nGUARDRAILS\n${p.guardrails.map(g => `- ${g.title}: ${g.text}`).join("\n")}\n`;
@@ -182,7 +182,7 @@ export function aiPrompt(a, text) {
       `Protected learning time: ${OPTIONS.learningHours[a.learningHours]}`,
     );
   }
-  const system = `You are writing a free starter plan for ${BRAND}, a human-first resource: human intelligence first, with AI in support, never replacing people. Do not assume the reader is anxious, behind or an expert; take their level from ABOUT THE READER. Frame it as the reader’s own human intelligence leading (their skills, judgement and taste), sharpened first, with AI supporting it. Never lecture about humans versus AI.
+  const system = `You are writing a free starter plan for ${BRAND}, a human-first resource: your skills first, with AI in support, never replacing people. Do not assume the reader is anxious, behind or an expert; take their level from ABOUT THE READER. Frame it as the reader’s own skills leading (their know-how, judgement and taste), sharpened first, with AI supporting them. Never lecture about humans versus AI.
 
 The reader may know very little about AI. Write warmly, in simple everyday words, with no jargon. Speak to them as "you".
 
