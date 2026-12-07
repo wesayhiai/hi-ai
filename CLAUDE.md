@@ -31,10 +31,13 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | Path | What |
 |---|---|
 | `index.html`, `how-it-works/`, `privacy/`, `404.html` | The pages (Vite multi-page). No inline styles or scripts: the CSP forbids them. |
-| `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help. |
+| `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
+| `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
+| `src/images.js` | Image slots: builds the `<img>` with a srcset from `src/images/`, or a placeholder; fills the HTML's `data-img` slots. |
+| `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
-| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `stories` (weekly issue), `feed` (reading list). |
+| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests). |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
@@ -42,7 +45,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`. |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, and a parity test against the prototype. |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`) and images plus the CSP rules (`images.test.mjs`). |
 
 ## Commands
 
@@ -93,6 +96,66 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
   the sheet prefilled, with a note to check it. When `/api/plan` GET already said the AI is off, nothing is sent.
 - Showing a plan from the sheet tailors the page the same way (world, reading list), with or without the box.
 
+## The magazine layout (7 Dec 2026)
+
+The owner asked for room for images and advertising, in a layout like moneysavingexpert.com (structure only:
+nothing of theirs is copied). The top is unchanged: the unfolding line, "Your skills, supported by AI." and the box.
+
+- Under the header, a dark bar of section links (scrolls sideways on phones). It's on every page.
+- The page is a main column (`.col`) with a 300px rail of ads beside it from 1100px (`.rail`). Grids inside the column
+  use container queries on the column's width, so they fit with or without the rail.
+- Order: hero, plan (once asked), leaderboard ad, This week (stories as cards, the first one leading across the
+  column), reading list (cards with a square thumbnail), the weekly email band (full width), then Start here, Simply
+  put, Try it, Why this matters now, Your skills first, How it works, Who it's for, Help near you, Official help,
+  the pledge.
+- Section heads are `.sechead`: the h2 with a short yellow rule, an optional "more" link, then a `.dek` line.
+- Colours for the dark bands are tokens: `--band`, `--on-band`, plus `--on-blue` and `--on-human` for text on those.
+
+### Images
+
+- Every image lives in `src/images/<folder>/` and is named in the JSON with alt text, as an `images` list (the first
+  one shows): `"images": [{"src": "stories/slop-word.jpg", "alt": "…", "credit": "Photo: …"}]`.
+  - Stories: `src/data/stories.json`; reading list: `src/data/feed.json`; roles: `src/data/roles.json` (shown beside
+    the plan's summary); the fixed sections: `src/data/section-images.json`, keyed by the `data-img` slot in
+    `index.html` (`plain-what`, `try-1`, `local`, `help-learn`, `newsletter`, `pledge` …).
+- The build (vite-imagetools, `src/images.js`) makes WebP at 400, 800 and 1200px with a srcset, and strips EXIF and
+  location data. Add the best original you have, at least 1200px wide.
+- Every slot has a fixed shape (`.media.r16x9`, `r4x3`, `r3x2`, `r1x1`), so nothing moves when an image arrives. With
+  no image, it shows a placeholder in the site's colours (dot grid and the HI speech-bubble shape), hidden from
+  screen readers. `tone-blue|sun|human|ink` tints it.
+- Only real photos we have rights to, or illustrations that are clearly illustrations. No stock or AI-made pictures
+  passed off as real photos. `npm test` checks every image has a file and alt text, and that the slots in the HTML
+  match `section-images.json`.
+
+### Ads
+
+- Slots are in `index.html` as `<div class="ad KIND" data-slot="KIND">`, each with the "Advertisement" label and a
+  box of the exact standard size: `leaderboard` (728×90, and 320×100 below 768px), `box` (300×250), `tall` (300×600,
+  rail only). Desktop shows the leaderboard and three in the rail (box, sticky tall, sticky box); phones and tablets
+  show the leaderboard and two boxes between sections (`.ad.inline`, hidden once the rail shows).
+- They are filled from `src/data/ads.json` by `src/ads.js`. Paid ads go before house ads; no ad repeats on a page
+  until there are more slots than ads; the label adds who it's from ("Advertisement · Sponsor"). Every ad link gets
+  `rel="sponsored noopener"`; other sites open in a new tab. Links may only be `#section`, `/page/` or `https://`.
+- House ads (what ships now) are words only, in the site's colours, pointing at our own sections:
+  `{"id", "sponsor": "HI AI", "link": "#try", "tone": "blue|sun|ink|human", "headline", "text", "cta", "images": {}}`.
+- A direct-sold ad is images, one per size it should show in, put in `src/images/ads/` at twice the slot size
+  (1456×180, 640×200, 600×500, 600×1200), plus alt text and the sponsor's name. `from`/`until` (ISO dates, both days
+  count) are optional. A leaderboard ad needs both 728×90 and 320×100.
+  `{"id": "acme-jan", "sponsor": "Acme Training", "link": "https://…", "alt": "Acme Training: AI basics course",
+  "images": {"728x90": "ads/acme-728x90.png", "320x100": "ads/acme-320x100.png", "300x250": "ads/acme-300x250.png"},
+  "from": "2027-01-01", "until": "2027-01-31"}`
+- No ad network and no third-party script. AdSense and similar networks need a GDPR cookie consent banner (the owner
+  is in Spain), a looser CSP (scripts, frames and images from their domains) and a new privacy page, and they track
+  visitors, which cuts against the "no cookies" promise. That is the owner's decision; ask before adding one.
+- The privacy page has an "Ads" paragraph saying the ads are self-hosted and track no one. Change it if that changes.
+
+### The weekly email
+
+- A band (`#newsletter`) with an email field and a "Sign me up" button, as a placeholder: the mailing service isn't
+  chosen. It is deliberately not a `<form>` and the button is `type="button"`, so nothing can be sent, with or
+  without JavaScript; pressing it says "Not open yet, so nothing was sent." (a test checks this). When the service
+  is chosen: double opt-in, a privacy page section, and the CSP's `form-action`/`connect-src` if it posts elsewhere.
+
 ## Content changes
 
 - When a role, link or wording changes on purpose, add it to `CHANGES` in `tests/parity.test.mjs` so the parity
@@ -109,10 +172,12 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - Operator name and contact email for the privacy page (`site.config.json`).
 - Hosting account (Netlify team, GitHub owner) and the Anthropic key.
 - Mailing tool for the newsletter, who approves each weekly issue and on what day, next countries, AI budget cap.
+- Ads: who sells them and at what price, the contact for advertisers, and whether to ever add an ad network (see
+  "Ads" above for the trade-off). Real images for the slots.
 - Privacy-friendly analytics (none yet; the CSP and the privacy page need updating if one is added).
 
 ## Not built yet (handoff tasks 3 and 4)
 
-- Newsletter sign-up with double opt-in.
+- Newsletter sign-up with double opt-in (the band on the home page is a placeholder that sends nothing).
 - The weekly content pipeline: drafts the next issue from `docs/sources.md`, holds it for approval, stamps
   "last updated" on approval. `stories.json` and `feed.json` are the formats it should write.

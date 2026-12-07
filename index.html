@@ -16,18 +16,24 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-<div class="wrap">
+<div class="wrap wide">
   <a class="mark" href="/" aria-label="HI AI home"><i aria-hidden="true">HI</i><span aria-hidden="true">AI</span></a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#worries" data-go="worries">Start here</a><a href="#plain" data-go="plain">Simply put</a><a href="#try" data-go="try">Try it</a><a href="#weekly" data-go="weekly">This week</a><a href="#news" data-go="news">Reading list</a><a href="#local" data-go="local">Near you</a><a href="#help" data-go="help">Official help</a>
-    <button class="btn sm" type="button" data-ask="">Free first step</button>
-  </nav>
+  <div class="nav"><button class="btn sm" type="button" data-ask="">Free first step</button></div>
 </div>
 </header>
+<nav class="cats" aria-label="Sections">
+<div class="wrap wide">
+  <a href="#weekly" data-go="weekly">This week</a><a href="#news" data-go="news">Reading list</a><a href="#worries" data-go="worries">Start here</a><a href="#plain" data-go="plain">Simply put</a><a href="#try" data-go="try">Try it</a><a href="#local" data-go="local">Near you</a><a href="#help" data-go="help">Official help</a><a href="#newsletter" data-go="newsletter">Weekly email</a>
+</div>
+</nav>
 <main id="main">
 
+<!-- The page is a main column with a rail of ads beside it on wide screens. Ads are self-hosted direct or house ads
+     from src/data/ads.json (src/ads.js), each in a box of fixed size, so nothing moves when one arrives. -->
+<div class="page wrap wide">
+<div class="col">
+
 <section class="hero">
-<div class="wrap">
   <span class="eyebrow">Free, for any kind of work</span>
   <h1><span class="vh">We say HI AI: Human Intelligence boosted by AI. Your skills, supported by AI.</span><span class="unfold" aria-hidden="true"><span class="line">We say <b>H</b><span class="x">uman </span><b>I</b><span class="x">ntelligence boosted by</span> <b>AI</b>.</span></span><span class="big" aria-hidden="true">Your skills, <mark>supported by AI.</mark></span></h1>
   <p class="lede">You know your work best. We help you see where AI can take some of the load, and what stays yours. Tell us where you’re at, in your own words and language, and we’ll shape a plan around you.</p>
@@ -63,26 +69,76 @@
     <div><b>You lead</b>Sharpen what you do well, then let AI support it.</div>
     <div><b>Money aware</b>Starts free, or with tools you already pay for.</div>
   </div>
-</div>
 </section>
 
-<section class="plansec" id="plan" aria-live="polite" hidden>
-<div class="wrap" id="planbody"></div>
-</section>
+<section class="plansec" id="plan" aria-live="polite" hidden><div id="planbody"></div></section>
 <section class="aisec" id="aisec" hidden>
-<div class="wrap"><div class="card">
+<div class="card">
   <h2>Want it written for you?</h2>
   <p class="sub">Get a short starter plan written from your answers, in your language. It builds on the plan above, so tool names and features stay grounded in what we know.</p>
   <div class="go"><label class="lang" for="aiLang">Write it in</label><select id="aiLang"></select><button class="btn" id="aiMake" type="button">Write my starter plan</button><button class="btn alt" id="aiCopy" type="button" hidden>Copy</button><span class="ok" id="aiStatus" role="status"></span></div>
   <div class="aiout" id="aiOut" hidden></div>
   <p class="ainote">Written by AI (Claude, by Anthropic). We send it your answers, not what you typed in the box, and we don’t keep them. Check anything important before you rely on it. <a href="/how-it-works/">How this works</a>.</p>
-</div></div>
+</div>
 </section>
 
+<div class="ad leaderboard" data-slot="leaderboard"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+
+<section class="weekly" id="weekly">
+  <div class="sechead"><h2>This week in AI</h2><a class="more" href="#news" data-go="news">More to read <span aria-hidden="true">›</span></a><p class="dek" id="issueMeta"></p></div>
+  <p class="issue-title" id="issueTitle"></p>
+  <p class="intro" id="issueIntro"></p>
+  <p class="wl" id="wl">Pick your world</p>
+  <div class="chips" id="worldf" role="group" aria-labelledby="wl"></div>
+  <div class="sgrid" id="stories"></div>
+  <div class="after">
+    <div class="mcard"><div class="body"><h3>Jargon buster</h3><p id="jargon"></p></div></div>
+    <div class="mcard"><div class="body"><h3>Try this week</h3><ul id="tryWeek"></ul></div></div>
+  </div>
+  <div class="mix"><b>Where this comes from</b><span>Governments and public bodies, independent researchers, universities, unions, industry, and the press. Each story says which, and what to keep in mind. Where sources disagree, we say so.</span></div>
+  <p class="byline">Compiled on <span id="issueDate"></span> from the sources linked in each story. Everything is summarised in our own words, so click through for the full piece. Survey figures are as reported by each source. Not financial, legal or career advice.</p>
+</section>
+
+<div class="ad box inline" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+
+<section class="news" id="news">
+  <div class="sechead"><h2>More to read</h2><p class="dek">Platform moves, skills research and funding. Each link opens the original source.</p></div>
+  <div class="chips" id="newsf" role="group" aria-label="Show"></div>
+  <div class="fgrid" id="feed"></div>
+  <p class="stamp">Curated by hand. Last updated <span id="feedDate"></span>. Items marked with a year only have no exact date shown on the source.</p>
+</section>
+
+</div>
+<aside class="rail" aria-label="Advertisements">
+  <div class="ad box" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+  <div class="ad tall stick" data-slot="tall"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+</aside>
+</div>
+
+<!-- The weekly email. A placeholder until a mailing service is chosen: it isn't a form, so nothing can be sent, and
+     the button only says so (src/main.js). -->
+<section class="nl" id="newsletter" aria-labelledby="nlh">
+<div class="wrap wide nlin">
+  <div class="media r1x1 noimg tone-blue nlimg" data-img="newsletter" data-sizes="140px" aria-hidden="true"></div>
+  <div class="nltext">
+    <p class="kick">Weekly email</p>
+    <h2 id="nlh">This week in AI, in your inbox</h2>
+    <p>One short email a week: what changed, what it means for your work, and one thing to try. Free, and easy to leave.</p>
+  </div>
+  <div class="nlform" role="group" aria-labelledby="nlLab">
+    <label id="nlLab" for="nlEmail">Your email</label>
+    <div class="nlrow"><input id="nlEmail" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="nlNote"><button class="btn sun" id="nlGo" type="button">Sign me up</button></div>
+    <p class="nlnote" id="nlNote">Opening soon. We’re still choosing a mailing service, so nothing you type here is sent yet.</p>
+    <p class="nlstatus" id="nlStatus" role="status"></p>
+  </div>
+</div>
+</section>
+
+<div class="page wrap wide">
+<div class="col">
+
 <section class="worries" id="worries">
-<div class="wrap">
-  <h2>Wherever you are with AI, there’s a next step.</h2>
-  <p class="lead2">Some people haven’t tried it yet. Some use it daily. Here are the questions we hear most, with straight answers.</p>
+  <div class="sechead"><h2>Wherever you are with AI, there’s a next step.</h2><p class="dek">Some people haven’t tried it yet. Some use it daily. Here are the questions we hear most, with straight answers.</p></div>
   <div class="wg">
     <div><span class="q2">Where do I start?</span><p>Pick one task you find tedious and try it for ten minutes. Already using AI? Pick one task to do better or faster.</p></div>
     <div><span class="q2">Do I need to be technical?</span><p>No. You write plain sentences, the way you’d brief a colleague. No coding and no special words.</p></div>
@@ -92,171 +148,137 @@
     <div><span class="q2">How do I keep up?</span><p>You don’t need to follow every launch. Pick a tool, learn it well, and skim our weekly update to stay current.</p></div>
   </div>
   <div class="wcta"><button class="btn blue" type="button" data-ask="">Tell us your situation</button></div>
-</div>
 </section>
 
 <section class="plain" id="plain">
-<div class="wrap">
-  <h2>AI, simply put</h2>
-  <p class="lead2">The AI tools most people mean are chat assistants. You type a request, and they write a reply.</p>
-  <div class="pg">
-    <div><h3>What it is</h3><p>A very fast, well-read assistant that predicts helpful words. It doesn’t understand your situation, and it can be confidently wrong.</p></div>
-    <div class="good"><h3>Good at</h3><ul><li>First drafts and rewording</li><li>Summaries of long text</li><li>Explaining things simply</li><li>Sorting and organising</li><li>Brainstorming options</li></ul></div>
-    <div class="bad"><h3>Not good at</h3><ul><li>Facts without sources</li><li>Maths you don’t check</li><li>Judgement and taste</li><li>Knowing your customers</li><li>Anything safety-critical</li></ul></div>
+  <div class="sechead"><h2>AI, simply put</h2><p class="dek">The AI tools most people mean are chat assistants. You type a request, and they write a reply.</p></div>
+  <div class="cgrid three">
+    <article class="mcard"><div class="media r4x3 noimg tone-blue" data-img="plain-what" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>What it is</h3><p>A very fast, well-read assistant that predicts helpful words. It doesn’t understand your situation, and it can be confidently wrong.</p></div></article>
+    <article class="mcard good"><div class="media r4x3 noimg tone-human" data-img="plain-good" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>Good at</h3><ul><li>First drafts and rewording</li><li>Summaries of long text</li><li>Explaining things simply</li><li>Sorting and organising</li><li>Brainstorming options</li></ul></div></article>
+    <article class="mcard bad"><div class="media r4x3 noimg tone-sun" data-img="plain-bad" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>Not good at</h3><ul><li>Facts without sources</li><li>Maths you don’t check</li><li>Judgement and taste</li><li>Knowing your customers</li><li>Anything safety-critical</li></ul></div></article>
   </div>
-  <h3 class="gh">Words people use</h3>
-  <dl class="gl">
-    <div><dt>Prompt</dt><dd>What you type to the AI. A clear request gets a better reply.</dd></div>
-    <div><dt>Model</dt><dd>The engine behind an AI tool. Different tools use different models.</dd></div>
-    <div><dt>Generative AI</dt><dd>AI that creates new text, images or audio from your request.</dd></div>
-    <div><dt>Hallucination</dt><dd>When AI states something false as if it were true. Always check.</dd></div>
-    <div><dt>Agent</dt><dd>An AI that carries out several steps for you, not just one reply.</dd></div>
-    <div><dt>Training data</dt><dd>The material an AI learned from. Not the same as what you type in.</dd></div>
-  </dl>
-</div>
+  <div class="mcard gloss"><div class="body">
+    <h3>Words people use</h3>
+    <dl class="gl">
+      <div><dt>Prompt</dt><dd>What you type to the AI. A clear request gets a better reply.</dd></div>
+      <div><dt>Model</dt><dd>The engine behind an AI tool. Different tools use different models.</dd></div>
+      <div><dt>Generative AI</dt><dd>AI that creates new text, images or audio from your request.</dd></div>
+      <div><dt>Hallucination</dt><dd>When AI states something false as if it were true. Always check.</dd></div>
+      <div><dt>Agent</dt><dd>An AI that carries out several steps for you, not just one reply.</dd></div>
+      <div><dt>Training data</dt><dd>The material an AI learned from. Not the same as what you type in.</dd></div>
+    </dl>
+  </div></div>
 </section>
 
 <section class="try" id="try">
-<div class="wrap">
-  <h2>Your first ten minutes</h2>
-  <p class="lead2">Pick one. Paste it into any free AI assistant, swap the [brackets] for your own words, and see what comes back.</p>
-  <div class="tg">
-    <div class="tp"><h3>1. Explain it to me</h3><div class="pr" id="p1">Explain [a topic from my work] to me as if I’m new to it. Then ask me three questions to check I understood.</div><p class="keep">Stays yours: deciding what to do with what you learn.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p1">Copy</button><span class="ok" role="status"></span></div></div>
-    <div class="tp"><h3>2. Tidy my words</h3><div class="pr" id="p2">Here is a rough email I wrote: [paste it, with names removed]. Make it clearer and friendlier without changing what I mean.</div><p class="keep">Stays yours: what you mean, and pressing send.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p2">Copy</button><span class="ok" role="status"></span></div></div>
-    <div class="tp"><h3>3. Be my critic</h3><div class="pr" id="p3">Here is my work: [paste it]. Tell me the three weakest points and why. Do not rewrite it.</div><p class="keep">Stays yours: the work itself. AI only points.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p3">Copy</button><span class="ok" role="status"></span></div></div>
+  <div class="sechead"><h2>Your first ten minutes</h2><p class="dek">Pick one. Paste it into any free AI assistant, swap the [brackets] for your own words, and see what comes back.</p></div>
+  <div class="cgrid three">
+    <article class="mcard tp"><div class="media r3x2 noimg tone-sun" data-img="try-1" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>1. Explain it to me</h3><div class="pr" id="p1">Explain [a topic from my work] to me as if I’m new to it. Then ask me three questions to check I understood.</div><p class="keep">Stays yours: deciding what to do with what you learn.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p1">Copy</button><span class="ok" role="status"></span></div></div></article>
+    <article class="mcard tp"><div class="media r3x2 noimg tone-blue" data-img="try-2" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>2. Tidy my words</h3><div class="pr" id="p2">Here is a rough email I wrote: [paste it, with names removed]. Make it clearer and friendlier without changing what I mean.</div><p class="keep">Stays yours: what you mean, and pressing send.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p2">Copy</button><span class="ok" role="status"></span></div></div></article>
+    <article class="mcard tp"><div class="media r3x2 noimg tone-human" data-img="try-3" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>3. Be my critic</h3><div class="pr" id="p3">Here is my work: [paste it]. Tell me the three weakest points and why. Do not rewrite it.</div><p class="keep">Stays yours: the work itself. AI only points.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p3">Copy</button><span class="ok" role="status"></span></div></div></article>
   </div>
   <p class="tnote">Keep private details out. Don’t paste customer names, health, financial or confidential information into a free tool. Always read the answer critically before you use it.</p>
-</div>
 </section>
 
-<section class="idea" id="idea">
-<div class="wrap">
-  <h2>Your skills first. AI in support.</h2>
-  <p class="lead">The people who get the most from AI are the ones who know their craft. Your judgement, taste and know-how lead, and AI supports them. So the plan is simple: build the skill, let AI help with the repeatable parts, and use the time you get back to go deeper.</p>
-  <div class="steps">
-    <div><i>1</i><b>Hone</b><span>Practise the core of your work by hand. Learn to tell good from great. This is what makes you worth listening to.</span></div>
-    <div><i>2</i><b>Add AI support</b><span>Hand AI the repeatable tasks: drafts, resizing, sorting, summaries. You direct it, check it and finish it.</span></div>
-    <div><i>3</i><b>Go further</b><span>Spend the time you save on better work, more customers and new skills. Then sharpen again.</span></div>
-  </div>
-</div>
-</section>
+<div class="ad box inline" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
 
-<section class="signals">
-<div class="wrap">
-  <h2>Why this matters now</h2>
+<section class="signals" id="signals">
+  <div class="sechead"><h2>Why this matters now</h2></div>
   <div class="sig">
     <a href="https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html" target="_blank" rel="noopener noreferrer"><b>Employers still want creative people with AI skills</b><span>Adobe’s June 2026 research reports US creative job postings up 8% in seven months.</span><em>Adobe Research · vendor research</em></a>
     <a href="https://creativebloq.com/ai/replacing-creative-jobs-with-ai-could-have-a-hidden-cost-new-report-warns" target="_blank" rel="noopener noreferrer"><b>Learning on the job still matters</b><span>D&amp;AD’s 2026 report warns that removing entry-level work removes where judgement is learned.</span><em>Creative Bloq on D&amp;AD</em></a>
     <a href="https://www.ncl.ac.uk/press/articles/latest/2026/05/skillsauditsforthecreativeindustriesgaps/" target="_blank" rel="noopener noreferrer"><b>Skills gaps are holding businesses back</b><span>In UK creative firms reporting skills challenges, 70% say it hinders operations and growth.</span><em>Newcastle University · UK</em></a>
   </div>
-</div>
+</section>
+
+<section class="idea" id="idea">
+  <div class="sechead"><h2>Your skills first. AI in support.</h2><p class="dek">The people who get the most from AI are the ones who know their craft. Your judgement, taste and know-how lead, and AI supports them. So the plan is simple: build the skill, let AI help with the repeatable parts, and use the time you get back to go deeper.</p></div>
+  <div class="steps">
+    <div><i>1</i><b>Hone</b><span>Practise the core of your work by hand. Learn to tell good from great. This is what makes you worth listening to.</span></div>
+    <div><i>2</i><b>Add AI support</b><span>Hand AI the repeatable tasks: drafts, resizing, sorting, summaries. You direct it, check it and finish it.</span></div>
+    <div><i>3</i><b>Go further</b><span>Spend the time you save on better work, more customers and new skills. Then sharpen again.</span></div>
+  </div>
 </section>
 
 <section class="how" id="how">
-<div class="wrap">
-  <h2>How it works</h2>
+  <div class="sechead"><h2>How it works</h2><a class="more" href="/how-it-works/">The details <span aria-hidden="true">›</span></a></div>
   <div class="steps">
     <div><i>1</i><b>Tell us your situation</b><span>A sentence or two about your work, in your own words and language. Or pick from a short list. Either way, under two minutes.</span></div>
     <div><i>2</i><b>Get your plan</b><span>Four tasks, each split into what your skills bring and where AI can support you, plus guardrails and a four-week start. Optionally, a written version in your language.</span></div>
     <div><i>3</i><b>Start small</b><span>One task, twenty minutes a day. Pay for nothing until it has proved its value.</span></div>
   </div>
-</div>
 </section>
 
-<section class="aud">
-<div class="wrap">
-  <h2>Who it’s for</h2>
+<section class="aud" id="who">
+  <div class="sechead"><h2>Who it’s for</h2></div>
   <div class="audg">
     <div><b>Anyone at work</b><span>Designers, writers, tradespeople, admin and more. New to AI or already using it, with a plan that fits.</span><button class="btn alt sm" type="button" data-ask="">My plan</button></div>
     <div><b>People starting out</b><span>Students and early-career. Build tangible skills with AI as a coach, not a shortcut.</span><button class="btn alt sm" type="button" data-open="early">Plan for starting out</button></div>
     <div><b>Small businesses</b><span>Upskill new and long-serving team members, with a 90-day plan and a one-page AI policy.</span><button class="btn alt sm" type="button" data-open="owner">Plan for my team</button></div>
   </div>
-</div>
-</section>
-
-<section class="weekly" id="weekly">
-<div class="wrap">
- <article class="issue">
-  <div class="meta"><span>This week in AI</span><em id="issueMeta"></em></div>
-  <h2 id="issueTitle"></h2>
-  <p class="intro" id="issueIntro"></p>
-
-  <div class="mix"><b>Where this comes from</b><span>Governments and public bodies, independent researchers, universities, unions, industry, and the press. Each story says which, and what to keep in mind. Where sources disagree, we say so.</span></div>
-  <p class="wl" id="wl">Pick your world</p>
-  <div class="chips" id="worldf" aria-labelledby="wl"></div>
-  <div id="stories"></div>
-
-  <div class="after">
-    <div><h3>Jargon buster</h3><p id="jargon"></p></div>
-    <div><h3>Try this week</h3><ul id="tryWeek"></ul></div>
-  </div>
-  <p class="byline">Compiled on <span id="issueDate"></span> from the sources linked in each story. Everything is summarised in our own words, so click through for the full piece. Survey figures are as reported by each source. Not financial, legal or career advice.</p>
- </article>
-</div>
-</section>
-
-<section class="news" id="news">
-<div class="wrap">
-  <h2>More to read</h2>
-  <p class="sub">Platform moves, skills research and funding. Each link opens the original source.</p>
-  <div class="chips" id="newsf"></div>
-  <div id="feed"></div>
-  <p class="stamp">Curated by hand. Last updated <span id="feedDate"></span>. Items marked with a year only have no exact date shown on the source.</p>
-</div>
 </section>
 
 <section class="local" id="local">
-<div class="wrap">
-  <h2>Help near you</h2>
-  <p class="sub">Career advice, training, workplace rights and business support from official bodies where you are.</p>
-  <div class="pick"><label for="loc2">I work in</label><select id="loc2"></select></div>
+  <div class="sechead"><h2>Help near you</h2><p class="dek">Career advice, training, workplace rights and business support from official bodies where you are.</p></div>
+  <div class="lfeat">
+    <div class="media r16x9 noimg tone-human" data-img="local" data-sizes="(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw" aria-hidden="true"></div>
+    <div class="mcard"><div class="body">
+      <div class="pick"><label for="loc2">I work in</label><select id="loc2"></select></div>
+      <p class="lfine">General information, not legal advice. Rules differ by country and change often, so check each site, and talk to a union, an advice service or a lawyer about a real dispute. Some sites are in the local language.</p>
+    </div></div>
+  </div>
   <div id="localOut"></div>
-  <p class="lfine">General information, not legal advice. Rules differ by country and change often, so check each site, and talk to a union, an advice service or a lawyer about a real dispute. Some sites are in the local language.</p>
-</div>
 </section>
+
 <section class="help" id="help">
-<div class="wrap">
-  <h2>Official AI help and learning</h2>
-  <p class="sub">Go straight to the source. Prices and free tiers change, so check each site.</p>
-  <h3>Learn the basics</h3>
-  <div class="hg">
-    <a href="https://www.elementsofai.com" target="_blank" rel="noopener noreferrer"><b>Elements of AI</b><span>A free beginner course, no coding needed.</span></a>
-    <a href="https://www.open.edu/openlearn/digital-computing/ai-fluency" target="_blank" rel="noopener noreferrer"><b>AI Fluency, The Open University</b><span>Free beginner path with a statement of participation.</span></a>
-    <a href="https://grow.google/intl/uk/ai-skills/" target="_blank" rel="noopener noreferrer"><b>Grow with Google: AI skills</b><span>Courses for beginners and workers. Some free, some paid.</span></a>
-    <a href="https://academy.openai.com" target="_blank" rel="noopener noreferrer"><b>OpenAI Academy</b><span>Free workshops, live sessions and guides.</span></a>
+  <div class="sechead"><h2>Official AI help and learning</h2><p class="dek">Go straight to the source. Prices and free tiers change, so check each site.</p></div>
+  <div class="cgrid three">
+    <div class="mcard grp"><div class="media r16x9 noimg tone-blue" data-img="help-learn" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>Learn the basics</h3><div class="links">
+      <a href="https://www.elementsofai.com" target="_blank" rel="noopener noreferrer"><b>Elements of AI</b><span>A free beginner course, no coding needed.</span></a>
+      <a href="https://www.open.edu/openlearn/digital-computing/ai-fluency" target="_blank" rel="noopener noreferrer"><b>AI Fluency, The Open University</b><span>Free beginner path with a statement of participation.</span></a>
+      <a href="https://grow.google/intl/uk/ai-skills/" target="_blank" rel="noopener noreferrer"><b>Grow with Google: AI skills</b><span>Courses for beginners and workers. Some free, some paid.</span></a>
+      <a href="https://academy.openai.com" target="_blank" rel="noopener noreferrer"><b>OpenAI Academy</b><span>Free workshops, live sessions and guides.</span></a>
+    </div></div></div>
+    <div class="mcard grp"><div class="media r16x9 noimg tone-sun" data-img="help-tools" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>Help centres for the tools</h3><div class="links">
+      <a href="https://www.adobe.com/products/firefly/features/ai-assistant.html" target="_blank" rel="noopener noreferrer"><b>Adobe Firefly AI Assistant</b><span>Adobe’s page on its AI assistant.</span></a>
+      <a href="https://support.microsoft.com/en-gb/microsoft-365-copilot/" target="_blank" rel="noopener noreferrer"><b>Microsoft Copilot support</b><span>Help for Copilot in Microsoft 365.</span></a>
+      <a href="https://support.claude.com" target="_blank" rel="noopener noreferrer"><b>Claude help centre</b><span>Guides and answers from Anthropic.</span></a>
+      <a href="https://help.openai.com" target="_blank" rel="noopener noreferrer"><b>ChatGPT help centre</b><span>Guides and answers from OpenAI.</span></a>
+      <a href="https://support.google.com/gemini" target="_blank" rel="noopener noreferrer"><b>Gemini help</b><span>Guides and answers from Google.</span></a>
+    </div></div></div>
+    <div class="mcard grp"><div class="media r16x9 noimg tone-human" data-img="help-public" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>Public skills programmes</h3><div class="links">
+      <a href="https://www.gov.uk/guidance/techfirst" target="_blank" rel="noopener noreferrer"><b>UK TechFirst</b><span>Government programme for tech and AI skills, including young people.</span></a>
+      <a href="https://digital-skills-jobs.europa.eu" target="_blank" rel="noopener noreferrer"><b>EU Digital Skills and Jobs Platform</b><span>Training and funding calls across Europe.</span></a>
+    </div></div></div>
   </div>
-  <h3>Help centres for the tools</h3>
-  <div class="hg">
-    <a href="https://www.adobe.com/products/firefly/features/ai-assistant.html" target="_blank" rel="noopener noreferrer"><b>Adobe Firefly AI Assistant</b><span>Adobe’s page on its AI assistant.</span></a>
-    <a href="https://support.microsoft.com/en-gb/microsoft-365-copilot/" target="_blank" rel="noopener noreferrer"><b>Microsoft Copilot support</b><span>Help for Copilot in Microsoft 365.</span></a>
-    <a href="https://support.claude.com" target="_blank" rel="noopener noreferrer"><b>Claude help centre</b><span>Guides and answers from Anthropic.</span></a>
-    <a href="https://help.openai.com" target="_blank" rel="noopener noreferrer"><b>ChatGPT help centre</b><span>Guides and answers from OpenAI.</span></a>
-    <a href="https://support.google.com/gemini" target="_blank" rel="noopener noreferrer"><b>Gemini help</b><span>Guides and answers from Google.</span></a>
+</section>
+
+<section class="pledge" id="pledge">
+  <div class="mcard pl">
+    <div class="media r4x3 noimg tone-sun" data-img="pledge" data-sizes="(min-width: 1100px) 340px, (min-width: 600px) 40vw, 100vw" aria-hidden="true"></div>
+    <div class="body">
+      <h2>The HI AI pledge</h2>
+      <ol>
+        <li>Your skills first. Build the craft, then let AI support it.</li>
+        <li>Younger people get real reps at the craft, with AI as a coach along the way.</li>
+        <li>Start with what people already pay for. Spend only after the value is proven.</li>
+        <li>Say when AI helped. Protect other people’s data and work.</li>
+        <li>Time saved goes back into training, quality and customers first.</li>
+      </ol>
+    </div>
   </div>
-  <h3>Public skills programmes</h3>
-  <div class="hg">
-    <a href="https://www.gov.uk/guidance/techfirst" target="_blank" rel="noopener noreferrer"><b>UK TechFirst</b><span>Government programme for tech and AI skills, including young people.</span></a>
-    <a href="https://digital-skills-jobs.europa.eu" target="_blank" rel="noopener noreferrer"><b>EU Digital Skills and Jobs Platform</b><span>Training and funding calls across Europe.</span></a>
-  </div>
+</section>
+
 </div>
-</section>
-<section class="pledge">
-<div class="wrap"><div class="box">
-  <h2>The HI AI pledge</h2>
-  <ol>
-    <li>Your skills first. Build the craft, then let AI support it.</li>
-    <li>Younger people get real reps at the craft, with AI as a coach along the way.</li>
-    <li>Start with what people already pay for. Spend only after the value is proven.</li>
-    <li>Say when AI helped. Protect other people’s data and work.</li>
-    <li>Time saved goes back into training, quality and customers first.</li>
-  </ol>
-</div></div>
-</section>
+<aside class="rail" aria-label="Advertisements">
+  <div class="ad box stick" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+</aside>
+</div>
 
 </main>
 
 <footer class="foot">
-<div class="wrap">
+<div class="wrap wide">
   <nav aria-label="More"><a href="/how-it-works/">How this works</a><a href="/privacy/">Privacy</a></nav>
   <p>HI AI v1 is a hand-built starter library of role guides. Tools and plans change quickly, so check what your own subscription includes before relying on a feature. Adobe details reflect Adobe’s November 2026 announcements, where several features are still in beta.</p>
   <p>General guidance only. It is not legal, financial, HR or safety advice.</p>

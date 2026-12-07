@@ -3,6 +3,7 @@
   "label": "Designer",
   "name": "designer",
   "craft": "Drawing, typography, composition and critique. The eye that knows why a layout works.",
+  "images": [],
   "tasks": [
    {
     "sink": "format",
@@ -64,6 +65,7 @@
   "label": "Photographer or video maker",
   "name": "photographer or video maker",
   "craft": "Seeing, framing, directing people and telling a story. The decision about which frame matters.",
+  "images": [],
   "tasks": [
    {
     "sink": "format",
@@ -113,6 +115,7 @@
   "label": "Writer or marketer",
   "name": "writer or marketer",
   "craft": "Knowing the audience, finding the angle and writing in a voice people trust.",
+  "images": [],
   "tasks": [
    {
     "sink": "drafts",
@@ -165,6 +168,7 @@
   "label": "Developer",
   "name": "developer",
   "craft": "Understanding the problem, designing systems and reading code critically.",
+  "images": [],
   "tasks": [
    {
     "sink": "drafts",
@@ -213,6 +217,7 @@
   "label": "Bookkeeper or accountant",
   "name": "bookkeeper or accountant",
   "craft": "Professional judgement, interpreting rules for a client and sign-off responsibility.",
+  "images": [],
   "tasks": [
    {
     "sink": "numbers",
@@ -262,6 +267,7 @@
   "label": "Teacher or trainer",
   "name": "teacher or trainer",
   "craft": "Reading a room, knowing each learner and deciding what they need next.",
+  "images": [],
   "tasks": [
    {
     "sink": "drafts",
@@ -312,6 +318,7 @@
   "label": "Tradesperson or field worker",
   "name": "tradesperson or field worker",
   "craft": "Hands-on skill, on-site judgement and safety. Experience that no tool has.",
+  "images": [],
   "tasks": [
    {
     "sink": "admin",
@@ -361,6 +368,7 @@
   "label": "Hospitality or retail",
   "name": "hospitality or retail worker",
   "craft": "Reading people, the warmth of the welcome and keeping a busy floor calm.",
+  "images": [],
   "tasks": [
    {
     "sink": "admin",
@@ -410,6 +418,7 @@
   "label": "Admin or operations",
   "name": "admin or operations professional",
   "craft": "Keeping a team running, knowing how things really get done and building trust.",
+  "images": [],
   "tasks": [
    {
     "sink": "comms",
@@ -460,6 +469,7 @@
   "label": "Sales or customer support",
   "name": "sales or customer support professional",
   "craft": "Listening, empathy, trust and solving the real problem behind the question.",
+  "images": [],
   "tasks": [
    {
     "sink": "customers",
@@ -510,6 +520,7 @@
   "label": "Manager or people lead",
   "name": "manager or people lead",
   "craft": "Hard conversations, hiring decisions, coaching and building a team that trusts you.",
+  "images": [],
   "tasks": [
    {
     "sink": "admin",
@@ -561,6 +572,7 @@
   "label": "Something else",
   "name": "person with a skill worth protecting",
   "craft": "The part of your work that depends on judgement, relationships and experience.",
+  "images": [],
   "tasks": [
    {
     "sink": "admin",

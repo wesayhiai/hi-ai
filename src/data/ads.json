@@ -1,0 +1,54 @@
+{
+ "ads": [
+  {
+   "id": "house-situation",
+   "sponsor": "HI AI",
+   "link": "#ask",
+   "tone": "blue",
+   "headline": "What’s your situation?",
+   "text": "Tell us in a sentence or two. Get a free plan for your work.",
+   "cta": "Start",
+   "images": {}
+  },
+  {
+   "id": "house-try",
+   "sponsor": "HI AI",
+   "link": "#try",
+   "tone": "sun",
+   "headline": "Got ten minutes?",
+   "text": "Three prompts to try today, with any free AI assistant.",
+   "cta": "Try one",
+   "images": {}
+  },
+  {
+   "id": "house-weekly",
+   "sponsor": "HI AI",
+   "link": "#weekly",
+   "tone": "ink",
+   "headline": "This week in AI",
+   "text": "What changed, and what it means for your work.",
+   "cta": "Read it",
+   "images": {}
+  },
+  {
+   "id": "house-local",
+   "sponsor": "HI AI",
+   "link": "#local",
+   "tone": "human",
+   "headline": "Help near you",
+   "text": "Official advice, training and support where you work.",
+   "cta": "Find help",
+   "images": {}
+  },
+  {
+   "id": "house-newsletter",
+   "sponsor": "HI AI",
+   "link": "#newsletter",
+   "tone": "blue",
+   "headline": "One short email a week",
+   "text": "The weekly update, straight to you. Opening soon.",
+   "cta": "Find out more",
+   "images": {}
+  }
+ ]
+}

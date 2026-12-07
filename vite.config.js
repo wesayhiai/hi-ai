@@ -1,7 +1,9 @@
-// Vite builds three static pages into dist/. {{site.x}} in the HTML is filled from site.config.json, and a
+// Vite builds the static pages into dist/. {{site.x}} in the HTML is filled from site.config.json, and a
 // production build on Netlify refuses to finish while any of those values is empty, so the privacy page can't go
-// live without saying who runs the site.
+// live without saying who runs the site. Images under src/images/ become WebP at build time through
+// vite-imagetools (see src/images.js), which also strips their EXIF and location data.
 import { defineConfig } from "vite";
+import { imagetools } from "vite-imagetools";
 import { resolve } from "node:path";
 import site from "./site.config.json" with { type: "json" };
 
@@ -22,7 +24,7 @@ function siteValues() {
 }
 
 export default defineConfig({
-  plugins: [siteValues()],
+  plugins: [siteValues(), imagetools()],
   build: {
     rollupOptions: {
       input: {

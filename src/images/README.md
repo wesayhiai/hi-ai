@@ -1,0 +1,14 @@
+# Images
+
+Self-hosted images for the site. The build turns each into WebP (see `src/images.js`), so add the best original you
+have (JPG or PNG, at least 1200 px wide for photos). Folders:
+
+- `stories/`: "This week" stories, named in `src/data/stories.json`.
+- `feed/`: reading list items, named in `src/data/feed.json`.
+- `roles/`: one per role, named in `src/data/roles.json` (shown beside the plan's summary).
+- `sections/`: the fixed sections of the home page, named in `src/data/section-images.json`.
+- `ads/`: direct-sold ads, named in `src/data/ads.json`, at twice the slot size (1456×180, 640×200, 600×500, 600×1200).
+
+Only real photos we have the rights to, or illustrations that are clearly illustrations. No stock or AI-made
+pictures passed off as real photos. Every image needs alt text in the JSON; `npm test` checks it and that the file is
+here.

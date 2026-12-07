@@ -1,5 +1,6 @@
 // The home page: the situation box ("What's your situation?"), the question sheet, the plan, the AI-written starter
-// plan, the weekly issue, the reading list and local help. Behaviour follows the prototype (docs/prototype.html); the
+// plan, the weekly issue, the reading list, local help, the image slots, the ad slots and the weekly email
+// placeholder. Behaviour follows the prototype (docs/prototype.html); the
 // plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js.
 import "./fonts.js";
 import {
@@ -7,8 +8,12 @@ import {
 } from "./plan/engine.js";
 import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
 import { unfold } from "./unfold.js";
+import { deal, adHtml } from "./ads.js";
+import { adUrl, imgHtml, mediaHtml, fillSlots } from "./images.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
+import ADS from "./data/ads.json" with { type: "json" };
+import SECTION_IMAGES from "./data/section-images.json" with { type: "json" };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -16,6 +21,12 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 /* "2026-12-06" to "6 December 2026", without depending on the browser's locale. */
 const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const ext = (url, inner, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+/* How wide each kind of image slot shows, for srcset. The rail appears from 1100px. */
+const SIZES = {
+  half: "(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw",
+  thumb: "88px",
+  role: "(min-width: 1100px) 240px, 28vw",
+};
 
 /* Fill a row of pill choices (radio or checkbox). Values are option keys; defs are ticked to start. */
 function chips(id, name, type, opts, defs) {
@@ -50,9 +61,8 @@ $("loc2").innerHTML = placeOptions;
 function renderLocal() {
   const d = localHelp(place);
   let h = d.note ? `<p class="lnote">${esc(d.note)}</p>` : "";
-  for (const g of d.groups) {
-    h += `<h3>${esc(g.heading)}</h3><div class="hg">${g.links.map(x => ext(x.url, `<b>${esc(x.title)}</b><span>${esc(x.text)}</span>`)).join("")}</div>`;
-  }
+  h += `<div class="lgrid">${d.groups.map(g => `<div class="mcard grp"><div class="body"><h3>${esc(g.heading)}</h3><div class="links">`
+    + g.links.map(x => ext(x.url, `<b>${esc(x.title)}</b><span>${esc(x.text)}</span>`)).join("") + "</div></div></div>").join("")}</div>`;
   if (d.euNote) h += `<p class="lnote">${esc(d.euNote)}</p>`;
   $("localOut").innerHTML = h;
 }
@@ -96,9 +106,12 @@ let planTxt = "";
 function build() {
   const a = answers();
   const p = buildPlan(a);
-  let h = `<div class="sum"><span class="tag on-ink">Your plan</span><h2>Hi, ${esc(p.roleName)}. You lead, and AI supports.</h2>`
+  // The role's picture, if it has one, sits beside the summary (src/data/roles.json "images").
+  const roleImg = imgHtml(ROLES[a.role].images?.[0], SIZES.role);
+  let h = `<div class="sum${roleImg ? " withimg" : ""}"><div><span class="tag on-ink">Your plan</span><h2>Hi, ${esc(p.roleName)}. You lead, and AI supports.</h2>`
     + `<p>${p.experience === "never" ? "Starting from zero is fine. " : ""}Four tasks for ${p.who}, each split into what your skills bring and where <mark>AI can support you</mark>. ${p.haveCount} of them can start with something you already pay for.</p>`
-    + `<div class="row"><span>${esc(p.spend)}</span><span>Start with 20 minutes a day</span></div></div>`;
+    + `<div class="row"><span>${esc(p.spend)}</span><span>Start with 20 minutes a day</span></div></div>`
+    + (roleImg ? `<div class="media r1x1">${roleImg}</div>` : "") + "</div>";
   h += `<h2 class="ph">Your tasks, with AI in support</h2><p class="pnote">Ordered by the time sinks you picked.</p>`;
   p.tasks.forEach((t, i) => {
     h += `<article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3><span class="cost${t.own ? " have" : ""}">${t.own ? "Likely in your plan" : "Free tier"}</span></header>`
@@ -279,22 +292,26 @@ function renderIssue() {
   $("tryWeek").innerHTML = i.tryThisWeek.map(x => `<li>${esc(x)}</li>`).join("");
   $("issueDate").textContent = longDate(i.date);
 }
+/* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
+   placeholder tints take turns so a page of them still has some rhythm. */
+const STORY_TONES = ["sun", "blue", "human"];
 function renderStories() {
   const w = val("world", "all");
-  let n = 0, h = "";
-  for (const s of ISSUE.stories) {
-    if (w !== "all" && !s.worlds.includes(w)) continue;
-    n++;
-    h += `<div class="story"><span class="no">${n}</span><h3>${esc(s.title)}<span class="ty">${esc(s.type)}</span></h3><p>${esc(s.story)}</p>`
-      + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
-      + s.links.map(x => ext(x.url, esc(x.text), "src")).join("") + "</div>";
-  }
-  $("stories").innerHTML = h || '<p class="empty">Nothing for this world this week.</p>';
+  const list = ISSUE.stories.filter(s => w === "all" || s.worlds.includes(w));
+  $("stories").innerHTML = list.map((s, i) =>
+    `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
+    + `<div class="body"><span class="ty">${esc(s.type)}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
+    + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
+    + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`,
+  ).join("") || '<p class="empty">Nothing for this world this week.</p>';
 }
+/* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. */
+const FEED_TONES = { design: "sun", business: "human", skills: "blue" };
 function renderFeed() {
   const f = val("nf", "all");
   $("feed").innerHTML = FEED.items.filter(n => f === "all" || n.tags.includes(f)).map(n =>
-    ext(n.url, `<span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span>${esc(n.summary)}</span><em>${esc(n.source)}</em>`, "lk"),
+    ext(n.url, `<span class="txt"><span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span class="gist">${esc(n.summary)}</span><em>${esc(n.source)}</em></span>`
+      + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
 }
 chips("worldf", "world", "radio", ISSUE.worlds, ["all"]);
@@ -497,7 +514,9 @@ document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click"
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-go]");
   if (!a) return;
-  const t = $(a.getAttribute("data-go"));
+  const id = a.getAttribute("data-go");
+  if (id === "ask") { e.preventDefault(); focusAsk(); return; }
+  const t = $(id);
   if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth" }); }
 });
 
@@ -522,6 +541,38 @@ window.addEventListener("scroll", onScroll, { passive: true });
 document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", () => {
   copyText($(b.getAttribute("data-src")).textContent, b.parentNode.querySelector(".ok"));
 }));
+
+/* ---------- images, ads and the weekly email ---------- */
+fillSlots(SECTION_IMAGES);
+
+/* Today as "YYYY-MM-DD" in the visitor's time zone, for ads' from and until dates. */
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+/* Fill every ad slot ([data-slot]) from ads.json. Slots that show at this screen size are dealt first, so the ads
+   people can see are all different. Each box keeps its size whatever happens, so nothing moves. */
+function fillAds() {
+  const slots = [...document.querySelectorAll("[data-slot]")];
+  const seen = slots.filter(s => s.offsetParent !== null);
+  const order = [...seen, ...slots.filter(s => !seen.includes(s))];
+  // An ad whose image files aren't in src/images/ads is left out rather than shown broken.
+  const ready = ADS.ads.filter(a => Object.values(a.images || {}).every(p => adUrl(p)));
+  const picks = deal(ready, order.map(s => s.dataset.slot), today());
+  order.forEach((slot, i) => {
+    const ad = picks[i];
+    if (!ad) return;
+    slot.querySelector(".adbox").innerHTML = adHtml(ad, slot.dataset.slot, adUrl);
+    slot.querySelector(".adlab").insertAdjacentHTML("beforeend", `<span class="adby"> · ${esc(ad.sponsor)}</span>`);
+  });
+}
+fillAds();
+
+/* The weekly email is a placeholder until a mailing service is chosen. It isn't a form, so nothing can be submitted,
+   with or without JavaScript; the button only says so. */
+function notYet() { $("nlStatus").textContent = "Not open yet, so nothing was sent."; }
+$("nlGo").addEventListener("click", notYet);
+$("nlEmail").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); notYet(); } });
 
 build();
 updateCount();
