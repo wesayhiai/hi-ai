@@ -175,7 +175,9 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
   and placed in the edition; add town names to `PLACE_WORDS` in `src/plan/situation.js` if not).
 - Stories and reading-list items can say where they're from: `"places": ["uk"]` (keys: `pm`, `es`, `eu`, `fr`, `uk`,
   `us`). Tag only what the source says. Stories show it as a label ("UK · Spain"). On an edition, items from `near`
-  places go first and items from elsewhere go last; nothing is hidden. The main site keeps the editor's order.
+  places go first, closest first (Balearics, then Spain, then the EU for Mallorca), and items from elsewhere go
+  last; nothing is hidden. The main site keeps the editor's order, so local stories sit at the end of
+  `stories.json`. A test checks each edition has at least one story from its own place.
 - On an edition, the place starts on the edition's and the visitor's location never changes it (they can). The
   rest of the page (plan, sheet, written plan) is the same code.
 - Ads can be meant for editions: `"editions": ["mallorca"]`. They show only there, before ads that run everywhere
@@ -187,9 +189,11 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 - Draft copy for the owner to check: the Mallorca lede ("…Write in Spanish, Catalan, English, German or any
   language, and we'll shape a plan around you, with help here on the island."), the five example chips (Spanish,
   Catalan, English, German, Spanish) and the house ad ("Help on the island").
-- Not done yet: Mallorca stories of its own (none are invented; the issue has none from the island yet), photos per
-  edition (the image slots are shared), translated pages (the page is in English; the box and written plan already
-  work in any language).
+- Mallorca stories (added 7 Dec 2026, from the sources in `docs/sources.md`): INE's figure for Balearic firms using
+  AI, how island tour operators and hotel groups use it (Mallorca Magazin), and free local courses (Santa Eulària,
+  Calvià). Each weekly issue should look for one or two more; never invent them.
+- Not done yet: photos per edition (the image slots are shared), translated pages (the page is in English; the box
+  and written plan already work in any language).
 
 ## Content changes
 

@@ -8,5 +8,6 @@ Mix of types, always labelled on the page (news, independent research, governmen
 - Workers and unions: TUC, GMB.
 - Universities and research: HEPI, University of the Basque Country, Newcastle University, Wharton.
 - Round-ups: AI Weekly.
+- Balearic Islands (for the Mallorca edition): INE regional tables (Spain's statistics office), Economía de Mallorca, Mallorcadiario, Mallorca Magazin (German), La Voz de Ibiza, the Govern's training listings (caib.es/sites/oie) and SOIB. Town halls' own training schools (Calvià, Santa Eulària) announce free courses through local press. Local papers often show a cookie wall: decline, the article still loads.
 
 Rules: prefer the original source, date every item, include a "keep in mind" caveat, never quote more than a short phrase, and flag when sources disagree.

@@ -277,6 +277,79 @@
     }
    ],
    "images": []
+  },
+  {
+   "title": "Three in ten Balearic firms now use AI",
+   "type": "Official statistics",
+   "worlds": [
+    "business",
+    "office"
+   ],
+   "places": [
+    "pm"
+   ],
+   "story": "Spain’s statistics office (INE, 22 October) found that 30% of Balearic companies with ten or more staff used AI in early 2026, against 33.6% across Spain. A year earlier the islands’ figure was 14.2%. Among Spanish firms with fewer than ten staff, it was 21.4%.",
+   "soWhat": "Most island firms are still choosing where AI fits, if at all. One everyday task, like replies or rotas, is a fair place to try it.",
+   "keepInMind": "INE changed the survey this year and now counts restaurants and bars, so it says the figures aren’t strictly comparable with earlier years. Read the jump as a direction, not an exact rise.",
+   "links": [
+    {
+     "text": "INE results (in Spanish)",
+     "url": "https://www.ine.es/dyngs/Prensa/ETICCE20251T2026.htm"
+    },
+    {
+     "text": "Economía de Mallorca on the island figures (in Spanish)",
+     "url": "https://www.economiademallorca.com/sectores-productivos/innovacion/tres-cada-diez-empresas-baleares-emplean-inteligencia-artificial/20261025162132124953.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Tourism on the island: AI on the routine, people on the rest",
+   "type": "Local press, with company statements",
+   "worlds": [
+    "business",
+    "office",
+    "trades"
+   ],
+   "places": [
+    "pm"
+   ],
+   "story": "Mallorca Magazin (26 October) asked tour operators and hotel groups how they use AI. Alltours’ chatbot answers routine questions and passes anything tricky to a person. Meliá, based in Palma, uses it to spot faults in air conditioning before they disrupt the hotel, and Iberostar tracks what’s left on buffets so kitchens cook less waste. TUI says decisions that matter to customers stay with people.",
+   "soWhat": "The pattern is AI on the repeat questions and the early warnings, people on the tricky cases and the final call. That split works for a holiday let or a front desk too.",
+   "keepInMind": "These are the companies describing their own tools. Nobody independent has measured the results, or the effect on jobs.",
+   "links": [
+    {
+     "text": "Mallorca Magazin (in German)",
+     "url": "https://www.mallorcamagazin.com/nachrichten/tourismus/2026/10/26/158903/tui-alltours-wird-ihren-urlaub-auf-mallorca-verandern.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Free AI courses on the islands, if you’re quick",
+   "type": "Local councils",
+   "worlds": [
+    "early",
+    "office",
+    "business"
+   ],
+   "places": [
+    "pm"
+   ],
+   "story": "Santa Eulària, in Ibiza, opened sign-ups on 2 November for its first free AI course: 50 hours in person, 13 November to 18 December, with 13 places, paid for by the SOIB. The town hall plans three more on AI and digital skills, including one on ChatGPT. In March, Calvià started a free 136-hour digital and AI programme for small firms, funded by the EU, two places per company.",
+   "soWhat": "Free local courses exist, but they’re small and fill fast. Ask your town hall’s training school and check the SOIB’s course listings before you need one.",
+   "keepInMind": "Both of these have started, so look out for the next round. Some need you to be registered with the SOIB and to hold the ESO school certificate.",
+   "links": [
+    {
+     "text": "La Voz de Ibiza on Santa Eulària (in Spanish)",
+     "url": "https://lavozdeibiza.com/que-hacer-en-ibiza-y-formentera/santa-eularia-estrena-un-curso-gratuito-de-ia-con-solo-13-plazas-como-inscribirse/"
+    },
+    {
+     "text": "Mallorcadiario on Calvià (in Spanish)",
+     "url": "https://www.mallorcadiario.com/calvia-formacion-gratuita-transformacion-digital-ia-pymes"
+    }
+   ],
+   "images": []
   }
  ]
 }

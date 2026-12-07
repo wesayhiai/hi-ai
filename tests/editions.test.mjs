@@ -101,14 +101,23 @@ test("stories and the reading list only use places we have names for", () => {
   assert.equal(placeLabel(undefined), "");
 });
 
-test("local first: nearby items lead, faraway ones go last, nothing is dropped", () => {
-  /** On an edition, readers see their part of the world first, but every story is still there. */
-  const list = [{ id: 1, places: ["uk"] }, { id: 2 }, { id: 3, places: ["eu"] }, { id: 4, places: ["us"] }, { id: 5 }, { id: 6, places: ["uk", "es"] }];
-  assert.deepEqual(localFirst(list, ["pm", "es", "eu"]).map(x => x.id), [3, 6, 2, 5, 1, 4]);
-  assert.deepEqual(localFirst(list, []).map(x => x.id), [1, 2, 3, 4, 5, 6]);
-  assert.deepEqual(localFirst(list, undefined).map(x => x.id), [1, 2, 3, 4, 5, 6]);
+test("local first: the closest items lead, faraway ones go last, nothing is dropped", () => {
+  /** On an edition, readers see their island first, then their country and Europe, but every story is still there. */
+  const list = [{ id: 1, places: ["uk"] }, { id: 2 }, { id: 3, places: ["eu"] }, { id: 4, places: ["us"] }, { id: 5 },
+    { id: 6, places: ["uk", "es"] }, { id: 7, places: ["pm"] }];
+  assert.deepEqual(localFirst(list, ["pm", "es", "eu"]).map(x => x.id), [7, 6, 3, 2, 5, 1, 4]);
+  assert.deepEqual(localFirst(list, []).map(x => x.id), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(localFirst(list, undefined).map(x => x.id), [1, 2, 3, 4, 5, 6, 7]);
   assert.notEqual(localFirst(list, []), list, "a copy, so the data isn't reordered in place");
   assert.equal(localFirst(STORIES.stories, ["pm", "es", "eu"]).length, STORIES.stories.length);
+});
+
+test("each edition has stories from its own place, and they lead its page", () => {
+  /** An edition that leads with somewhere else's news isn't local. Tag real local stories; never invent them. */
+  for (const [key, ed] of EDS) {
+    const first = localFirst(STORIES.stories, ed.near)[0];
+    assert.ok(first.places?.includes(ed.place), `${key}: no story tagged "${ed.place}" in stories.json`);
+  }
 });
 
 test("editions are found by key and by the visitor's place", () => {

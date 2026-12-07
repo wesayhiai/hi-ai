@@ -16,12 +16,17 @@ export function editionForPlace(place) {
   return key ? editionFor(key) : null;
 }
 
-/* A copy of list with items from near places first and items from anywhere else in the world last; items with no
-   "places" stay in the middle. Within each group the editor's order stands, and nothing is dropped. With no near
-   places (the main site), the list comes back in its order. */
+/* A copy of list with items from near places first, closest first (near is in order: the edition's own place, then
+   its country, then the EU), and items from anywhere else in the world last; items with no "places" go between.
+   Within each group the editor's order stands, and nothing is dropped. With no near places (the main site), the
+   list comes back in its order. */
 export function localFirst(list, near) {
   if (!near?.length) return [...list];
-  const rank = x => (!x.places?.length ? 1 : x.places.some(p => near.includes(p)) ? 0 : 2);
+  const rank = x => {
+    if (!x.places?.length) return near.length;
+    const best = Math.min(...x.places.map(p => (near.includes(p) ? near.indexOf(p) : Infinity)));
+    return best === Infinity ? near.length + 1 : best;
+  };
   return list.map((x, i) => [rank(x), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
 }
 
