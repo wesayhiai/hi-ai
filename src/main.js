@@ -638,8 +638,8 @@ $("nlEmail").addEventListener("keydown", e => { if (e.key === "Enter") { e.preve
 
 build();
 updateCount();
-// Links from the other pages ("Free first step") land on /#ask and go to the box. /#get-plan, the older link, opens
-// the question sheet.
+// A link to /#ask goes to the box (the other pages' header button did this; it's removed for now). /#get-plan,
+// the older link, opens the question sheet.
 if (location.hash === "#ask") focusAsk();
 else if (location.hash === "#get-plan") openModal();
 

@@ -9,7 +9,9 @@ and folds back, above "Your skills, supported by AI." ("boosted" in the unfold i
 nothing moves; reduced motion shows the full phrase). The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
 handover's "hiai" wordmark in two tones, without its "we say" line (the owner, 7 Dec 2026: "make the nav logo just
-hiai"; the footer keeps "we say"). The site is multilingual.
+hiai"; the footer keeps "we say"). On the right of the header, "Human made, AI supported." links to the pledge
+(`#pledge` on the home page and editions, `/#pledge` elsewhere), on two lines on phones. The "Free first step"
+button that sat there is removed for now (the owner, 7 Dec 2026). The site is multilingual.
 
 Also on 6 Dec 2026 the home page was rebuilt around one question box, like opening a chat: "What's your situation?".
 The visitor types a sentence or two in any language and the page tailors itself (see "The situation box" below). The

@@ -87,6 +87,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
 .nav a:hover{color:var(--ai-ink)}
 .nav .btn{white-space:nowrap;flex:none}
+/* "Human made, AI supported." in the header, linking to the pledge (the owner, 7 Dec 2026). Bold Figtree like the
+   footer sign-off, with the split circle before it. The "Free first step" button that sat here is gone for now (the
+   owner: "remove free first step button for now"). On phones it folds onto two lines, so it fits beside an
+   edition's name too. */
+.nav a.motto{display:inline-flex;align-items:center;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1.1;color:var(--ink)}
+.nav a.motto::before{content:"";flex:none;width:14px;height:14px;margin-right:8px;border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);box-shadow:0 0 0 1.5px #121218 inset}
+.nav a.motto span+span{margin-left:.28em}
+.nav a.motto:hover{color:var(--ai-ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.nav{gap:12px}.nav a.motto{display:grid;grid-template-columns:auto auto;align-items:center;font-size:13px}.nav a.motto::before{grid-row:1/3;margin-right:7px}.nav a.motto span+span{margin-left:0}}
 
 /* Buttons: solid ink with rounded corners, one per card. The lime "sticker" button (ink edge and a hard shadow) is
    kept for the few main calls. */
