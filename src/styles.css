@@ -167,6 +167,9 @@ section[id]{scroll-margin-top:76px}
 .media img.focus-left{object-position:0 50%}.media img.focus-right{object-position:100% 50%}
 .media img.focus-top{object-position:50% 0}.media img.focus-bottom{object-position:50% 100%}
 .media .credit{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);font-size:11px;line-height:1.3;background:rgba(8,14,32,.62);color:#fff;padding:2px 7px;border-radius:6px}
+/* Reading-list thumbnails are too small to carry a credit without hiding the photo. They're all CC0, so the credit
+   is a courtesy; src/images/README.md keeps each source. */
+.media.thumb .credit{display:none}
 .media.noimg{background:
   radial-gradient(circle,color-mix(in srgb,var(--tint) calc(30% * var(--k)),transparent) 1.3px,transparent 1.8px) 0 0/16px 16px,
   linear-gradient(135deg,color-mix(in srgb,var(--tint) calc(16% * var(--k)),var(--base)),color-mix(in srgb,var(--tint) calc(5% * var(--k)),var(--base)))}

@@ -17,7 +17,14 @@
    "tags": [
     "design"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/drawing-tablet.jpg",
+     "alt": "A hand drawing with a pen on a graphics tablet next to a laptop.",
+     "credit": "Photo: Negative Space, StockSnap (CC0)",
+     "focus": "right"
+    }
+   ]
   },
   {
    "date": "2026-11-10",
@@ -29,7 +36,13 @@
    "tags": [
     "design"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/photo-prints.jpg",
+     "alt": "Someone holding a landscape print up to a monitor full of photos.",
+     "credit": "Photo: Rawpixel Ltd, Flickr (CC0)"
+    }
+   ]
   },
   {
    "date": "2026-06-18",
@@ -41,7 +54,13 @@
    "tags": [
     "design"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/laptop-camera-desk.jpg",
+     "alt": "A laptop, camera, phone and coffee cup on a wooden desk, seen from above, in black and white.",
+     "credit": "Photo: pixellaphoto, Flickr (CC0)"
+    }
+   ]
   },
   {
    "date": "2026-06-01",
@@ -54,7 +73,13 @@
     "design",
     "skills"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/typing-sketchbook.jpg",
+     "alt": "Hands typing on a keyboard beside a sketchbook and a graphics tablet.",
+     "credit": "Photo: Messala Ciulla, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "date": "2026-05-12",
@@ -70,7 +95,13 @@
    "places": [
     "uk"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/mixing-desk.jpg",
+     "alt": "A hand moving a slider on a sound mixing desk.",
+     "credit": "Photo: Image Catalog, Flickr (CC0)"
+    }
+   ]
   },
   {
    "date": "2026-04-29",
@@ -86,7 +117,13 @@
    "places": [
     "us"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/cafe-table-notes.jpg",
+     "alt": "Two people at a wooden table with a notebook, a tablet, phones and coffee.",
+     "credit": "Photo: Alejandro Escamilla, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "date": "2026-01-03",
@@ -99,7 +136,13 @@
     "design",
     "skills"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/wireframe-sketches.jpg",
+     "alt": "Hands sketching app screens on paper, with a phone, pens and a computer on the desk.",
+     "credit": "Photo: Wilfred Iven, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "date": "2026-01-02",
@@ -114,7 +157,13 @@
    "places": [
     "us"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/papers-and-laptops.jpg",
+     "alt": "Two people at laptops going through notes on paper with a pencil.",
+     "credit": "Photo: Helloquence, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "date": "2026-01-01",
@@ -126,7 +175,13 @@
    "tags": [
     "design"
    ],
-   "images": []
+   "images": [
+    {
+     "src": "feed/colour-swatches.jpg",
+     "alt": "A fanned-out colour swatch book.",
+     "credit": "Photo: Tim Sullivan, StockSnap (CC0)"
+    }
+   ]
   }
  ]
 }
