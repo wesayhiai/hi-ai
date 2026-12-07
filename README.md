@@ -1,6 +1,6 @@
 # HI AI
 
-Your skills, supported by AI: a free, multilingual guide and plan builder for using AI in your work. Static
+Your skills, boosted by AI: a free, multilingual guide and plan builder for using AI in your work. Static
 site (Vite) on Netlify, plus two functions: `/api/situation` reads the home page's "What's your situation?" box, and
 `/api/plan` writes the optional AI starter plan.
 
