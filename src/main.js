@@ -13,6 +13,7 @@ import { deal, adHtml } from "./ads.js";
 import { adUrl, imgHtml, mediaHtml, fillSlots } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import FEED from "./data/feed.json" with { type: "json" };
+import PODS from "./data/podcasts.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 import ADS from "./data/ads.json" with { type: "json" };
 import SECTION_IMAGES from "./data/section-images.json" with { type: "json" };
@@ -340,6 +341,20 @@ function renderFeed() {
       + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
 }
+/* Podcasts (podcasts.json): free episodes on keeping your skills while you use AI, newest first. No cover art (it
+   isn't ours to use): a headphones tile instead. Each card has its "So what for you" and "Keep in mind", like the
+   stories, and one link to the episode on the publisher's site or Apple Podcasts. */
+const HEADPHONES = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>';
+function renderPods() {
+  $("pods").innerHTML = PODS.items.map((p, i) =>
+    `<article class="pod"><span class="podic t${i % 2 ? "hi" : "ai"}" aria-hidden="true">${HEADPHONES}</span><div class="podb">`
+    + `<p class="podk">Podcast · ${esc(p.minutes)} min · ${esc(p.label)}</p><p class="podshow"><b>${esc(p.show)}</b> · ${esc(p.by)}</p>`
+    + `<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>`
+    + `<div class="so"><b>So what for you:</b> ${esc(p.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(p.keepInMind)}</p>`
+    + ext(p.url, `Listen free <span class="on">on ${esc(p.where)}</span>`, "btn sm") + `</div></article>`).join("");
+  $("podDate").textContent = longDate(PODS.lastUpdated);
+}
+renderPods();
 chips("worldf", "world", "radio", ISSUE.worlds, ["all"]);
 chips("newsf", "nf", "radio", FEED.filters, ["all"]);
 $("feedDate").textContent = longDate(FEED.lastUpdated);

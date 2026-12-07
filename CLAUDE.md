@@ -39,7 +39,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
-| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
+| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Space Mono, Caveat. |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
@@ -47,7 +47,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`. |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`) and local editions (`editions.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`) and podcasts (`podcasts.test.mjs`). |
 
 ## Commands
 
@@ -108,10 +108,11 @@ Since the "clean cards" pass (see "The look") the top of the home page sits full
 - The page is a main column (`.col`) with a 300px rail of ads beside it from 1100px (`.rail`). Grids inside the column
   use container queries on the column's width, so they fit with or without the rail.
 - Order: hero (full width), plan and written plan (once asked), the start block (the issue's feature card beside
-  "Where would you like to start?"), "More ways to start" (three cards), then the column: leaderboard ad, This week
-  (stories as cards, the first one leading across the column), reading list (cards with a square thumbnail), the weekly email band (full width), then Start here, Simply
-  put, Try it, Why this matters now, Your skills first, How it works, Who it's for, Help near you, Official help,
-  the pledge.
+  "Where would you like to start?"), "More ways to start" (three cards), "What is HI AI?" (`#about`), then the
+  column: leaderboard ad, This week (stories as cards, the first one leading across the column), reading list (cards
+  with a square thumbnail), the weekly email band (full width), then Start here, Simply put, Try it, Why this matters
+  now, Your skills first, Have a listen (`#listen`), How it works, Who it's for, Help near you, Official help, the
+  pledge.
 - Section heads are `.sechead`: the h2 with the split-circle bullet, an optional "more" link (an outlined pill),
   then a `.dek` line. No rule across the column any more.
 - Colours for the dark bands are tokens: `--band`, `--on-band`, `--band-muted`.
@@ -152,14 +153,16 @@ fonts.
   (lime, ink edge, hard shadow, a slight tilt), the split circle as bullet, placeholder and ad badge, and three bold
   colour moments (the weekly email band, the lime pledge card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
-- The hero sticker is the handover's roundel lockup (`.sticker.roundel`, inline SVG, redrawn in the page's fonts):
-  HUMAN INTELLIGENCE on the lime half of the ring, ARTIFICIAL INTELLIGENCE on the violet half, "we say hiai" in the
-  ink middle. The owner asked for it on 7 Dec 2026 ("use the animated human intelligence artificial intelligence lock
-  up"), so it's the second place, after the top line, that spells out Human Intelligence; the page copy still says
-  "your skills". Its one motion: the ring turns once as the page opens (done in about four seconds, so it never
-  needs a pause button) and again on hover. The global reduced-motion rule stops it, leaving it still and complete.
-  Below 680px it's 92px wide and the ring text is hidden (the handover drops ring text at small sizes). Keep any new
-  motion to that standard.
+- The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
+  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE under
+  the bottom in violet, as free-standing words: no ring band, no die-cut edge, no tilt (the owner, 7 Dec 2026: "the
+  hi ai previous logo with the words around it, not in a container"; it replaced the handover's roundel sticker the
+  same day). With the top line it's the only place that spells out Human Intelligence; the page copy still says
+  "your skills". It moves as the earlier marks did ("animate the logo like before"): as the page opens the words turn
+  once around the circle while the "hi" waves hello twice, all done within five seconds so it never needs a pause
+  button, and both again on hover. The global reduced-motion rule stops it, leaving it still and complete. Under
+  680px the words would be unreadable, so phones show the circle alone (72px, clipped to its box so nothing spills
+  sideways). Keep any new motion to that standard.
 
 ### Clean cards (7 Dec 2026)
 
@@ -180,6 +183,19 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   to the plan, Simply put, This week and Help near you.
 - "More ways to start" (`#ways`): three product cards (`.pcard`: coloured icon tile, title, two lines, a small lime
   tag, a black button).
+- "What is HI AI?" (`#about`, owner's request, 7 Dec 2026: "explains the pledge and goal"): a soft lime panel high on
+  the page with the goal in a line and three cards: the goal (keep people's skills growing as AI gets better), what
+  you get, and the pledge in brief with a "Read the pledge" button to `#pledge`. The section bar ends with a link to
+  it on every page. If the pledge's five promises change, change the summary here too.
+- "Have a listen" (`#listen`, owner's request: "free podcasts that have a take on ensuring skills and not replacing
+  or relying on AI"): free episodes from `src/data/podcasts.json`, newest first, as cards with a headphones tile (no
+  cover art: it isn't ours), the show and publisher, length and date, a summary, "So what for you", "Keep in mind"
+  and one "Listen free" link. Every episode was checked on 7 Dec 2026 in Apple's public podcast directory
+  (itunes.apple.com/search, which gives the exact title, date and length) and its link opened. Link the publisher's
+  episode page where it opens for everyone; use the Apple Podcasts episode link (keep its `?i=` id) where the
+  publisher's page blocks automated checks (APA and CIPD do). Never work round a site's bot check. Picks lean to
+  well-known publishers (BBC, TED, public radio, professional bodies); no Spanish-language episode yet, as none found
+  came from a publisher we could vouch for. `tests/podcasts.test.mjs` checks the fields, dates and order.
 - Stickers are flat (no gloss or gradients; the owner: "go back to the flat sticker design"): a solid fill, a white
   or ink edge, a hard offset shadow, a slight tilt. Add one as `<span class="stk …" aria-hidden="true">` tucked into a
   card corner; the card must read the same without it. Today: `.slogan` ("No slop. Just skills.") on the feature

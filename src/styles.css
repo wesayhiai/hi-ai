@@ -8,7 +8,7 @@
    On light paper, lime is only ever a fill (behind ink text, never as text), and "hi" is set in ink with "ai" in
    violet, as in the handover's wordmark-on-light.
 
-   The Gen Z side lives in stickers (.stk and the hero's roundel): flat die-cut shapes tucked into card corners,
+   The Gen Z side lives in stickers (.stk): flat die-cut shapes tucked into card corners,
    with a white or ink edge, a hard shadow and a slight tilt. They're decoration only (aria-hidden), so the cards read the
    same without them. */
 
@@ -28,7 +28,7 @@
   --edge:#FFFFFF;        /* a sticker's die-cut edge */
   --on-ai:#FFFFFF; --on-hi:#121218;
   /* Figtree for everything people read, headlines in its heavy weights (the owner, 7 Dec 2026: "a simpler main font,
-     bold but more approachable"). Unbounded only for the brand marks: the wordmark, the roundel and the stickers. */
+     bold but more approachable"). Unbounded only for the brand marks: the wordmark, the hero mark and the stickers. */
   --display:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
   --body:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
   --brand:'Unbounded Variable','Unbounded','Arial Black',system-ui,sans-serif;
@@ -116,23 +116,37 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero .lede{margin-top:16px;max-width:36em;font-size:18.5px;line-height:1.5;color:var(--muted)}
 .hero .lede b{color:var(--ink);font-weight:600}
 
-/* The roundel: the handover's primary lockup, HUMAN INTELLIGENCE in lime over the top and ARTIFICIAL INTELLIGENCE in
-   violet around the bottom, "we say hiai" in the middle, as a flat die-cut sticker with a hard shadow and a slight
-   tilt (owner's request, 7 Dec 2026). Its one motion: the ring turns once as the page opens (done within five
-   seconds, then it rests) and again whenever you point at it; the middle stays still. With reduced motion it stays
-   put. Below about 84px the handover drops the ring text, so phones show the bands without it. Pure SVG and CSS, in
-   the page's own fonts, so the CSP holds. */
-.hero .sticker{position:relative;grid-column:2;grid-row:1;justify-self:end;width:92px;aspect-ratio:1;transform:rotate(-6deg);filter:drop-shadow(0 5px 0 rgba(18,18,24,.42))}
-.sticker>svg{display:block;width:100%;height:100%;overflow:visible}
-.sticker .rim{fill:var(--edge);stroke:rgba(18,18,24,.10);stroke-width:2}
-.roundel .rt text{font-family:var(--brand);font-weight:900;font-size:26px}
-.roundel .ws{font-family:var(--body);font-weight:700;font-size:30px}
-.roundel .hw{font-family:var(--brand);font-weight:900;font-size:84px;letter-spacing:-3px}
-.roundel .ring,.roundel .turn{transform-box:view-box;transform-origin:200px 200px}
-.roundel .ring{animation:ringturn 3.4s .6s cubic-bezier(.45,0,.2,1) both}
-.roundel:hover .turn{animation:ringturn 2.2s cubic-bezier(.45,0,.2,1)}
+/* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
+   top and ARTIFICIAL INTELLIGENCE under the bottom as free-standing words: no ring band, no die-cut edge, no tilt (the
+   owner, 7 Dec 2026: "the hi ai previous logo with the words around it, not in a container"). It moves as the earlier
+   marks did ("animate the logo like before"): as the page opens the words turn once around the circle while the "hi"
+   waves hello twice, all done within five seconds, and both happen again whenever you point at it. With reduced
+   motion it stays put. Under 680px the words would be too small to read, so phones show the circle
+   alone, scaled to fill the box. Pure SVG and CSS, in the page's own fonts, so the CSP holds. */
+.hero .hlogo{position:relative;grid-column:2;grid-row:1;justify-self:end;width:72px;aspect-ratio:1}
+.hlogo>svg{display:block;width:100%;height:100%;overflow:visible}
+.hlogo .w{font-family:var(--brand);font-weight:900;font-size:24px}
+.hlogo .hw1{fill:var(--ink)}
+.hlogo .aw1{fill:var(--ai)}
+.hlogo .t{font-family:var(--brand);font-weight:900;font-size:76px;letter-spacing:-3.4px}
+.hlogo .words,.hlogo .turn{transform-box:view-box;transform-origin:200px 200px}
+.hlogo .words{animation:ringturn 3.4s .6s cubic-bezier(.45,0,.2,1) both}
+.hlogo:hover .turn{animation:ringturn 2.2s cubic-bezier(.45,0,.2,1)}
 @keyframes ringturn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@media (max-width:679.98px){.roundel .rt{display:none}}
+.hlogo .wave,.hlogo .hello{transform-box:fill-box;transform-origin:50% 88%}
+.hlogo .wave{animation:hiwave 4.2s .5s both}
+.hlogo:hover .hello{animation:hiwave-again 1.6s}
+@keyframes hiwave{
+  0%,100%{transform:none}
+  5%{transform:rotate(-16deg)} 11%{transform:rotate(12deg)} 17%{transform:rotate(-11deg)} 23%{transform:rotate(7deg)} 29%{transform:none}
+  62%{transform:none}
+  67%{transform:rotate(-16deg)} 73%{transform:rotate(12deg)} 79%{transform:rotate(-11deg)} 85%{transform:rotate(7deg)} 91%{transform:none}
+}
+@keyframes hiwave-again{
+  0%,100%{transform:none}
+  14%{transform:rotate(-16deg)} 34%{transform:rotate(12deg)} 54%{transform:rotate(-11deg)} 74%{transform:rotate(7deg)} 90%{transform:none}
+}
+@media (max-width:679.98px){.hero .hlogo{overflow:hidden}.hlogo .words{display:none}.hlogo>svg{transform:scale(1.64)}}
 
 /* Three promises. Under the question on phones and tablets; beside the bar from 1000px, like a small offer. */
 .trio{order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
@@ -145,7 +159,7 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero .eyerow{grid-column:1;grid-row:1}
   .hero h1{grid-column:1;grid-row:2}
   .hero .lede{grid-column:1;grid-row:3}
-  .hero .sticker{grid-row:1/4;width:156px;margin:6px 14px 0 0}
+  .hero .hlogo{grid-row:1/4;width:184px;margin:0 6px 0 0}
 }
 @media (min-width:1000px){
   .hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:32px;padding-top:40px}
@@ -153,7 +167,7 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero .eyerow{grid-row:1}
   .hero h1{grid-row:2}
   .hero .lede{grid-row:3}
-  .hero .sticker{grid-column:2;grid-row:1/4;justify-self:center;align-self:center;width:208px;margin-top:10px;filter:drop-shadow(0 7px 0 rgba(18,18,24,.42))}
+  .hero .hlogo{grid-column:2;grid-row:1/4;justify-self:center;align-self:center;width:250px;margin-top:6px}
   .hero .ask{grid-row:4}
   .hero .trio{grid-column:2;grid-row:4;grid-template-columns:1fr;align-self:center;gap:14px;margin-top:26px;padding-left:4px}
   .hero .eg{grid-row:5}
@@ -200,6 +214,18 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .ways{display:grid;gap:16px;padding:30px 0 6px}
 @media (min-width:700px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.ways{grid-template-columns:minmax(0,.9fr) repeat(3,minmax(0,1fr))}}
+/* What is HI AI? A soft lime panel high on the page: the goal in one line, then three cards (the goal, what you get,
+   the pledge), each with a straight icon tile. The pledge card links down to the pledge itself. */
+.about{margin-top:30px;padding:32px 30px 30px;border-radius:var(--r-lg);background:var(--sec-hi);scroll-margin-top:84px}
+.abhead{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:50em;margin-bottom:24px}
+.about h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.08;letter-spacing:-.025em}
+.abdek{color:var(--muted);font-size:17.5px;max-width:44em}
+.abgrid{display:grid;gap:16px}
+@media (min-width:800px){.abgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.abc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.abc h3{font-size:20px}
+.abc p{font-size:15.5px;color:var(--muted);flex:1}
+@media (max-width:640px){.about{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}}
 .waysart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:24px;border-radius:var(--r-lg);overflow:hidden;background:
   radial-gradient(circle,color-mix(in srgb,var(--ai) 22%,transparent) 1.3px,transparent 1.8px) 0 0/16px 16px,var(--ai-soft)}
 .waysart h2{position:relative;font-family:var(--body);font-weight:700;font-size:clamp(26px,2.5vw,32px);line-height:1.08;letter-spacing:-.03em;max-width:7em}
@@ -390,10 +416,28 @@ section[id]{scroll-margin-top:84px}
 .story.lead h3{font-size:clamp(23px,3.6vw,31px);line-height:1.08;letter-spacing:-.025em}
 .story p{font-size:16px}
 /* "So what for you" is the human take on the news, so it gets the human colour and a bold label. */
-.story .so{background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px 11px;font-size:15.5px}
-.story .so b{font-family:var(--body);font-weight:700;color:var(--ink);margin-right:.1em}
-.story .keep2{font-size:14.5px;color:var(--muted)}
-.story .keep2 b{color:var(--ink)}
+.story .so,.pod .so{background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px 11px;font-size:15.5px}
+.story .so b,.pod .so b{font-family:var(--body);font-weight:700;color:var(--ink);margin-right:.1em}
+.story .keep2,.pod .keep2{font-size:14.5px;color:var(--muted)}
+.story .keep2 b,.pod .keep2 b{color:var(--ink)}
+/* Podcasts: white cards two up, a headphones tile in the brand colours (straight: it's an icon, not a sticker), then
+   the episode and one black "Listen free" button. */
+.pods{display:grid;gap:16px}
+@container (min-width:640px){.pods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px 22px;display:flex;gap:16px;align-items:stretch;min-width:0}
+.podic{flex:none;align-self:flex-start;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-sm);border:1.5px solid #121218;box-shadow:0 3px 0 #121218}
+.podic.tai{background:var(--ai);color:#fff}
+.podic.thi{background:var(--hi);color:#121218}
+.podb{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.podk{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.podshow{font-size:14.5px;color:var(--muted)}
+.podshow b{color:var(--ink)}
+.pod h3{font-size:19px;line-height:1.2;letter-spacing:-.012em}
+.pod>.podb>p:not([class]){font-size:15.5px}
+.pod .btn{margin-top:auto}
+.pod .keep2{margin-bottom:6px}
+.pod .btn .on{font-weight:500;opacity:.8}
+@media (max-width:420px){.pod{flex-direction:column;gap:12px;padding:18px}}
 .story .srcs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:2px}
 .story .src{font-size:14.5px;font-weight:600}
 .empty{margin-top:18px;color:var(--muted)}
