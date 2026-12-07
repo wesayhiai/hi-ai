@@ -27,25 +27,29 @@
 </nav>
 <main id="main">
 
-<!-- The page is a main column with a rail of ads beside it on wide screens. Ads are self-hosted direct or house ads
-     from src/data/ads.json (src/ads.js), each in a box of fixed size, so nothing moves when one arrives. -->
-<div class="page wrap wide">
-<div class="col">
-
+<!-- The top of the home page, laid out like an account home: the one question as a wide bar, then a feature card
+     beside a column of quick routes, then a row of ways in. Full width, above the column and its rail of ads. -->
+<div class="wrap wide">
 <section class="hero">
   <p class="eyerow"><span class="eyebrow">Free, for any kind of work</span></p>
-  <div class="sticker" aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><g class="hello"><text class="t wave" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text></g><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></div>
+  <div class="sticker roundel" aria-hidden="true"><svg viewBox="0 0 400 400" focusable="false"><defs><path id="rgTop" d="M51 200A149 149 0 0 1 349 200"/><path id="rgBot" d="M33 200A167 167 0 0 0 367 200"/></defs><circle class="rim" cx="200" cy="200" r="199"/><g class="turn"><g class="ring"><path d="M6 200A194 194 0 0 1 394 200L322 200A122 122 0 0 0 78 200Z" fill="#C6FF3D"/><path d="M6 200A194 194 0 0 0 394 200L322 200A122 122 0 0 1 78 200Z" fill="#7C5CFF"/><circle cx="42" cy="200" r="7" fill="#121218"/><circle cx="358" cy="200" r="7" fill="#121218"/><g class="rt"><text fill="#121218"><textPath href="#rgTop" startOffset="50%" text-anchor="middle" textLength="429" lengthAdjust="spacing">HUMAN INTELLIGENCE</textPath></text><text fill="#FFFFFF"><textPath href="#rgBot" startOffset="50%" text-anchor="middle" textLength="481" lengthAdjust="spacing">ARTIFICIAL INTELLIGENCE</textPath></text></g></g></g><circle cx="200" cy="200" r="122" fill="#121218"/><text class="ws" x="200" y="168" text-anchor="middle" fill="#FFFFFF">we say</text><text class="hw" x="200" y="248" text-anchor="middle"><tspan fill="#C6FF3D">hi</tspan><tspan fill="#B6A4FF">ai</tspan></text></svg></div>
   <h1><span class="vh">We say HI AI: Human Intelligence boosted by AI. Your skills, supported by AI.</span><span class="unfold" aria-hidden="true"><span class="line">We say <b>H</b><span class="x">uman </span><b>I</b><span class="x">ntelligence boosted by</span> <b>AI</b>.</span></span><span class="big" aria-hidden="true">Your skills, <mark>supported by AI.</mark></span></h1>
   <p class="lede">You know your work best. We help you see where AI can take some of the load, and what stays yours. Tell us where you’re at, in your own words and language, and we’ll shape a plan around you.</p>
 
   <form class="ask" id="ask" novalidate>
+    <svg class="askic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     <label class="asklab" for="sit">What’s your situation?</label>
-    <textarea id="sit" name="situation" rows="3" maxlength="500" placeholder="I run a small café in Palma and lose hours to social posts" autocomplete="off" aria-describedby="askNote"></textarea>
+    <textarea id="sit" name="situation" rows="2" maxlength="500" placeholder="I run a small café in Palma and lose hours to social posts" autocomplete="off" aria-describedby="askNote"></textarea>
     <div class="askbar">
       <span class="count" id="sitCount"></span>
-      <button class="send" id="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="send" id="send" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get my plan</span></button>
     </div>
   </form>
+  <div class="trio">
+    <div><b>For everyone</b>Brand new or well practised. The plan adapts to you.</div>
+    <div><b>You lead</b>Sharpen what you do well, then let AI support it.</div>
+    <div><b>Money aware</b>Starts free, or with tools you already pay for.</div>
+  </div>
   <div class="eg" role="group" aria-label="Examples to try">
     <button type="button" data-fill="I’m a freelance designer and spend too long resizing work for clients">Freelance designer</button>
     <button type="button" data-fill="I’m a student and want to use AI without cutting corners on my learning">Student</button>
@@ -64,13 +68,10 @@
   </div>
 
   <p class="orlist">Rather pick from a list? <button class="linkish" type="button" data-open="">Answer a few quick questions</button></p>
-  <div class="trio">
-    <div><b>For everyone</b>Brand new or well practised. The plan adapts to you.</div>
-    <div><b>You lead</b>Sharpen what you do well, then let AI support it.</div>
-    <div><b>Money aware</b>Starts free, or with tools you already pay for.</div>
-  </div>
 </section>
+</div>
 
+<div class="wrap wide planwrap">
 <section class="plansec" id="plan" aria-live="polite" hidden><div id="planbody"></div></section>
 <section class="aisec" id="aisec" hidden>
 <div class="card">
@@ -81,13 +82,76 @@
   <p class="ainote">Written by AI (Claude, by Anthropic). We send it your answers, not what you typed in the box, and we don’t keep them. Check anything important before you rely on it. <a href="/how-it-works/">How this works</a>.</p>
 </div>
 </section>
+</div>
+
+<!-- The feature card is the cover of this week's issue: its headline and intro, with the lead story's photo (on an
+     edition, the nearest story's), filled by src/main.js. The words here are what shows without it. Beside it, quick
+     routes into the page. -->
+<div class="wrap wide">
+<section class="start" id="start" aria-label="This week and where to start">
+  <article class="feat">
+    <div class="feattext">
+      <p class="pill">This week in AI</p>
+      <h2 id="issueTitle">What changed in AI this week, and what it means for your work</h2>
+      <p class="featdek" id="issueIntro">Simply put, from a mix of sources, each one linked.</p>
+      <a class="btn" href="#weekly" data-go="weekly">Read this week</a>
+    </div>
+    <div class="featimg">
+      <div id="featMedia"><div class="media r4x3 noimg tone-sun" aria-hidden="true"></div></div>
+      <span class="stk slogan" aria-hidden="true">No slop.<br>Just skills.</span>
+    </div>
+  </article>
+  <nav class="routes" aria-labelledby="routesH">
+    <span class="stk nametag" aria-hidden="true"><b>Hello</b><i>my name is</i><em>human</em></span>
+    <p class="hey">Hi there</p>
+    <h2 id="routesH">Where would you like to start?</h2>
+    <ul>
+      <li><button class="route" type="button" data-open=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h11M8 12h11M8 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Get my plan from a few questions</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><a class="route" href="#plain" data-go="plain"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI, simply put</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a class="route" href="#weekly" data-go="weekly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h11.5V18a2 2 0 0 0 2 2H6.5A1.5 1.5 0 0 1 5 18.5zM16.5 8.5H19v9.5a2 2 0 0 1-2 2M8 8.5h5.5M8 12h5.5M8 15.5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>This week’s stories</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a class="route" href="#local" data-go="local"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Help near you</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </nav>
+</section>
+
+<section class="ways" id="ways" aria-labelledby="waysH">
+  <div class="waysart">
+    <div class="keys" aria-hidden="true"><span class="key hi">hi</span><span class="key ai">ai</span><svg class="cursor" viewBox="0 0 32 32" focusable="false"><path d="M7 4.5 25 17l-8.2 1.4 4.6 8.6-3.6 1.9-4.6-8.6L7 25.5z"/></svg></div>
+    <h2 id="waysH">More ways to start</h2>
+  </div>
+  <article class="pcard">
+    <span class="ptile t-ai"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.2 9.3a3 3 0 0 1 5.8 1c0 2-3 2.7-3 4.2M12 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3>Start here</h3>
+    <p>The questions people ask most about AI at work, with straight answers.</p>
+    <span class="ptag">6 questions</span>
+    <a class="btn sm" href="#worries" data-go="worries">Read the answers</a>
+  </article>
+  <article class="pcard">
+    <span class="ptile t-hi"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5V13l2.4 1.6M10 3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3>Your first ten minutes</h3>
+    <p>Three prompts to paste into any free AI assistant. Swap in your own words.</p>
+    <span class="ptag">10 minutes</span>
+    <a class="btn sm" href="#try" data-go="try">Try one</a>
+  </article>
+  <article class="pcard">
+    <span class="ptile t-ink"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5M6 9v10.5h12V9M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3>Help near you</h3>
+    <p>Career advice, training and workplace rights from official bodies where you are.</p>
+    <span class="ptag">By place</span>
+    <a class="btn sm" href="#local" data-go="local">Find help</a>
+  </article>
+</section>
+</div>
+
+<!-- The page is a main column with a rail of ads beside it on wide screens. Ads are self-hosted direct or house ads
+     from src/data/ads.json (src/ads.js), each in a box of fixed size, so nothing moves when one arrives. -->
+<div class="page wrap wide">
+<div class="col">
 
 <div class="ad leaderboard" data-slot="leaderboard"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
 
 <section class="weekly" id="weekly">
   <div class="sechead"><h2>This week in AI</h2><a class="more" href="#news" data-go="news">More to read <span aria-hidden="true">›</span></a><p class="dek" id="issueMeta"></p></div>
-  <p class="issue-title" id="issueTitle"></p>
-  <p class="intro" id="issueIntro"></p>
   <p class="wl" id="wl">Pick your world</p>
   <div class="chips" id="worldf" role="group" aria-labelledby="wl"></div>
   <div class="sgrid" id="stories"></div>
@@ -279,7 +343,7 @@
 
 <footer class="foot">
 <div class="wrap wide">
-  <div class="footbrand"><span aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span><span class="wm" aria-hidden="true"><small>we say</small><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span><p class="sign">Human made, AI boosted.</p></div>
+  <div class="footbrand"><span aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span><span class="wm" aria-hidden="true"><small>we say</small><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span><p class="sign">Human made, AI supported.</p></div>
   <nav aria-label="More"><a href="/how-it-works/">How this works</a><a href="/privacy/">Privacy</a></nav>
   <p class="eds"><span>Editions</span><a href="/" aria-current="page">Everywhere</a><a href="/mallorca/">Mallorca</a></p>
   <p>HI AI v1 is a hand-built starter library of role guides. Tools and plans change quickly, so check what your own subscription includes before relying on a feature. Adobe details reflect Adobe’s November 2026 announcements, where several features are still in beta.</p>

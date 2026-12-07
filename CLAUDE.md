@@ -102,16 +102,18 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 
 The owner asked for room for images and advertising, in a layout like moneysavingexpert.com (structure only:
 nothing of theirs is copied). The top is unchanged: the unfolding line, "Your skills, supported by AI." and the box.
+Since the "clean cards" pass (see "The look") the top of the home page sits full width above the column.
 
-- Under the header, a dark bar of section links (scrolls sideways on phones). It's on every page.
+- Under the header, a light bar of section links (scrolls sideways on phones). It's on every page.
 - The page is a main column (`.col`) with a 300px rail of ads beside it from 1100px (`.rail`). Grids inside the column
   use container queries on the column's width, so they fit with or without the rail.
-- Order: hero, plan (once asked), leaderboard ad, This week (stories as cards, the first one leading across the
-  column), reading list (cards with a square thumbnail), the weekly email band (full width), then Start here, Simply
+- Order: hero (full width), plan and written plan (once asked), the start block (the issue's feature card beside
+  "Where would you like to start?"), "More ways to start" (three cards), then the column: leaderboard ad, This week
+  (stories as cards, the first one leading across the column), reading list (cards with a square thumbnail), the weekly email band (full width), then Start here, Simply
   put, Try it, Why this matters now, Your skills first, How it works, Who it's for, Help near you, Official help,
   the pledge.
-- Section heads are `.sechead`: a rule across the column, the h2 with the split-circle bullet, an optional "more"
-  link, then a `.dek` line.
+- Section heads are `.sechead`: the h2 with the split-circle bullet, an optional "more" link (an outlined pill),
+  then a `.dek` line. No rule across the column any more.
 - Colours for the dark bands are tokens: `--band`, `--on-band`, `--band-muted`.
 
 ### Light only, and links in the plan (7 Dec 2026)
@@ -137,18 +139,44 @@ fonts.
 
 - Brand rule: human = lime `#C6FF3D`, AI = violet `#7C5CFF`, never swapped. On light paper lime is only a fill
   (behind ink text), never text; "hi" is ink and "ai" violet. Links and small violet text use `--ai-ink` `#5B3DF0`.
-  Pink `#FF5FA2` is for stickers only (none use it yet).
+  Pink `#FF5FA2` is for stickers only (the cursor beside the "hi" and "ai" keys).
 - Type: Unbounded for the wordmark, the hero line and section heads; Space Grotesk for everything you read; Space
-  Mono for kickers, datelines and labels; Caveat only for handwritten notes ("So what for you", the footer sign-off).
-- Calm by default: paper `#F6F6F3`, white cards with hairline edges, ink rules over each section. The Gen Z touches
-  are accents: sticker labels (lime, ink edge, hard shadow, a slight tilt), the split circle as bullet, placeholder
-  and ad badge, and three bold colour moments (the weekly email band, the lime pledge card, the ink footer).
+  Mono for kickers, datelines and labels; Caveat only for "human" on the name tag sticker. The owner doesn't want the
+  script font for words people read (7 Dec 2026): "So what for you" is bold Space Grotesk, and the footer sign-off,
+  "Human made, AI supported." (the owner's wording, was "AI boosted"), is bold Unbounded.
+- Calm by default: paper `#F6F6F3`, white cards with hairline edges. The Gen Z touches are accents: sticker labels
+  (lime, ink edge, hard shadow, a slight tilt), the split circle as bullet, placeholder and ad badge, and three bold
+  colour moments (the weekly email band, the lime pledge card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
-- The hero sticker is the split-circle icon as a die-cut sticker (`.sticker`, inline SVG). Its one motion: the "hi"
-  waves, twice as the page opens (done within five seconds, so it never needs a pause button) and again on hover.
-  The global reduced-motion rule stops it, leaving it still and complete. Keep any new motion to that standard.
-- The roundel (HUMAN INTELLIGENCE / ARTIFICIAL INTELLIGENCE around the edge) isn't used: only the unfolding top line
-  spells out Human Intelligence. Ask the owner before adding it.
+- The hero sticker is the handover's roundel lockup (`.sticker.roundel`, inline SVG, redrawn in the page's fonts):
+  HUMAN INTELLIGENCE on the lime half of the ring, ARTIFICIAL INTELLIGENCE on the violet half, "we say hiai" in the
+  ink middle. The owner asked for it on 7 Dec 2026 ("use the animated human intelligence artificial intelligence lock
+  up"), so it's the second place, after the top line, that spells out Human Intelligence; the page copy still says
+  "your skills". Its one motion: the ring turns once as the page opens (done in about four seconds, so it never
+  needs a pause button) and again on hover. The global reduced-motion rule stops it, leaving it still and complete.
+  Below 680px it's 92px wide and the ring text is hidden (the handover drops ring text at small sizes). Keep any new
+  motion to that standard.
+
+### Clean cards (7 Dec 2026)
+
+The owner sent a screenshot of an account home page they find "clean and clear" and asked for that feel, with room
+for the Gen Z stickers. Only the layout and feel were taken: nothing of that site's logo, name, artwork or font.
+
+- Light grey page, white cards, big rounded corners (`--r` 20px, `--r-lg` 24px, `--r-sm` 12px), thin edges, plenty of
+  space, one solid button per card.
+- The question box is one wide white bar with a solid "Get my plan" button.
+- The start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
+  cover of this week's issue. Its heading and intro are `#issueTitle` / `#issueIntro` (moved out of `#weekly`), and
+  its photo is the lead story's (`renderCover()` in `src/main.js`), so on the Mallorca edition it's the Balearic
+  story's. Beside it, `.routes`: "Hi there / Where would you like to start?" with outlined rows (icon, label, chevron)
+  to the plan, Simply put, This week and Help near you.
+- "More ways to start" (`#ways`): three product cards (`.pcard`: coloured icon tile, title, two lines, a small lime
+  tag, a black button).
+- Stickers are flat (no gloss or gradients; the owner: "go back to the flat sticker design"): a solid fill, a white
+  or ink edge, a hard offset shadow, a slight tilt. Add one as `<span class="stk …" aria-hidden="true">` tucked into a
+  card corner; the card must read the same without it. Today: `.slogan` ("No slop. Just skills.") on the feature
+  photo, `.nametag` ("Hello, my name is human") on the routes, the "hi" and "ai" keys with a pink cursor beside "More
+  ways to start". Icons that do a job (the route icons, the card tiles) stay straight: only stickers tilt.
 - Vite never inlines font files (`assetsInlineLimit` in `vite.config.js`): a data: font breaks the CSP.
 
 ### Images

@@ -30,6 +30,7 @@ const SIZES = {
   half: "(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw",
   thumb: "88px",
   role: "(min-width: 1100px) 240px, 28vw",
+  feat: "(min-width: 1000px) 400px, (min-width: 700px) 45vw, 100vw",
 };
 
 /* Fill a row of pill choices (radio or checkbox). Values are option keys; defs are ticked to start. */
@@ -308,6 +309,12 @@ function renderIssue() {
   $("tryWeek").innerHTML = i.tryThisWeek.map(x => `<li>${esc(x)}</li>`).join("");
   $("issueDate").textContent = longDate(i.date);
 }
+/* The feature card at the top of the page is the issue's cover: renderIssue fills its headline and intro, and this
+   gives it the lead story's photo. On an edition the nearest story leads, as it does in "This week". */
+function renderCover() {
+  const s = localFirst(ISSUE.stories, ED?.near)[0];
+  if (s) $("featMedia").innerHTML = mediaHtml(s.images, { ratio: "4x3", tone: "sun", sizes: SIZES.feat });
+}
 /* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
    placeholder tints take turns so a page of them still has some rhythm. A story tagged with places says where it's
    from, and on an edition the ones from nearby go first (src/editions.js). */
@@ -337,6 +344,7 @@ chips("worldf", "world", "radio", ISSUE.worlds, ["all"]);
 chips("newsf", "nf", "radio", FEED.filters, ["all"]);
 $("feedDate").textContent = longDate(FEED.lastUpdated);
 renderIssue();
+renderCover();
 renderStories();
 renderFeed();
 
