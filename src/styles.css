@@ -1,114 +1,192 @@
-/* HI AI styles, lifted from the prototype (docs/prototype.html) in page order. Design tokens are the :root block.
-   Fonts are self-hosted (src/fonts.js), so nothing loads from Google. */
+/* HI AI styles. Design tokens are the :root block. Fonts are self-hosted (src/fonts.js), so nothing loads from Google.
 
-/* Layout idea: a name-badge world. Every plan splits each task in two: your skills (green) and where AI supports them (blue). */
+   The look (design refresh, 7 Dec 2026), from the owner's design handover ("we say hiai", event / Gen Z direction):
+   a calm news magazine on paper, with touches of sticker culture. The brand rule runs through everything:
+   human = lime, AI = violet, and it never swaps. On light paper, lime is only ever a fill (behind ink text, never
+   as text), and "hi" is set in ink with "ai" in violet, as in the handover's wordmark-on-light.
+
+   Gen Z touches are accents, not the voice: the animated hiai sticker in the hero, sticker badges (die-cut white
+   edge, hard shadow, a slight tilt), the lime-and-violet split circle as a bullet and in the placeholders, a
+   handwritten note on each story, and a few bold colour moments (the email band, the pledge, the footer). */
+
 :root{
-  --ink:#0E1A3A; --paper:#F3F6FB; --card:#FFFFFF; --blue:#2B4BFF; --blue-soft:#E6EAFF;
-  --sun:#FFD23F; --human:#14785A; --human-soft:#DDF3EA; --line:#D5DCEB; --muted:#4E5B7B;
-  --band:#0E1A3A; --on-band:#EEF2FF; --on-blue:#FFFFFF; --on-human:#FFFFFF;
-  --display:'Bricolage Grotesque Variable','Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
-  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* The handover's palette (design-tokens.json). */
+  --hi:#C6FF3D;          /* human: lime. Fills only on light. */
+  --ai:#7C5CFF;          /* AI: violet. Fills, shapes, large text (4.0:1 on paper). */
+  --pop:#FF5FA2;         /* stickers only */
+  /* Light paper (the default). */
+  --paper:#F6F6F3; --card:#FFFFFF; --ink:#121218; --muted:#585866; --line:#E2E2E7;
+  --ai-ink:#5B3DF0;      /* violet for links and small text on light: 5.8:1 on paper, 6.2:1 on white */
+  --ai-soft:#EEEAFF;     /* the "AI support" half of a task */
+  --hi-soft:#F1FBD9;     /* the "your skills" half of a task */
+  --hi-line:#A9E22C;     /* lime for rules and borders on light, a step deeper so it shows on white */
+  --band:#121218; --on-band:#F3F3F6; --band-muted:#B9B9C6; --band-line:#34343F;
+  --hard:#121218;        /* the hard, unblurred shadow under stickers and the situation box */
+  --edge:#FFFFFF;        /* a sticker's die-cut edge */
+  --on-ai:#FFFFFF; --on-hi:#121218;
+  --display:'Unbounded Variable','Unbounded','Arial Black',system-ui,sans-serif;
+  --body:'Space Grotesk Variable','Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --hand:'Caveat Variable','Caveat','Bradley Hand','Segoe Print',cursive;
+  --r:12px;              /* card corners: tighter than an app, closer to a magazine */
   color-scheme:light;
 }
-/* Light is the default, whatever the device prefers (7 Dec 2026). The dark palette only applies with
-   <html data-theme="dark">, which nothing sets yet: it's kept for a switch, if one is ever added. */
+/* The dark palette is the handover's own event colours: ink background, panel cards, lime and lilac as text.
+   Nothing sets <html data-theme="dark"> yet: whether readers start in light or follow their device is the owner's
+   call (asked 7 Dec 2026). */
 :root[data-theme="dark"]{
-  --ink:#EEF2FF; --paper:#0B1226; --card:#131C38; --blue:#8EA2FF; --blue-soft:#1B2756;
-  --human:#5ED1A6; --human-soft:#10302A; --line:#263257; --muted:#9AA8CF; color-scheme:dark;
-    --band:#1B2756; --on-band:#EEF2FF; --on-blue:#0B1226; --on-human:#0B1226;
+  --paper:#121218; --card:#1E1E28; --ink:#F3F3F6; --muted:#B9B9C6; --line:#30303C;
+  --ai-ink:#B6A4FF;      /* lilac: "ai" as text on dark, 8.7:1 */
+  --ai-soft:#25213F; --hi-soft:#1F2614; --hi-line:#C6FF3D;
+  --band:#1E1E28; --on-band:#F3F3F6; --band-muted:#B9B9C6; --band-line:#3A3A48;
+  --hard:#000000; --edge:#FFFFFF;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--body);font-weight:700;text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.015em}
 p{margin:0}
-a{color:var(--blue)}
+a{color:var(--ai-ink);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+::selection{background:var(--hi);color:#121218}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.top{padding:14px 0;position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
-.mark i{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--blue);color:#fff;font-style:normal;font-size:14px;letter-spacing:.02em}
+/* Shared bits: the split circle (lime over violet, the handover's icon) as a small bullet, and mono kickers. */
+.dot,.sechead h2::before{display:inline-block;flex:none;width:.62em;height:.62em;border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);box-shadow:0 0 0 1.5px var(--ink) inset}
+
+/* ---------- Header: the wordmark, "we say" above "hiai" in two tones ---------- */
+.top{padding:10px 0;position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+.mark{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;white-space:nowrap;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm small{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.01em;margin:0 0 3px 1px;color:var(--muted)}
+.hiai{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:-.045em;line-height:.9}
+.hiai .h{color:var(--ink)}
+.hiai .a{color:var(--ai)}
+:root[data-theme="dark"] .hiai .h{color:var(--hi)}
+:root[data-theme="dark"] .hiai .a{color:var(--ai-ink)}
 .nav{display:flex;align-items:center;gap:18px}
-.nav a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
-.nav a:hover{color:var(--blue)}
-.nav a{white-space:nowrap}
-.mark{white-space:nowrap;flex:none}
+.nav a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav a:hover{color:var(--ai-ink)}
 .nav .btn{white-space:nowrap;flex:none}
-.btn{appearance:none;border:0;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;padding:14px 22px;border-radius:14px;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.btn.sm{font-size:15px;padding:9px 16px;border-radius:12px}
-.btn.blue{background:var(--blue);color:#fff}
-:root[data-theme="dark"] .btn.blue{color:#0B1226}
 
-.hero{padding:44px 0 30px}
-.hero .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted);background:var(--card);margin-bottom:18px}
-.hero h1{font-size:clamp(36px,7.6vw,68px);font-weight:800}
-.hero h1 mark{background:none;color:inherit;padding:0}
-.hero .lede{margin-top:20px;max-width:34em;font-size:19px;color:var(--muted)}
+/* Buttons: pills. Ink by default; the lime "sticker" button (ink edge and a hard shadow) for the main calls. */
+.btn{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;font-size:16.5px;line-height:1.2;padding:13px 22px;border-radius:99px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{font-size:14.5px;padding:8px 16px}
+.btn.blue,.btn.sun{background:var(--hi);color:#121218;border-color:#121218;box-shadow:0 3px 0 #121218}
+.btn.blue:hover,.btn.sun:hover{transform:translateY(-1px);box-shadow:0 4px 0 #121218}
+.btn.blue:active,.btn.sun:active{transform:translateY(2px);box-shadow:0 1px 0 #121218}
+
+/* ---------- Hero ---------- */
+.hero{padding:40px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
+.hero>*{grid-column:1/-1}
+/* The eyebrow is a sticker label. Inline, so when it has to wrap (a long edition eyebrow on a phone) each line gets
+   its own strip, like label-maker tape, instead of one stretched box. */
+.hero .eyerow{grid-column:1;grid-row:1;align-self:center;margin:0;line-height:2.35;text-wrap:balance;transform:rotate(-2deg);transform-origin:0 50%}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#121218;background:var(--hi);border:1.5px solid #121218;border-radius:99px;padding:4px 11px 3px;box-shadow:0 3px 0 #121218;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1{margin-top:22px}
+.hero h1 .big{display:block;font-family:var(--display);font-weight:780;font-size:clamp(31px,6.2vw,56px);line-height:1.04;letter-spacing:-.025em}
+.hero h1 mark{background:none;color:var(--ai);padding:0}
+:root[data-theme="dark"] .hero h1 mark{color:var(--ai-ink)}
+.hero .lede{margin-top:18px;max-width:34em;font-size:19px;line-height:1.5;color:var(--muted)}
 .hero .lede b{color:var(--ink);font-weight:600}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
-.trio div{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.35}
-.trio b{display:block;font-family:var(--display);font-size:16px;margin-bottom:2px}
-@media (max-width:560px){.trio{grid-template-columns:1fr}}
 
+/* The hiai sticker: the handover's split-circle icon as a die-cut sticker, tilted, with a hard shadow. Its one
+   motion: the "hi" waves hello, twice as the page opens (under five seconds, then it rests) and again whenever you
+   point at it. With reduced motion it simply stays put, complete. Pure SVG and CSS, so the CSP holds. */
+.hero .sticker{grid-column:2;grid-row:1;justify-self:end;width:88px;aspect-ratio:1;transform:rotate(-7deg);filter:drop-shadow(0 5px 0 rgba(18,18,24,.42))}
+.sticker svg{display:block;width:100%;height:100%;overflow:visible}
+.sticker .rim{fill:var(--edge);stroke:rgba(18,18,24,.10);stroke-width:1}
+.sticker .t{font-family:var(--display);font-weight:900;font-size:62px;letter-spacing:-2.8px}
+.sticker .wave,.sticker .hello{transform-box:fill-box;transform-origin:50% 88%}
+.sticker .wave{animation:hiwave 4.2s .5s both}
+.sticker:hover .hello{animation:hiwave-again 1.6s}
+@keyframes hiwave{
+  0%,100%{transform:none}
+  5%{transform:rotate(-16deg)} 11%{transform:rotate(12deg)} 17%{transform:rotate(-11deg)} 23%{transform:rotate(7deg)} 29%{transform:none}
+  62%{transform:none}
+  67%{transform:rotate(-16deg)} 73%{transform:rotate(12deg)} 79%{transform:rotate(-11deg)} 85%{transform:rotate(7deg)} 91%{transform:none}
+}
+@keyframes hiwave-again{
+  0%,100%{transform:none}
+  14%{transform:rotate(-16deg)} 34%{transform:rotate(12deg)} 54%{transform:rotate(-11deg)} 74%{transform:rotate(7deg)} 90%{transform:none}
+}
+@container (min-width:680px){
+  .hero .eyerow{grid-column:1;grid-row:1}
+  .hero h1{grid-column:1;grid-row:2}
+  .hero .lede{grid-column:1;grid-row:3}
+  .hero .sticker{grid-row:1/4;width:clamp(132px,19cqi,172px);margin:4px 6px 0 0;filter:drop-shadow(0 7px 0 rgba(18,18,24,.42))}
+}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.trio div{border-top:2px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.4;color:var(--muted)}
+.trio b{display:block;font-size:16px;color:var(--ink);margin-bottom:3px}
+@media (max-width:420px){.hero .eyebrow{font-size:11px;letter-spacing:.05em;padding:4px 9px 3px}}
+@media (max-width:560px){.trio{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- The plan (built in src/main.js) ---------- */
 .plansec{padding:34px 0 20px}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.sum{background:var(--ink);color:var(--paper);border-radius:22px;padding:24px 20px}
-.sum h2{font-size:clamp(28px,6vw,40px)}
-.sum p{margin-top:12px;max-width:36em;opacity:.92}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sum{background:var(--band);color:var(--on-band);border-radius:16px;padding:26px 22px}
+.sum h2{font-family:var(--display);font-weight:700;font-size:clamp(23px,4.4vw,32px);letter-spacing:-.015em;line-height:1.08}
+.sum p{margin-top:12px;max-width:36em;color:var(--band-muted)}
 .sum .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.sum .row span{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 13px;font-size:14.5px}
-.sum mark{background:var(--sun);color:#0E1A3A;padding:0 .2em;border-radius:4px}
-.ph{margin:36px 0 12px;font-size:26px}
+.sum .row span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 13px;font-size:14.5px}
+.sum mark{background:none;color:var(--hi);padding:0}
+.ph{margin:38px 0 12px;font-size:24px}
 .pnote{color:var(--muted);margin:-4px 0 14px;font-size:15.5px}
-.task{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
 .task header{padding:16px 18px 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .task h3{font-size:20px}
-.cost{flex:none;font-size:12.5px;font-weight:600;border-radius:99px;padding:3px 10px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
-.cost.have{border-color:var(--human);color:var(--human)}
+.cost{flex:none;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:4px 10px 3px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+.cost.have{background:var(--hi);border-color:#121218;color:#121218}
 .split{display:grid;grid-template-columns:1fr 1fr}
 .split>div{padding:14px 18px 16px;font-size:15.5px}
-.split b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
-.ai{background:var(--blue-soft)} .ai b{color:var(--blue)}
-.me{background:var(--human-soft)} .me b{color:var(--human)}
-.tool{padding:12px 18px;font-size:15px;border-top:1.5px solid var(--line)}
+/* "Your skills" and "AI support" as two small stickers: lime for the human half, violet for the AI half. */
+.split b{display:table;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px 2px;margin-bottom:8px}
+.ai{background:var(--ai-soft)} .ai b{background:var(--ai-ink);color:#fff}
+.me{background:var(--hi-soft)} .me b{background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
+:root[data-theme="dark"] .ai b{background:var(--ai);color:#fff}
+.tool{padding:12px 18px;font-size:15px;border-top:1px solid var(--line)}
 .tool b{font-weight:600}
 .tool .tlinks{display:block;margin-top:6px;color:var(--muted)}.tool .tlinks a{font-weight:600}
 .tile .glink{margin-top:10px;font-size:15px}.tile .glink a{font-weight:600}
 @media (max-width:560px){.split{grid-template-columns:1fr}.task header{flex-direction:column}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:620px){.grid2{grid-template-columns:1fr}}
-.tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .tile h3{font-size:18px;margin-bottom:6px}
 .tile p{font-size:15.5px;color:var(--muted)}
-.tile.keep{border-color:var(--human);background:var(--human-soft)}
+.tile.keep{border-color:var(--hi-line);background:var(--hi-soft)}
 .tile.keep p{color:var(--ink)}
 .weeks{display:grid;gap:10px}
-.wk{display:grid;grid-template-columns:64px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
-.wk strong{font-family:var(--display);font-size:18px;color:var(--blue)}
+.wk{display:grid;grid-template-columns:70px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.wk strong{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ai-ink);padding-top:2px}
 .wk p{font-size:15.5px}
 ul.tight{margin:6px 0 0;padding-left:20px}
 ul.tight li{margin:4px 0;font-size:15.5px}
-.policy{white-space:pre-wrap;font-size:14.5px;background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;font-family:var(--body)}
+.policy{white-space:pre-wrap;font-size:14.5px;background:var(--paper);border:1.5px dashed var(--line);border-radius:10px;padding:14px 16px;margin-top:10px;font-family:var(--body)}
 .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.ok{color:var(--human);font-weight:600;font-size:15px}
+.ok{color:var(--ink);font-weight:600;font-size:15px}
 
 .aisec{padding:6px 0 10px}
-.aisec .card{border-color:var(--blue)}
-.aisec h2{font-size:26px;margin-bottom:6px}
+.aisec .card{border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.aisec h2{font-family:var(--display);font-weight:650;font-size:23px;letter-spacing:-.015em;margin-bottom:6px}
 .aisec .sub{color:var(--muted);font-size:15.5px}
 .aisec .go{margin-top:16px}
 .aiout{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:16px}
-.aiout h3{font-size:19px;margin:18px 0 6px;color:var(--blue)}
+.aiout h3{font-size:19px;margin:18px 0 6px;color:var(--ai-ink)}
 .aiout h3:first-child{margin-top:0}
 .aiout p{margin:6px 0}
 .aiout ul{margin:6px 0;padding-left:20px}
 .aiout li{margin:4px 0}
-.aiout .stale{background:var(--sun);color:#0E1A3A;border-radius:10px;padding:8px 12px;font-size:14.5px;margin-bottom:12px}
+.aiout .stale{background:var(--hi-soft);border:1.5px solid var(--hi-line);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14.5px;margin-bottom:12px}
 .ainote{margin-top:14px;font-size:14px;color:var(--muted)}
 
 /* ---------- The magazine layout (7 Dec 2026) ----------
@@ -119,12 +197,12 @@ ul.tight li{margin:4px 0;font-size:15.5px}
 .cats{background:var(--band);color:var(--on-band)}
 .cats .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .cats .wrap::-webkit-scrollbar{display:none}
-.cats a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:11px 12px 9px;border-bottom:3px solid transparent}
+.cats a{flex:none;color:inherit;text-decoration:none;font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;padding:12px 12px 9px;border-bottom:3px solid transparent}
 .cats a:first-child{margin-left:-12px}
-.cats a:hover{border-bottom-color:var(--sun)}
-.cats a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.cats a:hover{border-bottom-color:var(--hi);color:var(--hi)}
+.cats a:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
 
-.page{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:0 36px}
 .col{min-width:0;container-type:inline-size}
 .rail{display:none}
 @media (min-width:1100px){
@@ -132,21 +210,22 @@ ul.tight li{margin:4px 0;font-size:15.5px}
   .rail{display:flex;flex-direction:column;gap:28px;padding:44px 0 30px}
   .ad.inline{display:none}
 }
-section[id]{scroll-margin-top:76px}
-.col>section:not(.hero){padding:34px 0 8px}
+section[id]{scroll-margin-top:72px}
+.col>section:not(.hero){padding:38px 0 8px}
 
-/* Section heads: the title with a short sun-yellow rule, an optional "more" link to the right, and a line under. */
-.sechead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 16px;margin-bottom:18px}
-.sechead h2{font-size:clamp(26px,4.6vw,34px)}
-.sechead h2::after{content:"";display:block;width:48px;height:5px;border-radius:3px;background:var(--sun);margin-top:10px}
-.sechead .more{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;padding-top:8px}
-.sechead .more:hover{text-decoration:underline}
+/* Section heads, newspaper style: a rule across the column, the title with the split-circle bullet, an optional
+   "more" link to the right, and a line under. */
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 16px;margin-bottom:20px;border-top:2px solid var(--ink);padding-top:14px}
+.sechead h2{font-family:var(--display);font-weight:600;font-size:clamp(21px,3.2vw,27px);line-height:1.15;letter-spacing:-.012em}
+.sechead h2::before{content:"";width:.56em;height:.56em;margin-right:.42em;vertical-align:.02em}
+.sechead .more{font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding-top:8px;color:var(--ink)}
+.sechead .more:hover{color:var(--ai-ink);text-decoration:underline}
 .sechead .dek{grid-column:1/-1;max-width:40em;color:var(--muted);font-size:17px}
 
-/* Cards. */
-.mcard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+/* Cards. Hairline edges and a small lift on hover, with the sticker's hard shadow. */
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .mcard>.body{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:15px 17px 17px;min-width:0}
-.mcard h3{font-size:19px;line-height:1.15}
+.mcard h3{font-size:19px;line-height:1.18}
 .mcard p,.mcard li{font-size:15.5px}
 .mcard ul{margin:0;padding-left:20px}
 .mcard li{margin:3px 0}
@@ -158,44 +237,44 @@ section[id]{scroll-margin-top:76px}
 @container (min-width:760px){.cgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Image slots: a fixed shape, so nothing moves when an image arrives. With no image, a quiet placeholder in the
-   site's colours: a dot grid and the speech-bubble shape of the HI badge. */
-.media{--tint:var(--blue);--k:1;--base:var(--card);position:relative;display:block;overflow:hidden;aspect-ratio:16/9;background:var(--blue-soft);flex:none}
+   brand's colours: a dot grid and the split circle. */
+.media{--tint:var(--ai);--k:1;--base:var(--card);position:relative;display:block;overflow:hidden;aspect-ratio:16/9;background:var(--ai-soft);flex:none}
 .media.r4x3{aspect-ratio:4/3}
 .media.r3x2{aspect-ratio:3/2}
 .media.r1x1{aspect-ratio:1/1}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media img.focus-left{object-position:0 50%}.media img.focus-right{object-position:100% 50%}
 .media img.focus-top{object-position:50% 0}.media img.focus-bottom{object-position:50% 100%}
-.media .credit{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);font-size:11px;line-height:1.3;background:rgba(8,14,32,.62);color:#fff;padding:2px 7px;border-radius:6px}
+.media .credit{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);font-size:11px;line-height:1.3;background:rgba(18,18,24,.66);color:#fff;padding:2px 7px;border-radius:6px}
 /* Reading-list thumbnails are too small to carry a credit without hiding the photo. They're all CC0, so the credit
    is a courtesy; src/images/README.md keeps each source. */
 .media.thumb .credit{display:none}
 .media.noimg{background:
-  radial-gradient(circle,color-mix(in srgb,var(--tint) calc(30% * var(--k)),transparent) 1.3px,transparent 1.8px) 0 0/16px 16px,
-  linear-gradient(135deg,color-mix(in srgb,var(--tint) calc(16% * var(--k)),var(--base)),color-mix(in srgb,var(--tint) calc(5% * var(--k)),var(--base)))}
-.media.noimg::after{content:"";position:absolute;left:50%;top:50%;width:clamp(26px,18%,72px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50% 50% 50% 16%;background:color-mix(in srgb,var(--tint) calc(34% * var(--k)),transparent)}
-.media.tone-sun{--tint:var(--sun);--k:1.9}
-.media.tone-human{--tint:var(--human)}
+  radial-gradient(circle,color-mix(in srgb,var(--tint) calc(32% * var(--k)),transparent) 1.3px,transparent 1.8px) 0 0/16px 16px,
+  linear-gradient(135deg,color-mix(in srgb,var(--tint) calc(14% * var(--k)),var(--base)),color-mix(in srgb,var(--tint) calc(4% * var(--k)),var(--base)))}
+.media.noimg::after{content:"";position:absolute;left:50%;top:50%;width:clamp(26px,18%,72px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-7deg);border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);opacity:calc(.42 * var(--k));box-shadow:0 0 0 3px var(--edge)}
+.media.tone-human{--tint:var(--hi-line)}
+.media.tone-sun{--tint:var(--hi-line);--k:1.9}
 .media.tone-ink{--tint:var(--ink)}
-/* Yellow on navy turns muddy, so dark mode keeps the yellow placeholders fainter. */
-:root[data-theme="dark"] .media.tone-sun{--k:.9}
 
-/* This week in AI: the issue's headline, then the stories as cards. The first story leads, across the column. */
-.issue-title{font-family:var(--display);font-weight:800;font-size:clamp(24px,4.2vw,34px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance;max-width:24em}
+/* ---------- This week in AI: the issue's headline, then the stories. The first story leads, across the column. */
+.issue-title{font-family:var(--body);font-weight:700;font-size:clamp(24px,3.8vw,33px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance;max-width:24em}
 .weekly .intro{margin-top:10px;max-width:38em;font-size:17.5px;color:var(--muted)}
-.wl{margin:20px 0 8px;font-weight:600;font-size:16px}
-.sgrid{display:grid;gap:14px;margin-top:18px}
+.wl{margin:20px 0 8px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sgrid{display:grid;gap:16px;margin-top:20px}
 @container (min-width:560px){
   .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .story.lead{grid-column:1/-1;flex-direction:row-reverse}
-  .story.lead>.media{flex:0 0 46%;aspect-ratio:auto;min-height:260px}
+  .story.lead>.media{flex:0 0 48%;aspect-ratio:auto;min-height:280px}
 }
-.ty{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;border:1.5px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 10px}
-.story h3{font-size:clamp(20px,3.2vw,23px)}
-.story.lead h3{font-size:clamp(22px,3.8vw,30px)}
+/* The kicker (type of story) in mono violet; the place it's from as a small lime sticker. */
+.ty{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ai-ink);padding:3px 0 2px}
+.story h3{font-size:clamp(20px,3vw,22px);letter-spacing:-.02em}
+.story.lead h3{font-size:clamp(23px,3.6vw,31px);line-height:1.08;letter-spacing:-.025em}
 .story p{font-size:16px}
-.story .so{background:var(--human-soft);border-left:4px solid var(--human);border-radius:0 12px 12px 0;padding:10px 13px;font-size:15.5px}
-.story .so b{color:var(--human)}
+/* "So what for you" is the human take on the news, so it gets the human colour and a handwritten label. */
+.story .so{background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 10px 10px 0;padding:9px 13px 10px;font-size:15.5px}
+.story .so b{font-family:var(--hand);font-size:1.45em;font-weight:700;line-height:1;margin-right:.12em;letter-spacing:0}
 .story .keep2{font-size:14.5px;color:var(--muted)}
 .story .keep2 b{color:var(--ink)}
 .story .srcs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:2px}
@@ -203,145 +282,155 @@ section[id]{scroll-margin-top:76px}
 .empty{margin-top:18px;color:var(--muted)}
 .after{display:grid;gap:14px;margin-top:16px}
 @container (min-width:560px){.after{grid-template-columns:1fr 1fr}}
-.mix{margin-top:16px;max-width:44em;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
-.mix b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.mix{margin-top:16px;max-width:44em;border-left:3px solid var(--ink);padding:4px 0 4px 14px;font-size:15px}
+.mix b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
 .mix span{color:var(--muted)}
 .byline{margin-top:14px;font-size:14px;color:var(--muted);max-width:44em}
 
-/* The reading list: compact cards with a square thumbnail on the right. */
+/* The reading list: compact rows with a square thumbnail on the right. */
 .fgrid{display:grid;gap:12px;margin-top:14px}
 @container (min-width:600px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lk{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;min-width:0}
-.lk:hover{border-color:var(--blue)}
+.lk{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0;transition:transform .12s,box-shadow .12s,border-color .12s}
+.lk:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 0 var(--hard)}
 .lk .txt{flex:1;min-width:0}
-.lk .thumb{width:88px;border-radius:10px}
-.lk .dt{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.lk b{display:block;font-family:var(--display);font-size:18px;line-height:1.2;margin-bottom:4px}
+.lk .thumb{width:88px;border-radius:8px}
+.lk .dt{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.lk b{display:block;font-size:17.5px;line-height:1.22;letter-spacing:-.01em;margin-bottom:4px}
 .lk .gist{display:block;font-size:15px;color:var(--muted)}
-.lk em{display:block;font-style:normal;font-size:13px;color:var(--blue);margin-top:6px;font-weight:600}
+.lk em{display:block;font-style:normal;font-size:13px;color:var(--ai-ink);margin-top:6px;font-weight:600}
 .stamp{font-size:13.5px;color:var(--muted);margin-top:12px}
 
 /* Start here: the questions people ask. */
 .wg{display:grid;gap:12px}
 @container (min-width:560px){.wg{grid-template-columns:1fr 1fr}}
-.wg>div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
-.wg .q2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.15;display:inline}
-.wg p{margin-top:10px;font-size:16px;color:var(--muted)}
-.wcta{margin-top:18px}
+.wg>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.wg .q2{font-weight:700;font-size:20px;line-height:1.18;letter-spacing:-.015em;display:inline}
+.wg p{margin-top:8px;font-size:16px;color:var(--muted)}
+.wcta{margin-top:20px}
 
-/* Simply put. */
-.mcard.good{background:var(--human-soft);border-color:var(--human)}
-.mcard.bad{background:var(--blue-soft);border-color:var(--blue)}
+/* Simply put. What AI is good at is the AI side (violet); what it's not good at is where your skills come in (lime). */
+.mcard.good{background:var(--ai-soft);border-color:color-mix(in srgb,var(--ai) 35%,var(--line))}
+.mcard.bad{background:var(--hi-soft);border-color:var(--hi-line)}
 .gloss{margin-top:14px}
 .gl{margin:0;display:grid;gap:10px 18px;width:100%}
 @container (min-width:560px){.gl{grid-template-columns:1fr 1fr}}
-.gl dt{font-weight:600;font-size:16px}
+.gl dt{font-weight:700;font-size:16px}
 .gl dd{margin:0;font-size:15px;color:var(--muted)}
 
 /* Try it. */
-.tp .pr{white-space:pre-wrap;font-size:15px;background:var(--paper);border:1.5px dashed var(--line);border-radius:12px;padding:11px 13px;width:100%}
-.tp .keep{font-size:14.5px;color:var(--human);font-weight:500}
+.tp .pr{white-space:pre-wrap;font-family:var(--mono);font-size:13.5px;line-height:1.55;background:var(--paper);border:1.5px dashed var(--line);border-radius:10px;padding:11px 13px;width:100%}
+.tp .keep{font-size:14.5px;color:var(--ink);font-weight:500}
 .tp .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto}
 .tnote{margin-top:14px;font-size:14.5px;color:var(--muted)}
 
 /* Why this matters now. */
 .sig{display:grid;gap:12px}
 @container (min-width:640px){.sig{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sig a{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--sun);border-radius:16px;padding:16px 18px}
-.sig a:hover{border-color:var(--blue)}
-.sig b{display:block;font-family:var(--display);font-size:19px;line-height:1.2;margin-bottom:6px}
+.sig a{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ai);border-radius:var(--r);padding:16px 18px;transition:transform .12s,box-shadow .12s,border-color .12s}
+.sig a:hover{border-color:var(--ink);border-top-color:var(--ai);transform:translateY(-2px);box-shadow:0 4px 0 var(--hard)}
+.sig b{display:block;font-size:19px;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px}
 .sig span{display:block;font-size:15.5px;color:var(--muted)}
-.sig em{display:block;font-style:normal;font-size:13px;color:var(--blue);margin-top:auto;padding-top:8px;font-weight:600}
+.sig em{display:block;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ai-ink);margin-top:auto;padding-top:10px;font-weight:700}
 
 /* Your skills first, How it works, Who it's for. */
 .steps,.audg{display:grid;gap:12px}
 @container (min-width:640px){.steps,.audg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.steps>div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
-.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;font-weight:600;font-size:14px;margin-bottom:10px}
-.steps b{display:block;font-family:var(--display);font-size:19px;margin-bottom:4px}
+.steps>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.steps i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset;font-style:normal;font-family:var(--display);font-weight:800;font-size:14px;margin-bottom:12px}
+.steps b{display:block;font-size:19px;letter-spacing:-.015em;margin-bottom:4px}
 .steps span{font-size:15.5px;color:var(--muted)}
-.audg>div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.audg b{font-family:var(--display);font-size:20px}
+.audg>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.audg b{font-size:20px;letter-spacing:-.015em}
 .audg span{font-size:15.5px;color:var(--muted);flex:1}
 
 /* Help near you and official help: groups of links as cards. */
 .lfeat{display:grid;gap:14px}
 @container (min-width:560px){.lfeat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.lfeat>.media{border-radius:16px}
+.lfeat>.media{border-radius:var(--r)}
 .local .pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%}
 .local .pick label{font-weight:600}
 .local .lfine{color:var(--muted);font-size:14px}
-.local .lnote{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;padding:12px 15px;font-size:15.5px;margin-top:14px}
+.local .lnote{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--hi-line);border-radius:10px;padding:12px 15px;font-size:15.5px;margin-top:14px}
 .lgrid{display:grid;gap:14px;margin-top:14px}
 @container (min-width:560px){.lgrid{grid-template-columns:1fr 1fr}}
 .links{display:flex;flex-direction:column;width:100%}
 .links a{display:block;text-decoration:none;color:inherit;padding:10px 0;border-top:1px solid var(--line)}
 .links a:first-child{border-top:0;padding-top:2px}
-.links a:hover b{color:var(--blue);text-decoration:underline}
+.links a:hover b{color:var(--ai-ink);text-decoration:underline}
 .links b{display:block;font-size:16px;line-height:1.3}
 .links span{display:block;font-size:14.5px;color:var(--muted)}
 /* The plan's own "help near you" picks. */
 .hg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:620px){.hg{grid-template-columns:1fr}}
-.hg a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px}
-.hg a:hover{border-color:var(--blue)}
+.hg a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;transition:transform .12s,box-shadow .12s,border-color .12s}
+.hg a:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 0 var(--hard)}
 .hg b{display:block;font-size:16.5px;margin-bottom:2px}
 .hg span{font-size:14.5px;color:var(--muted)}
 
-/* The pledge. */
-.col>section.pledge{padding-bottom:36px}
+/* The pledge: a bold lime moment, with the split circle as its seal. */
+.col>section.pledge{padding-bottom:40px}
+.pl{background:var(--hi);border:1.5px solid #121218;color:#121218;box-shadow:0 6px 0 #121218}
+.pl .media.noimg{--base:var(--hi);--tint:#121218;--k:.7;background-color:var(--hi)}
+.pl .media.noimg::after{width:clamp(70px,34%,150px);opacity:1;box-shadow:0 0 0 5px #fff,0 6px 0 5px rgba(18,18,24,.4)}
 @container (min-width:560px){.pl{flex-direction:row}.pl>.media{flex:0 0 40%;aspect-ratio:auto;min-height:280px}}
-.pl h2{font-size:clamp(26px,4.4vw,32px);margin-bottom:6px}
+.pl h2{font-family:var(--display);font-weight:700;font-size:clamp(23px,3.8vw,29px);letter-spacing:-.015em;margin-bottom:8px}
 .pl ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
 .pl li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:16.5px}
-.pl li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#0E1A3A;font-weight:700;font-size:14px}
+.pl li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#121218;color:var(--hi);font-family:var(--display);font-weight:800;font-size:13px}
 
 /* Ad slots (src/ads.js). Each box has the exact standard size, so the page never moves when an ad arrives; the
    label above it always says "Advertisement" and who it's from. A leaderboard is 320×100 on phones and 728×90 from
    768px; boxes are 300×250; the tall slot (300×600) only shows in the rail on wide screens. */
-.ad{--w:300px;--h:250px;display:grid;grid-template-columns:min(var(--w),100%);justify-content:center;gap:4px;margin:26px 0}
+.ad{--w:300px;--h:250px;display:grid;grid-template-columns:min(var(--w),100%);justify-content:center;gap:4px;margin:28px 0}
 .rail .ad{margin:0}
 .ad.stick{position:sticky;top:84px}
-.adlab{height:16px;font-size:11.5px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.adby{letter-spacing:0;text-transform:none}
+.adlab{height:16px;font-family:var(--mono);font-size:10.5px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adby{letter-spacing:0;text-transform:none;font-family:var(--body);font-size:11.5px}
 .adbox{position:relative;overflow:hidden;width:100%;height:var(--h);border-radius:8px;background:color-mix(in srgb,var(--line) 45%,var(--paper))}
 .ad.leaderboard{--w:320px;--h:100px}
 @media (min-width:768px){.ad.leaderboard{--w:728px;--h:90px}}
 .ad.tall{--h:600px}
-.adbox:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.adbox:has(:focus-visible){outline:3px solid var(--ai);outline-offset:3px}
 .adlink{display:block;width:100%;height:100%;color:inherit;text-decoration:none}
 .adlink:focus-visible{outline:none}
 .adlink picture{display:block;width:100%;height:100%}
 .adlink img{display:block;width:100%;height:100%;object-fit:contain}
-/* House ads: our own words in the site's colours, laid out for each size. */
-.adlink.house{--bg:var(--blue);--fg:var(--on-blue);display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);color:var(--fg)}
-.adlink.ad-sun{--bg:var(--sun);--fg:#0E1A3A}
-.adlink.ad-ink{--bg:var(--band);--fg:var(--on-band)}
-.adlink.ad-human{--bg:var(--human);--fg:var(--on-human)}
-.adbadge{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50% 50% 50% 8px;background:var(--fg);color:var(--bg);font-style:normal;font-family:var(--display);font-weight:800;font-size:16px}
+/* House ads: our own words in the brand's colours, laid out for each size. */
+.adlink.house{--bg:#5B3DF0;--fg:#FFFFFF;--cbg:#FFFFFF;--cfg:#121218;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);color:var(--fg)}
+.adlink.ad-sun{--bg:var(--hi-soft);--fg:var(--ink);--cbg:var(--hi);--cfg:#121218;box-shadow:0 0 0 1.5px var(--hi-line) inset}
+.adlink.ad-sun .adcta{box-shadow:0 0 0 1.5px #121218 inset}
+.adlink.ad-ink{--bg:var(--band);--fg:#F3F3F6;--cbg:var(--hi);--cfg:#121218}
+.adlink.ad-human{--bg:var(--card);--fg:var(--ink);--cbg:var(--ink);--cfg:var(--paper);box-shadow:0 0 0 1px var(--line) inset,0 5px 0 var(--hi-line) inset}
+/* The badge is the split circle: "hi" on lime over "ai" on violet, with a white die-cut edge. The HTML says "HI"
+   for the text; the circle draws its own two halves. */
+.adbadge{flex:none;position:relative;display:block;width:44px;height:44px;border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);box-shadow:0 0 0 2.5px #fff;font-size:0;font-style:normal;transform:rotate(-7deg)}
+.adbadge::before,.adbadge::after{position:absolute;left:0;right:0;text-align:center;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:-.04em;line-height:1}
+.adbadge::before{content:"hi";top:20%;color:#121218}
+.adbadge::after{content:"ai";bottom:20%;color:#fff}
 .adcopy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.adcopy b{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1}
+.adcopy b{font-family:var(--display);font-weight:650;font-size:19px;line-height:1.1;letter-spacing:-.015em}
 .adcopy span{font-size:14.5px;line-height:1.3;opacity:.92}
-.adcta{flex:none;background:var(--fg);color:var(--bg);font-weight:700;font-size:14.5px;border-radius:99px;padding:8px 15px;white-space:nowrap}
+.adcta{flex:none;background:var(--cbg);color:var(--cfg);font-weight:700;font-size:14.5px;border-radius:99px;padding:8px 15px;white-space:nowrap}
 .adlink.house:hover .adcta{text-decoration:underline}
 .leaderboard .adbadge{display:none}
 .leaderboard .adlink.house{padding:10px 12px;gap:10px}
-.leaderboard .adcopy b{font-size:17px}
+.leaderboard .adcopy b{font-size:16px}
 .leaderboard .adcopy span{font-size:13px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 @media (min-width:768px){
-  .leaderboard .adbadge{display:grid}
+  .leaderboard .adbadge{display:block}
   .leaderboard .adlink.house{padding:10px 18px;gap:16px}
-  .leaderboard .adcopy b{font-size:21px}
+  .leaderboard .adcopy b{font-size:20px}
   .leaderboard .adcopy span{font-size:14.5px;-webkit-line-clamp:1;line-clamp:1}
 }
 .box .adlink.house,.tall .adlink.house{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:20px}
 .box .adcopy,.tall .adcopy{flex:0 1 auto}
-.box .adcopy b{font-size:25px}
+.box .adcopy b{font-size:23px}
 .box .adcopy span{font-size:15.5px}
 .tall .adlink.house{justify-content:flex-start;gap:24px;padding:30px 24px}
-.tall .adbadge{width:96px;height:96px;font-size:32px;border-radius:50% 50% 50% 16px}
+.tall .adbadge{width:96px;height:96px;box-shadow:0 0 0 5px #fff,0 7px 0 5px rgba(18,18,24,.4)}
+.tall .adbadge::before,.tall .adbadge::after{font-size:28px}
 .tall .adcopy{gap:12px}
-.tall .adcopy b{font-size:38px}
+.tall .adcopy b{font-size:34px}
 .tall .adcopy span{font-size:18px}
 .tall .adcta{margin-top:auto;font-size:16px;padding:11px 20px}
 /* The tall slot's lower half gets the dot grid of the image placeholders, fading in. */
@@ -349,92 +438,110 @@ section[id]{scroll-margin-top:76px}
 .tall .adlink.house::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:radial-gradient(circle,color-mix(in srgb,var(--fg) 26%,transparent) 1.6px,transparent 2.2px) 0 0/18px 18px;mask-image:linear-gradient(transparent,#000 70%)}
 .tall .adcta{position:relative;z-index:1}
 
-/* The weekly email band. A placeholder until a mailing service is chosen (src/main.js says so if pressed). */
-.nl{background:var(--band);color:var(--on-band);padding:38px 0;margin:30px 0 4px}
+/* The weekly email band: the ink colour moment, in the handover's event colours. A placeholder until a mailing
+   service is chosen (src/main.js says so if pressed). */
+.nl{background:var(--band);color:var(--on-band);padding:42px 0;margin:34px 0 4px}
 .nlin{display:grid;gap:18px 30px;align-items:center}
-.nl .media{--base:var(--band)}
-.nlimg{display:none;border-radius:16px}
+.nl .media{--base:var(--band);--tint:var(--hi);--k:.8}
+.nl .media.noimg::after{width:clamp(48px,58%,96px);opacity:1;box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(0,0,0,.5)}
+.nlimg{display:none;border-radius:var(--r)}
 @media (min-width:640px){.nlin{grid-template-columns:120px minmax(0,1fr)}.nlimg{display:block}.nlform{grid-column:1/-1}}
 @media (min-width:960px){.nlin{grid-template-columns:140px minmax(0,1.1fr) minmax(0,1fr)}.nlform{grid-column:auto}}
-.nl .kick{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:#0E1A3A;border-radius:99px;padding:4px 12px;margin-bottom:10px}
-.nl h2{font-size:clamp(26px,4.6vw,38px);margin-bottom:8px}
-.nltext>p:last-child{opacity:.9;max-width:34em}
+.nl .kick{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:5px 12px 4px;margin-bottom:12px;transform:rotate(-2deg)}
+.nl h2{font-family:var(--display);font-weight:700;font-size:clamp(23px,3.8vw,32px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px}
+.nltext>p:last-child{color:var(--band-muted);max-width:34em}
 .nlform label{display:block;font-weight:600;margin-bottom:6px}
 .nlrow{display:flex;flex-wrap:wrap;gap:8px}
-.nlrow input{flex:1 1 13em;min-width:0;padding:13px 14px;border:1.5px solid transparent;border-radius:12px;background:var(--card);color:var(--ink);font-size:17px}
-.nlrow input::placeholder{color:var(--muted)}
-.btn.sun{background:var(--sun);color:#0E1A3A}
-.nlnote{margin-top:8px;font-size:14px;opacity:.85}
-.nlstatus{height:1.5em;margin-top:4px;font-size:15px;font-weight:600;color:var(--sun)}
-.nl :focus-visible{outline-color:var(--sun)}
+.nlrow input{flex:1 1 13em;min-width:0;padding:13px 16px;border:1.5px solid transparent;border-radius:99px;background:#fff;color:#121218;font-size:17px}
+.nlrow input::placeholder{color:#6A6A78}
+.nl .btn.sun{border-color:#fff;box-shadow:0 3px 0 #fff}
+.nl .btn.sun:hover{box-shadow:0 4px 0 #fff}
+.nl .btn.sun:active{box-shadow:0 1px 0 #fff}
+.nlnote{margin-top:8px;font-size:14px;color:var(--band-muted)}
+.nlstatus{height:1.5em;margin-top:4px;font-size:15px;font-weight:600;color:var(--hi)}
+.nl :focus-visible{outline-color:var(--hi)}
 
 /* The plan's summary, when the role has a picture. */
 .sum.withimg{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,28%);gap:16px;align-items:start}
-.sum .media{border-radius:14px;--base:var(--band)}
+.sum .media{border-radius:10px;--base:var(--band)}
 
-.foot{padding:30px 0 56px;color:var(--muted);font-size:14px}
+/* ---------- Footer: the last colour moment, with the mark and a handwritten sign-off ---------- */
+.foot{background:var(--band);color:var(--band-muted);padding:36px 0 56px;font-size:14px;margin-top:20px}
 .foot p+p{margin-top:8px}
+.foot a{color:var(--on-band)}
+.footbrand{display:flex;align-items:center;gap:14px;margin-bottom:22px;color:var(--on-band)}
+.footbrand svg{width:54px;height:54px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 rgba(0,0,0,.5));overflow:visible}
+.footbrand .wm small{color:var(--band-muted)}
+.footbrand .hiai{font-size:30px}
+.footbrand .hiai .h{color:var(--hi)}
+.footbrand .hiai .a{color:#B6A4FF}
+.footbrand .sign{font-family:var(--hand);font-weight:700;font-size:24px;line-height:1;color:var(--on-band);transform:rotate(-3deg);margin-left:auto}
+@media (max-width:420px){.footbrand{flex-wrap:wrap}.footbrand .sign{margin-left:0;flex-basis:100%;transform:rotate(-2deg)}}
+.footbrand svg .rim{fill:#fff}
+.footbrand svg .t{font-family:var(--display);font-weight:900;font-size:62px;letter-spacing:-2.8px}
 
 .formsec{padding:12px 0 8px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px 18px}
-.formsec h2{font-size:28px;margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px}
+.formsec h2{font-family:var(--display);font-weight:650;font-size:25px;letter-spacing:-.015em;margin-bottom:6px}
 .formsec .sub{color:var(--muted);margin-bottom:6px}
 .q{padding:18px 0 0}
 .q+.q{border-top:1px dashed var(--line);margin-top:18px}
 .q legend,.q .lab{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:17px;padding:0;margin-bottom:10px}
-.q .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;display:grid;place-items:center;font-weight:600;transform:translateY(-1px)}
+.q .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset;font-family:var(--display);font-size:11px;display:grid;place-items:center;font-weight:800;transform:translateY(-1px)}
 .q .hint{font-weight:400;color:var(--muted);font-size:14.5px}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{cursor:pointer}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:99px;background:var(--paper);font-size:15.5px;line-height:1.25;transition:background .15s,border-color .15s}
-.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-:root[data-theme="dark"] .chips input:checked+span{color:#0B1226}
-.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-size:16px}
+.chips span{display:inline-block;padding:8px 15px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);font-size:15px;line-height:1.25;transition:background .15s,border-color .15s}
+.chips label:hover span{border-color:var(--ink)}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.chips input:focus-visible+span{outline:3px solid var(--ai);outline-offset:2px}
+select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
 .biz{display:none}
 .biz.on{display:block}
 .go{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{appearance:none;border:0;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;padding:14px 22px;border-radius:14px;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .go small{color:var(--muted);font-size:14px}
 
-.ov{position:fixed;inset:0;z-index:50;background:rgba(8,14,32,.62);display:flex;align-items:flex-end;justify-content:center}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(18,18,24,.62);display:flex;align-items:flex-end;justify-content:center}
 .ov[hidden]{display:none}
-.sheet{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px 26px}
-@media (min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 18px 26px}
+@media (min-width:700px){.ov{align-items:center}.sheet{border-radius:20px}}
 .sheet .card{border:0;padding:0;background:transparent}
+.sheet .card>h2{padding-right:46px}
 .sheet.formsec{padding:22px 18px 26px}
-.mx{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
-.nudge{position:fixed;left:12px;bottom:12px;right:12px;max-width:400px;z-index:40;background:var(--ink);color:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.mx{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1}
+.mx:hover{border-color:var(--ink)}
+.nudge{position:fixed;left:12px;bottom:12px;right:12px;max-width:400px;z-index:40;background:#121218;color:#F3F3F6;border-radius:16px;padding:16px 18px;box-shadow:0 6px 0 rgba(18,18,24,.3),0 14px 34px rgba(0,0,0,.22)}
 .nudge[hidden]{display:none}
-.nudge b{display:block;font-family:var(--display);font-size:20px;margin-bottom:4px}
-.nudge p{font-size:15px;opacity:.9}
+:root[data-theme="dark"] .nudge{background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.5)}
+.nudge b{display:block;font-family:var(--display);font-weight:650;font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
+.nudge p{font-size:15px;color:#B9B9C6}
 .nudge .row{display:flex;gap:10px;margin-top:12px}
-.nudge .btn{font-size:15px;padding:10px 16px}
-.nudge .btn.go2{background:var(--sun);color:#0E1A3A}
-.nudge .btn.no{background:transparent;color:var(--paper);border:1.5px solid rgba(255,255,255,.4)}
+.nudge .btn{font-size:15px;padding:9px 16px}
+.nudge .btn.go2{background:var(--hi);color:#121218;border-color:#fff;box-shadow:0 3px 0 #fff}
+.nudge .btn.no{background:transparent;color:#F3F3F6;border:1.5px solid rgba(255,255,255,.4)}
+.nudge :focus-visible{outline-color:var(--hi)}
 
 /* Added in the move off the prototype: classes that replace inline styles (the CSP allows no inline styles),
    the footer links, and the plain pages (how it works, privacy). */
-.tag.on-ink{color:inherit;opacity:.75}
+.tag.on-ink{color:var(--hi)}
 .wk.one{grid-template-columns:1fr}
 .mt12{margin-top:12px}
 .local .sub,.help .sub{color:var(--muted)}
-.foot nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
-.foot nav a{color:var(--ink);font-weight:500;text-decoration:none}
-.foot nav a:hover{color:var(--blue)}
-.mark{color:inherit;text-decoration:none}
-.prose{padding:40px 0 20px;max-width:40em}
-.prose h1{font-size:clamp(34px,7vw,54px);font-weight:800;margin-bottom:14px}
-.prose h2{font-size:24px;margin:30px 0 8px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+.foot nav a{color:var(--on-band);font-weight:600;text-decoration:none}
+.foot nav a:hover{color:var(--hi);text-decoration:underline}
+.prose{padding:44px 0 28px;max-width:40em}
+.prose h1{font-family:var(--display);font-size:clamp(30px,6vw,46px);font-weight:780;letter-spacing:-.025em;line-height:1.05;margin-bottom:16px}
+.prose h2{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.012em;margin:34px 0 8px;display:flex;align-items:baseline;gap:.45em}
+.prose h2::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);box-shadow:0 0 0 1.5px var(--ink) inset}
 .prose p,.prose li{font-size:17px}
 .prose p+p{margin-top:10px}
 .prose ul{padding-left:22px;margin:8px 0}
 .prose li{margin:5px 0}
 .prose .lede{font-size:19px;color:var(--muted)}
-.prose .updated{margin-top:26px;font-size:14px;color:var(--muted)}
+.prose .updated{margin-top:26px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px}
 .skip:focus{left:8px}
 /* "Free first step" is a link on the plain pages: keep the button's colours, not the nav link's. */
@@ -443,58 +550,61 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .aisec .go .lang{font-weight:600;font-size:15px}
 .aisec .go select{width:auto;max-width:none;padding:9px 12px}
 
-/* The situation box: the home page's one question, like opening a chat. Its parts keep fixed space (the count, the
-   status line), so nothing jumps while someone types or while it reads. */
-.ask{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 10px;box-shadow:0 12px 30px rgba(14,26,58,.07);transition:border-color .15s}
-.ask:focus-within{border-color:var(--blue)}
-.asklab{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,4.6vw,28px);line-height:1.15;margin:2px 2px 8px}
+/* The situation box: the home page's one question, like opening a chat. It's the one thing to do here, so it gets
+   the sticker treatment: an ink edge and a hard shadow. Its parts keep fixed space (the count, the status line), so
+   nothing jumps while someone types or while it reads. */
+.ask{margin-top:28px;background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:16px 16px 10px;box-shadow:0 6px 0 var(--hard);transition:border-color .15s,box-shadow .15s}
+.ask:focus-within{border-color:var(--ai);box-shadow:0 6px 0 var(--ai)}
+.asklab{display:block;font-family:var(--display);font-weight:650;font-size:clamp(19px,3.8vw,24px);line-height:1.15;letter-spacing:-.015em;margin:2px 2px 8px}
 .ask textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:18px;line-height:1.45;padding:4px 2px;min-height:4.4em;max-height:12em;field-sizing:content;outline:none}
 .ask textarea::placeholder{color:var(--muted);opacity:.85}
 .askbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:46px}
-.askbar .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.send{appearance:none;border:0;flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
-.send:disabled{opacity:.5;cursor:progress}
-:root[data-theme="dark"] .send{color:#0B1226}
-.eg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.eg button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:14.5px;line-height:1.25;cursor:pointer}
-.eg button:hover{border-color:var(--blue);color:var(--blue)}
+.askbar .count{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.send{appearance:none;border:0;flex:none;width:46px;height:46px;border-radius:50%;background:var(--ai-ink);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.send:hover{transform:translateY(-1px) rotate(-6deg)}
+.send:disabled{opacity:.5;cursor:progress;transform:none}
+:root[data-theme="dark"] .send{background:var(--ai)}
+.eg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.eg button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:14.5px;line-height:1.25;cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
+.eg button:hover{background:var(--hi);border-color:#121218;color:#121218;transform:rotate(-1.5deg)}
 .asknote{margin-top:12px;font-size:14px;color:var(--muted)}
-.askstatus{min-height:1.6em;margin-top:6px;font-size:15px;font-weight:600;color:var(--blue)}
-.reply{background:var(--human-soft);border:1.5px solid var(--human);border-radius:20px;padding:18px 18px 16px;scroll-margin:90px 0 24px}
-.reply .hello{font-family:var(--display);font-size:clamp(20px,4vw,24px);font-weight:700;line-height:1.25}
+.askstatus{min-height:1.6em;margin-top:6px;font-size:15px;font-weight:600;color:var(--ai-ink)}
+.reply{background:var(--hi-soft);border:1.5px solid var(--hi-line);border-radius:16px;padding:18px 18px 16px;scroll-margin:90px 0 24px}
+.reply .hello{font-size:clamp(20px,4vw,23px);font-weight:700;line-height:1.25;letter-spacing:-.015em}
 .reply .picked{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14.5px}
 .reply .picked[hidden]{display:none}
 .reply .picked>span:first-child{color:var(--muted);margin-right:2px}
 #picked{display:contents}
 #picked span{background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:3px 11px}
 .jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 14px}
-.jump a{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2.5px solid var(--sun);padding-bottom:1px}
-.jump a:hover{color:var(--blue)}
+.jump a{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--hi-line);padding-bottom:1px}
+.jump a:hover{color:var(--ai-ink)}
 .orlist{margin-top:16px;font-size:15.5px;color:var(--muted)}
-.linkish{appearance:none;border:0;background:none;padding:0;color:var(--blue);font-weight:600;font-size:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.sheetnote{margin:12px 0 8px;background:var(--human-soft);border-left:4px solid var(--human);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15.5px}
+.linkish{appearance:none;border:0;background:none;padding:0;color:var(--ai-ink);font-weight:600;font-size:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sheetnote{margin:12px 0 8px;background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15.5px}
 /* Hidden from sight, read by screen readers. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The home page's top line (src/unfold.js): "We say HI AI." unfolds letter by letter into "We say Human Intelligence
    boosted by AI." The invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing
-   below moves. */
-.hero h1 .unfold{display:grid;font-size:max(21px,.5em);font-weight:700;line-height:1.15;letter-spacing:0;margin-bottom:.35em;text-wrap:wrap}
+   below moves. Two tones, like the wordmark: the HI letters in ink, AI in violet. */
+.hero h1 .unfold{display:grid;font-family:var(--body);font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.01em;margin-bottom:.55em;text-wrap:wrap;color:var(--muted)}
 .hero h1 .unfold>.line{grid-area:1/1}
 .unfold .ghost{visibility:hidden}
 .unfold:not(.ready) .x{display:none}
-.unfold b{color:var(--blue);font-weight:800}
+.unfold b{color:var(--ink);font-weight:700}
+.unfold b:last-of-type{color:var(--ai-ink)}
 .unfold .c{font-size:0;opacity:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 .unfold .open .c{font-size:1em;opacity:1}
-.hero h1 .big{display:block}
 
 /* ---------- Local editions (/mallorca/, src/data/editions.json) ---------- */
-.mark .edn{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--human);border-left:1.5px solid var(--line);padding-left:10px;margin-left:2px}
-@media (max-width:359px){.mark .edn{font-size:11.5px;padding-left:8px;letter-spacing:.04em}}
-.tys{display:flex;flex-wrap:wrap;gap:6px}
-.where{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;border:1.5px solid var(--human);color:var(--human);border-radius:99px;padding:2px 10px}
+/* The edition's name beside the wordmark, as a small lime sticker. */
+.mark .edn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#121218;background:var(--hi);border:1.5px solid #121218;border-radius:99px;padding:4px 9px 3px;transform:rotate(-4deg);box-shadow:0 2px 0 #121218}
+@media (max-width:359px){.mark .edn{font-size:10px;padding:3px 7px 2px;letter-spacing:.03em}.mark{gap:9px}}
+.tys{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.where{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:3px 9px 2px;box-shadow:0 0 0 1.5px #121218 inset}
 .foot .eds{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
-.foot .eds span{font-weight:600}
-.foot .eds a{color:var(--ink);text-decoration:none}
-.foot .eds a:hover{color:var(--blue)}
-.foot .eds a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+.foot .eds span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted);padding-top:1px}
+.foot .eds a{color:var(--on-band);text-decoration:none}
+.foot .eds a:hover{color:var(--hi)}
+.foot .eds a[aria-current]{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:2px;text-underline-offset:4px}
 .nudge a.btn{display:inline-block;text-decoration:none}

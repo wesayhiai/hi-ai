@@ -7,8 +7,8 @@ asked for on 7 Dec 2026: "We say HI AI." unfolds letter by letter into "We say H
 and folds back, above "Your skills, supported by AI." ("boosted" in the unfold is on trial from 7 Dec 2026).
 (`src/unfold.js`; an invisible unfolded copy holds the space so
 nothing moves; reduced motion shows the full phrase). The brand is HI AI everywhere (it was "Say Hi
-AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the "HI"
-badge followed by "AI". The site is multilingual.
+AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
+handover's wordmark, "we say" above "hiai" in two tones (see "The look" below). The site is multilingual.
 
 Also on 6 Dec 2026 the home page was rebuilt around one question box, like opening a chat: "What's your situation?".
 The visitor types a sentence or two in any language and the page tailors itself (see "The situation box" below). The
@@ -40,7 +40,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
-| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests). |
+| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Unbounded, Space Grotesk, Space Mono, Caveat. |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
@@ -110,20 +110,46 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
   column), reading list (cards with a square thumbnail), the weekly email band (full width), then Start here, Simply
   put, Try it, Why this matters now, Your skills first, How it works, Who it's for, Help near you, Official help,
   the pledge.
-- Section heads are `.sechead`: the h2 with a short yellow rule, an optional "more" link, then a `.dek` line.
-- Colours for the dark bands are tokens: `--band`, `--on-band`, plus `--on-blue` and `--on-human` for text on those.
+- Section heads are `.sechead`: a rule across the column, the h2 with the split-circle bullet, an optional "more"
+  link, then a `.dek` line.
+- Colours for the dark bands are tokens: `--band`, `--on-band`, `--band-muted`.
 
 ### Light only, and links in the plan (7 Dec 2026)
 
 - The site is light whatever the device prefers (the owner's steer). The dark palette only applies under
   `<html data-theme="dark">`, which nothing sets: keep it for a switch if one is ever asked for. One `theme-color`.
-- No yellow highlighter bands behind text (the headline's "supported by AI." and the Start here questions): the
-  owner read them as strike-throughs. Short yellow rules and borders are fine.
+  Since the design refresh both palettes come from the handover; whether readers start in light or follow their
+  device is asked of the owner (7 Dec 2026), so don't wire a switch until they answer.
+- No highlighter bands behind text (the headline's "supported by AI." and the Start here questions): the owner
+  read them as strike-throughs. Short rules, borders and sticker labels are fine.
 - The plan from the quick questions links out, from `src/data/platforms.json`: each task links the official AI page
   of the tool they pay for, or ChatGPT, Claude and Gemini (alphabetical, no favourite) when its free way in names a
   general assistant. The privacy guardrail links the place's data-protection regulator; the US and "somewhere else"
   get none. Links show on the page only: "Copy my plan" and the AI's grounding are unchanged, so the prototype
   parity test still holds. Open every new link before adding it.
+
+### The look (design refresh, 7 Dec 2026)
+
+From the owner's design handover ("we say hiai", the event / Gen Z direction), applied as the owner asked: "subtle
+and newsworthy with touches of the gen z style", plus an animated hiai sticker. The handover files themselves load
+Google Fonts and use live text, so none are copied in; the marks are redrawn as inline SVG and CSS in the page's own
+fonts.
+
+- Brand rule: human = lime `#C6FF3D`, AI = violet `#7C5CFF`, never swapped. On light paper lime is only a fill
+  (behind ink text), never text; "hi" is ink and "ai" violet. Links and small violet text use `--ai-ink` `#5B3DF0`.
+  Pink `#FF5FA2` is for stickers only (none use it yet).
+- Type: Unbounded for the wordmark, the hero line and section heads; Space Grotesk for everything you read; Space
+  Mono for kickers, datelines and labels; Caveat only for handwritten notes ("So what for you", the footer sign-off).
+- Calm by default: paper `#F6F6F3`, white cards with hairline edges, ink rules over each section. The Gen Z touches
+  are accents: sticker labels (lime, ink edge, hard shadow, a slight tilt), the split circle as bullet, placeholder
+  and ad badge, and three bold colour moments (the weekly email band, the lime pledge card, the ink footer).
+- In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
+- The hero sticker is the split-circle icon as a die-cut sticker (`.sticker`, inline SVG). Its one motion: the "hi"
+  waves, twice as the page opens (done within five seconds, so it never needs a pause button) and again on hover.
+  The global reduced-motion rule stops it, leaving it still and complete. Keep any new motion to that standard.
+- The roundel (HUMAN INTELLIGENCE / ARTIFICIAL INTELLIGENCE around the edge) isn't used: only the unfolding top line
+  spells out Human Intelligence. Ask the owner before adding it.
+- Vite never inlines font files (`assetsInlineLimit` in `vite.config.js`): a data: font breaks the CSP.
 
 ### Images
 
@@ -137,7 +163,7 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
 - Slots crop a photo to their shape from the middle. Add `"focus": "left"` (or `right`, `top`, `bottom`) to keep that
   side in view. Log every image that isn't ours, with its source and licence, in `src/images/README.md`.
 - Every slot has a fixed shape (`.media.r16x9`, `r4x3`, `r3x2`, `r1x1`), so nothing moves when an image arrives. With
-  no image, it shows a placeholder in the site's colours (dot grid and the HI speech-bubble shape), hidden from
+  no image, it shows a placeholder in the site's colours (dot grid and the split circle), hidden from
   screen readers. `tone-blue|sun|human|ink` tints it.
 - Only real photos we have rights to, or illustrations that are clearly illustrations. No stock or AI-made pictures
   passed off as real photos. `npm test` checks every image has a file and alt text, and that the slots in the HTML
@@ -221,7 +247,9 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 
 ## Open questions for the owner
 
-- Domain and brand assets (logo, favicon: `public/favicon.svg` is a stand-in drawn from the header badge).
+- Domain. Brand assets came with the design handover (7 Dec 2026); `public/favicon.svg` is its split circle, drawn
+  without text. Whether to call the site hiai / "we say hi, AI" in the copy too (it still says HI AI).
+- Light or dark: start everyone in light, or follow the device (both palettes are built).
 - Operator name and contact email for the privacy page (`site.config.json`).
 - Hosting account (Netlify team, GitHub owner) and the Anthropic key.
 - Mailing tool for the newsletter, who approves each weekly issue and on what day, next countries, AI budget cap.

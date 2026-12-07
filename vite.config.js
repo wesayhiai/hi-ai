@@ -49,6 +49,9 @@ function editionPages() {
 export default defineConfig({
   plugins: [editionPages(), siteValues(), imagetools()],
   build: {
+    // Never inline a font as a data: URL: the CSP's font-src 'self' blocks those, and some of the self-hosted font
+    // subsets are small enough that Vite would. Everything else keeps Vite's default.
+    assetsInlineLimit: file => (/\.(woff2?|ttf|otf)$/i.test(file) ? false : undefined),
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, "index.html"),
