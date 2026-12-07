@@ -219,11 +219,30 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
   Recheck before launch.
 - The TUC link shows a Cloudflare check to scripts; check it by hand.
 
+## Hosting and publishing (live since 7 Dec 2026)
+
+- **Live at https://www.wesayhi.ai.** The bare wesayhi.ai and http:// forward to it. Let's Encrypt certificate for both
+  names, renewed by Netlify (first one expires 7 Mar 2027).
+- **GitHub:** `wesayhiai/hi-ai`, public (the org is separate from Not Bad Studio's; notbadvinny-gif owns it). Nothing
+  secret goes in the repo: the key lives only in Netlify.
+- **Netlify:** project `wesayhiai` (id 4a00741e-5878-4be1-92a9-5c910a09756f, https://wesayhiai.netlify.app) in the
+  NOT BAD STUDIO team, linked to the repo through Netlify's GitHub app on the wesayhiai org (hi-ai only).
+  **Every push to `main` publishes the site within about a minute.** For anything big, push a branch and open a PR:
+  Netlify builds a deploy preview, which needs a Netlify team login (`sso_login_context: non_production`).
+  The team's credit pool (1,000 a month) is shared with the studio's sites, so batch changes into fewer pushes.
+  Undo: Netlify → Deploys → an earlier deploy → "Publish deploy". A push isn't live until the deploy says "ready".
+- **Key:** `ANTHROPIC_API_KEY` is set (secret, functions scope, production/previews), entered by the owner with
+  `scripts/set-key.sh`. A new key needs a redeploy to take effect.
+- **DNS** stays at GoDaddy (the owner's account, UI in Spanish): A `@` 75.2.60.5 and CNAME `www`
+  wesayhiai.netlify.app. GoDaddy's `_dmarc` TXT and `_domainconnect` CNAME left as they were. No MX yet.
+- `site.config.json`: operator Not Bad Studio, contact hello@wesayhi.ai, domain wesayhi.ai.
+
 ## Open questions for the owner
 
-- Domain and brand assets (logo, favicon: `public/favicon.svg` is a stand-in drawn from the header badge).
-- Operator name and contact email for the privacy page (`site.config.json`).
-- Hosting account (Netlify team, GitHub owner) and the Anthropic key.
+- Brand assets (logo, favicon: `public/favicon.svg` is a stand-in drawn from the header badge).
+- Email for wesayhi.ai: hello@wesayhi.ai is on the privacy page, but the domain has no mail yet, so mail to it
+  bounces. Add it to a Google Workspace (as photo2motion.studio was) or set up forwarding; MX records go at GoDaddy.
+- hixai.live: a second address the owner mentioned for later (not registered when checked on 7 Dec 2026).
 - Mailing tool for the newsletter, who approves each weekly issue and on what day, next countries, AI budget cap.
 - Ads: who sells them and at what price, and the contact for advertisers (direct-sold only for now; no ad network).
   Real images for the slots.
