@@ -155,14 +155,18 @@ fonts.
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
 - The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
   white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE under
-  the bottom in violet, as free-standing words: no ring band, no die-cut edge, no tilt (the owner, 7 Dec 2026: "the
-  hi ai previous logo with the words around it, not in a container"; it replaced the handover's roundel sticker the
-  same day). With the top line it's the only place that spells out Human Intelligence; the page copy still says
-  "your skills". It moves as the earlier marks did ("animate the logo like before"): as the page opens the words turn
-  once around the circle while the "hi" waves hello twice, all done within five seconds so it never needs a pause
-  button, and both again on hover. The global reduced-motion rule stops it, leaving it still and complete. Under
-  680px the words would be unreadable, so phones show the circle alone (72px, clipped to its box so nothing spills
-  sideways). Keep any new motion to that standard.
+  the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi ai
+  previous logo with the words around it, not in a container"; it replaced the handover's roundel sticker the same
+  day). With the top line it's the only place that spells out Human Intelligence; the page copy still says "your
+  skills". Then ("animate the logo right of the landing page, should have a slight tilt and the words outside
+  animate, move to the left slightly"): the mark is tilted 6 degrees, sits a little left of its column's centre
+  (64px right margin on desktop, 34px on tablets), and the words keep turning slowly around the circle (one turn
+  every 30 seconds). Because they move for more than five seconds, a small round pause button sits in the mark's
+  bottom corner (`#hlPause`, `aria-pressed`; `src/main.js` adds `.paused`, which pauses every animation in the mark).
+  The "hi" still waves hello twice as the page opens and again on hover. The global reduced-motion rule stops it,
+  leaving it still and complete, and hides the button. Under 680px the words would be unreadable, so phones show the
+  tilted circle alone (72px, clipped to its box so nothing spills sideways), with no button. Keep any new motion to
+  that standard: done within five seconds, or with a pause control.
 
 ### Clean cards (7 Dec 2026)
 

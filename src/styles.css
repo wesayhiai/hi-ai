@@ -117,20 +117,21 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero .lede b{color:var(--ink);font-weight:600}
 
 /* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
-   top and ARTIFICIAL INTELLIGENCE under the bottom as free-standing words: no ring band, no die-cut edge, no tilt (the
-   owner, 7 Dec 2026: "the hi ai previous logo with the words around it, not in a container"). It moves as the earlier
-   marks did ("animate the logo like before"): as the page opens the words turn once around the circle while the "hi"
-   waves hello twice, all done within five seconds, and both happen again whenever you point at it. With reduced
-   motion it stays put. Under 680px the words would be too small to read, so phones show the circle
-   alone, scaled to fill the box. Pure SVG and CSS, in the page's own fonts, so the CSP holds. */
-.hero .hlogo{position:relative;grid-column:2;grid-row:1;justify-self:end;width:72px;aspect-ratio:1}
+   top and ARTIFICIAL INTELLIGENCE under the bottom as free-standing words, no ring band or die-cut edge (the owner,
+   7 Dec 2026: "the hi ai previous logo with the words around it, not in a container"), tilted slightly like a sticker
+   ("should have a slight tilt"). The words keep turning slowly around the circle ("the words outside animate"), and
+   the "hi" waves hello twice as the page opens and again whenever you point at it. Because the words move for more
+   than five seconds, a small pause button sits in the mark's corner (pressed = paused, src/main.js). With reduced
+   motion nothing moves and the button goes. Under 680px the words would be too small to read, so phones show the
+   circle alone, scaled to fill the box, with no button. Pure SVG and CSS, in the page's own fonts, so the CSP holds. */
+.hero .hlogo{position:relative;grid-column:2;grid-row:1;justify-self:end;width:72px;aspect-ratio:1;rotate:-6deg}
 .hlogo>svg{display:block;width:100%;height:100%;overflow:visible}
 .hlogo .w{font-family:var(--brand);font-weight:900;font-size:24px}
 .hlogo .hw1{fill:var(--ink)}
 .hlogo .aw1{fill:var(--ai)}
 .hlogo .t{font-family:var(--brand);font-weight:900;font-size:76px;letter-spacing:-3.4px}
 .hlogo .words,.hlogo .turn{transform-box:view-box;transform-origin:200px 200px}
-.hlogo .words{animation:ringturn 3.4s .6s cubic-bezier(.45,0,.2,1) both}
+.hlogo .words{animation:ringturn 30s linear infinite}
 .hlogo:hover .turn{animation:ringturn 2.2s cubic-bezier(.45,0,.2,1)}
 @keyframes ringturn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .hlogo .wave,.hlogo .hello{transform-box:fill-box;transform-origin:50% 88%}
@@ -146,7 +147,15 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   0%,100%{transform:none}
   14%{transform:rotate(-16deg)} 34%{transform:rotate(12deg)} 54%{transform:rotate(-11deg)} 74%{transform:rotate(7deg)} 90%{transform:none}
 }
-@media (max-width:679.98px){.hero .hlogo{overflow:hidden}.hlogo .words{display:none}.hlogo>svg{transform:scale(1.64)}}
+.hlogo.paused *{animation-play-state:paused!important}
+/* The pause button: small, round, in the corner outside the words, set straight against the tilt. */
+.hlpause{position:absolute;right:0;bottom:0;width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 2px 0 var(--ink);cursor:pointer;rotate:6deg}
+.hlpause:hover{background:var(--hi)}
+.hlpause .pl{display:none}
+.hlpause[aria-pressed="true"] .ps{display:none}
+.hlpause[aria-pressed="true"] .pl{display:block}
+@media (prefers-reduced-motion:reduce){.hlpause{display:none}}
+@media (max-width:679.98px){.hero .hlogo{overflow:hidden}.hlogo .words,.hlpause{display:none}.hlogo>svg{transform:scale(1.64)}}
 
 /* Three promises. Under the question on phones and tablets; beside the bar from 1000px, like a small offer. */
 .trio{order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
@@ -159,7 +168,8 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero .eyerow{grid-column:1;grid-row:1}
   .hero h1{grid-column:1;grid-row:2}
   .hero .lede{grid-column:1;grid-row:3}
-  .hero .hlogo{grid-row:1/4;width:184px;margin:0 6px 0 0}
+  .hero .hlogo{grid-row:1/4;width:184px;margin:0 34px 0 0}
+  .hlpause{width:26px;height:26px}
 }
 @media (min-width:1000px){
   .hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:32px;padding-top:40px}
@@ -167,7 +177,8 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero .eyerow{grid-row:1}
   .hero h1{grid-row:2}
   .hero .lede{grid-row:3}
-  .hero .hlogo{grid-column:2;grid-row:1/4;justify-self:center;align-self:center;width:250px;margin-top:6px}
+  .hero .hlogo{grid-column:2;grid-row:1/4;justify-self:center;align-self:center;width:250px;margin:6px 64px 0 0}
+  .hlpause{width:30px;height:30px}
   .hero .ask{grid-row:4}
   .hero .trio{grid-column:2;grid-row:4;grid-template-columns:1fr;align-self:center;gap:14px;margin-top:26px;padding-left:4px}
   .hero .eg{grid-row:5}
