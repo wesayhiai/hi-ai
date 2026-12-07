@@ -308,7 +308,13 @@
      "url": "https://www.economiademallorca.com/sectores-productivos/innovacion/tres-cada-diez-empresas-baleares-emplean-inteligencia-artificial/20261025162132124953.html"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/mallorca-shops.jpg",
+     "alt": "A narrow street in Mallorca lined with small shops and a restaurant, with green shutters and pot plants by the doors.",
+     "credit": "Photo: birgl, Pixabay (CC0)"
+    }
+   ]
   },
   {
    "title": "Tourism on the island: AI on the routine, people on the rest",

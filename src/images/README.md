@@ -21,3 +21,4 @@ Keep a line here for every image that isn't ours, so its rights can be checked l
 | File | Source | Licence | Added |
 | --- | --- | --- | --- |
 | `stories/dictionary-credible.jpg` | [StockSnap, "Dictionary Page" by Words as Pictures](https://stocksnap.io/photo/dictionary-page-5XE0W4SL20) (960 px copy; the full size needs StockSnap's download button) | CC0 | 7 Dec 2026 |
+| `stories/mallorca-shops.jpg` | [Wikimedia Commons, "Shops Mediterranean Alley Restaurant Mallorca Road" by birgl](https://commons.wikimedia.org/wiki/File:Shops_Mediterranean_Alley_Restaurant_Mallorca_Road.jpg), from [Pixabay](https://pixabay.com/photos/shops-mediterranean-alley-2897328/) (1920 px copy) | CC0 | 7 Dec 2026 |
