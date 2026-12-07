@@ -1,0 +1,26 @@
+{
+ "_about": "Links shown in the plan (the quiz result). tools: the official AI page for each tool a visitor already pays for (keys from options.json tools; assistant is whatever they already use, so no link). free: free assistants, shown when a task's free way in names one, in alphabetical order so no brand is favoured. privacy: the data-protection regulator's AI guidance for each place, shown on the privacy guardrail. Every link was opened and checked on 7 Dec 2026.",
+ "tools": {
+  "adobe": [{ "name": "Adobe AI", "url": "https://www.adobe.com/ai/overview.html" }],
+  "m365": [{ "name": "Microsoft 365 Copilot", "url": "https://www.microsoft.com/microsoft-365/copilot" }],
+  "google": [{ "name": "Gemini in Google Workspace", "url": "https://workspace.google.com/solutions/ai/" }],
+  "canva": [{ "name": "Canva AI", "url": "https://www.canva.com/canva-ai/" }],
+  "accounting": [
+   { "name": "Xero’s AI", "url": "https://www.xero.com/ai-in-accounting/" },
+   { "name": "Intuit Assist for QuickBooks", "url": "https://www.intuit.com/intuitassist/" }
+  ],
+  "assistant": []
+ },
+ "free": [
+  { "name": "ChatGPT", "url": "https://chatgpt.com/" },
+  { "name": "Claude", "url": "https://claude.ai/" },
+  { "name": "Gemini", "url": "https://gemini.google.com/" }
+ ],
+ "privacy": {
+  "uk": { "name": "ICO guidance on AI and personal data", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/" },
+  "es": { "name": "AEPD: ten tips for using AI tools privately (in Spanish)", "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-decalogo-recomendaciones-proteger-privacidad-al-usar-ia" },
+  "pm": { "name": "AEPD: ten tips for using AI tools privately (in Spanish)", "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-decalogo-recomendaciones-proteger-privacidad-al-usar-ia" },
+  "fr": { "name": "CNIL on AI and personal data (in French)", "url": "https://www.cnil.fr/fr/intelligence-artificielle" },
+  "eu": { "name": "European Data Protection Board on AI", "url": "https://www.edpb.europa.eu/topics/ai-and-technology/artificial-intelligence_en" }
+ }
+}

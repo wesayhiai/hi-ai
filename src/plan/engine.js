@@ -10,11 +10,22 @@ import ROLES from "../data/roles.json" with { type: "json" };
 import GUARD from "../data/guardrails.json" with { type: "json" };
 import LOCAL from "../data/local.json" with { type: "json" };
 import COPY from "../data/plan-copy.json" with { type: "json" };
+import PLATFORMS from "../data/platforms.json" with { type: "json" };
 
 export const BRAND = "HI AI";
 export { OPTIONS, ROLES, LOCAL };
 export const PLACES = LOCAL.places;
 export const MAX_SINKS = 4;
+
+// A task's free way in that names a general assistant ("a free assistant", "any assistant", "Claude, ChatGPT or
+// Gemini") gets links to the free assistants. Other free ways in (image tools, transcription, editor assistants) don't.
+const FREE_ASSISTANT = /free assistant|any assistant|Claude, ChatGPT or Gemini/i;
+
+/* Where to find a task's tool: the official page of the tool they own, the free assistants, or nothing. */
+function taskLinks(owned, free) {
+  if (owned) return PLATFORMS.tools[owned] || [];
+  return FREE_ASSISTANT.test(free) ? PLATFORMS.free : [];
+}
 
 export const DEFAULTS = Object.freeze({
   audience: "person", role: "designer", place: "uk", tools: ["adobe"], budget: "0", experience: "dabbled",
@@ -91,7 +102,7 @@ export function buildPlan(a) {
     .sort((x, y) => y.score - x.score || x.i - y.i);
   const tasks = ranked.slice(0, 4).map(({ t }) => {
     const owned = a.tools.find(k => t.tools[k]);
-    return { title: t.title, ai: t.ai, craft: t.craft, own: !!owned, tool: owned ? t.tools[owned] : t.free };
+    return { title: t.title, ai: t.ai, craft: t.craft, own: !!owned, tool: owned ? t.tools[owned] : t.free, links: taskLinks(owned, t.free) };
   });
   const budget = Number(a.budget);
   const guardKeys = ["quality", "disclose"];
@@ -107,7 +118,8 @@ export function buildPlan(a) {
     tasks,
     haveCount: tasks.filter(t => t.own).length,
     craft: role.craft,
-    guardrails: guardKeys.map(k => GUARD[k]),
+    // The privacy guardrail links to the regulator's AI guidance for their place, where there is one.
+    guardrails: guardKeys.map(k => ({ ...GUARD[k], link: k === "privacy" ? PLATFORMS.privacy[a.place] || null : null })),
     weeks: COPY.weeks[a.experience].map(([when, text]) => ({ when, text: fill(text, { task: first }) })),
     startingOut: a.audience === "early" ? COPY.startingOut : null,
     team: null,

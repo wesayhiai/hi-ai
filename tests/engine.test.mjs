@@ -1,7 +1,7 @@
 // Unit tests for the plan engine: what the server accepts, and what plans it builds.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULTS, checkAnswers, buildPlan, planText, aiPrompt, placeFor, localHelp, languageFor } from "../src/plan/engine.js";
+import { DEFAULTS, ROLES, checkAnswers, buildPlan, planText, aiPrompt, placeFor, localHelp, languageFor } from "../src/plan/engine.js";
 
 /* A valid set of answers with some fields changed. */
 const answers = (over = {}) => ({ ...DEFAULTS, ...over });
@@ -40,6 +40,40 @@ test("tasks follow the time sinks, and owned tools beat free ones", () => {
   assert.equal(p.tasks[0].title, "Proposals, scopes and chasers");
   assert.equal(p.tasks[0].own, true);
   assert.match(p.tasks[0].tool, /Copilot/);
+});
+
+test("plan tasks link to the tool's official page, or to free assistants", () => {
+  /** The quiz result links each tool: the owned tool's official AI page, or the free assistants when the free way in
+      names one. Tools with no page of their own (their existing assistant) and non-assistant free tools get none. */
+  const owned = buildPlan(checkAnswers(answers({ timeSinks: ["admin"], tools: ["m365"] })).answers);
+  assert.deepEqual(owned.tasks[0].links.map(l => l.name), ["Microsoft 365 Copilot"]);
+  const free = buildPlan(checkAnswers(answers({ timeSinks: ["admin"], tools: [] })).answers);
+  assert.equal(free.tasks[0].own, false);
+  assert.deepEqual(free.tasks[0].links.map(l => l.name), ["ChatGPT", "Claude", "Gemini"]);
+  const imageTool = buildPlan(checkAnswers(answers({ timeSinks: ["format"], tools: [] })).answers);
+  assert.match(imageTool.tasks[0].tool, /background-removal/);
+  assert.deepEqual(imageTool.tasks[0].links, []);
+  const theirs = buildPlan(checkAnswers(answers({ timeSinks: ["admin"], tools: ["assistant"] })).answers);
+  assert.equal(theirs.tasks[0].own, true);
+  assert.deepEqual(theirs.tasks[0].links, []);
+});
+
+test("every plan link is https, and the privacy guardrail links to the local regulator", () => {
+  /** Links open in a new tab from the plan, so they must be real https pages. The privacy guardrail points to the
+      place's data-protection regulator; places without one get no link rather than a guess. */
+  for (const role of Object.keys(ROLES)) {
+    for (const tools of [[], ["adobe", "m365", "google", "canva", "accounting", "assistant"]]) {
+      const p = buildPlan(checkAnswers(answers({ role, tools })).answers);
+      for (const t of p.tasks) for (const l of t.links) assert.match(l.url, /^https:\/\/[^\s]+$/, `${role}: ${l.name}`);
+    }
+  }
+  const link = place => buildPlan(checkAnswers(answers({ place, worries: ["privacy"] })).answers).guardrails.find(g => /private data/.test(g.title)).link;
+  assert.match(link("uk").url, /^https:\/\/ico\.org\.uk\//);
+  assert.match(link("pm").url, /^https:\/\/www\.aepd\.es\//);
+  assert.equal(link("us"), null);
+  assert.equal(link("other"), null);
+  const noPrivacy = buildPlan(checkAnswers(answers({ worries: ["jobs"] })).answers);
+  assert.ok(noPrivacy.guardrails.every(g => g.link === null));
 });
 
 test("owners get a team plan, people starting out get the skills list", () => {

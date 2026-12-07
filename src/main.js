@@ -108,6 +108,14 @@ function answers() {
   return r.ok ? r.answers : DEFAULTS;
 }
 
+/* A task's links (src/data/platforms.json, picked in buildPlan) as one short row: "Free to try: ChatGPT · Claude ·
+   Gemini". The label goes plural when there's more than one official page. Nothing when there are no links. */
+function linkRow(label, links) {
+  if (!links?.length) return "";
+  const lab = label === "Official page" && links.length > 1 ? "Official pages" : label;
+  return `<span class="tlinks"><span>${lab}:</span> ${links.map(l => ext(l.url, esc(l.name))).join(`<span aria-hidden="true"> · </span>`)}</span>`;
+}
+
 let planTxt = "";
 function build() {
   const a = answers();
@@ -122,10 +130,11 @@ function build() {
   p.tasks.forEach((t, i) => {
     h += `<article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3><span class="cost${t.own ? " have" : ""}">${t.own ? "Likely in your plan" : "Free tier"}</span></header>`
       + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
-      + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}</div></article>`;
+      + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}${linkRow(t.own ? "Official page" : "Free to try", t.links)}</div></article>`;
   });
   h += `<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your craft</h3><p>${esc(p.craft)} Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>`;
-  h += `<h2 class="ph">Guardrails</h2><div class="grid2">${p.guardrails.map(g => `<div class="tile"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>`).join("")}</div>`;
+  h += `<h2 class="ph">Guardrails</h2><div class="grid2">${p.guardrails.map(g => `<div class="tile"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`
+    + (g.link ? `<p class="glink">${ext(g.link.url, esc(g.link.name))}</p>` : "") + "</div>").join("")}</div>`;
   h += `<h2 class="ph">Your first four weeks</h2><div class="weeks">${p.weeks.map(w => `<div class="wk"><strong>${esc(w.when)}</strong><p>${esc(w.text)}</p></div>`).join("")}</div>`;
   if (p.startingOut) {
     h += `<h2 class="ph">Building real skills as you start</h2><p class="pnote">AI works best for you as a coach, not a shortcut.</p><div class="tile"><ul class="tight">${p.startingOut.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>`;

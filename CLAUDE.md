@@ -39,7 +39,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
-| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
+| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests). |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
@@ -112,6 +112,18 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
   the pledge.
 - Section heads are `.sechead`: the h2 with a short yellow rule, an optional "more" link, then a `.dek` line.
 - Colours for the dark bands are tokens: `--band`, `--on-band`, plus `--on-blue` and `--on-human` for text on those.
+
+### Light only, and links in the plan (7 Dec 2026)
+
+- The site is light whatever the device prefers (the owner's steer). The dark palette only applies under
+  `<html data-theme="dark">`, which nothing sets: keep it for a switch if one is ever asked for. One `theme-color`.
+- No yellow highlighter bands behind text (the headline's "supported by AI." and the Start here questions): the
+  owner read them as strike-throughs. Short yellow rules and borders are fine.
+- The plan from the quick questions links out, from `src/data/platforms.json`: each task links the official AI page
+  of the tool they pay for, or ChatGPT, Claude and Gemini (alphabetical, no favourite) when its free way in names a
+  general assistant. The privacy guardrail links the place's data-protection regulator; the US and "somewhere else"
+  get none. Links show on the page only: "Copy my plan" and the AI's grounding are unchanged, so the prototype
+  parity test still holds. Open every new link before adding it.
 
 ### Images
 
