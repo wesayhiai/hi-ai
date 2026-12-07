@@ -168,6 +168,8 @@ section[id]{scroll-margin-top:76px}
 .media.r3x2{aspect-ratio:3/2}
 .media.r1x1{aspect-ratio:1/1}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media img.focus-left{object-position:0 50%}.media img.focus-right{object-position:100% 50%}
+.media img.focus-top{object-position:50% 0}.media img.focus-bottom{object-position:50% 100%}
 .media .credit{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);font-size:11px;line-height:1.3;background:rgba(8,14,32,.62);color:#fff;padding:2px 7px;border-radius:6px}
 .media.noimg{background:
   radial-gradient(circle,color-mix(in srgb,var(--tint) calc(30% * var(--k)),transparent) 1.3px,transparent 1.8px) 0 0/16px 16px,

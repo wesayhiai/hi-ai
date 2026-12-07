@@ -1,6 +1,7 @@
 // Images on the site. Every one lives in src/images/ and the JSON data names it by its path there, with alt text:
-//   "images": [{ "src": "stories/slop-word.jpg", "alt": "…", "credit": "Photo: …" }]
-// The first image in the list is the one shown; credit is optional.
+//   "images": [{ "src": "stories/slop-word.jpg", "alt": "…", "credit": "Photo: …", "focus": "left" }]
+// The first image in the list is the one shown; credit is optional. Slots crop photos to their shape from the middle;
+// focus ("left", "right", "top" or "bottom") keeps that side in instead.
 //
 // At build time vite-imagetools turns each photo into WebP at three widths (EXIF and location data stripped), with
 // hashed names for long caching, and the page gives the browser a srcset to pick from. Ads (src/images/ads/) are
@@ -21,13 +22,16 @@ const AD_FILES = import.meta.glob("./images/ads/**/*.{jpg,jpeg,png,webp}", {
   query: { format: "webp", quality: "86" },
 });
 
+// The sides a crop can favour. A class, not a style attribute, because the CSP allows no inline styles.
+export const FOCUS = Object.freeze(["left", "right", "top", "bottom"]);
+
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /* The built address of an ad image named in ads.json ("ads/acme-300x250.png"), or null if the file isn't there. */
 export const adUrl = path => AD_FILES[`./images/${path}`] ?? null;
 
-/* The <img> for one image entry ({src, alt, credit}), or "" if there's no entry or its file is missing. sizes says
-   how wide the slot shows, so the browser fetches the right width. */
+/* The <img> for one image entry ({src, alt, credit, focus}), or "" if there's no entry or its file is missing. sizes
+   says how wide the slot shows, so the browser fetches the right width. */
 export function imgHtml(entry, sizes) {
   if (!entry || typeof entry.src !== "string") return "";
   const p = PHOTOS[`./images/${entry.src}`];
@@ -37,7 +41,7 @@ export function imgHtml(entry, sizes) {
   }
   const srcset = Object.values(p.sources)[0];
   return `<img src="${esc(p.img.src)}" srcset="${esc(srcset)}" sizes="${esc(sizes)}" width="${p.img.w}" height="${p.img.h}"`
-    + ` alt="${esc(entry.alt || "")}" loading="lazy" decoding="async">`
+    + ` alt="${esc(entry.alt || "")}"${FOCUS.includes(entry.focus) ? ` class="focus-${entry.focus}"` : ""} loading="lazy" decoding="async">`
     + (entry.credit ? `<span class="credit">${esc(entry.credit)}</span>` : "");
 }
 

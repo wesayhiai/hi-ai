@@ -22,7 +22,8 @@ function checkImages(where, images) {
     assert.ok(fs.existsSync(new URL(im.src, IMAGES)), `${at}: missing src/images/${im.src}`);
     assert.ok(typeof im.alt === "string" && im.alt.trim().length >= 5, `${at}: needs alt text`);
     if (im.credit !== undefined) assert.ok(typeof im.credit === "string" && im.credit.trim(), `${at}: credit`);
-    for (const k of Object.keys(im)) assert.ok(["src", "alt", "credit"].includes(k), `${at}: unknown field ${k}`);
+    if (im.focus !== undefined) assert.ok(["left", "right", "top", "bottom"].includes(im.focus), `${at}: focus is left, right, top or bottom`);
+    for (const k of Object.keys(im)) assert.ok(["src", "alt", "credit", "focus"].includes(k), `${at}: unknown field ${k}`);
   }
 }
 

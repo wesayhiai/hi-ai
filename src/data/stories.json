@@ -40,7 +40,14 @@
      "url": "https://aiweekly.co/ai-news-today/edition/2026-12-01"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/dictionary-credible.jpg",
+     "alt": "Close-up of a dictionary page, with the entries for “credible” and “credit” in focus.",
+     "credit": "Photo: Words as Pictures, StockSnap (CC0)",
+     "focus": "left"
+    }
+   ]
   },
   {
    "title": "Europe sets a date for labelling AI-made content",

@@ -122,6 +122,8 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
     `index.html` (`plain-what`, `try-1`, `local`, `help-learn`, `newsletter`, `pledge` …).
 - The build (vite-imagetools, `src/images.js`) makes WebP at 400, 800 and 1200px with a srcset, and strips EXIF and
   location data. Add the best original you have, at least 1200px wide.
+- Slots crop a photo to their shape from the middle. Add `"focus": "left"` (or `right`, `top`, `bottom`) to keep that
+  side in view. Log every image that isn't ours, with its source and licence, in `src/images/README.md`.
 - Every slot has a fixed shape (`.media.r16x9`, `r4x3`, `r3x2`, `r1x1`), so nothing moves when an image arrives. With
   no image, it shows a placeholder in the site's colours (dot grid and the HI speech-bubble shape), hidden from
   screen readers. `tone-blue|sun|human|ink` tints it.

@@ -12,3 +12,12 @@ have (JPG or PNG, at least 1200 px wide for photos). Folders:
 Only real photos we have the rights to, or illustrations that are clearly illustrations. No stock or AI-made
 pictures passed off as real photos. Every image needs alt text in the JSON; `npm test` checks it and that the file is
 here.
+
+## Where each image came from
+
+Keep a line here for every image that isn't ours, so its rights can be checked later. Prefer CC0 or public domain
+(no attribution needed, so the credit on the image is a courtesy); anything else needs its licence's credit.
+
+| File | Source | Licence | Added |
+| --- | --- | --- | --- |
+| `stories/dictionary-credible.jpg` | [StockSnap, "Dictionary Page" by Words as Pictures](https://stocksnap.io/photo/dictionary-page-5XE0W4SL20) (960 px copy; the full size needs StockSnap's download button) | CC0 | 7 Dec 2026 |
