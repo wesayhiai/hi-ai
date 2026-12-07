@@ -305,6 +305,9 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   `src/main.js`): groups there first, then online ones open to anyone, then the rest. Seven show, the rest behind
   "Show all". `spotlight` names this week's group for the main site (`main`) and for each edition (`mallorca`): it
   leads across the column, and it's the one the weekly email features.
+- The owner approved the 16 groups and the first spotlights (National Digital Inclusion Network on the main site,
+  Cambra de Comerç de Mallorca on the Mallorca edition) on 7 Dec 2026: "Yes, approve them". That doesn't clear the
+  `askFirst` groups: they still need their own yes.
 - `askFirst: true` marks volunteer-run groups we haven't heard back from. They show in previews and local builds but
   a production build hides them (`__SHOW_ASK_FIRST__` in `vite.config.js`). Take the flag off once they say yes.
 - Only real groups, each opened and checked, with the date in `checked`. Never invent one. Public bodies (unions,
@@ -343,8 +346,8 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   Real images for the slots.
 - Privacy-friendly analytics (none yet; the CSP and the privacy page need updating if one is added).
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
-- Communities: approve the first list and which group goes in the spotlight first; the Facebook Page's name and
-  username; whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label.
+- Communities: the Facebook Page's name and username; whether to open a Facebook Group later and who moderates it;
+  the "Takes the HI AI pledge" label; OK to write to the three `askFirst` groups (needs the contact email first).
 
 ## Not built yet (handoff tasks 3 and 4)
 
