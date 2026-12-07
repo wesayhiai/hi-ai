@@ -437,6 +437,31 @@ section[id]{scroll-margin-top:84px}
 .pod .keep2{margin-bottom:6px}
 .pod .btn .on{font-weight:500;opacity:.8}
 @media (max-width:420px){.pod{flex-direction:column;gap:12px;padding:18px}}
+/* Communities: the podcast card's shape (an icon tile for the kind of group, the details, one black button), two up,
+   with this week's spotlight across the column. The "get listed" card closes the section with a dashed edge. */
+.commnote{margin:-8px 0 16px;font-size:15px;color:var(--muted)}
+.commg{display:grid;gap:16px}
+@container (min-width:640px){.commg{grid-template-columns:repeat(2,minmax(0,1fr))}.comm.lead{grid-column:1/-1}}
+.comm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px 22px;display:flex;gap:16px;align-items:stretch;min-width:0}
+.comm.lead{border:1.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.comm.lead h3{font-size:clamp(21px,3vw,25px)}
+.comm h3{font-size:19px;line-height:1.2;letter-spacing:-.012em}
+.comm .gloss{font-size:14.5px;color:var(--muted);margin-top:-4px}
+.comm>.podb>p:not([class]){font-size:15.5px}
+.comm .so{background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px 11px;font-size:15.5px}
+.comm .so b{font-weight:700;color:var(--ink);margin-right:.1em}
+.comm .keep2{font-size:14.5px;color:var(--muted)}
+.comm .keep2 b{color:var(--ink)}
+.commfoot{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.commfoot .btn .on{font-weight:500;opacity:.8}
+.commfoot .chk{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:420px){.comm{flex-direction:column;gap:12px;padding:18px}}
+.commmore{margin-top:16px;text-align:center}
+.commmore:has(>[hidden]){display:none}
+.commadd{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;border:2px dashed var(--edge-line);border-radius:var(--r);padding:20px 22px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.commadd>div{flex:1 1 320px;min-width:0}
+.commadd h3{font-size:19px;line-height:1.2;margin-bottom:4px}
+.commadd p{font-size:15.5px;color:var(--muted)}
 .story .srcs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:2px}
 .story .src{font-size:14.5px;font-weight:600}
 .empty{margin-top:18px;color:var(--muted)}
@@ -640,6 +665,12 @@ section[id]{scroll-margin-top:84px}
 .footbrand .hiai .a{color:#B6A4FF}
 .footbrand .sign{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.25;letter-spacing:-.2px;color:var(--on-band);margin-left:auto}
 @media (max-width:420px){.footbrand{flex-wrap:wrap}.footbrand .sign{margin-left:0;flex-basis:100%}}
+/* "Follow HI AI": plain links to our own social pages (site.config.json "social", scripts/follow.mjs). */
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 14px}
+.follow>span:first-child{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted)}
+.follow a{color:var(--on-band);font-weight:600;text-decoration:none}
+.follow a:hover{color:var(--hi);text-decoration:underline}
+.follow .soon{color:var(--band-muted);font-style:italic}
 .footbrand svg .rim{fill:#fff}
 .footbrand svg .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
 

@@ -14,6 +14,7 @@ import { adUrl, imgHtml, mediaHtml, fillSlots } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
+import COMMS from "./data/communities.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 import ADS from "./data/ads.json" with { type: "json" };
 import SECTION_IMAGES from "./data/section-images.json" with { type: "json" };
@@ -57,6 +58,55 @@ const lang0 = languageFor(navigator.languages || [navigator.language]);
 $("aiLang").innerHTML = Object.entries(OPTIONS.language).map(([k, v]) => `<option value="${k}" lang="${k}"${k === lang0 ? " selected" : ""}>${esc(v)}</option>`).join("");
 $("role").innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === DEFAULTS.role ? " selected" : ""}>${esc(r.label)}</option>`).join("");
 
+/* ---------- communities ---------- */
+/* Communities (communities.json): groups, meetups and learning networks that already exist. We link to them, we
+   don't run them. They follow the visitor's place: groups there first, then online ones, then the rest, so nothing
+   is hidden. The spotlight (this week's pick, which the weekly email features too) leads across the column. No logos
+   (they aren't ours): an icon for the kind of group. */
+const COMM_NEAR = { uk: ["uk", "eu"], es: ["es", "pm", "eu"], pm: ["pm", "es", "eu"], fr: ["fr", "eu"], us: ["us"], eu: ["eu"], other: [] };
+const COMM_ICON = {
+  meetup: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M10.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/>',
+  union: '<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6 7s-6-2-6-6v-2a1.5 1.5 0 0 1 3 0"/>',
+  professional: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-2.5 5 2.5-1.5-8"/>',
+  library: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+  public: '<path d="M3 10 12 4l9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+  business: '<path d="M4 9h16l-1-4H5zM5 9v11h14V9M9.5 20v-5h5v5"/>',
+  online: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3"/>',
+  trade: '<path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+};
+const commIcon = k => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${COMM_ICON[k] || COMM_ICON.online}</g></svg>`;
+const shortDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`; };
+function commCard(c, i, lead) {
+  const where = placeLabel(c.places) || "Online";
+  const name = c.lang ? `<span lang="${esc(c.lang)}">${esc(c.name)}</span>` : esc(c.name);
+  return `<article class="comm${lead ? " lead" : ""}"><span class="podic t${i % 2 ? "hi" : "ai"}" aria-hidden="true">${commIcon(c.kind)}</span><div class="podb">`
+    + (lead ? `<p class="pill">Spotlight this week</p>` : "")
+    + `<p class="podk">${esc(COMMS.kinds[c.kind])} · ${esc(where)} · ${esc(c.cost)}</p>`
+    + `<h3>${name}</h3>${c.gloss ? `<p class="gloss">${esc(c.gloss)}</p>` : ""}<p class="podshow">Run by <b>${esc(c.by)}</b></p>`
+    + `<p>${esc(c.what)}</p>`
+    + `<div class="so"><b>Why we like it:</b> ${esc(c.why)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(c.keepInMind)}</p>`
+    + `<div class="commfoot">${ext(c.url, `Visit <span class="on">${esc(c.where)}</span>`, "btn sm")}<span class="chk">Checked ${esc(shortDate(c.checked))}</span></div>`
+    + `</div></article>`;
+}
+/* The first few cards show; the rest wait behind "Show all", so a long list doesn't push the page down. Groups marked
+   askFirst (volunteer-run ones we haven't heard back from) show in previews only: the build hides them on the live
+   site (vite.config.js) until the flag is taken off. */
+const COMM_FIRST = 7;
+let commOpen = false;
+function renderComms() {
+  const items = COMMS.items.filter(c => !c.askFirst || __SHOW_ASK_FIRST__);
+  const spotId = COMMS.spotlight[ED?.key || "main"];
+  const spot = items.find(c => c.id === spotId);
+  const rest = localFirst(items.filter(c => c !== spot), COMM_NEAR[place] || []);
+  $("commg").innerHTML = (spot ? commCard(spot, 0, true) : "")
+    + rest.map((c, i) => commCard(c, i + 1, false).replace("<article", i >= COMM_FIRST && !commOpen ? "<article hidden" : "<article")).join("");
+  const more = $("commMore");
+  more.hidden = commOpen || rest.length <= COMM_FIRST;
+  more.textContent = `Show all ${items.length} groups`;
+  $("commNote").textContent = place === "other" ? "Groups from several countries, and online ones open to anyone." : `Groups for ${PLACES[place]} first, then online ones, then the rest.`;
+  $("commDate").textContent = longDate(COMMS.lastChecked);
+}
+
 /* ---------- where you work ---------- */
 // An edition starts on its own place, and a guess from the visitor's location never moves it: someone reading the
 // Mallorca edition from London still wants Mallorca's help. They can change it themselves.
@@ -82,6 +132,7 @@ function setPlace(v, byVisitor) {
   $("loc").value = v;
   $("loc2").value = v;
   renderLocal();
+  renderComms();
 }
 $("loc").addEventListener("change", () => setPlace($("loc").value, true));
 $("loc2").addEventListener("change", () => setPlace($("loc2").value, true));
@@ -355,6 +406,14 @@ function renderPods() {
   $("podDate").textContent = longDate(PODS.lastUpdated);
 }
 renderPods();
+// "Show all" opens the rest of the list and moves focus to the first group it revealed.
+$("commMore").addEventListener("click", () => {
+  const shown = $("commg").children.length - $("commg").querySelectorAll("article[hidden]").length;
+  commOpen = true;
+  renderComms();
+  const h = $("commg").children[shown]?.querySelector("h3");
+  if (h) { h.tabIndex = -1; h.focus(); }
+});
 chips("worldf", "world", "radio", ISSUE.worlds, ["all"]);
 chips("newsf", "nf", "radio", FEED.filters, ["all"]);
 $("feedDate").textContent = longDate(FEED.lastUpdated);

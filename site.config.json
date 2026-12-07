@@ -1,6 +1,10 @@
 {
  "note": "Who runs the site, shown on the privacy page. Fill these in before the first production deploy: the build stops on Netlify's production context while any is empty. domain is the bare host, e.g. sayhiai.com, used for the canonical link and sitemap.",
- "operator": "Not Bad Studio",
- "contactEmail": "hello@wesayhi.ai",
- "domain": "wesayhi.ai"
+  "operator": "Not Bad Studio",
+  "contactEmail": "hello@wesayhi.ai",
+  "domain": "wesayhi.ai",
+  "social": {
+    "facebook": ""
+  },
+  "socialNote": "Links to HI AI's own social pages, shown in every footer as plain links (no like buttons or embeds). Leave a link empty until the page exists: previews then show where it will go, and a production build leaves it out. Networks the footer knows: facebook, instagram, linkedin."
 }

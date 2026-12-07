@@ -42,15 +42,15 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
-| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
+| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Space Mono, Caveat. |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
-| `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`. |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`) and podcasts (`podcasts.test.mjs`). |
+| `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), podcasts (`podcasts.test.mjs`) and communities plus the Follow line (`communities.test.mjs`). |
 
 ## Commands
 
@@ -297,6 +297,41 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 - Not done yet: photos per edition (the image slots are shared), translated pages (the page is in English; the box
   and written plan already work in any language).
 
+## Communities and social (7 Dec 2026)
+
+The owner: "i want to create a community, how do we connect to existing communities, showcase them ect. i think we
+need to have a fb account". The plan, with the checked list and the first message to send, is a private doc:
+https://claude.ai/artifact/FNo6YuuAWyH8krxNbAyVvw. In short: link up with groups that already exist before building
+our own, show them on the site, spotlight one a week in the email, and open a Facebook Page (a Group later).
+
+- "Find your people: learn with others" (`#communities`, after "Have a listen", a Communities link in the section
+  bar): cards built like the podcast cards from `src/data/communities.json`, an icon per kind of group (no logos:
+  they aren't ours), what it is, where and what it costs, who runs it, "Why we like it", "Keep in mind", the date
+  checked and one "Visit" link. The list follows the place picked in "Help near you" (`COMM_NEAR` in
+  `src/main.js`): groups there first, then online ones open to anyone, then the rest. Seven show, the rest behind
+  "Show all". `spotlight` names this week's group for the main site (`main`) and for each edition (`mallorca`): it
+  leads across the column, and it's the one the weekly email features.
+- The owner approved the 16 groups and the first spotlights (National Digital Inclusion Network on the main site,
+  Cambra de Comerç de Mallorca on the Mallorca edition) on 7 Dec 2026: "Yes, approve them". That doesn't clear the
+  `askFirst` groups: they still need their own yes.
+- `askFirst: true` marks volunteer-run groups we haven't heard back from. They show in previews and local builds but
+  a production build hides them (`__SHOW_ASK_FIRST__` in `vite.config.js`). Take the flag off once they say yes.
+- Only real groups, each opened and checked, with the date in `checked`. Never invent one. Public bodies (unions,
+  libraries, councils, professional bodies) can be listed straight away; ask volunteer-run meetups first, and ask
+  anyone before putting them in the spotlight. Recheck every group every three months and take down any that stop.
+- The "Run a group…?" card at the end is in `index.html` (not the JSON) so its `mailto:{{site.contactEmail}}` is
+  filled at build time.
+- `tests/communities.test.mjs` checks every group's fields, link, kind (`kinds`) and places, the dates, unique ids
+  and links, the spotlight, and that the UK, online and each edition have groups of their own.
+- The footer's "Follow HI AI" line: `<!--follow-->` in every page's footer, filled by `scripts/follow.mjs` from
+  `site.config.json` `social` (facebook, instagram, linkedin). Plain links only: never a like button, embed, pixel or
+  SDK. An empty link shows "[page to be added]" in previews and nothing in a production build. Put the Page's link
+  there once the owner has made it.
+- The Facebook Page kit is in `docs/facebook-page/` (name, category, About text, profile picture, cover, three first
+  posts). The owner creates the Page and signs in; we never create accounts or accept terms for them. The Page is
+  called "HI AI" (the owner, 7 Dec 2026), with the username @wesayhiai; "We Say Hi AI" only if Facebook refuses
+  the name.
+
 ## Content changes
 
 - When a role, link or wording changes on purpose, add it to `CHANGES` in `tests/parity.test.mjs` so the parity
@@ -338,6 +373,8 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
   Real images for the slots.
 - Privacy-friendly analytics (none yet; the CSP and the privacy page need updating if one is added).
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
+- Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
+  to write to the three `askFirst` groups (needs the contact email first).
 
 ## Not built yet (handoff tasks 3 and 4)
 

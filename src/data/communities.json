@@ -1,0 +1,287 @@
+{
+ "lastChecked": "2026-12-07",
+ "note": "Groups, meetups and learning networks that already help people build their skills alongside AI, shown in \"Find your people\" (#communities). We link to them; we don't run them. Every one was opened on its own page and checked on the date in checked; never add one that hasn't been. places: where it meets (pm, es, eu, uk, fr, us); [] for online and open to anyone. kind: one of kinds. askFirst: a volunteer-run group we haven't heard back from; it shows in previews only until the flag is taken off. spotlight: this week's group for the main site and each edition, the one the weekly email features. Recheck every three months and take down any group that has stopped.",
+ "kinds": {
+  "meetup": "Meetup",
+  "union": "Union learning",
+  "professional": "Professional body",
+  "library": "Library and local help",
+  "public": "Public training",
+  "business": "Business network",
+  "online": "Online group",
+  "trade": "Trade group"
+ },
+ "spotlight": {
+  "main": "digital-inclusion-network",
+  "mallorca": "cambra-mallorca"
+ },
+ "items": [
+  {
+   "id": "digital-inclusion-network",
+   "name": "National Digital Inclusion Network",
+   "kind": "library",
+   "places": [
+    "uk"
+   ],
+   "url": "https://www.goodthingsfoundation.org/find-support",
+   "where": "goodthingsfoundation.org",
+   "by": "Good Things Foundation, a charity",
+   "what": "A map of free local help with phones, computers and the internet, in libraries, community centres and charities. Free online learning too: Learn My Way for beginners, and the AI Gateway on what AI is and how to spot AI-made content.",
+   "why": "Patient help close to home that builds your confidence first and the tools second.",
+   "keepInMind": "Each hub offers something different and not all run AI sessions, so check first. The AI Gateway was made with Accenture, a firm that sells AI services.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "community-learn",
+   "name": "Community Learn: free AI courses",
+   "kind": "union",
+   "places": [
+    "uk"
+   ],
+   "url": "https://community-tu.org/how-we-help/community-learn/online-learning/grow-with-google/",
+   "where": "community-tu.org",
+   "by": "Community, the trade union",
+   "what": "Free courses such as “Making Sense of AI” and “Practical AI for the Workplace”, in person or as an online session for a group. You email the team to book a place.",
+   "why": "A union’s learning team, so it starts from your job, not from a product.",
+   "keepInMind": "The course material is Google’s, so expect Google tools in the examples. For adults living in the UK.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "lincs-digital",
+   "name": "Lincs Digital",
+   "kind": "library",
+   "places": [
+    "uk"
+   ],
+   "url": "https://lincsdigital.org.uk/events-2/",
+   "where": "lincsdigital.org.uk",
+   "by": "Lincs Digital, a Lincolnshire charity",
+   "what": "Free drop-in help with phones, computers and the internet in libraries and halls across Lincolnshire, plus monthly AI mornings in Mablethorpe with time for questions and one-to-one help.",
+   "why": "The kind of free, face-to-face local help we’d like everyone to have near them.",
+   "keepInMind": "Lincolnshire only, with up to 15 places a session, so book ahead. Ask what each AI morning covers.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "bcs-sgai",
+   "name": "BCS Specialist Group on AI: evening talks",
+   "kind": "professional",
+   "places": [
+    "uk"
+   ],
+   "url": "https://www.bcs-sgai.org/seminars/",
+   "where": "bcs-sgai.org",
+   "by": "BCS, The Chartered Institute for IT, run by volunteers",
+   "what": "Evening talks on Zoom about how AI works and where it falls short, open to all with no booking. Also day events in London and a yearly conference in Cambridge.",
+   "why": "Independent talks from people who know the field, so you can judge AI for yourself.",
+   "keepInMind": "The talks can get technical, and the last free one listed was in June 2026. The conference is paid.",
+   "cost": "Talks free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "enterprise-nation",
+   "name": "Enterprise Nation: AI lunch and learns",
+   "kind": "business",
+   "places": [
+    "uk"
+   ],
+   "url": "https://www.enterprisenation.com/find-something/lunch-and-learn-how-to-quadruple-your-workforce-through-ai/",
+   "where": "enterprisenation.com",
+   "by": "Enterprise Nation, a small-business network, with NatWest",
+   "what": "Free 30-minute talks online on using AI in a small business, plus other events and meet-ups for people running or starting one.",
+   "why": "Short and practical, for people who run their own business. Take the methods, leave the hype.",
+   "keepInMind": "It’s a company, and speakers often run AI tool firms, so some titles oversell. No AI session was listed for the coming weeks when we checked.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "manchester-ai-collective",
+   "name": "Manchester AI Collective",
+   "kind": "meetup",
+   "places": [
+    "uk"
+   ],
+   "askFirst": true,
+   "url": "https://www.meetup.com/manchester-ai-collective/",
+   "where": "meetup.com",
+   "by": "Three organisers, hosted by ANS, a Manchester tech firm",
+   "what": "Evening meetups with hands-on workshops, panels and talks in a friendly, jargon-free setting, including sessions for beginners.",
+   "why": "Made for people who aren’t technical, to learn together, whatever their starting point.",
+   "keepInMind": "Backed and hosted by ANS, which sells technology services. Manchester only, and seats go fast.",
+   "cost": "Check each event",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "ai-for-the-rest-of-us",
+   "name": "AI for the Rest of Us",
+   "kind": "meetup",
+   "places": [
+    "uk"
+   ],
+   "askFirst": true,
+   "url": "https://www.meetup.com/ai-for-the-rest-of-us-london/",
+   "where": "meetup.com",
+   "by": "A volunteer organiser, on Meetup",
+   "what": "Monthly evening talks and discussion in London, with the odd online session. Its promise: no jargon, no hype.",
+   "why": "No hype and open to everyone, whatever your experience.",
+   "keepInMind": "Recent meetups were held at an AI company’s offices. London only, and no next date was listed when we checked.",
+   "cost": "Check each event",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "journalismai-connect",
+   "name": "JournalismAI Connect",
+   "kind": "trade",
+   "places": [],
+   "url": "https://www.journalismai.info/programmes/connect",
+   "where": "journalismai.info",
+   "by": "Polis at the London School of Economics, funded by the Google News Initiative",
+   "what": "An online community where journalists and newsroom staff swap what works when using AI responsibly in news, with free self-guided courses.",
+   "why": "A whole trade working out good practice together, with journalists’ own judgement in charge.",
+   "keepInMind": "Funded by Google. You apply to join (they reply within ten working days), and sellers aren’t accepted.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "cambra-mallorca",
+   "name": "Cambra de Comerç de Mallorca",
+   "lang": "ca",
+   "gloss": "Mallorca’s chamber of commerce: free workshops for small businesses",
+   "kind": "business",
+   "places": [
+    "pm"
+   ],
+   "url": "https://www.cambramallorca.com/agenda",
+   "where": "cambramallorca.com",
+   "by": "The chamber of commerce, with EU funds and the Balearic government",
+   "what": "Free short workshops and webinars on using AI in everyday work: marketing, reviews and taking routine tasks off your hands. In person in Palma or online, in Spanish.",
+   "why": "Its automation webinar says the aim isn’t to replace people but to free time from repetitive tasks, and it covers checking what the AI does.",
+   "keepInMind": "Speakers run local firms that sell these services, and the sessions suit business owners more than staff. Places are limited, so sign up early.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "palmaactiva",
+   "name": "PalmaActiva",
+   "lang": "ca",
+   "gloss": "Palma city council’s jobs and training agency",
+   "kind": "public",
+   "places": [
+    "pm"
+   ],
+   "url": "https://palma.es/ca/web/palmaactiva/accions-i-cursos",
+   "where": "palma.es",
+   "by": "Ajuntament de Palma, the city council",
+   "what": "Short courses in everyday computer skills (email, online documents and the like) and help finding work, run in Palma, in Catalan and Spanish.",
+   "why": "The everyday skills that make AI tools easier to use well, free and close to home.",
+   "keepInMind": "No AI course was listed when we checked: this is for the basics. Places favour Palma residents and people out of work.",
+   "cost": "Mostly free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "turistec",
+   "name": "Turistec",
+   "gloss": "The Balearic tourism technology cluster",
+   "kind": "trade",
+   "places": [
+    "pm"
+   ],
+   "url": "https://turistec.org/",
+   "where": "turistec.org",
+   "by": "An association of tourism technology firms based at ParcBit",
+   "what": "Short online sessions for hotels on technology, often AI: for example comparing assistants for planning a hotel’s year, or checking whether AI assistants recommend your hotel. In Spanish.",
+   "why": "Practical examples for the island’s biggest industry, to see what’s out there before deciding what you need.",
+   "keepInMind": "Sessions are usually led by member firms showing their own products, and some are for members only.",
+   "cost": "Check each event",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "gdg-mallorca",
+   "name": "GDG Mallorca",
+   "gloss": "A volunteer tech community in Palma",
+   "kind": "meetup",
+   "places": [
+    "pm"
+   ],
+   "askFirst": true,
+   "url": "https://gdg.community.dev/gdg-mallorca/",
+   "where": "gdg.community.dev",
+   "by": "Volunteer organisers (part of Google’s developer groups, but independent of Google)",
+   "what": "Evening talks and a yearly one-day conference in Palma on software and AI, open to all levels, mostly in Spanish. Recent talks covered AI that uses your computer, and mental health in the AI era.",
+   "why": "Talks look at the limits of AI tools and how much control to give them.",
+   "keepInMind": "It leans technical, and some workshops need a laptop. No next event was listed when we checked.",
+   "cost": "Check each event",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "acelera-pyme",
+   "name": "Acelera pyme",
+   "lang": "es",
+   "gloss": "Spain’s public programme for small businesses",
+   "kind": "public",
+   "places": [
+    "es"
+   ],
+   "url": "https://acelerapyme.gob.es/agenda",
+   "where": "acelerapyme.gob.es",
+   "by": "Red.es, for the Spanish government",
+   "what": "A calendar of free webinars and local sessions for small firms, many on AI, in Spanish, plus a free check of where AI could fit in your business.",
+   "why": "Free and public, and the check helps you see where AI fits before you buy anything.",
+   "keepInMind": "Some webinars are run by companies showing their own software, and many in-person sessions are on the mainland.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "generacion-d",
+   "name": "Generación D",
+   "lang": "es",
+   "gloss": "Spain’s public digital skills programme",
+   "kind": "public",
+   "places": [
+    "es"
+   ],
+   "url": "https://generaciond.gob.es/",
+   "where": "generaciond.gob.es",
+   "by": "Red.es, for the Spanish government",
+   "what": "A free search for digital skills courses across Spain, online and in person, and a quiz to see where you stand. Some courses cover AI.",
+   "why": "The quiz starts from what you can already do, and the courses build general skills, not just one tool.",
+   "keepInMind": "It lists courses from many organisers, so many in-person ones are in other regions. Filter for online or the Balearics.",
+   "cost": "Free",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "digital-skills-jobs-community",
+   "name": "Digital Skills and Jobs community",
+   "kind": "online",
+   "places": [
+    "eu"
+   ],
+   "url": "https://digital-skills-jobs.europa.eu/en/community",
+   "where": "digital-skills-jobs.europa.eu",
+   "by": "The European Commission",
+   "what": "An online community with discussions, short talks, a learning space and links to training, in 25 languages. You join with an EU Login.",
+   "why": "Not selling anything, in your own language, and treats AI as one skill among many.",
+   "keepInMind": "Big and official, and much of it is aimed at trainers. The quality of the courses it lists varies.",
+   "cost": "No fee",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "apply-ai-alliance",
+   "name": "Apply AI Alliance",
+   "kind": "online",
+   "places": [
+    "eu"
+   ],
+   "url": "https://futurium.ec.europa.eu/en/apply-ai-alliance",
+   "where": "futurium.ec.europa.eu",
+   "by": "The European Commission",
+   "what": "An online forum where people and small firms discuss AI and Europe’s AI rules, with online events run by the Commission. Ask to join to post and comment.",
+   "why": "A say in how AI is labelled and used in Europe, alongside the people who write the rules.",
+   "keepInMind": "Heavy on policy, and members’ posts are opinions, not checked facts.",
+   "cost": "No fee",
+   "checked": "2026-12-07"
+  }
+ ]
+}

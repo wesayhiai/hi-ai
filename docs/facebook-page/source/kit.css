@@ -1,0 +1,25 @@
+/* The Facebook Page kit's images are drawn as HTML in the site's own fonts and colours, then saved as PNG with headless
+   Chrome (see ../README.md). Fonts come from the site's own node_modules (run npm ci first). */
+@font-face{font-family:"Unbounded";src:url("../../../node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2") format("woff2");font-weight:200 900}
+@font-face{font-family:"Figtree";src:url("../../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2");font-weight:300 900}
+@font-face{font-family:"Space Mono";src:url("../../../node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Caveat";src:url("../../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2") format("woff2");font-weight:400 700}
+:root{--hi:#C6FF3D;--ai:#7C5CFF;--ai-ink:#5B3DF0;--pop:#FF5FA2;--paper:#F6F6F3;--ink:#121218;--muted:#585866;--sec-ai:#E9E3FF;--sec-hi:#EBF8C9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:"Figtree",sans-serif;-webkit-font-smoothing:antialiased}
+.frame{position:relative;overflow:hidden}
+.brand{font-family:"Unbounded",sans-serif;font-weight:900}
+.mono{font-family:"Space Mono",monospace;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+/* The split circle: "hi" in ink on lime over "ai" in white on violet, an ink rim. */
+svg text.t{font-family:"Unbounded",sans-serif;font-weight:900;font-size:76px;letter-spacing:-3.4px}
+svg text.w{font-family:"Unbounded",sans-serif;font-weight:900;font-size:24px}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm small{font-family:"Figtree",sans-serif;font-weight:700;color:var(--muted)}
+.wm .hiai{font-family:"Unbounded",sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.9}
+.wm .h{color:var(--ink)}.wm .a{color:var(--ai)}
+.stk{position:absolute}
+.slogan{font-family:"Unbounded",sans-serif;font-weight:900;line-height:1.12;letter-spacing:-.02em;color:var(--hi);background:var(--ink);border-radius:22px;transform:rotate(-6deg);box-shadow:0 0 0 6px #fff,0 9px 0 6px rgba(18,18,24,.3)}
+.nametag{display:flex;flex-direction:column;text-align:center;background:#fff;border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;transform:rotate(7deg);box-shadow:0 8px 0 var(--ink)}
+.nametag b{display:block;background:var(--ai);color:#fff;font-family:"Unbounded",sans-serif;font-weight:900;text-transform:uppercase;line-height:1}
+.nametag i{display:block;background:var(--ai);color:#fff;font-style:normal;font-weight:700;line-height:1}
+.nametag em{display:block;font-family:"Caveat",cursive;font-style:normal;font-weight:700;line-height:1;color:var(--ink)}
