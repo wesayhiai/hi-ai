@@ -1,0 +1,97 @@
+{
+  "lastUpdated": "2026-12-07",
+  "note": "Free podcast episodes on using AI without letting your own skills slip. Newest first. Each was checked on its own page or in Apple's podcast directory on 7 Dec 2026. Link the publisher's episode page where it opens for everyone; Apple Podcasts where the publisher's page blocks automated checks (APA, CIPD).",
+  "items": [
+    {
+      "show": "Speaking of Psychology",
+      "by": "American Psychological Association",
+      "title": "AI “de-skilling”: what happens when we offload our work to AI?",
+      "date": "2026-07-22",
+      "label": "22 Jul 2026",
+      "minutes": 35,
+      "summary": "Psychologist Brooke Macnamara on what happens to skills that took years to build once AI starts doing the work: what early research says about learning and memory, and why beginners and experts are affected differently.",
+      "soWhat": "The clearest listen on using AI in ways that keep you learning rather than stalling.",
+      "keepInMind": "She describes early research, so expect some of the findings to change.",
+      "url": "https://podcasts.apple.com/gb/podcast/ai-de-skilling-what-happens-when-we-offload-our-work/id705934263?i=1000777843857",
+      "where": "Apple Podcasts"
+    },
+    {
+      "show": "CIPD Podcast",
+      "by": "CIPD, the UK body for HR and people development",
+      "title": "The missing first rung: are we sleepwalking into a talent crisis?",
+      "date": "2026-03-18",
+      "label": "18 Mar 2026",
+      "minutes": 26,
+      "summary": "As AI takes on more entry-level tasks, where do people learn the job? Guests from Arm, a coaching firm and the CIPD on keeping starter roles as the place where judgement gets built.",
+      "soWhat": "If you're new to your field, or you bring on people who are, this is about protecting the practice that builds skill.",
+      "keepInMind": "Aimed at employers and HR teams, with a UK focus.",
+      "url": "https://podcasts.apple.com/gb/podcast/podcast-228-the-missing-first-rung-are-we/id204016278?i=1000755871498",
+      "where": "Apple Podcasts"
+    },
+    {
+      "show": "TED Talks Daily",
+      "by": "TED",
+      "title": "How to stop AI from killing your critical thinking",
+      "date": "2025-11-15",
+      "label": "15 Nov 2025",
+      "minutes": 15,
+      "summary": "Advait Sarkar, who researches AI and design at Microsoft, on what we lose when we hand our reasoning to chatbots, and on AI that asks you questions to sharpen your thinking instead of handing over answers.",
+      "soWhat": "A short one with a habit to take away: ask AI to question your work, not to do your thinking.",
+      "keepInMind": "He builds AI tools at Microsoft, so it's an insider's view.",
+      "url": "https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking",
+      "where": "TED"
+    },
+    {
+      "show": "On Point",
+      "by": "WBUR, Boston public radio",
+      "title": "Does using AI dumb you down?",
+      "date": "2025-08-11",
+      "label": "11 Aug 2025",
+      "minutes": 35,
+      "summary": "Why writing does something special for how we think, with Nataliya Kosmyna, lead researcher on MIT's “Your brain on ChatGPT” study, and two brain scientists.",
+      "soWhat": "A good reason to write your own first draft before you bring AI in.",
+      "keepInMind": "The study was small and early, and its own authors warn against reading too much into it.",
+      "url": "https://www.wbur.org/onpoint/2025/08/11/ai-writing-chatgpt-study-cognitive",
+      "where": "WBUR"
+    },
+    {
+      "show": "Humans + AI",
+      "by": "Ross Dawson",
+      "title": "Matt Beane on the 3 Cs of skill development and inverted apprenticeships",
+      "date": "2025-07-30",
+      "label": "30 Jul 2025",
+      "minutes": 39,
+      "summary": "Matt Beane, author of The Skill Code, on how skill really grows: tackling hard problems with an expert nearby. He covers why training alone doesn't build expertise, and how to design work that builds skill while it gets results.",
+      "soWhat": "Treat AI as the expert nearby: ask it to explain, push back and set you a harder version, rather than doing the task for you.",
+      "keepInMind": "Much of it is for leaders designing work, so some of it is about teams rather than you.",
+      "url": "https://humansplus.ai/podcast/matt-beane-3-cs-skill-development-ai-augmentation-design-templates-inverted-apprenticeships-ai-skill-enhancement-ac-ep12/",
+      "where": "Humans + AI"
+    },
+    {
+      "show": "The Inquiry",
+      "by": "BBC World Service",
+      "title": "Is AI eroding our critical thinking?",
+      "date": "2025-07-15",
+      "label": "15 Jul 2025",
+      "minutes": 23,
+      "summary": "Tanya Beckett asks experts whether leaning on AI weakens our judgement, or takes the repetitive jobs off our plate and frees up headspace.",
+      "soWhat": "It hears both sides, which helps you decide where AI can save you effort and where to keep thinking for yourself.",
+      "keepInMind": "Recorded in mid 2025, so newer research has come out since.",
+      "url": "https://www.bbc.co.uk/programmes/w3ct722s",
+      "where": "BBC"
+    },
+    {
+      "show": "The Mindtools L&D Podcast",
+      "by": "Mind Tools",
+      "title": "Is AI making us dumber?",
+      "date": "2025-04-29",
+      "label": "29 Apr 2025",
+      "minutes": 40,
+      "summary": "People who work in workplace learning talk through the difference between handing over a task and losing a skill, whether we're relying on AI too much, and what that means for thinking things through.",
+      "soWhat": "Useful if you train or coach others: it separates the tasks worth handing over from the skills worth keeping.",
+      "keepInMind": "A relaxed conversation rather than a lecture, and it leans on one 2025 study.",
+      "url": "https://podcasts.apple.com/gb/podcast/is-ai-making-us-dumber/id1114862726?i=1000705378016",
+      "where": "Apple Podcasts"
+    }
+  ]
+}

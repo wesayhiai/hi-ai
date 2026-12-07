@@ -23,7 +23,7 @@ test("editions.json: every edition is complete and points at things that exist",
   assert.ok(EDS.length > 0);
   for (const [key, ed] of EDS) {
     assert.match(key, /^[a-z][a-z0-9-]*$/, `${key}: path`);
-    for (const f of ["name", "title", "description", "eyebrow", "lede", "ask", "hint"]) {
+    for (const f of ["name", "title", "description", "lede", "ask", "hint"]) {
       assert.ok(typeof ed[f] === "string" && ed[f].trim(), `${key}.${f}`);
     }
     assert.ok(Object.hasOwn(PLACES, ed.place) && ed.place !== "other", `${key}.place`);
@@ -71,7 +71,7 @@ test("each edition's page is the home page, rearranged: nothing lost or doubled"
 test("an edition's build stops when index.html has lost a part it changes", () => {
   /** Better a failed build than an edition quietly missing its own lede or examples. */
   const [key, ed] = EDS[0];
-  assert.throws(() => applyEdition(home.replace(/<span class="eyebrow">[^<]*<\/span>/, ""), key, ed), /eyebrow/);
+  assert.throws(() => applyEdition(home.replace(/<p class="lede">[^<]*<\/p>/, ""), key, ed), /lede/);
   assert.throws(() => applyEdition(home, key, { ...ed, lead: ["nope"] }), /#nope/);
   assert.throws(() => applyEdition(home, "../x", ed), /path/);
   assert.throws(() => applyEdition(home.replace(`href="/${key}/"`, 'href="/elsewhere/"'), key, ed), /footer/);

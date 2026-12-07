@@ -28,7 +28,6 @@ export function applyEdition(html, key, ed) {
   h = once(h, /<a class="mark" href="\/" aria-label="HI AI home">([\s\S]*?)<\/a>/,
     (m, inner) => `<a class="mark" href="/${key}/" aria-label="HI AI ${esc(ed.name)}, home">${inner}<span class="edn" aria-hidden="true">${esc(ed.name)}</span></a>`,
     "mark");
-  h = once(h, /<span class="eyebrow">[^<]*<\/span>/, () => `<span class="eyebrow">${esc(ed.eyebrow)}</span>`, "eyebrow");
   h = once(h, /<p class="lede">[^<]*<\/p>/, () => `<p class="lede">${esc(ed.lede)}</p>`, "lede");
   h = once(h, /(<div class="eg" role="group" aria-label="Examples to try">)[\s\S]*?(\n {2}<\/div>)/,
     (m, open, close) => open + ed.examples.map(x =>

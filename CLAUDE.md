@@ -6,9 +6,12 @@ an optional AI-written starter plan. HI AI means human intelligence plus AI, but
 asked for on 7 Dec 2026: "We say HI AI." unfolds letter by letter into "We say Human Intelligence boosted by AI."
 and folds back, above "Your skills, supported by AI." ("boosted" in the unfold is on trial from 7 Dec 2026).
 (`src/unfold.js`; an invisible unfolded copy holds the space so
-nothing moves; reduced motion shows the full phrase). The brand is HI AI everywhere (it was "Say Hi
-AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the "HI"
-badge followed by "AI". The site is multilingual.
+nothing moves; reduced motion shows the full phrase). Its H, I and AI are all violet (the owner, 7 Dec 2026). The brand is HI AI everywhere (it was "Say Hi
+AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
+handover's "hiai" wordmark in two tones, without its "we say" line (the owner, 7 Dec 2026: "make the nav logo just
+hiai"; the footer keeps "we say"). On the right of the header, "Human made, AI supported." links to the pledge
+(`#pledge` on the home page and editions, `/#pledge` elsewhere), on two lines on phones. The "Free first step"
+button that sat there is removed for now (the owner, 7 Dec 2026). The site is multilingual.
 
 Also on 6 Dec 2026 the home page was rebuilt around one question box, like opening a chat: "What's your situation?".
 The visitor types a sentence or two in any language and the page tailors itself (see "The situation box" below). The
@@ -39,15 +42,15 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
-| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
-| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests). |
+| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
+| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Space Mono, Caveat. |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`. |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`) and local editions (`editions.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`) and podcasts (`podcasts.test.mjs`). |
 
 ## Commands
 
@@ -102,28 +105,113 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 
 The owner asked for room for images and advertising, in a layout like moneysavingexpert.com (structure only:
 nothing of theirs is copied). The top is unchanged: the unfolding line, "Your skills, supported by AI." and the box.
+Since the "clean cards" pass (see "The look") the top of the home page sits full width above the column.
 
-- Under the header, a dark bar of section links (scrolls sideways on phones). It's on every page.
+- Under the header, a light bar of section links (scrolls sideways on phones). It's on every page.
 - The page is a main column (`.col`) with a 300px rail of ads beside it from 1100px (`.rail`). Grids inside the column
   use container queries on the column's width, so they fit with or without the rail.
-- Order: hero, plan (once asked), leaderboard ad, This week (stories as cards, the first one leading across the
-  column), reading list (cards with a square thumbnail), the weekly email band (full width), then Start here, Simply
-  put, Try it, Why this matters now, Your skills first, How it works, Who it's for, Help near you, Official help,
-  the pledge.
-- Section heads are `.sechead`: the h2 with a short yellow rule, an optional "more" link, then a `.dek` line.
-- Colours for the dark bands are tokens: `--band`, `--on-band`, plus `--on-blue` and `--on-human` for text on those.
+- Order: hero (full width), plan and written plan (once asked), the start block (the issue's feature card beside
+  "Where would you like to start?"), "More ways to start" (three cards), "What is HI AI?" (`#about`), then the
+  column: leaderboard ad, This week (stories as cards, the first one leading across the column), reading list (cards
+  with a square thumbnail), the weekly email band (full width), then Start here, Simply put, Try it, Why this matters
+  now, Have a listen (`#listen`), How it works, Who it's for, Help near you, Official help, the pledge.
+- Focused copy (the owner, 7 Dec 2026: "the landing paragraph is long, in fact there is a lot of copy. try a version
+  that is more focused"): no label above the headline, a two-sentence lede, no three promises under the box, one-line
+  section intros, shorter card text, and no "Your skills first. AI in support." section (its message is in "What is
+  HI AI?" and the pledge). Keep new copy to that length: one idea per line, cut anything a card or heading already
+  says.
+- Section heads are `.sechead`: the h2 with the split-circle bullet, an optional "more" link (an outlined pill),
+  then a `.dek` line. No rule across the column any more.
+- Colours for the dark bands are tokens: `--band`, `--on-band`, `--band-muted`.
 
 ### Light only, and links in the plan (7 Dec 2026)
 
 - The site is light whatever the device prefers (the owner's steer). The dark palette only applies under
   `<html data-theme="dark">`, which nothing sets: keep it for a switch if one is ever asked for. One `theme-color`.
-- No yellow highlighter bands behind text (the headline's "supported by AI." and the Start here questions): the
-  owner read them as strike-throughs. Short yellow rules and borders are fine.
+  Since the design refresh both palettes come from the handover; whether readers start in light or follow their
+  device is asked of the owner (7 Dec 2026), so don't wire a switch until they answer.
+- No highlighter bands behind text (the headline's "supported by AI." and the Start here questions): the owner
+  read them as strike-throughs. Short rules, borders and sticker labels are fine.
 - The plan from the quick questions links out, from `src/data/platforms.json`: each task links the official AI page
   of the tool they pay for, or ChatGPT, Claude and Gemini (alphabetical, no favourite) when its free way in names a
   general assistant. The privacy guardrail links the place's data-protection regulator; the US and "somewhere else"
   get none. Links show on the page only: "Copy my plan" and the AI's grounding are unchanged, so the prototype
   parity test still holds. Open every new link before adding it.
+
+### The look (design refresh, 7 Dec 2026)
+
+From the owner's design handover ("we say hiai", the event / Gen Z direction), applied as the owner asked: "subtle
+and newsworthy with touches of the gen z style", plus an animated hiai sticker. The handover files themselves load
+Google Fonts and use live text, so none are copied in; the marks are redrawn as inline SVG and CSS in the page's own
+fonts.
+
+- Brand rule: human = lime `#C6FF3D`, AI = violet `#7C5CFF`, never swapped. On light paper lime is only a fill
+  (behind ink text), never text; "hi" is ink and "ai" violet. Links and small violet text use `--ai-ink` `#5B3DF0`.
+  Pink `#FF5FA2` is for stickers only (the cursor beside the "hi" and "ai" keys).
+- Type: Figtree is the main font, for headlines (weights 800-850) and everything you read (the owner, 7 Dec 2026: "a
+  simpler main font, bold but more approachable"; it replaced Unbounded headlines and Space Grotesk body copy).
+  Unbounded (`--brand`) is only for the brand marks: the wordmark, the roundel, the slogan and keycap stickers, the
+  name tag's header and the ad badge. Space Mono for kickers, datelines and labels; Caveat only for "human" on the
+  name tag sticker. No script font for words people read: "So what for you" and the footer sign-off, "Human made, AI
+  supported." (the owner's wording, was "AI boosted"), are bold Figtree. Figtree ships Latin and Latin Extended only,
+  so text in other scripts (a written plan in Russian, say) falls back to the system font.
+- Calm by default: paper `#F6F6F3`, white cards with hairline edges, each section on a soft colour panel (see
+  "Clean cards"). The Gen Z touches are accents: sticker labels
+  (lime, ink edge, hard shadow, a slight tilt), the split circle as bullet, placeholder and ad badge, and three bold
+  colour moments (the weekly email band, the lime pledge card, the ink footer).
+- In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
+- The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
+  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
+  under the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi
+  ai previous logo with the words around it, not in a container"; "SUPPORTED BY AI" underneath was tried and
+  dropped the same day: "change the logo back to artificial intelligence"). With the top line
+  it's the only place that spells out Human Intelligence; the page copy still says "your skills". It's tilted 6
+  degrees and sits a little left of its column's centre (64px right margin on desktop, 34px on tablets). As the page
+  opens the words turn once around the circle while the "hi" waves hello twice, all done within five seconds, and
+  both again on hover. The owner asked for the pause button to go ("remove the logo animation player"), so the words
+  no longer turn all the time: anything that moves for more than five seconds needs a pause control. The global
+  reduced-motion rule stops it, leaving it still and complete. Under 680px the words would be unreadable, so phones
+  show the tilted circle alone (72px, clipped to its box) in the headline's top corner, beside the "We say" line.
+  Keep any new motion to that standard.
+
+### Clean cards (7 Dec 2026)
+
+The owner sent a screenshot of an account home page they find "clean and clear" and asked for that feel, with room
+for the Gen Z stickers. Only the layout and feel were taken: nothing of that site's logo, name, artwork or font.
+
+- Light grey page, white cards, big rounded corners (`--r` 20px, `--r-lg` 24px, `--r-sm` 12px), thin edges, plenty of
+  space, one solid button per card.
+- The question box is one wide white bar with a solid "Get my plan" button.
+- Each section in the column sits on its own soft panel, alternating violet `--sec-ai` and lime `--sec-hi` down the
+  column (the owner, 7 Dec 2026: "add a bit more colour to the sections to help it be clearer"). It's done with
+  `nth-of-type`, so ads in between and an edition's reordering keep the turn; the pledge keeps its own lime card. On
+  phones the panels reach 8px further out. A grey third tint was tried and dropped as too flat.
+- The start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
+  cover of this week's issue. Its heading and intro are `#issueTitle` / `#issueIntro` (moved out of `#weekly`), and
+  its photo is the lead story's (`renderCover()` in `src/main.js`), so on the Mallorca edition it's the Balearic
+  story's. Beside it, `.routes`: "Hi there / Where would you like to start?" with outlined rows (icon, label, chevron)
+  to the plan, Simply put, This week and Help near you.
+- "More ways to start" (`#ways`): three product cards (`.pcard`: coloured icon tile, title, two lines, a small lime
+  tag, a black button).
+- "What is HI AI?" (`#about`, owner's request, 7 Dec 2026: "explains the pledge and goal"): a soft lime panel high on
+  the page with the goal in a line and three cards: the goal (keep people's skills growing as AI gets better), what
+  you get, and the pledge in one line ("starting with your skills first") with a "Read the pledge" button to
+  `#pledge`. The section bar ends with a link to it on every page.
+- "Have a listen" (`#listen`, owner's request: "free podcasts that have a take on ensuring skills and not replacing
+  or relying on AI"): free episodes from `src/data/podcasts.json`, newest first, as cards with a headphones tile (no
+  cover art: it isn't ours), the show and publisher, length and date, a summary, "So what for you", "Keep in mind"
+  and one "Listen free" link. Every episode was checked on 7 Dec 2026 in Apple's public podcast directory
+  (itunes.apple.com/search, which gives the exact title, date and length) and its link opened. Link the publisher's
+  episode page where it opens for everyone; use the Apple Podcasts episode link (keep its `?i=` id) where the
+  publisher's page blocks automated checks (APA and CIPD do). Never work round a site's bot check. Picks lean to
+  well-known publishers (BBC, TED, public radio, professional bodies); no Spanish-language episode yet, as none found
+  came from a publisher we could vouch for. `tests/podcasts.test.mjs` checks the fields, dates and order.
+- Stickers are flat (no gloss or gradients; the owner: "go back to the flat sticker design"): a solid fill, a white
+  or ink edge, a hard offset shadow, a slight tilt. Add one as `<span class="stk …" aria-hidden="true">` tucked into a
+  card corner; the card must read the same without it. Today: `.slogan` ("No slop. Just skills.") on the feature
+  photo, `.nametag` ("Hello, my name is human") on the routes, the "hi" and "ai" keys with a pink cursor beside "More
+  ways to start". Icons that do a job (the route icons, the card tiles) stay straight: only stickers tilt.
+- Vite never inlines font files (`assetsInlineLimit` in `vite.config.js`): a data: font breaks the CSP.
 
 ### Images
 
@@ -137,7 +225,7 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
 - Slots crop a photo to their shape from the middle. Add `"focus": "left"` (or `right`, `top`, `bottom`) to keep that
   side in view. Log every image that isn't ours, with its source and licence, in `src/images/README.md`.
 - Every slot has a fixed shape (`.media.r16x9`, `r4x3`, `r3x2`, `r1x1`), so nothing moves when an image arrives. With
-  no image, it shows a placeholder in the site's colours (dot grid and the HI speech-bubble shape), hidden from
+  no image, it shows a placeholder in the site's colours (dot grid and the split circle), hidden from
   screen readers. `tone-blue|sun|human|ink` tints it.
 - Only real photos we have rights to, or illustrations that are clearly illustrations. No stock or AI-made pictures
   passed off as real photos. `npm test` checks every image has a file and alt text, and that the slots in the HTML
@@ -179,7 +267,7 @@ A local edition is the home page at its own path with local things first: `/mall
 lower, the page leads with "Start here", "Try it" and local help; it never says or implies that readers are behind.
 
 - Each edition is an entry in `src/data/editions.json`, keyed by its path: its `place` (the "Help near you" place it
-  starts on), `near` (places whose stories go first), title and description, eyebrow, lede, example chips (with
+  starts on), `near` (places whose stories go first), title and description, lede, example chips (with
   `lang` for any not in English), `lead` (section ids moved up, under the first ad) and the main-site note (`ask`,
   `hint`). Its `<key>/index.html` is a stub; `vite.config.js` builds the page from `index.html` with
   `applyEdition()` (`scripts/editions.mjs`), so editions never drift from the home page. The build stops if a part
@@ -200,8 +288,8 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 - On the main site, a visitor the server places in the Balearics gets one note, once a session: "In Mallorca? There's
   an edition for the island…" with a link and "Stay here". Nobody is redirected. It's fixed in place (no layout
   shift) and never shows over the sheet or the nudge.
-- Draft copy for the owner to check: the Mallorca lede ("…Write in Spanish, Catalan, English, German or any
-  language, and we'll shape a plan around you, with help here on the island."), the five example chips (Spanish,
+- Draft copy for the owner to check: the Mallorca lede ("Tell us about your work in Spanish, Catalan, English,
+  German or any language. We'll show you where AI can help, and where to find help on the island."), the five example chips (Spanish,
   Catalan, English, German, Spanish) and the house ad ("Help on the island").
 - Mallorca stories (added 7 Dec 2026, from the sources in `docs/sources.md`): INE's figure for Balearic firms using
   AI, how island tour operators and hotel groups use it (Mallorca Magazin), and free local courses (Santa Eulària,
@@ -239,7 +327,9 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 
 ## Open questions for the owner
 
-- Brand assets (logo, favicon: `public/favicon.svg` is a stand-in drawn from the header badge).
+- Brand assets came with the design handover (7 Dec 2026); `public/favicon.svg` is its split circle, drawn without
+  text. Whether to call the site hiai / "we say hi, AI" in the copy too (it still says HI AI).
+- Light or dark: start everyone in light, or follow the device (both palettes are built).
 - Email for wesayhi.ai: hello@wesayhi.ai is on the privacy page, but the domain has no mail yet, so mail to it
   bounces. Add it to a Google Workspace (as photo2motion.studio was) or set up forwarding; MX records go at GoDaddy.
 - hixai.live: a second address the owner mentioned for later (not registered when checked on 7 Dec 2026).

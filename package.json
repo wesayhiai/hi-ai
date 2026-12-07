@@ -16,8 +16,10 @@
     "@netlify/functions": "^6.1.2"
   },
   "devDependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
-    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
     "jsdom": "^31.0.1",
     "vite": "^8.4.1",
     "vite-imagetools": "^12.0.2"
