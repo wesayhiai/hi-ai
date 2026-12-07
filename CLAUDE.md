@@ -6,7 +6,7 @@ an optional AI-written starter plan. HI AI means human intelligence plus AI, but
 asked for on 7 Dec 2026: "We say HI AI." unfolds letter by letter into "We say Human Intelligence boosted by AI."
 and folds back, above "Your skills, supported by AI." ("boosted" in the unfold is on trial from 7 Dec 2026).
 (`src/unfold.js`; an invisible unfolded copy holds the space so
-nothing moves; reduced motion shows the full phrase). The brand is HI AI everywhere (it was "Say Hi
+nothing moves; reduced motion shows the full phrase). Its H, I and AI are all violet (the owner, 7 Dec 2026). The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
 handover's "hiai" wordmark in two tones, without its "we say" line (the owner, 7 Dec 2026: "make the nav logo just
 hiai"; the footer keeps "we say"). On the right of the header, "Human made, AI supported." links to the pledge
