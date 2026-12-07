@@ -146,7 +146,8 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
   "from": "2027-01-01", "until": "2027-01-31"}`
 - No ad network and no third-party script. AdSense and similar networks need a GDPR cookie consent banner (the owner
   is in Spain), a looser CSP (scripts, frames and images from their domains) and a new privacy page, and they track
-  visitors, which cuts against the "no cookies" promise. That is the owner's decision; ask before adding one.
+  visitors, which cuts against the "no cookies" promise. The owner chose direct-sold ads only for now (7 Dec 2026);
+  ask before adding a network.
 - The privacy page has an "Ads" paragraph saying the ads are self-hosted and track no one. Change it if that changes.
 
 ### The weekly email
@@ -172,8 +173,8 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
 - Operator name and contact email for the privacy page (`site.config.json`).
 - Hosting account (Netlify team, GitHub owner) and the Anthropic key.
 - Mailing tool for the newsletter, who approves each weekly issue and on what day, next countries, AI budget cap.
-- Ads: who sells them and at what price, the contact for advertisers, and whether to ever add an ad network (see
-  "Ads" above for the trade-off). Real images for the slots.
+- Ads: who sells them and at what price, and the contact for advertisers (direct-sold only for now; no ad network).
+  Real images for the slots.
 - Privacy-friendly analytics (none yet; the CSP and the privacy page need updating if one is added).
 
 ## Not built yet (handoff tasks 3 and 4)
