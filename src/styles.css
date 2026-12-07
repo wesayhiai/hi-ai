@@ -355,3 +355,16 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .orlist{margin-top:16px;font-size:15.5px;color:var(--muted)}
 .linkish{appearance:none;border:0;background:none;padding:0;color:var(--blue);font-weight:600;font-size:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sheetnote{margin:12px 0 8px;background:var(--human-soft);border-left:4px solid var(--human);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15.5px}
+/* Hidden from sight, read by screen readers. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The home page's top line (src/unfold.js): "We say HI AI." unfolds letter by letter into "We say Human Intelligence
+   supported by AI." The invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing
+   below moves. */
+.hero h1 .unfold{display:grid;font-size:max(21px,.5em);font-weight:700;line-height:1.15;letter-spacing:0;margin-bottom:.35em;text-wrap:wrap}
+.hero h1 .unfold>.line{grid-area:1/1}
+.unfold .ghost{visibility:hidden}
+.unfold:not(.ready) .x{display:none}
+.unfold b{color:var(--blue);font-weight:800}
+.unfold .c{font-size:0;opacity:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
+.unfold .open .c{font-size:1em;opacity:1}
+.hero h1 .big{display:block}

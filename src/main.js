@@ -6,6 +6,7 @@ import {
   OPTIONS, ROLES, PLACES, MAX_SINKS, DEFAULTS, checkAnswers, buildPlan, planText, localHelp, localPicks, placeFor, languageFor,
 } from "./plan/engine.js";
 import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
+import { unfold } from "./unfold.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 
@@ -528,3 +529,6 @@ updateCount();
 // the question sheet.
 if (location.hash === "#ask") focusAsk();
 else if (location.hash === "#get-plan") openModal();
+
+/* ---------- the top line: "HI AI" unfolds into "Human Intelligence supported by AI" ---------- */
+unfold();
