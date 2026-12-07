@@ -530,5 +530,5 @@ updateCount();
 if (location.hash === "#ask") focusAsk();
 else if (location.hash === "#get-plan") openModal();
 
-/* ---------- the top line: "HI AI" unfolds into "Human Intelligence supported by AI" ---------- */
+/* ---------- the top line: "HI AI" unfolds into "Human Intelligence boosted by AI" ---------- */
 unfold();

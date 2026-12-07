@@ -358,7 +358,7 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 /* Hidden from sight, read by screen readers. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The home page's top line (src/unfold.js): "We say HI AI." unfolds letter by letter into "We say Human Intelligence
-   supported by AI." The invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing
+   boosted by AI." The invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing
    below moves. */
 .hero h1 .unfold{display:grid;font-size:max(21px,.5em);font-weight:700;line-height:1.15;letter-spacing:0;margin-bottom:.35em;text-wrap:wrap}
 .hero h1 .unfold>.line{grid-area:1/1}

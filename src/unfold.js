@@ -1,4 +1,4 @@
-// The top line of the home page: "We say HI AI." unfolds into "We say Human Intelligence supported by AI." and folds
+// The top line of the home page: "We say HI AI." unfolds into "We say Human Intelligence boosted by AI." and folds
 // back, on a gentle loop.
 //
 // The hidden letters are split into one span each and grown from font-size 0, so the words open up in place and wrap

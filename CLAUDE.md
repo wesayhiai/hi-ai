@@ -3,8 +3,8 @@
 A free resource and movement site: anyone tells us their situation and gets a rules-based plan in the browser, plus
 an optional AI-written starter plan. HI AI means human intelligence plus AI, but the page says "your skills", never
 "human intelligence" (the owner's call, 6 Dec 2026). The one exception is the home page's top line, which the owner
-asked for on 7 Dec 2026: "We say HI AI." unfolds letter by letter into "We say Human Intelligence supported by AI."
-and folds back, above "Your skills, boosted by AI." ("boosted" on trial from 7 Dec 2026; it was "supported").
+asked for on 7 Dec 2026: "We say HI AI." unfolds letter by letter into "We say Human Intelligence boosted by AI."
+and folds back, above "Your skills, supported by AI." ("boosted" in the unfold is on trial from 7 Dec 2026).
 (`src/unfold.js`; an invisible unfolded copy holds the space so
 nothing moves; reduced motion shows the full phrase). The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the "HI"
