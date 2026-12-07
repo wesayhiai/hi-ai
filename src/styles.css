@@ -101,15 +101,13 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .btn.blue:active,.btn.sun:active{transform:translateY(2px);box-shadow:0 1px 0 #121218}
 
 /* ---------- Hero: the headline, then the one question as a wide white bar ----------
-   Full width, above the column and its rail. Phones: one column, the sticker beside the label. From 1000px: two
-   columns, the words and the bar on the left; the sticker, then three promises beside the bar, on the right. */
+   Full width, above the column and its rail. Phones: one column, the mark beside the headline. From 680px: two
+   columns, the words and the bar on the left, the mark on the right. Kept short on purpose (the owner, 7 Dec 2026:
+   "the landing paragraph is long... try a version that is more focused"): no label above the headline, a two-line
+   lede, no promises beside the bar. */
 .hero{padding:34px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
 .hero>*{grid-column:1/-1}
-.hero .eyerow{grid-column:1;grid-row:1;align-self:center;margin:0;line-height:2.1;text-wrap:balance}
-/* The eyebrow is a small pill label. Inline, so when it wraps (a long edition eyebrow on a phone) each line gets its
-   own strip instead of one stretched box. */
-.hero .eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero h1{margin-top:18px}
+.hero h1{grid-column:1;grid-row:1;margin:0}
 .hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6.2vw,66px);line-height:1.02;letter-spacing:-.03em}
 .hero h1 mark{background:none;color:var(--ai);padding:0}
 :root[data-theme="dark"] .hero h1 mark{color:var(--ai-ink)}
@@ -117,13 +115,13 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero .lede b{color:var(--ink);font-weight:600}
 
 /* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
-   top and ARTIFICIAL INTELLIGENCE under the bottom as free-standing words, no ring band or die-cut edge (the owner,
-   7 Dec 2026: "the hi ai previous logo with the words around it, not in a container"), tilted slightly like a sticker
-   ("should have a slight tilt"). The words keep turning slowly around the circle ("the words outside animate"), and
-   the "hi" waves hello twice as the page opens and again whenever you point at it. Because the words move for more
-   than five seconds, a small pause button sits in the mark's corner (pressed = paused, src/main.js). With reduced
-   motion nothing moves and the button goes. Under 680px the words would be too small to read, so phones show the
-   circle alone, scaled to fill the box, with no button. Pure SVG and CSS, in the page's own fonts, so the CSP holds. */
+   top and SUPPORTED BY AI under the bottom as free-standing words, no ring band or die-cut edge (the owner, 7 Dec
+   2026: "the hi ai previous logo with the words around it, not in a container", then "HUMAN INTELLIGENCE SUPPORTED BY
+   AI"), tilted slightly like a sticker. As the page opens the words turn once around the circle and the "hi" waves
+   hello twice; both again whenever you point at it. All of it is done within five seconds, so it needs no pause
+   button (the owner asked for the player to go). With reduced motion nothing moves. Under 680px the words would be
+   too small to read, so phones show the circle alone, scaled to fill the box. Pure SVG and CSS, in the page's own
+   fonts, so the CSP holds. */
 .hero .hlogo{position:relative;grid-column:2;grid-row:1;justify-self:end;width:72px;aspect-ratio:1;rotate:-6deg}
 .hlogo>svg{display:block;width:100%;height:100%;overflow:visible}
 .hlogo .w{font-family:var(--brand);font-weight:900;font-size:24px}
@@ -131,7 +129,7 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hlogo .aw1{fill:var(--ai)}
 .hlogo .t{font-family:var(--brand);font-weight:900;font-size:76px;letter-spacing:-3.4px}
 .hlogo .words,.hlogo .turn{transform-box:view-box;transform-origin:200px 200px}
-.hlogo .words{animation:ringturn 30s linear infinite}
+.hlogo .words{animation:ringturn 3.8s .6s cubic-bezier(.45,0,.2,1) both}
 .hlogo:hover .turn{animation:ringturn 2.2s cubic-bezier(.45,0,.2,1)}
 @keyframes ringturn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .hlogo .wave,.hlogo .hello{transform-box:fill-box;transform-origin:50% 88%}
@@ -147,45 +145,26 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   0%,100%{transform:none}
   14%{transform:rotate(-16deg)} 34%{transform:rotate(12deg)} 54%{transform:rotate(-11deg)} 74%{transform:rotate(7deg)} 90%{transform:none}
 }
-.hlogo.paused *{animation-play-state:paused!important}
-/* The pause button: small, round, in the corner outside the words, set straight against the tilt. */
-.hlpause{position:absolute;right:0;bottom:0;width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 2px 0 var(--ink);cursor:pointer;rotate:6deg}
-.hlpause:hover{background:var(--hi)}
-.hlpause .pl{display:none}
-.hlpause[aria-pressed="true"] .ps{display:none}
-.hlpause[aria-pressed="true"] .pl{display:block}
-@media (prefers-reduced-motion:reduce){.hlpause{display:none}}
-@media (max-width:679.98px){.hero .hlogo{overflow:hidden}.hlogo .words,.hlpause{display:none}.hlogo>svg{transform:scale(1.64)}}
+/* Phones: the headline runs full width and the mark sits in its top corner, beside the short "We say" line, so "Your
+   skills, supported by AI." keeps its two lines. */
+@media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .unfold{padding-right:86px}.hero .hlogo{z-index:1;overflow:hidden;align-self:start}.hlogo .words{display:none}.hlogo>svg{transform:scale(1.64)}}
 
-/* Three promises. Under the question on phones and tablets; beside the bar from 1000px, like a small offer. */
-.trio{order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-.trio div{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px;align-content:start;font-size:14.5px;line-height:1.4;color:var(--muted)}
-.trio div::before{content:"";grid-row:1/3;width:16px;height:16px;margin-top:3px;border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);box-shadow:0 0 0 1.5px var(--ink) inset}
-.trio b{grid-column:2;font-size:15.5px;color:var(--ink);margin-bottom:1px}
-@media (max-width:420px){.hero .eyebrow{font-size:11px;letter-spacing:.05em;padding:4px 8px 3px}}
-@media (max-width:640px){.trio{grid-template-columns:1fr;gap:12px}}
 @media (min-width:680px) and (max-width:999.98px){
-  .hero .eyerow{grid-column:1;grid-row:1}
-  .hero h1{grid-column:1;grid-row:2}
-  .hero .lede{grid-column:1;grid-row:3}
-  .hero .hlogo{grid-row:1/4;width:184px;margin:0 34px 0 0}
-  .hlpause{width:26px;height:26px}
+  .hero .lede{grid-column:1;grid-row:2}
+  .hero .hlogo{grid-row:1/3;width:184px;margin:0 34px 0 0}
 }
 @media (min-width:1000px){
   .hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:32px;padding-top:40px}
   .hero>*{grid-column:1}
-  .hero .eyerow{grid-row:1}
-  .hero h1{grid-row:2}
-  .hero .lede{grid-row:3}
-  .hero .hlogo{grid-column:2;grid-row:1/4;justify-self:center;align-self:center;width:250px;margin:6px 64px 0 0}
-  .hlpause{width:30px;height:30px}
-  .hero .ask{grid-row:4}
-  .hero .trio{grid-column:2;grid-row:4;grid-template-columns:1fr;align-self:center;gap:14px;margin-top:26px;padding-left:4px}
-  .hero .eg{grid-row:5}
-  .hero .asknote{grid-row:6}
-  .hero .askstatus{grid-row:7}
-  .hero .reply{grid-row:8}
-  .hero .orlist{grid-row:9}
+  .hero h1{grid-row:1}
+  .hero .lede{grid-row:2}
+  .hero .hlogo{grid-column:2;grid-row:1/3;justify-self:center;align-self:center;width:250px;margin:6px 64px 0 0}
+  .hero .ask{grid-row:3}
+  .hero .eg{grid-row:4}
+  .hero .asknote{grid-row:5}
+  .hero .askstatus{grid-row:6}
+  .hero .reply{grid-row:7}
+  .hero .orlist{grid-row:8}
 }
 
 /* ---------- Under the question: the feature card and the quick routes ----------

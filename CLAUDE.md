@@ -8,7 +8,8 @@ and folds back, above "Your skills, supported by AI." ("boosted" in the unfold i
 (`src/unfold.js`; an invisible unfolded copy holds the space so
 nothing moves; reduced motion shows the full phrase). The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
-handover's wordmark, "we say" above "hiai" in two tones (see "The look" below). The site is multilingual.
+handover's "hiai" wordmark in two tones, without its "we say" line (the owner, 7 Dec 2026: "make the nav logo just
+hiai"; the footer keeps "we say"). The site is multilingual.
 
 Also on 6 Dec 2026 the home page was rebuilt around one question box, like opening a chat: "What's your situation?".
 The visitor types a sentence or two in any language and the page tailors itself (see "The situation box" below). The
@@ -111,8 +112,12 @@ Since the "clean cards" pass (see "The look") the top of the home page sits full
   "Where would you like to start?"), "More ways to start" (three cards), "What is HI AI?" (`#about`), then the
   column: leaderboard ad, This week (stories as cards, the first one leading across the column), reading list (cards
   with a square thumbnail), the weekly email band (full width), then Start here, Simply put, Try it, Why this matters
-  now, Your skills first, Have a listen (`#listen`), How it works, Who it's for, Help near you, Official help, the
-  pledge.
+  now, Have a listen (`#listen`), How it works, Who it's for, Help near you, Official help, the pledge.
+- Focused copy (the owner, 7 Dec 2026: "the landing paragraph is long, in fact there is a lot of copy. try a version
+  that is more focused"): no label above the headline, a two-sentence lede, no three promises under the box, one-line
+  section intros, shorter card text, and no "Your skills first. AI in support." section (its message is in "What is
+  HI AI?" and the pledge). Keep new copy to that length: one idea per line, cut anything a card or heading already
+  says.
 - Section heads are `.sechead`: the h2 with the split-circle bullet, an optional "more" link (an outlined pill),
   then a `.dek` line. No rule across the column any more.
 - Colours for the dark bands are tokens: `--band`, `--on-band`, `--band-muted`.
@@ -154,19 +159,17 @@ fonts.
   colour moments (the weekly email band, the lime pledge card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
 - The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
-  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE under
-  the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi ai
-  previous logo with the words around it, not in a container"; it replaced the handover's roundel sticker the same
-  day). With the top line it's the only place that spells out Human Intelligence; the page copy still says "your
-  skills". Then ("animate the logo right of the landing page, should have a slight tilt and the words outside
-  animate, move to the left slightly"): the mark is tilted 6 degrees, sits a little left of its column's centre
-  (64px right margin on desktop, 34px on tablets), and the words keep turning slowly around the circle (one turn
-  every 30 seconds). Because they move for more than five seconds, a small round pause button sits in the mark's
-  bottom corner (`#hlPause`, `aria-pressed`; `src/main.js` adds `.paused`, which pauses every animation in the mark).
-  The "hi" still waves hello twice as the page opens and again on hover. The global reduced-motion rule stops it,
-  leaving it still and complete, and hides the button. Under 680px the words would be unreadable, so phones show the
-  tilted circle alone (72px, clipped to its box so nothing spills sideways), with no button. Keep any new motion to
-  that standard: done within five seconds, or with a pause control.
+  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and SUPPORTED BY AI under the
+  bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi ai previous
+  logo with the words around it, not in a container", then "HUMAN INTELLIGENCE SUPPORTED BY AI"). With the top line
+  it's the only place that spells out Human Intelligence; the page copy still says "your skills". It's tilted 6
+  degrees and sits a little left of its column's centre (64px right margin on desktop, 34px on tablets). As the page
+  opens the words turn once around the circle while the "hi" waves hello twice, all done within five seconds, and
+  both again on hover. The owner asked for the pause button to go ("remove the logo animation player"), so the words
+  no longer turn all the time: anything that moves for more than five seconds needs a pause control. The global
+  reduced-motion rule stops it, leaving it still and complete. Under 680px the words would be unreadable, so phones
+  show the tilted circle alone (72px, clipped to its box) in the headline's top corner, beside the "We say" line.
+  Keep any new motion to that standard.
 
 ### Clean cards (7 Dec 2026)
 
@@ -189,8 +192,8 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   tag, a black button).
 - "What is HI AI?" (`#about`, owner's request, 7 Dec 2026: "explains the pledge and goal"): a soft lime panel high on
   the page with the goal in a line and three cards: the goal (keep people's skills growing as AI gets better), what
-  you get, and the pledge in brief with a "Read the pledge" button to `#pledge`. The section bar ends with a link to
-  it on every page. If the pledge's five promises change, change the summary here too.
+  you get, and the pledge in one line ("starting with your skills first") with a "Read the pledge" button to
+  `#pledge`. The section bar ends with a link to it on every page.
 - "Have a listen" (`#listen`, owner's request: "free podcasts that have a take on ensuring skills and not replacing
   or relying on AI"): free episodes from `src/data/podcasts.json`, newest first, as cards with a headphones tile (no
   cover art: it isn't ours), the show and publisher, length and date, a summary, "So what for you", "Keep in mind"
@@ -261,7 +264,7 @@ A local edition is the home page at its own path with local things first: `/mall
 lower, the page leads with "Start here", "Try it" and local help; it never says or implies that readers are behind.
 
 - Each edition is an entry in `src/data/editions.json`, keyed by its path: its `place` (the "Help near you" place it
-  starts on), `near` (places whose stories go first), title and description, eyebrow, lede, example chips (with
+  starts on), `near` (places whose stories go first), title and description, lede, example chips (with
   `lang` for any not in English), `lead` (section ids moved up, under the first ad) and the main-site note (`ask`,
   `hint`). Its `<key>/index.html` is a stub; `vite.config.js` builds the page from `index.html` with
   `applyEdition()` (`scripts/editions.mjs`), so editions never drift from the home page. The build stops if a part
@@ -282,8 +285,8 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 - On the main site, a visitor the server places in the Balearics gets one note, once a session: "In Mallorca? There's
   an edition for the island…" with a link and "Stay here". Nobody is redirected. It's fixed in place (no layout
   shift) and never shows over the sheet or the nudge.
-- Draft copy for the owner to check: the Mallorca lede ("…Write in Spanish, Catalan, English, German or any
-  language, and we'll shape a plan around you, with help here on the island."), the five example chips (Spanish,
+- Draft copy for the owner to check: the Mallorca lede ("Tell us about your work in Spanish, Catalan, English,
+  German or any language. We'll show you where AI can help, and where to find help on the island."), the five example chips (Spanish,
   Catalan, English, German, Spanish) and the house ad ("Help on the island").
 - Mallorca stories (added 7 Dec 2026, from the sources in `docs/sources.md`): INE's figure for Balearic firms using
   AI, how island tour operators and hotel groups use it (Mallorca Magazin), and free local courses (Santa Eulària,

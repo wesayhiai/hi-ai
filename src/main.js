@@ -355,16 +355,6 @@ function renderPods() {
   $("podDate").textContent = longDate(PODS.lastUpdated);
 }
 renderPods();
-/* The hero mark's words keep turning, so it has a pause button (anything moving for more than five seconds needs one).
-   Pressed means paused; the CSS pauses every animation in the mark. */
-{
-  const b = $("hlPause");
-  if (b) b.addEventListener("click", () => {
-    const paused = b.getAttribute("aria-pressed") !== "true";
-    b.setAttribute("aria-pressed", String(paused));
-    $("hlogo").classList.toggle("paused", paused);
-  });
-}
 chips("worldf", "world", "radio", ISSUE.worlds, ["all"]);
 chips("newsf", "nf", "radio", FEED.filters, ["all"]);
 $("feedDate").textContent = longDate(FEED.lastUpdated);

@@ -7,8 +7,7 @@
    "near": ["pm", "es", "eu"],
    "title": "HI AI Mallorca: your skills, supported by AI",
    "description": "For anyone working in Mallorca. Tell us your situation in your own words and language and get a free plan: what your skills bring, where AI can support you, and help on the island.",
-   "eyebrow": "Mallorca · Free, for any kind of work",
-   "lede": "You know your work best. We help you see where AI can take some of the load, and what stays yours. Write in Spanish, Catalan, English, German or any language, and we’ll shape a plan around you, with help here on the island.",
+   "lede": "Tell us about your work in Spanish, Catalan, English, German or any language. We’ll show you where AI can help, and where to find help on the island.",
    "examples": [
     { "label": "Hotel pequeño", "lang": "es", "text": "Llevo un hotel pequeño en Sóller y las reseñas y los correos me comen el día" },
     { "label": "Botiga a Palma", "lang": "ca", "text": "Tinc una botiga a Palma i vull fer millors publicacions a Instagram" },
