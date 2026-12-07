@@ -10,6 +10,7 @@ import { resolve } from "node:path";
 import site from "./site.config.json" with { type: "json" };
 import EDITIONS from "./src/data/editions.json" with { type: "json" };
 import { applyEdition } from "./scripts/editions.mjs";
+import { followHtml } from "./scripts/follow.mjs";
 
 const root = import.meta.dirname;
 const editionFile = key => resolve(root, key, "index.html");
@@ -30,6 +31,15 @@ function siteValues() {
   };
 }
 
+/* The footer's "Follow" line from site.config.json "social" (scripts/follow.mjs), on every page with a <!--follow-->
+   marker. */
+function followLine() {
+  return {
+    name: "follow-line",
+    transformIndexHtml: html => html.replace("<!--follow-->", followHtml(site.social, { preview: !production })),
+  };
+}
+
 /* Build each edition's page from index.html. Its own <key>/index.html is only a stub that gives the build an entry;
    runs first ("pre"), so the edition then gets the same treatment as the home page. Reads index.html fresh each
    time, so the dev server shows edits to it on the edition too. */
@@ -47,7 +57,9 @@ function editionPages() {
 }
 
 export default defineConfig({
-  plugins: [editionPages(), siteValues(), imagetools()],
+  plugins: [editionPages(), siteValues(), followLine(), imagetools()],
+  // Communities marked askFirst (src/data/communities.json) show in previews and local builds, never on the live site.
+  define: { __SHOW_ASK_FIRST__: JSON.stringify(!production) },
   build: {
     // Never inline a font as a data: URL: the CSP's font-src 'self' blocks those, and some of the self-hosted font
     // subsets are small enough that Vite would. Everything else keeps Vite's default.

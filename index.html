@@ -22,7 +22,7 @@
 </header>
 <nav class="cats" aria-label="Sections">
 <div class="wrap wide">
-  <a href="#weekly" data-go="weekly">This week</a><a href="#news" data-go="news">Reading list</a><a href="#worries" data-go="worries">Start here</a><a href="#plain" data-go="plain">Simply put</a><a href="#try" data-go="try">Try it</a><a href="#listen" data-go="listen">Listen</a><a href="#local" data-go="local">Near you</a><a href="#help" data-go="help">Official help</a><a href="#newsletter" data-go="newsletter">Weekly email</a><a href="#about" data-go="about">What is HI AI?</a>
+  <a href="#weekly" data-go="weekly">This week</a><a href="#news" data-go="news">Reading list</a><a href="#worries" data-go="worries">Start here</a><a href="#plain" data-go="plain">Simply put</a><a href="#try" data-go="try">Try it</a><a href="#listen" data-go="listen">Listen</a><a href="#communities" data-go="communities">Communities</a><a href="#local" data-go="local">Near you</a><a href="#help" data-go="help">Official help</a><a href="#newsletter" data-go="newsletter">Weekly email</a><a href="#about" data-go="about">What is HI AI?</a>
 </div>
 </nav>
 <main id="main">
@@ -284,6 +284,20 @@
   <div class="pods" id="pods"></div>
 </section>
 
+<!-- Communities: groups, meetups and learning networks that already exist, near you first (src/data/communities.json,
+     rendered by src/main.js). We point to them; we don't run them. The "get listed" card is here, not in the JSON, so
+     its email comes from site.config.json at build time. -->
+<section class="comms" id="communities">
+  <div class="sechead"><h2>Find your people: learn with others</h2><p class="dek">Groups, meetups and learning networks that already help people build their skills alongside AI. We don’t run them, we point you to them. Each one checked on <span id="commDate"></span>.</p></div>
+  <p class="commnote" id="commNote"></p>
+  <div class="commg" id="commg"></div>
+  <p class="commmore"><button class="btn alt sm" type="button" id="commMore" hidden>Show all groups</button></p>
+  <div class="commadd">
+    <div><h3>Run a group, a course or a meetup?</h3><p>If it helps people keep their skills sharp while they use AI, tell us. Listing is free. Each week the email puts one group in the spotlight.</p></div>
+    <a class="btn sm" href="mailto:{{site.contactEmail}}?subject=A%20group%20for%20HI%20AI">Suggest a group</a>
+  </div>
+</section>
+
 <section class="how" id="how">
   <div class="sechead"><h2>How it works</h2><a class="more" href="/how-it-works/">The details <span aria-hidden="true">›</span></a></div>
   <div class="steps">
@@ -365,6 +379,7 @@
 <div class="wrap wide">
   <div class="footbrand"><span aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span><span class="wm" aria-hidden="true"><small>we say</small><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span><p class="sign">Human made, AI supported.</p></div>
   <nav aria-label="More"><a href="/how-it-works/">How this works</a><a href="/privacy/">Privacy</a></nav>
+  <!--follow-->
   <p class="eds"><span>Editions</span><a href="/" aria-current="page">Everywhere</a><a href="/mallorca/">Mallorca</a></p>
   <p>HI AI v1 is a hand-built starter library of role guides. Tools and plans change quickly, so check what your own subscription includes before relying on a feature. Adobe details reflect Adobe’s November 2026 announcements, where several features are still in beta.</p>
   <p>General guidance only. It is not legal, financial, HR or safety advice.</p>

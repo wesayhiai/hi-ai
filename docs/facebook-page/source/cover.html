@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cover</title><link rel="stylesheet" href="kit.css">
+<style>
+/* 1640 x 624 (twice the 820 x 312 a computer shows). Phones crop the sides to the middle, about 1110 px of it, and on a
+   computer the profile picture covers the bottom-left corner, so the words and the mark sit in the middle band
+   (x 280 to 1360) and the bottom left stays empty. body.guides shows that band. */
+.frame{width:1640px;height:624px;background:var(--paper)}
+.band{position:absolute;inset:0 0 0 auto;width:46%;background:var(--sec-ai)}
+.band2{position:absolute;inset:0 auto 0 0;width:54%;background:var(--sec-hi)}
+.copy{position:absolute;left:310px;top:128px;width:560px}
+.copy .mono{font-size:19px;color:var(--ai-ink);margin-bottom:18px}
+.copy h1{font-weight:850;font-size:70px;line-height:1;letter-spacing:-.03em}
+.copy h1 span{display:block}
+.copy p{margin-top:22px;font-size:25px;line-height:1.3;color:var(--muted);font-weight:500;max-width:520px}
+.mk{position:absolute;left:955px;top:112px;width:360px;height:360px}
+.mk svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-6deg)}
+.slogan{left:1150px;top:474px;font-size:22px;padding:14px 20px 15px}
+body.guides .frame::after{content:"";position:absolute;left:265px;top:0;width:1110px;height:624px;outline:3px dashed red}
+</style></head>
+<body><div class="frame">
+<div class="band2"></div><div class="band"></div>
+<div class="copy"><p class="mono">Free · for any kind of work</p><h1><span>Your skills,</span><span>supported by AI.</span></h1><p>Free plans, a weekly email in everyday words, and groups near you to learn with.</p></div>
+<div class="mk"><svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="hlTop" d="M48 200A152 152 0 0 1 352 200"/><path id="hlBot" d="M29 200A171 171 0 0 0 371 200"/></defs><text class="w" fill="#121218"><textPath href="#hlTop" startOffset="50%" text-anchor="middle" textLength="432" lengthAdjust="spacing">HUMAN INTELLIGENCE</textPath></text><text class="w" fill="#7C5CFF"><textPath href="#hlBot" startOffset="50%" text-anchor="middle" textLength="492" lengthAdjust="spacing">ARTIFICIAL INTELLIGENCE</textPath></text><circle cx="36" cy="200" r="8" fill="#C6FF3D" stroke="#121218" stroke-width="3"/><circle cx="364" cy="200" r="8" fill="#7C5CFF"/><path d="M78 200a122 122 0 0 1 244 0z" fill="#C6FF3D"/><path d="M78 200a122 122 0 0 0 244 0z" fill="#7C5CFF"/><circle cx="200" cy="200" r="122" fill="none" stroke="#121218" stroke-width="5"/><text class="t" x="200" y="151" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="200" y="249" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></div>
+<span class="stk slogan">No slop.<br>Just skills.</span>
+</div></body></html>
