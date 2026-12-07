@@ -159,9 +159,10 @@ fonts.
   colour moments (the weekly email band, the lime pledge card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
 - The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
-  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and SUPPORTED BY AI under the
-  bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi ai previous
-  logo with the words around it, not in a container", then "HUMAN INTELLIGENCE SUPPORTED BY AI"). With the top line
+  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
+  under the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi
+  ai previous logo with the words around it, not in a container"; "SUPPORTED BY AI" underneath was tried and
+  dropped the same day: "change the logo back to artificial intelligence"). With the top line
   it's the only place that spells out Human Intelligence; the page copy still says "your skills". It's tilted 6
   degrees and sits a little left of its column's centre (64px right margin on desktop, 34px on tablets). As the page
   opens the words turn once around the circle while the "hi" waves hello twice, all done within five seconds, and

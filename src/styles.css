@@ -115,9 +115,9 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero .lede b{color:var(--ink);font-weight:600}
 
 /* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
-   top and SUPPORTED BY AI under the bottom as free-standing words, no ring band or die-cut edge (the owner, 7 Dec
-   2026: "the hi ai previous logo with the words around it, not in a container", then "HUMAN INTELLIGENCE SUPPORTED BY
-   AI"), tilted slightly like a sticker. As the page opens the words turn once around the circle and the "hi" waves
+   top and ARTIFICIAL INTELLIGENCE under the bottom as free-standing words, no ring band or die-cut edge (the owner,
+   7 Dec 2026: "the hi ai previous logo with the words around it, not in a container"; "Supported by AI" was tried
+   and dropped the same day), tilted slightly like a sticker. As the page opens the words turn once around the circle and the "hi" waves
    hello twice; both again whenever you point at it. All of it is done within five seconds, so it needs no pause
    button (the owner asked for the player to go). With reduced motion nothing moves. Under 680px the words would be
    too small to read, so phones show the circle alone, scaled to fill the box. Pure SVG and CSS, in the page's own
