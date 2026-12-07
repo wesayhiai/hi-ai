@@ -26,7 +26,7 @@ Facebook below were checked on Meta's own help pages on 7 December 2026, with th
 
 ## Step by step
 
-1. **Name: `HI AI`.** If Facebook refuses it, use `We Say Hi AI`.
+1. **Name: `HI AI`** (the owner's choice, 7 Dec 2026). If Facebook refuses it, use `We Say Hi AI`.
    - Meta allows capitals only for acronyms, and no slogans, symbols or single general words in a name
      ([Page name rules](https://www.facebook.com/help/519912414718764?locale=en_GB)). HI and AI read as acronyms
      (human intelligence, artificial intelligence). A reviewer could still read "HI" as the word "hi", hence the

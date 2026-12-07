@@ -322,7 +322,9 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   SDK. An empty link shows "[page to be added]" in previews and nothing in a production build. Put the Page's link
   there once the owner has made it.
 - The Facebook Page kit is in `docs/facebook-page/` (name, category, About text, profile picture, cover, three first
-  posts). The owner creates the Page and signs in; we never create accounts or accept terms for them.
+  posts). The owner creates the Page and signs in; we never create accounts or accept terms for them. The Page is
+  called "HI AI" (the owner, 7 Dec 2026), with the username @wesayhiai; "We Say Hi AI" only if Facebook refuses
+  the name.
 
 ## Content changes
 
@@ -346,8 +348,8 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   Real images for the slots.
 - Privacy-friendly analytics (none yet; the CSP and the privacy page need updating if one is added).
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
-- Communities: the Facebook Page's name and username; whether to open a Facebook Group later and who moderates it;
-  the "Takes the HI AI pledge" label; OK to write to the three `askFirst` groups (needs the contact email first).
+- Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
+  to write to the three `askFirst` groups (needs the contact email first).
 
 ## Not built yet (handoff tasks 3 and 4)
 
