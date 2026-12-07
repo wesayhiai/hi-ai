@@ -50,6 +50,9 @@
     "office",
     "business"
    ],
+   "places": [
+    "eu"
+   ],
    "story": "Under a political deal reached in May, firms in the EU were due to mark AI-generated content in a machine-readable way by 2 December 2026. The stricter “high-risk” rules, which cover areas like hiring and education, were pushed back to December 2027.",
    "soWhat": "If you make content or use AI near hiring, expect “say when AI helped” to become normal. It’s a good habit now.",
    "keepInMind": "This was a political agreement. Rules differ by country, so check the final version for yours.",
@@ -163,6 +166,9 @@
     "trades",
     "office"
    ],
+   "places": [
+    "uk"
+   ],
    "story": "A TUC poll of 2,600 UK adults found deep concern about AI’s impact on work, and most workers want a say in how it’s used. Separately, GMB reports that 48% of UK workers worry AI will take their job. The TUC also notes the UK government relaunched its AI Skills Hub in February, aiming to give 10 million workers free AI training.",
    "soWhat": "Worry is normal and widespread. Ask your employer or union what training exists, and look up the free UK AI Skills Hub if you’re in the UK.",
    "keepInMind": "Union polling comes from groups that argue for workers having a say. It’s the worker side of the story.",
@@ -205,6 +211,9 @@
    "type": "Government and public bodies",
    "worlds": [
     "business"
+   ],
+   "places": [
+    "uk"
    ],
    "story": "The UK government’s 2026 survey (29 October) found 32% of UK businesses using at least one AI technology, up from 16% the year before, and 52% among larger firms. Simply Business found 47% of UK small businesses use AI, up from 22%, with adoption outpacing understanding. The British Chambers of Commerce put SMEs at 54%.",
    "soWhat": "Roughly a third to a half of firms use AI, often lightly. Start with one task and build from there.",
@@ -249,6 +258,10 @@
    "type": "Universities",
    "worlds": [
     "early"
+   ],
+   "places": [
+    "uk",
+    "es"
    ],
    "story": "HEPI’s 2026 UK survey found AI use is near universal among undergraduates. 68% say AI skills are essential, but fewer than half (48%) feel their teachers help them build those skills. A University of the Basque Country study (18 November) found that among high-achieving students, more AI use went with weaker critical thinking.",
    "soWhat": "Use AI to quiz you and critique your work, not to do your thinking. Keep proof of your own work.",

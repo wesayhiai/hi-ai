@@ -1,0 +1,24 @@
+{
+ "_about": "Local editions of the home page. Each key is the page's path (/mallorca/) and needs a stub at <key>/index.html; vite.config.js builds the page from index.html with these changes. place: the 'Help near you' place it starts on. near: places whose stories go first (stories.json 'places'); stories from other places go last, and nothing is hidden. lead: section ids moved up, just under the first ad. examples: the 'try one' chips under the box, with lang for any not in English. hint and ask: the note shown on the main site to visitors the server places there.",
+ "editions": {
+  "mallorca": {
+   "name": "Mallorca",
+   "place": "pm",
+   "near": ["pm", "es", "eu"],
+   "title": "HI AI Mallorca: your skills, supported by AI",
+   "description": "For anyone working in Mallorca. Tell us your situation in your own words and language and get a free plan: what your skills bring, where AI can support you, and help on the island.",
+   "eyebrow": "Mallorca · Free, for any kind of work",
+   "lede": "You know your work best. We help you see where AI can take some of the load, and what stays yours. Write in Spanish, Catalan, English, German or any language, and we’ll shape a plan around you, with help here on the island.",
+   "examples": [
+    { "label": "Hotel pequeño", "lang": "es", "text": "Llevo un hotel pequeño en Sóller y las reseñas y los correos me comen el día" },
+    { "label": "Botiga a Palma", "lang": "ca", "text": "Tinc una botiga a Palma i vull fer millors publicacions a Instagram" },
+    { "label": "Boat charters", "text": "I run boat charters out of Port d’Andratx and answer the same questions all day" },
+    { "label": "Ferienwohnungen", "lang": "de", "text": "Ich vermiete Ferienwohnungen in Cala Ratjada und schreibe jede Woche dieselben Mails" },
+    { "label": "Restaurante", "lang": "es", "text": "Trabajo en un restaurante en Palma y quiero aprender algo nuevo este invierno" }
+   ],
+   "lead": ["worries", "try", "local"],
+   "ask": "In Mallorca?",
+   "hint": "There’s an edition for the island, with Balearic help and training first."
+  }
+ }
+}

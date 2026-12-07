@@ -150,20 +150,20 @@ const ROLE_WORDS = {
   finance: ["accountant", "accounting", "bookkeep", "contable", "contabilidad", "comptab", "buchhalt", "steuerberat", "payroll", "gestor="],
   teacher: ["teacher", "trainer", "tutor", "lecturer", "profesor", "docent", "maestr", "enseignant", "lehrer", "formador"],
   trades: ["plumb", "electrician", "builder", "carpent", "joiner", "mechanic", "gardener", "decorator", "roofer", "fontaner", "electricista", "albanil", "plombier", "handwerk", "tradesperson", "tradesman"],
-  hospitality: ["cafe", "cafeter", "restaurant", "bar=", "hotel", "bakery", "panader", "shop=", "retail", "tienda", "boutique", "chef=", "waiter", "camarer", "hospitality", "hosteleria"],
+  hospitality: ["cafe", "cafeter", "restaurant", "bar=", "hotel", "bakery", "panader", "shop=", "retail", "tienda", "boutique", "chef=", "waiter", "camarer", "hospitality", "hosteleria", "botiga", "ferienwohnung", "holiday let", "holiday rental", "vacation rental", "alquiler vacacional", "boat charter", "yacht charter"],
   admin: ["admin", "office manager", "personal assistant", "secretar", "receptionist", "recepcion", "administrativ", "operations"],
   support: ["sales", "customer service", "customer support", "ventas", "comercial", "atencion al cliente", "call cent"],
   manager: ["manage a team", "manage people", "team lead", "line manager", "people lead", "my team", "mi equipo", "jefe de equipo", "manager", "gerente"],
 };
 const PLACE_WORDS = {
-  pm: ["palma", "mallorca", "majorca", "menorca", "minorca", "ibiza", "eivissa", "formentera", "balear"],
+  pm: ["palma", "mallorca", "majorca", "menorca", "minorca", "ibiza", "eivissa", "formentera", "balear", "soller", "andratx", "pollenca", "pollensa", "alcudia", "cala ratjada", "cala rajada", "manacor", "inca=", "calvia", "magaluf", "santanyi", "valldemossa", "llucmajor", "felanitx", "mahon", "mao=", "ciutadella"],
   es: ["spain", "espana", "espanya", "madrid", "barcelona", "valencia", "sevilla", "seville", "malaga", "bilbao", "zaragoza", "alicante", "granada", "canarias", "tenerife"],
   uk: ["uk=", "united kingdom", "britain", "england", "scotland", "wales", "northern ireland", "london", "manchester", "birmingham", "glasgow", "edinburgh", "bristol", "leeds", "liverpool", "cardiff", "belfast"],
   fr: ["france", "paris", "lyon", "marseille", "toulouse", "bordeaux"],
   us: ["usa=", "united states", "america", "new york", "california", "texas", "chicago", "los angeles", "san francisco", "boston", "seattle"],
   eu: ["germany", "deutschland", "berlin", "munich", "munchen", "hamburg", "italy", "italia", "rome", "roma", "milan", "milano", "portugal", "lisbon", "lisboa", "porto", "netherlands", "amsterdam", "ireland", "dublin", "belgium", "brussels", "austria", "vienna", "sweden", "stockholm", "denmark", "copenhagen", "poland", "warsaw", "greece", "athens"],
 };
-const OWNER_WORDS = ["i run", "i own", "my business", "my company", "my shop", "my cafe", "my studio", "my restaurant", "small business", "my team", "my staff", "manage a team", "manage people", "employees", "team of", "mi negocio", "mi empresa", "mi equipo", "tengo un", "tengo una", "mon entreprise", "mein unternehmen", "meine firma", "founder"];
+const OWNER_WORDS = ["i run", "i own", "my business", "my company", "my shop", "my cafe", "my studio", "my restaurant", "small business", "my team", "my staff", "manage a team", "manage people", "employees", "team of", "mi negocio", "mi empresa", "mi equipo", "tengo un", "tengo una", "tinc un", "tinc una", "el meu negoci", "mon entreprise", "mein unternehmen", "meine firma", "ich vermiete", "founder"];
 const EARLY_WORDS = ["student", "studying", "graduate", "apprentice", "intern=", "internship", "estudiant", "etudiant", "university", "uni=", "college", "first job", "starting out"];
 const TOOL_WORDS = {
   adobe: ["adobe", "photoshop", "illustrator", "indesign", "premiere", "lightroom", "creative cloud", "firefly"],
@@ -175,12 +175,12 @@ const TOOL_WORDS = {
 };
 const SINK_WORDS = {
   admin: ["admin", "paperwork", "papeleo", "tramites", "forms=", "scheduling", "rota="],
-  drafts: ["social", "posts", "post=", "writing", "draft", "blog", "newsletter", "caption", "redes sociales", "publicacion", "escribir"],
+  drafts: ["social", "posts", "post=", "writing", "draft", "blog", "newsletter", "caption", "redes sociales", "publicacion", "escribir", "instagram", "tiktok", "xarxes socials"],
   format: ["resiz", "formatting", "layout", "redimension", "formato"],
   research: ["research", "investigac", "looking things up", "recherche"],
-  comms: ["email", "e-mail", "inbox", "messages", "whatsapp", "correo", "mensajes"],
+  comms: ["email", "e-mail", "inbox", "messages", "whatsapp", "correo", "mensajes", "correu", "mails="],
   numbers: ["invoice", "quote", "bookkeep", "accounts", "tax=", "taxes", "expenses", "spreadsheet", "factura", "presupuest", "contabilidad", "numbers"],
-  customers: ["customer", "enquir", "inquir", "bookings", "reviews", "clientes", "reservas"],
+  customers: ["customer", "enquir", "inquir", "bookings", "reviews", "clientes", "reservas", "resena", "ressenyes", "bewertung", "same questions", "mismas preguntas"],
   learning: ["learn", "revision", "aprender", "skills"],
 };
 const WORRY_WORDS = {

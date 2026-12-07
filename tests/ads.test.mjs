@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { SLOTS, linkKind, problems, deal, adHtml, fits, running } from "../src/ads.js";
 import ADS from "../src/data/ads.json" with { type: "json" };
+import EDITIONS from "../src/data/editions.json" with { type: "json" };
 
 const IMAGES = new URL("../src/images/", import.meta.url);
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -96,4 +97,25 @@ test("adHtml marks every link sponsored, opens other sites in a new tab and esca
   const b = adHtml(paid("acme", ["300x250"]), "box", url);
   assert.match(b, /width="300" height="250"/);
   assert.doesNotMatch(b, /<picture>/);
+});
+
+test("ads for an edition run only there, and go before ads that run everywhere", () => {
+  /** An ad sold to the Mallorca edition must not show on the main site, and should win its own edition's slots. */
+  for (const ad of ADS.ads) {
+    for (const e of ad.editions || []) assert.ok(Object.hasOwn(EDITIONS.editions, e), `${ad.id}: no edition "${e}"`);
+  }
+  const ads = [house("h-all"), house("h-pm", { editions: ["mallorca"], link: "#local" }), paid("p-all", ["300x250"]),
+    paid("p-pm", ["300x250"], { editions: ["mallorca"], link: "https://example.es/curso" })];
+  assert.deepEqual(deal(ads, ["box", "box", "box", "box"], "2026-12-07", rng(3), "mallorca").map(a => a.id), ["p-pm", "p-all", "h-pm", "h-all"]);
+  const main = deal(ads, ["box", "box", "box", "box"], "2026-12-07", rng(3)).map(a => a.id);
+  assert.ok(!main.includes("p-pm") && !main.includes("h-pm"), "edition ads stay off the main site");
+  assert.deepEqual(main.slice(0, 2), ["p-all", "h-all"]);
+  // Two ads to the same section only once nothing else is left.
+  const same = [house("a", { link: "#local" }), house("b", { link: "#local" }), house("c", { link: "#try" })];
+  const two = deal(same, ["box", "box"], "2026-12-07", rng(5)).map(a => a.link);
+  assert.deepEqual([...two].sort(), ["#local", "#try"]);
+  assert.equal(new Set(deal(same, ["box", "box", "box"], "2026-12-07", rng(5)).map(a => a.id)).size, 3);
+  assert.deepEqual(problems(house("x", { editions: [] })), ["editions"]);
+  assert.deepEqual(problems(house("x", { editions: "mallorca" })), ["editions"]);
+  assert.deepEqual(problems(house("x", { editions: ["Mallorca!"] })), ["editions"]);
 });

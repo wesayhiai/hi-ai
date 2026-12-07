@@ -280,6 +280,7 @@
 <footer class="foot">
 <div class="wrap wide">
   <nav aria-label="More"><a href="/how-it-works/">How this works</a><a href="/privacy/">Privacy</a></nav>
+  <p class="eds"><span>Editions</span><a href="/" aria-current="page">Everywhere</a><a href="/mallorca/">Mallorca</a></p>
   <p>HI AI v1 is a hand-built starter library of role guides. Tools and plans change quickly, so check what your own subscription includes before relying on a feature. Adobe details reflect Adobe’s November 2026 announcements, where several features are still in beta.</p>
   <p>General guidance only. It is not legal, financial, HR or safety advice.</p>
 </div>
@@ -323,6 +324,14 @@
   <b>Want a plan that fits your work?</b>
   <p>Tell us your situation in a sentence and get a free plan, with no jargon. Whatever your experience.</p>
   <div class="row"><button class="btn go2" id="nudgeGo" type="button">Start</button><button class="btn no" id="nudgeNo" type="button">Not now</button></div>
+</aside>
+
+<!-- On the main site, for visitors the server places where there's a local edition (src/data/editions.json). Filled
+     and shown by src/main.js; fixed in place, so the page doesn't move. -->
+<aside class="nudge edhint" id="edHint" hidden aria-labelledby="edAsk">
+  <b id="edAsk"></b>
+  <p id="edText"></p>
+  <div class="row"><a class="btn go2" id="edGo" href="/">Open it</a><button class="btn no" id="edNo" type="button">Stay here</button></div>
 </aside>
 
 </body>

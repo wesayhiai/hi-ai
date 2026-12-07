@@ -1,11 +1,18 @@
 // Vite builds the static pages into dist/. {{site.x}} in the HTML is filled from site.config.json, and a
 // production build on Netlify refuses to finish while any of those values is empty, so the privacy page can't go
 // live without saying who runs the site. Images under src/images/ become WebP at build time through
-// vite-imagetools (see src/images.js), which also strips their EXIF and location data.
+// vite-imagetools (see src/images.js), which also strips their EXIF and location data. Each local edition in
+// src/data/editions.json (/mallorca/) is index.html with that edition's changes (scripts/editions.mjs).
 import { defineConfig } from "vite";
 import { imagetools } from "vite-imagetools";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import site from "./site.config.json" with { type: "json" };
+import EDITIONS from "./src/data/editions.json" with { type: "json" };
+import { applyEdition } from "./scripts/editions.mjs";
+
+const root = import.meta.dirname;
+const editionFile = key => resolve(root, key, "index.html");
 
 const production = process.env.CONTEXT === "production";
 
@@ -23,8 +30,24 @@ function siteValues() {
   };
 }
 
+/* Build each edition's page from index.html. Its own <key>/index.html is only a stub that gives the build an entry;
+   runs first ("pre"), so the edition then gets the same treatment as the home page. Reads index.html fresh each
+   time, so the dev server shows edits to it on the edition too. */
+function editionPages() {
+  return {
+    name: "edition-pages",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, ctx) {
+        const key = Object.keys(EDITIONS.editions).find(k => ctx.filename === editionFile(k));
+        return key ? applyEdition(readFileSync(resolve(root, "index.html"), "utf8"), key, EDITIONS.editions[key]) : html;
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [siteValues(), imagetools()],
+  plugins: [editionPages(), siteValues(), imagetools()],
   build: {
     rollupOptions: {
       input: {
@@ -32,6 +55,7 @@ export default defineConfig({
         how: resolve(import.meta.dirname, "how-it-works/index.html"),
         privacy: resolve(import.meta.dirname, "privacy/index.html"),
         notFound: resolve(import.meta.dirname, "404.html"),
+        ...Object.fromEntries(Object.keys(EDITIONS.editions).map(k => [k, editionFile(k)])),
       },
     },
   },

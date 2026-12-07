@@ -31,13 +31,15 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | Path | What |
 |---|---|
 | `index.html`, `how-it-works/`, `privacy/`, `404.html` | The pages (Vite multi-page). No inline styles or scripts: the CSP forbids them. |
+| `mallorca/index.html` | A stub. The build makes the Mallorca edition from `index.html` (see "Local editions"). Edit `index.html`, not this. |
+| `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
 | `src/images.js` | Image slots: builds the `<img>` with a srcset from `src/images/`, or a placeholder; fills the HTML's `data-img` slots. |
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
-| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections). |
+| `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests). |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
@@ -45,7 +47,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`. |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`) and images plus the CSP rules (`images.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`) and local editions (`editions.test.mjs`). |
 
 ## Commands
 
@@ -157,6 +159,38 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
   without JavaScript; pressing it says "Not open yet, so nothing was sent." (a test checks this). When the service
   is chosen: double opt-in, a privacy page section, and the CSP's `form-action`/`connect-src` if it posts elsewhere.
 
+## Local editions (7 Dec 2026)
+
+A local edition is the home page at its own path with local things first: `/mallorca/` is the first. Where AI use is
+lower, the page leads with "Start here", "Try it" and local help; it never says or implies that readers are behind.
+
+- Each edition is an entry in `src/data/editions.json`, keyed by its path: its `place` (the "Help near you" place it
+  starts on), `near` (places whose stories go first), title and description, eyebrow, lede, example chips (with
+  `lang` for any not in English), `lead` (section ids moved up, under the first ad) and the main-site note (`ask`,
+  `hint`). Its `<key>/index.html` is a stub; `vite.config.js` builds the page from `index.html` with
+  `applyEdition()` (`scripts/editions.mjs`), so editions never drift from the home page. The build stops if a part
+  of `index.html` it changes has gone, and a test checks nothing is lost or doubled.
+- Adding one: an entry in `editions.json`, a stub folder (copy `mallorca/index.html`), a link in the footer's
+  "Editions" line in `index.html`, and examples the no-AI word list can read (a test checks each one is understood
+  and placed in the edition; add town names to `PLACE_WORDS` in `src/plan/situation.js` if not).
+- Stories and reading-list items can say where they're from: `"places": ["uk"]` (keys: `pm`, `es`, `eu`, `fr`, `uk`,
+  `us`). Tag only what the source says. Stories show it as a label ("UK · Spain"). On an edition, items from `near`
+  places go first and items from elsewhere go last; nothing is hidden. The main site keeps the editor's order.
+- On an edition, the place starts on the edition's and the visitor's location never changes it (they can). The
+  rest of the page (plan, sheet, written plan) is the same code.
+- Ads can be meant for editions: `"editions": ["mallorca"]`. They show only there, before ads that run everywhere
+  (paid still before house). `house-balearics` is the Mallorca one. Dealing also avoids two ads to the same place
+  on one page while there's a choice.
+- On the main site, a visitor the server places in the Balearics gets one note, once a session: "In Mallorca? There's
+  an edition for the island…" with a link and "Stay here". Nobody is redirected. It's fixed in place (no layout
+  shift) and never shows over the sheet or the nudge.
+- Draft copy for the owner to check: the Mallorca lede ("…Write in Spanish, Catalan, English, German or any
+  language, and we'll shape a plan around you, with help here on the island."), the five example chips (Spanish,
+  Catalan, English, German, Spanish) and the house ad ("Help on the island").
+- Not done yet: Mallorca stories of its own (none are invented; the issue has none from the island yet), photos per
+  edition (the image slots are shared), translated pages (the page is in English; the box and written plan already
+  work in any language).
+
 ## Content changes
 
 - When a role, link or wording changes on purpose, add it to `CHANGES` in `tests/parity.test.mjs` so the parity
@@ -176,6 +210,7 @@ nothing of theirs is copied). The top is unchanged: the unfolding line, "Your sk
 - Ads: who sells them and at what price, and the contact for advertisers (direct-sold only for now; no ad network).
   Real images for the slots.
 - Privacy-friendly analytics (none yet; the CSP and the privacy page need updating if one is added).
+- The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
 
 ## Not built yet (handoff tasks 3 and 4)
 

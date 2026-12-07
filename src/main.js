@@ -1,7 +1,8 @@
 // The home page: the situation box ("What's your situation?"), the question sheet, the plan, the AI-written starter
 // plan, the weekly issue, the reading list, local help, the image slots, the ad slots and the weekly email
 // placeholder. Behaviour follows the prototype (docs/prototype.html); the
-// plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js.
+// plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js. The same script runs
+// each local edition (/mallorca/), which the build marks with data-edition on <html> (src/editions.js).
 import "./fonts.js";
 import {
   OPTIONS, ROLES, PLACES, MAX_SINKS, DEFAULTS, checkAnswers, buildPlan, planText, localHelp, localPicks, placeFor, languageFor,
@@ -10,6 +11,7 @@ import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, fe
 import { unfold } from "./unfold.js";
 import { deal, adHtml } from "./ads.js";
 import { adUrl, imgHtml, mediaHtml, fillSlots } from "./images.js";
+import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 import ADS from "./data/ads.json" with { type: "json" };
@@ -20,6 +22,8 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /* "2026-12-06" to "6 December 2026", without depending on the browser's locale. */
 const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+// The local edition this page is, or null on the main site.
+const ED = editionFor(document.documentElement.dataset.edition);
 const ext = (url, inner, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
 /* How wide each kind of image slot shows, for srcset. The rail appears from 1100px. */
 const SIZES = {
@@ -52,7 +56,9 @@ $("aiLang").innerHTML = Object.entries(OPTIONS.language).map(([k, v]) => `<optio
 $("role").innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === DEFAULTS.role ? " selected" : ""}>${esc(r.label)}</option>`).join("");
 
 /* ---------- where you work ---------- */
-let place = DEFAULTS.place;
+// An edition starts on its own place, and a guess from the visitor's location never moves it: someone reading the
+// Mallorca edition from London still wants Mallorca's help. They can change it themselves.
+let place = ED ? ED.place : DEFAULTS.place;
 let placeTouched = false;
 const placeOptions = Object.entries(PLACES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
 $("loc").innerHTML = placeOptions;
@@ -261,11 +267,12 @@ fetch("/api/plan", { headers: { Accept: "application/json" } })
     aiKnown = !!s;
     syncAI();
     const guess = (s && s.place) || guessFromLanguage();
-    if (guess && !placeTouched) { setPlace(guess, false); build(); }
+    if (guess && !placeTouched && !ED) { setPlace(guess, false); build(); }
+    if (s && s.place) offerEdition(s.place);
   })
   .catch(() => {
     const guess = guessFromLanguage();
-    if (guess && !placeTouched) { setPlace(guess, false); build(); }
+    if (guess && !placeTouched && !ED) { setPlace(guess, false); build(); }
   });
 
 document.addEventListener("change", e => {
@@ -293,23 +300,26 @@ function renderIssue() {
   $("issueDate").textContent = longDate(i.date);
 }
 /* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
-   placeholder tints take turns so a page of them still has some rhythm. */
+   placeholder tints take turns so a page of them still has some rhythm. A story tagged with places says where it's
+   from, and on an edition the ones from nearby go first (src/editions.js). */
 const STORY_TONES = ["sun", "blue", "human"];
 function renderStories() {
   const w = val("world", "all");
-  const list = ISSUE.stories.filter(s => w === "all" || s.worlds.includes(w));
-  $("stories").innerHTML = list.map((s, i) =>
-    `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
-    + `<div class="body"><span class="ty">${esc(s.type)}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
+  const list = localFirst(ISSUE.stories, ED?.near).filter(s => w === "all" || s.worlds.includes(w));
+  $("stories").innerHTML = list.map((s, i) => {
+    const where = placeLabel(s.places);
+    return `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
+    + `<div class="body"><span class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
     + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
-    + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`,
-  ).join("") || '<p class="empty">Nothing for this world this week.</p>';
+    + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`;
+  }).join("") || '<p class="empty">Nothing for this world this week.</p>';
 }
-/* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. */
+/* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. Each source line
+   already says where it's from; on an edition, nearby items go first. */
 const FEED_TONES = { design: "sun", business: "human", skills: "blue" };
 function renderFeed() {
   const f = val("nf", "all");
-  $("feed").innerHTML = FEED.items.filter(n => f === "all" || n.tags.includes(f)).map(n =>
+  $("feed").innerHTML = localFirst(FEED.items, ED?.near).filter(n => f === "all" || n.tags.includes(f)).map(n =>
     ext(n.url, `<span class="txt"><span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span class="gist">${esc(n.summary)}</span><em>${esc(n.source)}</em></span>`
       + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
@@ -526,7 +536,7 @@ function hideNudge(remember) {
   if (remember) try { sessionStorage.setItem("shaiNudge", "1"); } catch { /* private mode: the nudge may show again */ }
 }
 function maybeNudge() {
-  if (nudgeSeen() || planShown || !$("ov").hidden) return;
+  if (nudgeSeen() || planShown || !$("ov").hidden || !$("edHint").hidden) return;
   $("nudge").hidden = false;
 }
 $("nudgeGo").onclick = () => { hideNudge(true); focusAsk(); };
@@ -537,6 +547,26 @@ const onScroll = () => {
   if (max > 0 && window.scrollY / max > 0.45) { maybeNudge(); window.removeEventListener("scroll", onScroll); }
 };
 window.addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- local editions ---------- */
+/* On the main site, a visitor the server places where there's a local edition gets one quiet note pointing to it,
+   once a session. Only a note: nobody is sent anywhere. Never on an edition, and never over the sheet or the nudge. */
+function hintSeen() { try { return sessionStorage.getItem("shaiEd") === "1"; } catch { return false; } }
+function hideEdition() {
+  $("edHint").hidden = true;
+  try { sessionStorage.setItem("shaiEd", "1"); } catch { /* private mode: the note may show again */ }
+}
+function offerEdition(where) {
+  const ed = ED ? null : editionForPlace(where);
+  if (!ed || hintSeen() || !$("nudge").hidden || !$("ov").hidden) return;
+  $("edAsk").textContent = ed.ask;
+  $("edText").textContent = ed.hint;
+  $("edGo").textContent = `Open the ${ed.name} edition`;
+  $("edGo").href = `/${ed.key}/`;
+  $("edHint").hidden = false;
+}
+$("edNo").onclick = hideEdition;
+$("edGo").addEventListener("click", hideEdition);
 
 document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", () => {
   copyText($(b.getAttribute("data-src")).textContent, b.parentNode.querySelector(".ok"));
@@ -558,7 +588,7 @@ function fillAds() {
   const order = [...seen, ...slots.filter(s => !seen.includes(s))];
   // An ad whose image files aren't in src/images/ads is left out rather than shown broken.
   const ready = ADS.ads.filter(a => Object.values(a.images || {}).every(p => adUrl(p)));
-  const picks = deal(ready, order.map(s => s.dataset.slot), today());
+  const picks = deal(ready, order.map(s => s.dataset.slot), today(), Math.random, ED ? ED.key : "");
   order.forEach((slot, i) => {
     const ad = picks[i];
     if (!ad) return;

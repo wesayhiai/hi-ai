@@ -41,6 +41,19 @@
    "images": {}
   },
   {
+   "id": "house-balearics",
+   "sponsor": "HI AI",
+   "editions": [
+    "mallorca"
+   ],
+   "link": "#local",
+   "tone": "human",
+   "headline": "Help on the island",
+   "text": "Balearic courses and support, some subsidised.",
+   "cta": "Find help",
+   "images": {}
+  },
+  {
    "id": "house-newsletter",
    "sponsor": "HI AI",
    "link": "#newsletter",

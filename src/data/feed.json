@@ -67,6 +67,9 @@
     "skills",
     "design"
    ],
+   "places": [
+    "uk"
+   ],
    "images": []
   },
   {
@@ -79,6 +82,9 @@
    "tags": [
     "business",
     "skills"
+   ],
+   "places": [
+    "us"
    ],
    "images": []
   },
@@ -104,6 +110,9 @@
    "source": "OpenAI · US",
    "tags": [
     "business"
+   ],
+   "places": [
+    "us"
    ],
    "images": []
   },

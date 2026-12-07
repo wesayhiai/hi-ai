@@ -6,7 +6,7 @@ site (Vite) on Netlify, plus two functions: `/api/situation` reads the home page
 
 ```bash
 npm install
-npm test          # engine, situation box, both APIs (against a fake Claude), prototype parity, ads and images
+npm test          # engine, situation box, both APIs (against a fake Claude), prototype parity, ads, images and local editions
 npm run build     # dist/
 npm run links     # check every outside link
 ```

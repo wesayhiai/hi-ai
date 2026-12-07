@@ -1,6 +1,8 @@
 // Ad slots on the home page, filled from src/data/ads.json. Two kinds of ad, both self-hosted:
 //   - direct-sold: an image for each size, a link, alt text and the sponsor's name;
 //   - house: our own words only (headline, text, button), pointing at the site's own sections.
+// Either kind can be sold to (or meant for) one or more local editions ("editions": ["mallorca"]); without that list
+// an ad runs everywhere.
 // No ad network and no third-party script: every ad is a picture or some text plus a plain link, so ads set no
 // cookies and track nobody. Adding a network (AdSense and the like) needs a consent banner, a looser CSP and a new
 // privacy page, so it's the owner's call, not a code change.
@@ -57,6 +59,8 @@ export function problems(ad) {
     p.push("alt");
   }
   for (const k of ["from", "until"]) if (ad[k] != null && !/^\d{4}-\d{2}-\d{2}$/.test(ad[k])) p.push(k);
+  if (ad.editions !== undefined && !(Array.isArray(ad.editions) && ad.editions.length
+    && ad.editions.every(e => typeof e === "string" && /^[a-z][\w-]*$/.test(e)))) p.push("editions");
   return p;
 }
 
@@ -76,16 +80,26 @@ function shuffle(list, rand) {
   return a;
 }
 
-/* Choose an ad for each slot, in the order given. Paid ads go before house ads, and no ad shows twice on a page
-   until there are more slots than ads. Returns one ad (or null, if nothing fits) per slot. rand is Math.random on
-   the page and a seeded one in the tests. */
-export function deal(ads, slots, today, rand = Math.random) {
-  const ok = ads.filter(a => !problems(a).length && running(a, today));
-  const order = [...shuffle(ok.filter(a => !isHouse(a)), rand), ...shuffle(ok.filter(isHouse), rand)];
-  const used = new Set();
+/* Is the ad for this page? edition is the page's edition key, "" on the main site. An ad with an editions list runs
+   only on those editions; one without runs everywhere. */
+export const forEdition = (ad, edition) => !ad.editions || ad.editions.includes(edition);
+
+/* Choose an ad for each slot, in the order given. Paid ads go before house ads, and within each, ads meant for this
+   edition go before ads that run everywhere. No ad shows twice on a page until there are more slots than ads, and
+   two ads to the same place (both to #local, say) only when nothing else fits. Returns one ad (or null, if nothing
+   fits) per slot. rand is Math.random on the page and a seeded one in the
+   tests. */
+export function deal(ads, slots, today, rand = Math.random, edition = "") {
+  const ok = ads.filter(a => !problems(a).length && running(a, today) && forEdition(a, edition));
+  const aimed = a => !!a.editions;
+  const paid = ok.filter(a => !isHouse(a)), house = ok.filter(isHouse);
+  const order = [paid.filter(aimed), paid.filter(a => !aimed(a)), house.filter(aimed), house.filter(a => !aimed(a))]
+    .flatMap(group => shuffle(group, rand));
+  const used = new Set(), links = new Set();
   return slots.map(slot => {
-    const pick = order.find(a => !used.has(a) && fits(a, slot)) || order.find(a => fits(a, slot)) || null;
-    if (pick) used.add(pick);
+    const pick = order.find(a => !used.has(a) && !links.has(a.link) && fits(a, slot))
+      || order.find(a => !used.has(a) && fits(a, slot)) || order.find(a => fits(a, slot)) || null;
+    if (pick) { used.add(pick); links.add(pick.link); }
     return pick;
   });
 }
