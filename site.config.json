@@ -1,6 +1,6 @@
 {
  "note": "Who runs the site, shown on the privacy page. Fill these in before the first production deploy: the build stops on Netlify's production context while any is empty. domain is the bare host, e.g. sayhiai.com, used for the canonical link and sitemap.",
- "operator": "",
- "contactEmail": "",
- "domain": ""
+ "operator": "Not Bad Studio",
+ "contactEmail": "hello@wesayhi.ai",
+ "domain": "wesayhi.ai"
 }
