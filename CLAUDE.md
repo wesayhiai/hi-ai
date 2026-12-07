@@ -40,7 +40,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
-| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Unbounded, Space Grotesk, Space Mono, Caveat. |
+| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Space Mono, Caveat. |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
@@ -140,11 +140,15 @@ fonts.
 - Brand rule: human = lime `#C6FF3D`, AI = violet `#7C5CFF`, never swapped. On light paper lime is only a fill
   (behind ink text), never text; "hi" is ink and "ai" violet. Links and small violet text use `--ai-ink` `#5B3DF0`.
   Pink `#FF5FA2` is for stickers only (the cursor beside the "hi" and "ai" keys).
-- Type: Unbounded for the wordmark, the hero line and section heads; Space Grotesk for everything you read; Space
-  Mono for kickers, datelines and labels; Caveat only for "human" on the name tag sticker. The owner doesn't want the
-  script font for words people read (7 Dec 2026): "So what for you" is bold Space Grotesk, and the footer sign-off,
-  "Human made, AI supported." (the owner's wording, was "AI boosted"), is bold Unbounded.
-- Calm by default: paper `#F6F6F3`, white cards with hairline edges. The Gen Z touches are accents: sticker labels
+- Type: Figtree is the main font, for headlines (weights 800-850) and everything you read (the owner, 7 Dec 2026: "a
+  simpler main font, bold but more approachable"; it replaced Unbounded headlines and Space Grotesk body copy).
+  Unbounded (`--brand`) is only for the brand marks: the wordmark, the roundel, the slogan and keycap stickers, the
+  name tag's header and the ad badge. Space Mono for kickers, datelines and labels; Caveat only for "human" on the
+  name tag sticker. No script font for words people read: "So what for you" and the footer sign-off, "Human made, AI
+  supported." (the owner's wording, was "AI boosted"), are bold Figtree. Figtree ships Latin and Latin Extended only,
+  so text in other scripts (a written plan in Russian, say) falls back to the system font.
+- Calm by default: paper `#F6F6F3`, white cards with hairline edges, each section on a soft colour panel (see
+  "Clean cards"). The Gen Z touches are accents: sticker labels
   (lime, ink edge, hard shadow, a slight tilt), the split circle as bullet, placeholder and ad badge, and three bold
   colour moments (the weekly email band, the lime pledge card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
@@ -165,6 +169,10 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
 - Light grey page, white cards, big rounded corners (`--r` 20px, `--r-lg` 24px, `--r-sm` 12px), thin edges, plenty of
   space, one solid button per card.
 - The question box is one wide white bar with a solid "Get my plan" button.
+- Each section in the column sits on its own soft panel, alternating violet `--sec-ai` and lime `--sec-hi` down the
+  column (the owner, 7 Dec 2026: "add a bit more colour to the sections to help it be clearer"). It's done with
+  `nth-of-type`, so ads in between and an edition's reordering keep the turn; the pledge keeps its own lime card. On
+  phones the panels reach 8px further out. A grey third tint was tried and dropped as too flat.
 - The start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
   cover of this week's issue. Its heading and intro are `#issueTitle` / `#issueIntro` (moved out of `#weekly`), and
   its photo is the lead story's (`renderCover()` in `src/main.js`), so on the Mallorca edition it's the Balearic

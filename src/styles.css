@@ -27,8 +27,11 @@
   --hard:#121218;        /* the hard, unblurred shadow under stickers and the situation box */
   --edge:#FFFFFF;        /* a sticker's die-cut edge */
   --on-ai:#FFFFFF; --on-hi:#121218;
-  --display:'Unbounded Variable','Unbounded','Arial Black',system-ui,sans-serif;
-  --body:'Space Grotesk Variable','Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* Figtree for everything people read, headlines in its heavy weights (the owner, 7 Dec 2026: "a simpler main font,
+     bold but more approachable"). Unbounded only for the brand marks: the wordmark, the roundel and the stickers. */
+  --display:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --brand:'Unbounded Variable','Unbounded','Arial Black',system-ui,sans-serif;
   --mono:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   --hand:'Caveat Variable','Caveat','Bradley Hand','Segoe Print',cursive;
   --r:20px;              /* card corners */
@@ -36,6 +39,8 @@
   --r-sm:12px;           /* buttons, fields, small tiles */
   --edge-line:#CFCFD6;   /* the outline of a quick-route row: a step stronger than a card's edge */
   --float:0 1px 2px rgba(18,18,24,.04),0 10px 30px rgba(18,18,24,.07); /* the soft lift under the question bar */
+  /* Section panels down the page take these in turn (violet, then lime), so each section is clearly its own. */
+  --sec-ai:#E9E3FF; --sec-hi:#EBF8C9;
   color-scheme:light;
 }
 /* The dark palette is the handover's own event colours: ink background, panel cards, lime and lilac as text.
@@ -47,12 +52,13 @@
   --ai-soft:#25213F; --hi-soft:#1F2614; --hi-line:#C6FF3D;
   --band:#1E1E28; --on-band:#F3F3F6; --band-muted:#B9B9C6; --band-line:#3A3A48;
   --hard:#000000; --edge:#FFFFFF;
+  --sec-ai:#211D38; --sec-hi:#1B2311;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--body);font-weight:700;text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.015em}
+h1,h2,h3{font-family:var(--body);font-weight:800;text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.015em}
 p{margin:0}
 a{color:var(--ai-ink);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
@@ -72,7 +78,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mark{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;white-space:nowrap;flex:none}
 .wm{display:flex;flex-direction:column;line-height:1}
 .wm small{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.01em;margin:0 0 3px 1px;color:var(--muted)}
-.hiai{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:-.045em;line-height:.9}
+.hiai{font-family:var(--brand);font-weight:900;font-size:26px;letter-spacing:-.045em;line-height:.9}
 .hiai .h{color:var(--ink)}
 .hiai .a{color:var(--ai)}
 :root[data-theme="dark"] .hiai .h{color:var(--hi)}
@@ -104,7 +110,7 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
    own strip instead of one stretched box. */
 .hero .eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero h1{margin-top:18px}
-.hero h1 .big{display:block;font-family:var(--display);font-weight:780;font-size:clamp(31px,5.4vw,58px);line-height:1.04;letter-spacing:-.028em}
+.hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6.2vw,66px);line-height:1.02;letter-spacing:-.03em}
 .hero h1 mark{background:none;color:var(--ai);padding:0}
 :root[data-theme="dark"] .hero h1 mark{color:var(--ai-ink)}
 .hero .lede{margin-top:16px;max-width:36em;font-size:18.5px;line-height:1.5;color:var(--muted)}
@@ -119,9 +125,9 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero .sticker{position:relative;grid-column:2;grid-row:1;justify-self:end;width:92px;aspect-ratio:1;transform:rotate(-6deg);filter:drop-shadow(0 5px 0 rgba(18,18,24,.42))}
 .sticker>svg{display:block;width:100%;height:100%;overflow:visible}
 .sticker .rim{fill:var(--edge);stroke:rgba(18,18,24,.10);stroke-width:2}
-.roundel .rt text{font-family:var(--display);font-weight:900;font-size:26px}
+.roundel .rt text{font-family:var(--brand);font-weight:900;font-size:26px}
 .roundel .ws{font-family:var(--body);font-weight:700;font-size:30px}
-.roundel .hw{font-family:var(--display);font-weight:900;font-size:84px;letter-spacing:-3px}
+.roundel .hw{font-family:var(--brand);font-weight:900;font-size:84px;letter-spacing:-3px}
 .roundel .ring,.roundel .turn{transform-box:view-box;transform-origin:200px 200px}
 .roundel .ring{animation:ringturn 3.4s .6s cubic-bezier(.45,0,.2,1) both}
 .roundel:hover .turn{animation:ringturn 2.2s cubic-bezier(.45,0,.2,1)}
@@ -217,17 +223,17 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
    position:relative and give it a place. */
 .stk{position:absolute;z-index:2;pointer-events:none;user-select:none}
 /* A slogan pill from the handover's lines that tested well, stuck over the photo's edge. */
-.stk.slogan{left:-14px;top:16px;font-family:var(--display);font-weight:900;font-size:14px;line-height:1.12;letter-spacing:-.02em;color:var(--hi);background:#121218;border-radius:14px;padding:10px 14px 11px;transform:rotate(-6deg);box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(18,18,24,.3)}
+.stk.slogan{left:-14px;top:16px;font-family:var(--brand);font-weight:900;font-size:14px;line-height:1.12;letter-spacing:-.02em;color:var(--hi);background:#121218;border-radius:14px;padding:10px 14px 11px;transform:rotate(-6deg);box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(18,18,24,.3)}
 @media (min-width:700px){.stk.slogan{left:-30px;top:auto;bottom:26px;font-size:15px}}
 /* A name tag: "Hello, my name is" over a handwritten "human". */
 .stk.nametag{top:-6px;right:6px;width:108px;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;border:1.5px solid #121218;border-radius:14px;overflow:hidden;transform:rotate(7deg);box-shadow:0 5px 0 #121218}
-.stk.nametag b{display:block;background:var(--ai);color:#fff;font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1;padding:9px 0 2px}
+.stk.nametag b{display:block;background:var(--ai);color:#fff;font-family:var(--brand);font-weight:900;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1;padding:9px 0 2px}
 .stk.nametag i{display:block;background:var(--ai);color:#fff;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.02em;line-height:1;padding:3px 0 7px}
 .stk.nametag em{display:block;font-family:var(--hand);font-style:normal;font-weight:700;font-size:31px;line-height:1;color:var(--ink);padding:7px 0 11px}
 /* Two keycaps, "hi" in lime and "ai" in violet (board 21's keycaps), and a cursor: flat, with an ink edge and the
    hard shadow standing in for the key's depth. */
 .keys{position:absolute;left:22px;top:20px;width:190px;height:128px}
-.key{position:absolute;display:grid;place-items:center;width:76px;height:76px;border-radius:20px;border:1.5px solid #121218;font-family:var(--display);font-weight:900;font-size:27px;letter-spacing:-.045em;line-height:1;padding-bottom:2px}
+.key{position:absolute;display:grid;place-items:center;width:76px;height:76px;border-radius:20px;border:1.5px solid #121218;font-family:var(--brand);font-weight:900;font-size:27px;letter-spacing:-.045em;line-height:1;padding-bottom:2px}
 .key.hi{left:0;top:6px;color:#121218;background:var(--hi);transform:rotate(-8deg);box-shadow:0 7px 0 #121218}
 .key.ai{left:68px;top:34px;color:#fff;background:var(--ai);transform:rotate(8deg);box-shadow:0 7px 0 #121218}
 .keys .cursor{position:absolute;left:138px;top:76px;width:38px;height:38px;overflow:visible;transform:rotate(-8deg);filter:drop-shadow(0 4px 0 rgba(18,18,24,.42))}
@@ -238,7 +244,7 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .plansec{padding:34px 0 20px}
 .tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .sum{background:var(--band);color:var(--on-band);border-radius:var(--r-lg);padding:28px 26px}
-.sum h2{font-family:var(--display);font-weight:700;font-size:clamp(23px,4.4vw,32px);letter-spacing:-.015em;line-height:1.08}
+.sum h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,4.4vw,32px);letter-spacing:-.015em;line-height:1.08}
 .sum p{margin-top:12px;max-width:36em;color:var(--band-muted)}
 .sum .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .sum .row span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 13px;font-size:14.5px}
@@ -281,7 +287,7 @@ ul.tight li{margin:4px 0;font-size:15.5px}
 
 .aisec{padding:6px 0 18px}
 .aisec .card{border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
-.aisec h2{font-family:var(--display);font-weight:650;font-size:23px;letter-spacing:-.015em;margin-bottom:6px}
+.aisec h2{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.015em;margin-bottom:6px}
 .aisec .sub{color:var(--muted);font-size:15.5px}
 .aisec .go{margin-top:16px}
 .aiout{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:16px}
@@ -316,14 +322,19 @@ ul.tight li{margin:4px 0;font-size:15.5px}
   .ad.inline{display:none}
 }
 section[id]{scroll-margin-top:84px}
-.col>section{padding:46px 0 8px}
+.col>section{margin-top:28px;padding:30px 28px;border-radius:var(--r-lg);background:var(--sec)}
+/* Panels alternate violet and lime down each column. nth-of-type counts sections only, so the ads between them, and
+   an edition moving sections up, keep the turn. */
+.col>section:nth-of-type(odd){--sec:var(--sec-ai)}
+.col>section:nth-of-type(even){--sec:var(--sec-hi)}
+@media (max-width:640px){.col>section{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}}
 /* The plan sits right under the question, at a reading width. */
 .planwrap>section{max-width:880px}
 
 /* Section heads: the title with the split-circle bullet, an optional "more" link as a small outlined pill to the
    right, and a line under. Clean, no rules. */
 .sechead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;margin-bottom:22px}
-.sechead h2{font-family:var(--display);font-weight:650;font-size:clamp(22px,3vw,29px);line-height:1.15;letter-spacing:-.018em}
+.sechead h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,3.3vw,32px);line-height:1.12;letter-spacing:-.02em}
 .sechead h2::before{content:"";width:.56em;height:.56em;margin-right:.42em;vertical-align:.02em}
 .sechead .more{font-family:var(--body);font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap;color:var(--ink);background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:7px 14px}
 .sechead .more:hover{border-color:var(--ink)}
@@ -475,12 +486,12 @@ section[id]{scroll-margin-top:84px}
 .hg span{font-size:14.5px;color:var(--muted)}
 
 /* The pledge: a bold lime moment, with the split circle as its seal. */
-.col>section.pledge{padding-bottom:44px}
+.col>section.pledge{background:none;margin:36px 0 0;padding:0 0 44px}
 .pl{background:var(--hi);border:1.5px solid #121218;border-radius:var(--r-lg);color:#121218;box-shadow:0 6px 0 #121218}
 .pl .media.noimg{--base:var(--hi);--tint:#121218;--k:.7;background-color:var(--hi)}
 .pl .media.noimg::after{width:clamp(70px,34%,150px);opacity:1;box-shadow:0 0 0 5px #fff,0 6px 0 5px rgba(18,18,24,.4)}
 @container (min-width:560px){.pl{flex-direction:row}.pl>.media{flex:0 0 40%;aspect-ratio:auto;min-height:280px}}
-.pl h2{font-family:var(--display);font-weight:700;font-size:clamp(23px,3.8vw,29px);letter-spacing:-.015em;margin-bottom:8px}
+.pl h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,3.8vw,29px);letter-spacing:-.015em;margin-bottom:8px}
 .pl ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
 .pl li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:16.5px}
 .pl li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#121218;color:var(--hi);font-family:var(--display);font-weight:800;font-size:13px}
@@ -511,11 +522,11 @@ section[id]{scroll-margin-top:84px}
 /* The badge is the split circle: "hi" on lime over "ai" on violet, with a white die-cut edge. The HTML says "HI"
    for the text; the circle draws its own two halves. */
 .adbadge{flex:none;position:relative;display:block;width:44px;height:44px;border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);box-shadow:0 0 0 2.5px #fff;font-size:0;font-style:normal;transform:rotate(-7deg)}
-.adbadge::before,.adbadge::after{position:absolute;left:0;right:0;text-align:center;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:-.04em;line-height:1}
+.adbadge::before,.adbadge::after{position:absolute;left:0;right:0;text-align:center;font-family:var(--brand);font-weight:900;font-size:13px;letter-spacing:-.04em;line-height:1}
 .adbadge::before{content:"hi";top:20%;color:#121218}
 .adbadge::after{content:"ai";bottom:20%;color:#fff}
 .adcopy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.adcopy b{font-family:var(--display);font-weight:650;font-size:19px;line-height:1.1;letter-spacing:-.015em}
+.adcopy b{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.015em}
 .adcopy span{font-size:14.5px;line-height:1.3;opacity:.92}
 .adcta{flex:none;background:var(--cbg);color:var(--cfg);font-weight:700;font-size:14.5px;border-radius:99px;padding:8px 15px;white-space:nowrap}
 .adlink.house:hover .adcta{text-decoration:underline}
@@ -557,7 +568,7 @@ section[id]{scroll-margin-top:84px}
 @media (min-width:640px){.nlin{grid-template-columns:120px minmax(0,1fr)}.nlimg{display:block}.nlform{grid-column:1/-1}}
 @media (min-width:960px){.nlin{grid-template-columns:140px minmax(0,1.1fr) minmax(0,1fr)}.nlform{grid-column:auto}}
 .nl .kick{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:5px 12px 4px;margin-bottom:12px;transform:rotate(-2deg)}
-.nl h2{font-family:var(--display);font-weight:700;font-size:clamp(23px,3.8vw,32px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px}
+.nl h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,3.8vw,32px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px}
 .nltext>p:last-child{color:var(--band-muted);max-width:34em}
 .nlform label{display:block;font-weight:600;margin-bottom:6px}
 .nlrow{display:flex;flex-wrap:wrap;gap:8px}
@@ -587,11 +598,11 @@ section[id]{scroll-margin-top:84px}
 .footbrand .sign{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.25;letter-spacing:-.2px;color:var(--on-band);margin-left:auto}
 @media (max-width:420px){.footbrand{flex-wrap:wrap}.footbrand .sign{margin-left:0;flex-basis:100%}}
 .footbrand svg .rim{fill:#fff}
-.footbrand svg .t{font-family:var(--display);font-weight:900;font-size:62px;letter-spacing:-2.8px}
+.footbrand svg .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
 
 .formsec{padding:12px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px}
-.formsec h2{font-family:var(--display);font-weight:650;font-size:25px;letter-spacing:-.015em;margin-bottom:6px}
+.formsec h2{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:-.015em;margin-bottom:6px}
 .formsec .sub{color:var(--muted);margin-bottom:6px}
 .q{padding:18px 0 0}
 .q+.q{border-top:1px dashed var(--line);margin-top:18px}
@@ -624,7 +635,7 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .nudge{position:fixed;left:12px;bottom:12px;right:12px;max-width:400px;z-index:40;background:#121218;color:#F3F3F6;border-radius:var(--r);padding:16px 18px;box-shadow:0 6px 0 rgba(18,18,24,.3),0 14px 34px rgba(0,0,0,.22)}
 .nudge[hidden]{display:none}
 :root[data-theme="dark"] .nudge{background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.5)}
-.nudge b{display:block;font-family:var(--display);font-weight:650;font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
+.nudge b{display:block;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
 .nudge p{font-size:15px;color:#B9B9C6}
 .nudge .row{display:flex;gap:10px;margin-top:12px}
 .nudge .btn{font-size:15px;padding:9px 16px}
@@ -644,8 +655,8 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 /* The plain pages are one white card on the grey page. */
 .prose{max-width:46em;margin:32px 0 40px;padding:30px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg)}
 @media (min-width:640px){.prose{padding:44px 48px}}
-.prose h1{font-family:var(--display);font-size:clamp(30px,6vw,46px);font-weight:780;letter-spacing:-.025em;line-height:1.05;margin-bottom:16px}
-.prose h2{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.012em;margin:34px 0 8px;display:flex;align-items:baseline;gap:.45em}
+.prose h1{font-family:var(--display);font-size:clamp(32px,6.4vw,50px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin-bottom:16px}
+.prose h2{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.012em;margin:34px 0 8px;display:flex;align-items:baseline;gap:.45em}
 .prose h2::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:linear-gradient(var(--hi) 50%,var(--ai) 50%);box-shadow:0 0 0 1.5px var(--ink) inset}
 .prose p,.prose li{font-size:17px}
 .prose p+p{margin-top:10px}
@@ -715,7 +726,8 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .unfold:not(.ready) .x{display:none}
 .unfold b{color:var(--ink);font-weight:700}
 .unfold b:last-of-type{color:var(--ai-ink)}
-.unfold .c{font-size:0;opacity:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
+.unfold .c{font-size:0;opacity:0;line-height:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
+/* line-height 0: a letter mid-grow never stretches its line, so the line's height comes from the full-size text alone. */
 .unfold .open .c{font-size:1em;opacity:1}
 
 /* ---------- Local editions (/mallorca/, src/data/editions.json) ---------- */
