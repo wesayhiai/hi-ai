@@ -142,8 +142,8 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .workr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .worknote{font-size:14.5px;line-height:1.5;height:3em;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 @media (min-width:1000px){.workr{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
-/* The quick start a pick opens under the chips (src/work.js kitHtml): what AI can support in the first task, what stays
-   yours, the one thing to watch in that work, and the way to its page, in the same stickers as the plan. Four across
+/* The quick start a pick opens under the chips (src/work.js kitHtml): the first task and what stays yours in it, then
+   what AI can support (your skills first, as everywhere), the one thing to watch in that work, and the way to its page, in the same stickers as the plan. Four across
    from 1000px, two by two from 600px, and under that the three cards are one row you swipe with the way to the page
    as a bar under them, so it's never off screen and the dashboard stays close. It opens only when someone picks, so
    it moves nothing while the page loads. */

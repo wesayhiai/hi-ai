@@ -374,7 +374,8 @@ in a first step, with reference material at the end. Two versions were built for
   (applyEdition skips it when the page has none); it's kept for the earlier versions.
 - D, the quick start (owner, 8 Dec 2026: "i feel like the tailored plan is lost, something that quickly adds value…
   just need an industry and there is an industry specific page"): a click on a pill also opens `#kit` under the pills
-  (`kitHtml()` in `src/work.js`): the work's first task as "AI support", what stays yours as "Your skills", the
+  (`kitHtml()` in `src/work.js`): the work's first task and what stays yours as "Your skills", then "AI support"
+  (skills first, as everywhere: the owner, 8 Dec 2026: "you skills should be first"), the
   work's own watch-out, and "Everything for design · Open it" to its page. The pick also stops the headline on that
   work ("Your design skills,"). Four across from 1000px, two by two from
   600px, and on phones the three cards swipe with the page link as a bar under them. It opens only on a click, never

@@ -90,6 +90,8 @@ test("the quick start under the headline: the first task, what stays yours, the 
   for (const [k, w] of KINDS) {
     const t = ROLES[k].tasks[0], h = kitHtml(k, workHref(k));
     for (const part of [t.title, w.watch.title, `href="${workHref(k)}"`]) assert.ok(h.includes(part.replace(/&/g, "&amp;")), `${k}: ${part}`);
+    // Your skills first, as everywhere on the site (the owner, 8 Dec 2026: "you skills should be first").
+    assert.ok(h.indexOf("<b>Your skills</b>") >= 0 && h.indexOf("<b>Your skills</b>") < h.indexOf("<b>AI support</b>"), `${k}: your skills first`);
   }
   assert.match(src, /<div class="kit" id="kit" hidden><\/div>/, "an empty, hidden quick start under the chips");
 });

@@ -59,13 +59,14 @@ export function workTools(role) {
   }).sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
-/* The quick start under the headline once someone picks their work: the first task split into what AI can support
-   and what stays theirs, the one thing to watch in that work, and a way to the page for it. pageHref: that page's
-   address from here. */
+/* The quick start under the headline once someone picks their work: the first task split into what stays theirs and
+   what AI can support, their skills first as everywhere on the site (the owner, 8 Dec 2026: "you skills should be
+   first"), the one thing to watch in that work, and a way to the page for it. pageHref: that page's address from
+   here. */
 export function kitHtml(role, pageHref) {
   const w = WORK[role], t = ROLES[role].tasks[0];
-  return `<div class="kcs"><div class="kc kai"><b>AI support</b><p class="kct">${esc(t.title)}</p><p>${esc(t.ai)}</p></div>`
-    + `<div class="kc kme"><b>Your skills</b><p>${esc(t.craft)}</p></div>`
+  return `<div class="kcs"><div class="kc kme"><b>Your skills</b><p class="kct">${esc(t.title)}</p><p>${esc(t.craft)}</p></div>`
+    + `<div class="kc kai"><b>AI support</b><p>${esc(t.ai)}</p></div>`
     + `<div class="kc kwatch"><b>Watch out</b><p class="kct">${esc(w.watch.title)}</p><p>${esc(w.watch.text)}</p></div></div>`
     + `<a class="kc kgo" href="${esc(pageHref)}"><b>Everything for ${esc(lower(w.chip))}</b><p>The tools, this week’s news, guardrails and prompts for your work.</p>`
     + `<span class="kgoa">Open it<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
