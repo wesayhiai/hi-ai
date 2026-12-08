@@ -8,4 +8,6 @@ import "@fontsource-variable/figtree/wght.css";
 import "@fontsource-variable/caveat/wght.css";
 import "@fontsource/space-mono/400.css";
 import "@fontsource/space-mono/700.css";
+// Stand-ins for Figtree while it loads, sized to take the same room, so the headline doesn't re-wrap when it arrives.
+import "./font-fallbacks.css";
 import "./styles.css";

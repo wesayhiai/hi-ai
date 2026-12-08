@@ -56,8 +56,27 @@ function editionPages() {
   };
 }
 
+/* Preload Figtree's Latin file (about 20 KB, every weight) from each page's head, so it starts downloading with the
+   stylesheet instead of after it and is usually there before the first paint. When it isn't, the stand-ins in
+   src/font-fallbacks.css take the same room, so nothing moves. A plain <link>, so the CSP is untouched. The build
+   stops if the file can't be found, rather than quietly dropping the preload. */
+function preloadFont() {
+  return {
+    name: "preload-font",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!ctx.bundle) return html; // the dev server serves fonts straight from node_modules
+        const font = Object.keys(ctx.bundle).find(f => /^assets\/figtree-latin-wght-normal-[\w-]+\.woff2$/.test(f));
+        if (!font) throw new Error("preload-font: Figtree's Latin file is missing from the build");
+        return [{ tag: "link", attrs: { rel: "preload", href: `/${font}`, as: "font", type: "font/woff2", crossorigin: true }, injectTo: "head-prepend" }];
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [editionPages(), siteValues(), followLine(), imagetools()],
+  plugins: [editionPages(), siteValues(), followLine(), preloadFont(), imagetools()],
   // Communities marked askFirst (src/data/communities.json) show in previews and local builds, never on the live site.
   define: { __SHOW_ASK_FIRST__: JSON.stringify(!production) },
   build: {
