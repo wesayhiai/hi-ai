@@ -5,6 +5,7 @@
 // page its target is on. Pure (text in, text out), so the tests run it, and it throws when index.html has changed
 // shape, which stops the build rather than ship a page that's quietly missing a part.
 import { PAGES, pageOf, hrefFor } from "../src/pages.js";
+import { WORK, workLanding, workSections } from "../src/work.js";
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ID = /^[a-z][\w-]*$/;
@@ -110,17 +111,44 @@ export function pageFrom(html, key, ed = null) {
   const land = `<div class="wrap wide">\n<section class="land" aria-labelledby="${hid}">\n  <div class="landt">\n`
     + `    <p class="dk${page.tone === "ai" ? " ai" : ""}">${esc(page.kicker)}</p>\n    <h1 id="${hid}">${h1}</h1>\n`
     + (lede ? `    <p class="lede">${lede}</p>\n` : "") + (more ? `    ${more}\n` : "") + `  </div>\n  ${MARK}\n</section>\n</div>\n`;
-  const main = `\n${land}\n${p.plan}\n<div class="page wrap wide">\n<div class="col">\n\n${p.leaderboard}\n`
-    + `${sections.join("\n\n")}\n\n${p.inline}\n</div>\n${p.rail}</div>\n\n${p.email}\n`;
+  const h = p.pre + laidOut(p, land, sections.join("\n\n")) + p.post;
+  return linkUp(dress(h, { attrs: ` data-page="${key}"`, path: key, title: page.title, description: page.description }, ed), key, edKey);
+}
 
-  let h = p.pre + main + p.post;
+/* A page's <main>: its landing, the plan, its sections with the ads beside them, and the weekly email. */
+function laidOut(p, land, sections) {
+  return `\n${land}\n${p.plan}\n<div class="page wrap wide">\n<div class="col">\n\n${p.leaderboard}\n`
+    + `${sections}\n\n${p.inline}\n</div>\n${p.rail}</div>\n\n${p.email}\n`;
+}
+
+/* A page's <html> attributes, title, description and sharing tags, and the footer's editions pointed at this same
+   page in each edition. path: the page's address under the site or the edition, without slashes. */
+function dress(html, { attrs, path, title, description }, ed) {
   const name = `HI AI${ed ? ` ${ed.name}` : ""}`;
-  h = once(h, /<html lang="en"([^>]*)>/, (m, rest) => `<html lang="en"${rest} data-page="${key}">`, "<html> tag");
-  h = once(h, /<title>[^<]*<\/title>/, () => `<title>${esc(page.title)} | ${esc(name)}</title>`, "<title>");
-  h = once(h, /<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(page.description)}">`, "description");
-  h = once(h, /<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${esc(page.title)} | ${esc(name)}">`, "og:title");
-  h = once(h, /<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${esc(page.description)}">`, "og:description");
-  // The footer's editions lead to this same page in each edition.
-  h = once(h, /<p class="eds">[\s\S]*?<\/p>/, m => m.replace(/href="(\/(?:[a-z][\w-]*\/)?)"/g, (x, base) => `href="${base}${key}/"`), "footer editions list");
-  return linkUp(h, key, edKey);
+  let h = once(html, /<html lang="en"([^>]*)>/, (m, rest) => `<html lang="en"${rest}${attrs}>`, "<html> tag");
+  h = once(h, /<title>[^<]*<\/title>/, () => `<title>${esc(title)} | ${esc(name)}</title>`, "<title>");
+  h = once(h, /<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(description)}">`, "description");
+  h = once(h, /<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${esc(title)} | ${esc(name)}">`, "og:title");
+  h = once(h, /<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${esc(description)}">`, "og:description");
+  return once(h, /<p class="eds">[\s\S]*?<\/p>/, m => m.replace(/href="(\/(?:[a-z][\w-]*\/)?)"/g, (x, base) => `href="${base}${path}/"`), "footer editions list");
+}
+
+/* The page for a kind of work (src/data/work.json, src/work.js): a landing with its heading, its craft and every
+   other kind of work to switch to, then where AI helps, the tools, this week's stories for it (filled by the page
+   script, with their photos), its guardrails and two prompts. role: a key of work.json; ed as for pageFrom. */
+export function workFrom(html, role, ed = null) {
+  const w = WORK[role];
+  if (!w) throw new Error(`pages: no kind of work "${role}"`);
+  const edKey = ed ? ed.key : "";
+  const p = parts(html);
+  const to = id => {
+    const href = hrefFor(id, edKey);
+    if (!href) throw new Error(`pages: the ${w.slug} page links to #${id}, which isn't on any page`);
+    return href;
+  };
+  const main = laidOut(p, workLanding(role, edKey, MARK), workSections(role, { to, place: ed?.place ?? "" }));
+  const title = `${w.chip}, supported by AI`;
+  const description = `${w.chip}, with AI in support: where it helps, the tools worth knowing, this week’s news, guardrails and prompts to copy.`;
+  const h = dress(p.pre + main + p.post, { attrs: ` data-page="for/${w.slug}" data-kind="${role}"`, path: `for/${w.slug}`, title, description }, ed);
+  return linkUp(h, "for", edKey);
 }

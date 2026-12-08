@@ -5,25 +5,33 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { homeFrom, pageFrom } from "../scripts/pages.mjs";
+import { homeFrom, pageFrom, workFrom } from "../scripts/pages.mjs";
 import { applyEdition } from "../scripts/editions.mjs";
 import { PAGES, pageOf, hrefFor, relativeHref } from "../src/pages.js";
 import EDITIONS from "../src/data/editions.json" with { type: "json" };
 import ROLES from "../src/data/roles.json" with { type: "json" };
+import { WORK, workHref } from "../src/work.js";
 
 const read = p => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const src = read("index.html");
 const KEYS = Object.keys(PAGES.pages);
 const EDS = Object.entries(EDITIONS.editions);
-// Every page the build makes: [label, html, page key, edition key].
-const BUILT = [["home", homeFrom(src), "", ""], ...KEYS.map(k => [k, pageFrom(src, k), k, ""])];
+const ROLE_KEYS = Object.keys(WORK);
+// Every page the build makes: [label, html, page key, edition key]. A kind of work's page has no page key.
+const BUILT = [["home", homeFrom(src), "", ""], ...KEYS.map(k => [k, pageFrom(src, k), k, ""]),
+  ...ROLE_KEYS.map(r => [workHref(r), workFrom(src, r), "", ""])];
 for (const [ek, ed] of EDS) {
-  const e = applyEdition(src, ek, ed);
-  BUILT.push([`${ek} home`, homeFrom(e, ek), "", ek], ...KEYS.map(k => [`${ek}/${k}`, pageFrom(e, k, { key: ek, name: ed.name }), k, ek]));
+  const e = applyEdition(src, ek, ed), edition = { key: ek, name: ed.name, place: ed.place };
+  BUILT.push([`${ek} home`, homeFrom(e, ek), "", ek], ...KEYS.map(k => [`${ek}/${k}`, pageFrom(e, k, edition), k, ek]),
+    ...ROLE_KEYS.map(r => [workHref(r, ek), workFrom(e, r, edition), "", ek]));
 }
-// Paths a link may go to: home, each page, each edition's, and the other pages.
-const PATHS = new Set(["/", "/how-it-works/", "/privacy/", ...KEYS.map(k => `/${k}/`)]);
-for (const [ek] of EDS) { PATHS.add(`/${ek}/`); for (const k of KEYS) PATHS.add(`/${ek}/${k}/`); }
+// Paths a link may go to: home, each page, each kind of work's, each edition's, and the other pages.
+const PATHS = new Set(["/", "/how-it-works/", "/privacy/", ...KEYS.map(k => `/${k}/`), ...ROLE_KEYS.map(r => workHref(r))]);
+for (const [ek] of EDS) {
+  PATHS.add(`/${ek}/`);
+  for (const k of KEYS) PATHS.add(`/${ek}/${k}/`);
+  for (const r of ROLE_KEYS) PATHS.add(workHref(r, ek));
+}
 
 test("pages.json: every page is complete, its sections exist, and it has its stubs", () => {
   /** A missing stub means no page at that path; a missing section would stop the build. */

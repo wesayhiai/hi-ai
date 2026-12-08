@@ -3,8 +3,9 @@
 // the ad slots and the weekly email placeholder. Behaviour follows the prototype (docs/prototype.html); the
 // plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js. The same script runs
 // each local edition (/mallorca/), which the build marks with data-edition on <html> (src/editions.js), and each
-// section page (/this-week/…, src/data/pages.json), which has only some of the parts: everything here does nothing
-// when its part isn't on the page, and a link to a part that's elsewhere goes to its page (src/pages.js).
+// section page (/this-week/…, src/data/pages.json) and each kind of work's page (/for/design/…, src/work.js), which
+// have only some of the parts: everything here does nothing when its part isn't on the page, and a link to a part
+// that's elsewhere goes to its page (src/pages.js).
 import "./fonts.js";
 import {
   OPTIONS, ROLES, PLACES, MAX_SINKS, DEFAULTS, checkAnswers, buildPlan, planText, localHelp, localPicks, placeFor, languageFor,
@@ -15,6 +16,7 @@ import { deal, adHtml } from "./ads.js";
 import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import { hrefFor, pageOf, relativeHref } from "./pages.js";
+import { WORK, workHref, workTries, kitHtml } from "./work.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
 import VIDEOS from "./data/videos.json" with { type: "json" };
@@ -35,11 +37,10 @@ const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `
 const ED = editionFor(document.documentElement.dataset.edition);
 // Where a part of the site is, from this page (src/pages.js). A preview build (PREVIEW_LINKS=1, vite.config.js)
 // makes the address relative, since the artifact viewer can't follow links from the site's root.
-const DEPTH = (ED ? 1 : 0) + (document.documentElement.dataset.page ? 1 : 0);
-function siteHref(id) {
-  const h = hrefFor(id, ED?.key);
-  return h && __RELATIVE_LINKS__ ? relativeHref(h, DEPTH) : h;
-}
+// A kind of work's page is two folders down (for/design).
+const DEPTH = (ED ? 1 : 0) + (document.documentElement.dataset.page?.split("/").length ?? 0);
+const fromHere = href => (href && __RELATIVE_LINKS__ ? relativeHref(href, DEPTH) : href);
+const siteHref = id => fromHere(hrefFor(id, ED?.key));
 /* A link to a part of the site, as attributes: on this page it scrolls there (data-go); anywhere else it goes to the
    page that part is on (src/pages.js). */
 function goAttrs(id) {
@@ -171,13 +172,15 @@ function renderDNews(w = "all") {
   const all = localFirst(ISSUE.stories, ED?.near);
   const list = w === "all" ? all : [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))];
   const track = $("dNews");
-  track.innerHTML = list.map((s, i) => {
-    const where = placeLabel(s.places), l = s.links[0];
-    return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
-      + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
-      + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
-  }).join("");
+  track.innerHTML = list.map(dnCard).join("");
   track.scrollLeft = 0;
+}
+/* One story as a small card: its photo, what kind of story, where from, what it means for you and its source. */
+function dnCard(s, i) {
+  const where = placeLabel(s.places), l = s.links[0];
+  return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
+    + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
+    + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
 }
 /* The width of one story card plus the gap: how far the carousel moves each time. */
 function dNewsStep() {
@@ -224,19 +227,7 @@ const TRIES = [...($("tryTpl")?.content ?? document).querySelectorAll(".tp")].ma
   title: t.querySelector("h3").textContent, prompt: t.querySelector(".pr").textContent,
   keep: t.querySelector(".keep").textContent.replace(/^Stays yours:\s*/, ""),
 }));
-/* Two prompts for a kind of work, from its first two tasks (src/data/roles.json), so TRY starts with something for
-   that work. */
-function workTries(role) {
-  const r = ROLES[role];
-  if (!r || role === "other") return [];
-  const a = /^[aeiou]/i.test(r.name) ? "an" : "a";
-  return r.tasks.slice(0, 2).map(t => ({
-    title: t.title,
-    prompt: `I’m ${a} ${r.name}. Help me with this: ${t.title.charAt(0).toLowerCase()}${t.title.slice(1)}. Here’s what I have: [describe it or paste it, with names removed]. Give me a first version I can check and change.`,
-    keep: t.craft,
-  }));
-}
-/* Fill TRY: the prompts for the picked kind of work first, then the three for anyone. */
+/* Fill TRY: the prompts for the picked kind of work first (src/work.js), then the three for anyone. */
 function renderDTry(role = "") {
   if (!DASH) return;
   $("dPrompts").innerHTML = [...workTries(role), ...TRIES].map(t => `<div class="dp"><h3>${esc(t.title)}</h3>`
@@ -945,29 +936,55 @@ if (STEPS) {
 // that work first: this week's stories for its world, two prompts for it in TRY, the reading list's filter, and the
 // plan's kind of work. Picking it again goes back to everyone. The choice lasts the visit (sessionStorage), so the
 // section pages follow it too. Nothing is sent anywhere.
+// A pick also opens a quick start under the chips (#kit, src/work.js), the owner the same day: "something that quickly
+// adds value… just need an industry and there is an industry specific page". It opens only on a click, never on
+// arrival with a choice kept from earlier, so nothing under the headline moves while the page loads.
 const WORK_KEY = "hiaiWork";
-const WORK_HINT = "Pick yours and the page puts what fits your work first.";
+const WORK_HINT = "Pick yours for a quick start, and the page puts what fits your work first.";
 let work = "";
 /* Show which kind of work is picked (the pressed chip, the line under them, TRY's prompts) and keep it for the visit.
-   role: a key of roles.json; "other" or anything unknown means none. */
-function showWork(role) {
-  work = Object.hasOwn(ROLES, role) && role !== "other" ? role : "";
+   role: a key of roles.json; "other" or anything unknown means none. open: someone just picked it, so open the quick
+   start. */
+function showWork(role, open = false) {
+  work = Object.hasOwn(WORK, role) ? role : "";
   document.querySelectorAll("[data-work]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.work === work)));
-  if ($("workNote")) $("workNote").textContent = work ? `${ROLES[work].label}: stories, prompts and reading for your work come first.` : WORK_HINT;
+  const kit = $("kit");
+  if (kit && work && open) {
+    kit.innerHTML = kitHtml(work, fromHere(workHref(work, ED?.key)));
+    kit.hidden = false;
+  } else if (kit && !work) kit.hidden = true;
+  if ($("workNote")) {
+    $("workNote").textContent = !work ? WORK_HINT : open ? `${WORK[work].chip}: here’s a quick start. The news and prompts below put your work first too.`
+      : `${WORK[work].chip}: stories, prompts and reading for your work come first.`;
+  }
   renderDTry(work);
   try {
     if (work) sessionStorage.setItem(WORK_KEY, work);
     else sessionStorage.removeItem(WORK_KEY);
   } catch { /* private mode: the choice lasts this page only */ }
 }
-/* Tailor the page to a kind of work, or to everyone with "". */
-function pickWork(role) {
-  showWork(role);
+/* Tailor the page to a kind of work, or to everyone with "". open: as for showWork. */
+function pickWork(role, open = false) {
+  showWork(role, open);
   setAnswers({ role: work || "other" }, ["role"]);
   tailor(answers());
   build();
 }
-document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => pickWork(b.dataset.work === work ? "" : b.dataset.work)));
+document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => pickWork(b.dataset.work === work ? "" : b.dataset.work, true)));
+
+/* A kind of work's page (/for/design/…): this week's stories with the ones for that work first, four of them. */
+function renderWorkNews(role) {
+  const w = WORK[role].world, all = localFirst(ISSUE.stories, ED?.near);
+  $("wNews").innerHTML = [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))].slice(0, 4).map(dnCard).join("");
+}
+// On one, that work is the visitor's for the rest of the visit, so the home page and the other pages follow it.
+const PAGE_WORK = document.documentElement.dataset.kind;
+if (PAGE_WORK && Object.hasOwn(WORK, PAGE_WORK)) {
+  showWork(PAGE_WORK);
+  renderWorkNews(PAGE_WORK);
+}
+// Each tool's own icon where we have one; the spark stays for the rest (src/work.js).
+document.querySelectorAll(".wti[data-icon]").forEach(s => { const h = toolIconHtml(s.dataset.icon, 28); if (h) s.innerHTML = h; });
 
 /* ---------- the question sheet and the nudge ---------- */
 let lastFocus = null;

@@ -1,0 +1,116 @@
+// A page for each kind of work (src/data/work.json, src/work.js, 8 Dec 2026, the owner: "just need an industry and
+// there is an industry specific page, best tools, news, guard rails etc"), and the quick start that opens under the
+// headline when someone picks theirs. These check every kind of work has its page and its words, the pages are
+// complete, and the quick start opens only when someone picks, so nothing moves while the home page loads.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { workFrom } from "../scripts/pages.mjs";
+import { applyEdition } from "../scripts/editions.mjs";
+import { WORK, WORK_SECTIONS, workHref, workTools, kitHtml } from "../src/work.js";
+import ROLES from "../src/data/roles.json" with { type: "json" };
+import GUARD from "../src/data/guardrails.json" with { type: "json" };
+import ISSUE from "../src/data/stories.json" with { type: "json" };
+import TOOLS from "../src/data/tools.json" with { type: "json" };
+import EDITIONS from "../src/data/editions.json" with { type: "json" };
+
+const read = p => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+const src = read("index.html");
+const KINDS = Object.entries(WORK);
+
+test("every kind of work but 'Something else' has a page, in the order of the chips and with their words", () => {
+  /** A chip without a page would lead nowhere, and a page whose name differs from its chip reads as a mistake. */
+  assert.deepEqual(KINDS.map(([k]) => k), Object.keys(ROLES).filter(k => k !== "other"));
+  const chips = [...src.matchAll(/<button type="button" data-work="([\w-]+)" aria-pressed="false">([^<]*)<\/button>/g)].map(m => [m[1], m[2]]);
+  assert.deepEqual(chips, KINDS.map(([k, w]) => [k, w.chip]));
+  const slugs = KINDS.map(([, w]) => w.slug);
+  assert.equal(new Set(slugs).size, slugs.length, "slugs are unique");
+  for (const [k, w] of KINDS) {
+    assert.match(w.slug, /^[a-z][a-z0-9-]*$/, `${k}: slug`);
+    assert.ok(w.skills.trim() && w.chip.trim(), `${k}: words`);
+    assert.ok(Object.hasOwn(ISSUE.worlds, w.world) && w.world !== "all", `${k}: world`);
+    assert.equal(w.guards.length, 3, `${k}: three guardrails`);
+    assert.equal(new Set(w.guards).size, 3, `${k}: no guardrail twice`);
+    for (const g of w.guards) assert.ok(Object.hasOwn(GUARD, g) && g !== "start", `${k}: guardrail ${g}`);
+    assert.ok(w.watch.title.trim() && w.watch.text.trim(), `${k}: its own guardrail`);
+  }
+});
+
+test("each kind of work's page has its stub on the main site and in every edition", () => {
+  /** No stub, no page at that address: the chip's quick start would link to a 404. */
+  for (const [, w] of KINDS) {
+    assert.ok(fs.existsSync(new URL(`../for/${w.slug}/index.html`, import.meta.url)), `for/${w.slug}/index.html`);
+    for (const ek of Object.keys(EDITIONS.editions)) {
+      assert.ok(fs.existsSync(new URL(`../${ek}/for/${w.slug}/index.html`, import.meta.url)), `${ek}/for/${w.slug}/index.html`);
+    }
+  }
+});
+
+test("a kind of work's page: its heading, its sections, the switcher, the prompts and its title", () => {
+  /** Says "your skills" in the heading, has every section the landing links to, marks itself among the others,
+      and its Copy buttons copy a prompt that's there. */
+  for (const [k, w] of KINDS) {
+    const h = workFrom(src, k);
+    assert.ok(h.includes(`<h1 id="pageH">Your ${w.skills} skills, <mark>supported by AI.</mark></h1>`), `${k}: heading`);
+    assert.match(h, new RegExp(`<html lang="en"[^>]* data-page="for/${w.slug}" data-kind="${k}">`), `${k}: data-page`);
+    assert.ok(h.includes(`<title>${w.chip}, supported by AI | HI AI</title>`), `${k}: title`);
+    for (const [id] of WORK_SECTIONS) assert.ok(h.includes(`<section class="wsec" id="${id}">`), `${k}: #${id}`);
+    const sw = h.match(/<nav class="wsw"[\s\S]*?<\/nav>/)[0];
+    assert.equal([...sw.matchAll(/aria-current="page"/g)].length, 1, `${k}: one kind of work marked`);
+    assert.ok(h.includes(`<a href="${workHref(k)}" aria-current="page">${w.chip}</a>`), `${k}: marks itself`);
+    for (const [, id] of h.matchAll(/data-src="([\w-]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${k}: copies #${id}`);
+    assert.ok(h.includes(w.watch.title), `${k}: its own guardrail`);
+    assert.ok(h.includes(`href="/for/${w.slug}/"`), `${k}: footer editions point here`);
+  }
+});
+
+test("the tools on a kind of work's page come from its tasks, alphabetically, with real reviews", () => {
+  /** No brand is favoured, and an "Our review" link must land on a review that exists. */
+  for (const [k] of KINDS) {
+    const tools = workTools(k);
+    const named = new Set(ROLES[k].tasks.flatMap(t => Object.keys(t.tools)).filter(x => x !== "assistant"));
+    assert.deepEqual(new Set(tools.map(t => t.key)), named, `${k}: every tool its tasks name`);
+    assert.deepEqual(tools.map(t => t.name), [...tools.map(t => t.name)].sort((a, b) => a.localeCompare(b, "en")), `${k}: alphabetical`);
+    for (const t of tools) if (t.review) assert.ok(TOOLS.tools.some(x => `review-${x.slug}` === t.review), `${k}: ${t.review}`);
+  }
+});
+
+test("on an edition, a kind of work's page links within the edition, and privacy links the regulator there", () => {
+  /** Someone on the Mallorca edition stays on it, and the privacy guardrail points at the Spanish regulator. */
+  for (const [ek, ed] of Object.entries(EDITIONS.editions)) {
+    const h = workFrom(applyEdition(src, ek, ed), "finance", { key: ek, name: ed.name, place: ed.place });
+    assert.ok(h.includes(`<a href="/${ek}/for/finance/" aria-current="page">Finance</a>`));
+    assert.ok(h.includes(`<a href="/${ek}/this-week/">All this week’s stories</a>`) || h.includes(`href="/${ek}/this-week/"`), "This week in the edition");
+    assert.match(h, /aepd\.es/, "the regulator there");
+  }
+});
+
+test("the quick start under the headline: the first task, what stays yours, the watch-out and the page", () => {
+  /** The owner: "something that quickly adds value". Four things, all from checked data, and the way to the page. */
+  for (const [k, w] of KINDS) {
+    const t = ROLES[k].tasks[0], h = kitHtml(k, workHref(k));
+    for (const part of [t.title, w.watch.title, `href="${workHref(k)}"`]) assert.ok(h.includes(part.replace(/&/g, "&amp;")), `${k}: ${part}`);
+  }
+  assert.match(src, /<div class="kit" id="kit" hidden><\/div>/, "an empty, hidden quick start under the chips");
+});
+
+test("the quick start opens on a pick, never on arrival", () => {
+  /** A choice kept from earlier in the visit tailors the page quietly. Opening the quick start then would push the
+      dashboard down while the page loads. */
+  const main = read("src/main.js");
+  assert.ok(main.includes('pickWork(b.dataset.work === work ? "" : b.dataset.work, true)'), "a click opens it");
+  assert.match(main, /if \(saved\) pickWork\(saved\);/, "a kept choice doesn't");
+  assert.ok(main.includes("if (kit && work && open)"), "only open shows it");
+});
+
+test("a kind of work's page names its work on <html> as data-kind, never data-work", () => {
+  /** The chips are found by [data-work]; an <html data-work> caught every click on the page and un-picked the work. */
+  for (const [k] of KINDS) assert.doesNotMatch(workFrom(src, k).match(/<html[^>]*>/)[0], /data-work/, k);
+  assert.ok(read("src/main.js").includes("document.documentElement.dataset.kind"));
+});
+
+test("the words for each kind of work follow the tone rules", () => {
+  /** Warm and plain, never hype, the site is multilingual, so never "plain English", and "your skills" rather than
+      "human intelligence". */
+  assert.doesNotMatch(JSON.stringify(WORK) + read("src/work.js"), /plain English|human intelligence|game.?chang|supercharg|unlock|revolutionar|best.in.class/i);
+});

@@ -36,7 +36,9 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `index.html`, `how-it-works/`, `privacy/`, `404.html` | The pages (Vite multi-page). No inline styles or scripts: the CSP forbids them. |
 | `mallorca/index.html` | A stub. The build makes the Mallorca edition from `index.html` (see "Local editions"). Edit `index.html`, not this. |
 | `this-week/`, `podcasts/`, `videos/`, `try-it/`, `tools/`, `communities/`, `near-you/`, `our-promise/`, `good-to-know/` (and the same under `mallorca/`) | Stubs. The build makes each section page from `index.html` (see "Pages"). Edit `index.html`, not these. |
-| `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`) and each section page (`pageFrom()`), used by `vite.config.js`. |
+| `for/<slug>/` (and the same under `mallorca/`) | Stubs. The build makes each kind of work's page (see "Pages for each kind of work"). Edit `src/work.js` and its data, not these. |
+| `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`), each section page (`pageFrom()`) and each kind of work's page (`workFrom()`), used by `vite.config.js`. |
+| `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its two prompts (`workTries()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
@@ -52,7 +54,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line). |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), podcasts (`podcasts.test.mjs`) and communities plus the Follow line (`communities.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`) and communities plus the Follow line (`communities.test.mjs`). |
 
 ## Commands
 
@@ -322,6 +324,12 @@ in a first step, with reference material at the end. Two versions were built for
   sheet presses its role's pill. The pills never wrap by their own width (it changes when Figtree arrives and moved
   the dashboard): four columns from 1000px, one row to swipe under that. An edition's `lede` now has nowhere to go
   (applyEdition skips it when the page has none); it's kept for the earlier versions.
+- D, the quick start (owner, 8 Dec 2026: "i feel like the tailored plan is lost, something that quickly adds value…
+  just need an industry and there is an industry specific page"): a click on a pill also opens `#kit` under the pills
+  (`kitHtml()` in `src/work.js`): the work's first task as "AI support", what stays yours as "Your skills", the
+  work's own watch-out, and "Everything for design · Open it" to its page. Four across from 1000px, two by two from
+  600px, and on phones the three cards swipe with the page link as a bar under them. It opens only on a click, never
+  for a choice kept from earlier, so nothing moves while the page loads. Not a pop-up: it stays in the page.
 - Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
   alphabetical order, each with what's new (linked to the maker's announcement), the price as the maker's page showed
   it (and where), good for, watch for, what stays yours, our take and one independent review (outlet, date, rating if
@@ -415,6 +423,30 @@ dashboard tile and section-bar stop has its own page: `/this-week/`, `/podcasts/
   in `index.html` with a bar link. `tests/pages.test.mjs` checks the stubs, the bar, every link and every page.
 - Previews as a Claude artifact: `PREVIEW_LINKS=1 npx vite build --base ./ …` makes links between pages relative
   (`relativeHref()`), since the artifact viewer can't follow links from the site's root. Never set on Netlify.
+
+## Pages for each kind of work (8 Dec 2026)
+
+The owner: "just need an industry and there is an industry specific page, best tools, news, guard rails etc". Each
+pill under the headline has a page: `/for/design/`, `/for/photo-and-video/`, `/for/writing/`, `/for/software/`,
+`/for/finance/`, `/for/teaching/`, `/for/trades/`, `/for/hospitality/`, `/for/admin/`, `/for/sales-and-support/`,
+`/for/managing-people/`, and the same under each edition.
+
+- `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
+  <skills> skills, supported by AI."), the stories' world that goes first, three guardrail keys from
+  `guardrails.json`, and one watch-out of its own (true for that work anywhere, naming no product). Its keys are
+  `roles.json`'s but "other", in the pills' order; the test checks the pills' words match.
+- The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,
+  links to the sections, and every kind of work to switch to, this one marked), then Where AI can help (each task's
+  your skills / AI support split and its free way in), Tools worth knowing (each paid tool the tasks name, in
+  alphabetical order, with what to use it for, its official page and our review where there is one, then the free
+  assistants), This week (four stories, that work's world first, filled by `main.js` with their photos), Guardrails
+  (the watch-out, then the three) and two prompts to copy, with "Tell us your situation" for the full plan. Ads,
+  plan and weekly email as on the other pages. Everything comes from data that's already checked.
+- `<html>` has `data-page="for/<slug>"` (two folders down, which `main.js` uses for relative links) and
+  `data-kind="<role>"`. Never `data-work` there: the pills are found by `[data-work]`, and an `<html data-work>`
+  caught every click on the page. Arriving on a work page makes that work the visit's choice.
+- Load shift: under 0.025 at 1440, 820 and 360px; at 390px the longer headings move 0.05 to 0.11 when Figtree
+  arrives (one line fewer). The font fix on `refs/heads/claude/font-shift-fix` is meant for exactly this.
 
 ## Local editions (7 Dec 2026)
 

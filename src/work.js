@@ -1,0 +1,126 @@
+// A page for each kind of work (src/data/work.json, 8 Dec 2026, the owner: "just need an industry and there is an
+// industry specific page, best tools, news, guard rails etc"), and the quick start that opens under the headline when
+// someone picks theirs. Everything here comes from data that's already checked: the tasks and their tools from
+// roles.json, the tool links from platforms.json, the reviews from tools.json and the guardrails from guardrails.json.
+// work.json adds the page's address, its heading, the stories that go first and one guardrail of its own.
+// Pure (data in, HTML text out), so the build (scripts/pages.mjs), the page script (src/main.js) and the tests share it.
+import W from "./data/work.json" with { type: "json" };
+import ROLES from "./data/roles.json" with { type: "json" };
+import GUARD from "./data/guardrails.json" with { type: "json" };
+import PLATFORMS from "./data/platforms.json" with { type: "json" };
+import TOOLS from "./data/tools.json" with { type: "json" };
+
+export const WORK = W.work;
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ext = (url, inner) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+const NEW_TAB = '<span class="vh">, opens in a new tab</span>';
+const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+
+/* The page for a kind of work, from edition ed ("" on the main site): /for/design/ or /mallorca/for/design/. */
+export function workHref(role, ed = "") {
+  return `/${ed ? `${ed}/` : ""}for/${WORK[role].slug}/`;
+}
+
+/* Two prompts for a kind of work, from its first two tasks, as { title, prompt, keep }: TRY on the home page starts
+   with them, and its page shows them. None for "Something else" or a role we don't know. */
+export function workTries(role) {
+  const r = ROLES[role];
+  if (!r || role === "other") return [];
+  const a = /^[aeiou]/i.test(r.name) ? "an" : "a";
+  return r.tasks.slice(0, 2).map(t => ({
+    title: t.title,
+    prompt: `I’m ${a} ${r.name}. Help me with this: ${lower(t.title)}. Here’s what I have: [describe it or paste it, with names removed]. Give me a first version I can check and change.`,
+    keep: t.craft,
+  }));
+}
+
+// The reviewed tool (tools.json) behind each kind of tool a task names, for its icon and its review. The accounting
+// tools aren't reviewed, so they have neither.
+const REVIEWED = { adobe: "adobe-firefly", canva: "canva", m365: "copilot", google: "gemini" };
+const hasReview = slug => TOOLS.tools.some(t => t.slug === slug);
+// A spark, where a tool has no icon of its own. The page script swaps in the tool's icon where there is one.
+const SPARK = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3-2.3 6.2-2.3-6.2L3.5 11l6.2-2.3z" fill="currentColor"/></svg>';
+
+/* The paid tools a kind of work's tasks name (not "the assistant you already use", which the free card covers), each
+   with the tasks it helps with and what to use in it, in alphabetical order so no brand is favoured. */
+export function workTools(role) {
+  const by = new Map();
+  for (const t of ROLES[role].tasks) {
+    for (const [key, text] of Object.entries(t.tools)) {
+      if (key === "assistant") continue;
+      if (!by.has(key)) by.set(key, []);
+      by.get(key).push({ task: t.title, text });
+    }
+  }
+  return [...by].map(([key, uses]) => {
+    const links = PLATFORMS.tools[key] ?? [];
+    const slug = REVIEWED[key] ?? "";
+    return { key, name: key === "accounting" ? "Your accounting software" : links[0]?.name ?? key, links, uses, slug, review: slug && hasReview(slug) ? `review-${slug}` : "" };
+  }).sort((a, b) => a.name.localeCompare(b.name, "en"));
+}
+
+/* The quick start under the headline once someone picks their work: the first task split into what AI can support
+   and what stays theirs, the one thing to watch in that work, and a way to the page for it. pageHref: that page's
+   address from here. */
+export function kitHtml(role, pageHref) {
+  const w = WORK[role], t = ROLES[role].tasks[0];
+  return `<div class="kcs"><div class="kc kai"><b>AI support</b><p class="kct">${esc(t.title)}</p><p>${esc(t.ai)}</p></div>`
+    + `<div class="kc kme"><b>Your skills</b><p>${esc(t.craft)}</p></div>`
+    + `<div class="kc kwatch"><b>Watch out</b><p class="kct">${esc(w.watch.title)}</p><p>${esc(w.watch.text)}</p></div></div>`
+    + `<a class="kc kgo" href="${esc(pageHref)}"><b>Everything for ${esc(lower(w.chip))}</b><p>The tools, this week’s news, guardrails and prompts for your work.</p>`
+    + `<span class="kgoa">Open it<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
+}
+
+// The sections of a page for a kind of work, in order, for the landing's links.
+export const WORK_SECTIONS = [["w-tasks", "Where AI helps"], ["w-tools", "Tools"], ["w-news", "This week"], ["w-guards", "Guardrails"], ["w-prompts", "Prompts"]];
+
+/* The landing of a page for a kind of work: its heading, its craft, links to the sections below, and every kind of
+   work to switch to (this one marked). ed: the edition's key, "" on the main site. mark: the split circle. */
+export function workLanding(role, ed, mark) {
+  const w = WORK[role], r = ROLES[role];
+  const kinds = Object.entries(WORK).map(([k, x]) => `<a href="${workHref(k, ed)}"${k === role ? ' aria-current="page"' : ""}>${esc(x.chip)}</a>`).join("");
+  return `<div class="wrap wide">\n<section class="land wland" aria-labelledby="pageH">\n  <div class="landt">\n`
+    + `    <p class="dk">Your work</p>\n    <h1 id="pageH">Your ${esc(w.skills)} skills, <mark>supported by AI.</mark></h1>\n`
+    + `    <p class="lede">${esc(r.craft)} That stays yours. Here’s where AI can support it.</p>\n`
+    + `    <nav class="landl" aria-label="On this page">${WORK_SECTIONS.map(([id, t]) => `<a href="#${id}" data-go="${id}">${t}</a>`).join("")}</nav>\n`
+    + `  </div>\n  ${mark}\n  <nav class="wsw" aria-label="Kinds of work"><p class="workl">Not your work? Switch</p><div class="workr">${kinds}</div></nav>\n</section>\n</div>\n`;
+}
+
+/* The sections of a page for a kind of work. to(id): the address of a part of the site from this page (src/pages.js
+   hrefFor). place: the edition's place, for the privacy guardrail's link to the regulator there. */
+export function workSections(role, { to, place = "" }) {
+  const w = WORK[role], r = ROLES[role];
+  const head = (h, dek, more = "") => `  <div class="sechead"><h2>${h}</h2>${more}<p class="dek">${dek}</p></div>\n`;
+
+  const tasks = r.tasks.map((t, i) => `  <article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3></header>`
+    + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
+    + `<div class="tool"><b>Free way in: </b>${esc(t.free)}</div></article>`).join("\n");
+
+  const tools = workTools(role).map(t => `  <article class="wt"><h3><span class="wti"${t.slug ? ` data-icon="${t.slug}"` : ""}>${SPARK}</span><span>${esc(t.name)}</span></h3>`
+    + `<ul>${t.uses.map(u => `<li><b>${esc(u.task)}.</b> ${esc(u.text)}</li>`).join("")}</ul>`
+    + `<p class="wtl">${t.links.length > 1 ? "Official pages" : "Official page"}: ${t.links.map(l => ext(l.url, `${esc(l.name)}${NEW_TAB}`)).join('<span aria-hidden="true"> · </span>')}`
+    + (t.review ? `<span aria-hidden="true"> · </span><a href="${to(t.review)}">Our review</a>` : "") + `</p></article>`);
+  const free = PLATFORMS.free.map(f => f.name);
+  tools.push(`  <article class="wt wfree"><h3><span class="wti">${SPARK}</span><span>Free to start</span></h3>`
+    + `<p>${free.slice(0, -1).join(", ")} and ${free.at(-1)} each have a free tier. Already pay for one? Start there. Keep names and private details out.</p>`
+    + `<p class="wtl">Free to try: ${PLATFORMS.free.map(f => ext(f.url, `${esc(f.name)}${NEW_TAB}`)).join('<span aria-hidden="true"> · </span>')}`
+    + `<span aria-hidden="true"> · </span><a href="${to("latest-tools")}">Our reviews</a></p></article>`);
+
+  const guards = [{ ...w.watch, own: true }, ...w.guards.map(k => ({ ...GUARD[k], link: k === "privacy" ? PLATFORMS.privacy[place] ?? null : null }))];
+
+  const tries = workTries(role).map((t, i) => `  <article class="mcard tp"><div class="body"><h3>${i + 1}. ${esc(t.title)}</h3>`
+    + `<div class="pr" id="wp${i + 1}">${esc(t.prompt)}</div><p class="keep">Stays yours: ${esc(lower(t.keep))}</p>`
+    + `<div class="row"><button class="btn alt sm cp" type="button" data-src="wp${i + 1}">Copy</button><span class="ok" role="status"></span></div></div></article>`).join("\n");
+
+  return [
+    `<section class="wsec" id="w-tasks">\n${head("Where AI can help", "Each one split into what your skills bring and where AI can support you.")}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
+    `<section class="wsec" id="w-tools">\n${head("Tools worth knowing", "Start with what you already pay for, or a free assistant. In alphabetical order, and nobody pays to be here.")}<div class="wtools">\n${tools.join("\n")}\n</div>\n</section>`,
+    `<section class="wsec" id="w-news">\n${head("This week, for your work", "What changed in AI, and what it means for you. Stories for your work come first.", `<a class="more" href="${to("weekly")}">All this week’s stories</a>`)}`
+      + `<div class="wnews" id="wNews"><p class="empty"><a href="${to("weekly")}">Read this week’s stories</a></p></div>\n</section>`,
+    `<section class="wsec" id="w-guards">\n${head("Guardrails", "The few rules that keep your work, your clients and your name safe.")}<div class="grid2">\n`
+      + guards.map(g => `  <div class="tile${g.own ? " keep" : ""}"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`
+        + (g.link ? `<p class="glink">${ext(g.link.url, `${esc(g.link.name)}${NEW_TAB}`)}</p>` : "") + "</div>").join("\n") + "\n</div>\n</section>",
+    `<section class="wsec" id="w-prompts">\n${head("Two prompts to start with", "Paste one into any free assistant and swap the [brackets] for your own words.")}<div class="cgrid two">\n${tries}\n</div>\n`
+      + `<div class="wcta"><p>Want a plan for your exact week? Tell us about it in a sentence.</p><button class="btn blue" type="button" data-ask="">Tell us your situation</button></div>\n</section>`,
+  ].join("\n\n");
+}
