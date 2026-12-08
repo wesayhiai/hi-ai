@@ -1,5 +1,5 @@
-// The dashboard under the headline (version D, 8 Dec 2026): the step card, then READ, LISTEN, WATCH and TRY tiles,
-// each linking to its full section further down, and four links into the page. The lists are filled by src/main.js,
+// The dashboard under the headline (version D, 8 Dec 2026): the step card, then READ, LISTEN, WATCH, TRY and TOOLS
+// tiles, each linking to its full section further down, and four links into the page. Under it, the weekly email. The lists are filled by src/main.js,
 // so the checks here are on the page's shape: every tile is there, every link lands on a section, and each list
 // keeps a fixed height in the CSS so nothing moves when it fills.
 import { test } from "node:test";
@@ -29,7 +29,7 @@ test("the example chips are gone from the step card", () => {
 test("every tile and link lands on a section that's on the page", () => {
   /** A tile that links nowhere would be a dead end at the top of the page. */
   const targets = [...dash.matchAll(/<a (?:class="dmore" )?href="#([\w-]+)" data-go="\1">/g)].map(m => m[1]);
-  assert.deepEqual(targets, ["people", "communities", "local", "pledge", "weekly", "listen", "learn", "try", "latest-tools"]);
+  assert.deepEqual(targets, ["newsletter", "communities", "local", "pledge", "weekly", "listen", "learn", "try", "latest-tools"]);
   for (const id of targets) assert.match(html, new RegExp(`<section [^>]*\\bid="${id}"`), `#${id} isn't a section`);
 });
 
@@ -39,7 +39,28 @@ test("the full sections follow the tiles' order under the dashboard", () => {
   const order = ["weekly", "listen", "learn", "try", "latest-tools"].map(at);
   assert.ok(order.every(i => i > 0), "a section is missing");
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  assert.ok(at("people") < order[0], "People like you comes before the column");
+  assert.ok(at("dash") < at("newsletter") && at("newsletter") < order[0], "the weekly email sits between the dashboard and the column");
+});
+
+test("People like you is gone, and the weekly email takes its place", () => {
+  /** The owner: "remove the whatever your work plan, have the newsletter container". */
+  assert.doesNotMatch(html, /id="people"|Whatever your work|#people/);
+  for (const page of ["how-it-works/index.html", "privacy/index.html", "404.html"]) {
+    assert.doesNotMatch(fs.readFileSync(new URL(`../${page}`, import.meta.url), "utf8"), /#people/, `${page}: bar`);
+  }
+});
+
+test("each news card has a photo in a box of fixed size", () => {
+  /** The owner: "the news should have the images". The photo's box is fixed, so the carousel doesn't grow as they load. */
+  const main = fs.readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+  assert.match(main, /<article class="dn">\$\{mediaHtml\(s\.images/);
+  assert.match(css, /\.dn>\.media\{[^}]*\bheight:\d+px/);
+  assert.match(css, /\.dtrack\{[^}]*\bmin-height:371px/, "the floor fits a card at its tallest: photo, three title lines, three so-what lines");
+});
+
+test("the page is light only, even where a viewer asks for dark", () => {
+  /** The owner: "light mode only", then "its still in dark mode": the claude.ai preview sets data-theme="dark". */
+  assert.doesNotMatch(css, /data-theme|prefers-color-scheme:\s*dark|color-scheme:\s*dark/);
 });
 
 test("the dashboard's lists keep a fixed height", () => {

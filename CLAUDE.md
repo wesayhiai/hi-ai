@@ -123,10 +123,10 @@ Since the "clean cards" pass (see "The look") the top of the home page sits full
 ### Light only, and links in the plan (7 Dec 2026)
 
 - The site is light whatever the device prefers (the owner's steer, and again on 8 Dec 2026: "light mode only", so
-  the ink bands went white too). The dark palette only applies under
-  `<html data-theme="dark">`, which nothing sets: keep it for a switch if one is ever asked for. One `theme-color`.
-  Since the design refresh both palettes come from the handover; whether readers start in light or follow their
-  device is asked of the owner (7 Dec 2026), so don't wire a switch until they answer.
+  the ink bands went white too). There is no dark palette any more: the claude.ai preview viewer sets
+  `<html data-theme="dark">` when the app is dark, and the old `:root[data-theme="dark"]` rules turned previews dark
+  (owner, 8 Dec 2026: "its still in dark mode"). Don't add rules keyed on `data-theme` or `prefers-color-scheme`.
+  One `theme-color`.
 - No highlighter bands behind text (the headline's "supported by AI." and the Start here questions): the owner
   read them as strike-throughs. Short rules, borders and sticker labels are fine.
 - The plan from the quick questions links out, from `src/data/platforms.json`: each task links the official AI page
@@ -290,10 +290,17 @@ in a first step, with reference material at the end. Two versions were built for
   newest episodes), WATCH (the five courses, in the videos section's order) and TRY (the three prompts one at a time,
   "Another one" and Copy); then TOOLS, a card per tool that jumps to its review. Every tile links to its full
   section. Lists sit in boxes of fixed size (rows of fixed height, clamped lines, a minimum the cards never pass), so
-  nothing moves as they fill; `tests/dashboard.test.mjs` checks the shape. Under it: People like you, then the column
-  in the tiles' order (This week, Have a listen, Videos, Try it, Latest AI tools), the email band, Find your people,
-  Help near you, the pledge, Good to know (Questions, Simply put, More to read, Courses and official help). The bar
-  has ten stops in that order. The email band, footer and plan summary are white now (`--band` is light).
+  nothing moves as they fill; `tests/dashboard.test.mjs` checks the shape. Under it: the weekly email band, then the
+  column in the tiles' order (This week, Have a listen, Videos, Try it, Latest AI tools), Find your people, Help near
+  you, the pledge, Good to know (Questions, Simply put, More to read, Courses and official help). The bar has nine
+  stops in that order. The email band, footer and plan summary are white now (`--band` is light).
+- D, second round (owner, 8 Dec 2026: "the news should have the images, the tools should have the icons of the
+  tools, remove the whatever your work plan, have the newsletter container"): People like you ("Whatever your work,
+  your skills lead.") is gone from D, and the weekly email band sits in its place; the step card's first link is
+  "Weekly email". Each READ card leads with its story's photo in a box of fixed height (150px, 120px from 1000px
+  where the step card stretches to READ's height). Each tool shows its maker's icon (`src/images/tools/<slug>.png`,
+  taken from the maker's own site with the owner's OK; one 64px WebP each via `toolIconHtml()` in `src/images.js`,
+  kept out of the photo glob). A new tool needs its icon file: `tests/tools.test.mjs` checks.
 - Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
   alphabetical order, each with what's new (linked to the maker's announcement), the price as the maker's page showed
   it (and where), good for, watch for, what stays yours, our take and one independent review (outlet, date, rating if

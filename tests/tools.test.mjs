@@ -30,6 +30,11 @@ test("every tool has what its card shows", () => {
   assert.equal(new Set(T.tools.map(t => t.slug)).size, T.tools.length, "slugs are unique");
 });
 
+test("every tool has its maker's icon", () => {
+  /** The owner: "the tools should have the icons of the tools". A missing file would leave a gap beside the name. */
+  for (const t of T.tools) assert.ok(fs.existsSync(new URL(`../src/images/tools/${t.slug}.png`, import.meta.url)), `${t.name}: src/images/tools/${t.slug}.png`);
+});
+
 test("links are plain https, with no affiliate or tracking code", () => {
   /** We say nothing is sponsored and there are no affiliate links; this is what keeps that true. */
   for (const t of T.tools) for (const url of links(t)) {

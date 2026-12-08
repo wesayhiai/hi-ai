@@ -10,7 +10,7 @@ import {
 import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
 import { unfold } from "./unfold.js";
 import { deal, adHtml } from "./ads.js";
-import { adUrl, imgHtml, mediaHtml, fillSlots } from "./images.js";
+import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
@@ -36,7 +36,10 @@ const SIZES = {
   half: "(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw",
   thumb: "88px",
   role: "(min-width: 1100px) 240px, 28vw",
+  dnews: "(min-width: 1000px) 420px, (min-width: 700px) 45vw, 90vw",
 };
+/* Placeholder tints for story pictures, in turn, while a story has no photo. */
+const STORY_TONES = ["sun", "blue", "human"];
 
 /* Fill a row of pill choices (radio or checkbox). Values are option keys; defs are ticked to start. */
 function chips(id, name, type, opts, defs) {
@@ -142,9 +145,9 @@ function renderDNews(w = "all") {
   const all = localFirst(ISSUE.stories, ED?.near);
   const list = w === "all" ? all : [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))];
   const track = $("dNews");
-  track.innerHTML = list.map(s => {
+  track.innerHTML = list.map((s, i) => {
     const where = placeLabel(s.places), l = s.links[0];
-    return `<article class="dn"><p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
+    return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
       + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
       + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
   }).join("");
@@ -555,7 +558,6 @@ function renderIssue() {
 /* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
    placeholder tints take turns so a page of them still has some rhythm. A story tagged with places says where it's
    from, and on an edition the ones from nearby go first (src/editions.js). */
-const STORY_TONES = ["sun", "blue", "human"];
 function renderStories() {
   const w = val("world", "all");
   const list = localFirst(ISSUE.stories, ED?.near).filter(s => w === "all" || s.worlds.includes(w));
@@ -608,7 +610,7 @@ const bullets = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</
 function toolCard(t) {
   const r = t.review;
   return `<article class="tc" id="${toolId(t)}">
-    <h3>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></h3>
+    <h3>${toolIconHtml(t.slug, 32)}<span>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></span></h3>
     <p class="tnew"><b>New:</b> ${esc(t.latest.what)}. ${ext(t.latest.url, `Announced ${esc(shortDate(t.latest.date))}<span class="vh"> by ${esc(t.by)}, opens in a new tab</span>`, "src")}</p>
     <dl class="tprice"><div><dt>Free</dt><dd>${esc(t.price.free)}</dd></div><div><dt>Paid from</dt><dd>${esc(t.price.paid)}</dd></div></dl>
     <p class="tps">${ext(t.price.url, `Prices on ${esc(siteOf(t.price.url))}<span class="vh">, opens in a new tab</span>`, "src")}, as shown in ${esc(t.price.shown)}</p>
@@ -623,7 +625,7 @@ function renderTools() {
   $("toolsList").innerHTML = TOOLS.tools.map(toolCard).join("");
   $("toolsDate").textContent = longDate(TOOLS.checked);
   if (DASH) $("dTools").innerHTML = TOOLS.tools.map(t => `<a class="tm" href="#${toolId(t)}" data-go="${toolId(t)}">`
-    + `<b>${esc(t.name)}</b><span class="tmby">${esc(t.by)}</span><span class="tmnew">${esc(t.latest.what)}</span><span class="tmp">${esc(t.price.short)}</span></a>`).join("");
+    + `<span class="tmh">${toolIconHtml(t.slug, 24)}<b>${esc(t.name)}</b></span><span class="tmby">${esc(t.by)}</span><span class="tmnew">${esc(t.latest.what)}</span><span class="tmp">${esc(t.price.short)}</span></a>`).join("");
 }
 renderTools();
 // "Show all" opens the rest of the list and moves focus to the first group it revealed.

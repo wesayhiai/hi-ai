@@ -22,7 +22,7 @@
 </header>
 <nav class="cats" aria-label="Sections">
 <div class="wrap wide">
-  <a href="#people" data-go="people">People like you</a><a href="#weekly" data-go="weekly">This week</a><a href="#listen" data-go="listen">Podcasts</a><a href="#learn" data-go="learn">Videos</a><a href="#try" data-go="try">Try it</a><a href="#latest-tools" data-go="latest-tools">Tools</a><a href="#communities" data-go="communities">Communities</a><a href="#local" data-go="local">Near you</a><a href="#pledge" data-go="pledge">Our promise</a><a href="#more" data-go="more">Good to know</a>
+  <a href="#weekly" data-go="weekly">This week</a><a href="#listen" data-go="listen">Podcasts</a><a href="#learn" data-go="learn">Videos</a><a href="#try" data-go="try">Try it</a><a href="#latest-tools" data-go="latest-tools">Tools</a><a href="#communities" data-go="communities">Communities</a><a href="#local" data-go="local">Near you</a><a href="#pledge" data-go="pledge">Our promise</a><a href="#more" data-go="more">Good to know</a>
 </div>
 </nav>
 <main id="main">
@@ -93,7 +93,7 @@
         <button class="btn alt sm" type="button" data-open="">Change my answers</button>
       </div>
       <nav class="dgo" aria-label="More on this page">
-        <a href="#people" data-go="people"><b>People like you</b><span>How your kind of work uses AI</span></a>
+        <a href="#newsletter" data-go="newsletter"><b>Weekly email</b><span>One short email a week, free</span></a>
         <a href="#communities" data-go="communities"><b>Find your people</b><span>Groups and meetups to learn with</span></a>
         <a href="#local" data-go="local"><b>Help near you</b><span>Advice, training and your rights at work</span></a>
         <a href="#pledge" data-go="pledge"><b>Our promise</b><span>Five promises we keep</span></a>
@@ -153,68 +153,27 @@
 </section>
 </div>
 
-<!-- The story under the dashboard: first what people like you do with their skills, with AI in support. Then the
-     tiles in full: this week's news, podcasts, courses on video, something to try and the latest tools. Then people
-     to learn with, help
-     near you and the pledge. Reference material follows under "Good to know". -->
-<div class="wrap wide opener">
-<!-- People like you: one card per kind of work, each showing what someone's skills do there with AI in support
-     (your skills first, always). The words come from the tasks in src/data/roles.json, shortened. Each button opens
-     the question sheet with that role picked. The last card invites everyone else to the box. -->
-<section class="people" id="people" aria-labelledby="peopleH">
-  <span class="stk nametag" aria-hidden="true"><b>Hello</b><i>my name is</i><em>human</em></span>
-  <div class="phead">
-    <h2 id="peopleH">Whatever your work, your skills lead.</h2>
-    <p>Here’s how that looks for people like you. Pick yours and we’ll start your plan.</p>
+<!-- Under the dashboard: the weekly email (8 Dec 2026, the owner: "remove the whatever your work plan, have the
+     newsletter container"). Then the tiles in full: this week's news, podcasts, courses on video, something to
+     try and the latest tools. Then people to learn with, help near you and the pledge. Reference material follows
+     under "Good to know". The weekly email is a placeholder until a mailing service is chosen: it isn't a form, so
+     nothing can be sent, and the button only says so (src/main.js). -->
+<section class="nl" id="newsletter" aria-labelledby="nlh">
+<div class="wrap wide nlin">
+  <div class="media r1x1 noimg tone-blue nlimg" data-img="newsletter" data-sizes="140px" aria-hidden="true"></div>
+  <div class="nltext">
+    <p class="kick">Weekly email</p>
+    <h2 id="nlh">This week in AI, in your inbox</h2>
+    <p>One short email a week: what changed, and one thing to try. Free, and easy to leave.</p>
   </div>
-  <div class="pgrid">
-    <article class="pc">
-      <p class="you" hidden>Your kind of work</p>
-      <h3>Café, bar or shop</h3>
-      <div class="split"><div class="me"><b>Your skills</b>The welcome, and the last word on every reply.</div><div class="ai"><b>AI support</b>Drafts kind, specific replies to reviews and enquiries.</div></div>
-      <button class="btn sm" type="button" data-role="hospitality">Get my plan<span class="vh"> for a café, bar or shop</span></button>
-    </article>
-    <article class="pc">
-      <p class="you" hidden>Your kind of work</p>
-      <h3>Plumber, electrician or builder</h3>
-      <div class="split"><div class="me"><b>Your skills</b>Pricing, scope and what you sign your name to.</div><div class="ai"><b>AI support</b>Turns a voice note or a photo into a tidy quote.</div></div>
-      <button class="btn sm" type="button" data-role="trades">Get my plan<span class="vh"> for a plumber, electrician or builder</span></button>
-    </article>
-    <article class="pc">
-      <p class="you" hidden>Your kind of work</p>
-      <h3>Designer</h3>
-      <div class="split"><div class="me"><b>Your skills</b>The idea, the taste, and a check of every crop.</div><div class="ai"><b>AI support</b>Makes the size versions for every channel.</div></div>
-      <button class="btn sm" type="button" data-role="designer">Get my plan<span class="vh"> for a designer</span></button>
-    </article>
-    <article class="pc">
-      <p class="you" hidden>Your kind of work</p>
-      <h3>Teacher or trainer</h3>
-      <div class="split"><div class="me"><b>Your skills</b>Knowing each learner, and the personal touch.</div><div class="ai"><b>AI support</b>Drafts feedback comments from your bullet points.</div></div>
-      <button class="btn sm" type="button" data-role="teacher">Get my plan<span class="vh"> for a teacher or trainer</span></button>
-    </article>
-    <article class="pc">
-      <p class="you" hidden>Your kind of work</p>
-      <h3>Bookkeeper or accountant</h3>
-      <div class="split"><div class="me"><b>Your skills</b>Judgement, sign-off and the tax position.</div><div class="ai"><b>AI support</b>Suggests categories and flags odd items to check.</div></div>
-      <button class="btn sm" type="button" data-role="finance">Get my plan<span class="vh"> for a bookkeeper or accountant</span></button>
-    </article>
-    <article class="pc">
-      <p class="you" hidden>Your kind of work</p>
-      <h3>Team lead or manager</h3>
-      <div class="split"><div class="me"><b>Your skills</b>The decision, and what you say to whom.</div><div class="ai"><b>AI support</b>Turns long meetings and threads into short updates.</div></div>
-      <button class="btn sm" type="button" data-role="manager">Get my plan<span class="vh"> for a team lead or manager</span></button>
-    </article>
+  <div class="nlform" role="group" aria-labelledby="nlLab">
+    <label id="nlLab" for="nlEmail">Your email</label>
+    <div class="nlrow"><input id="nlEmail" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="nlNote"><button class="btn sun" id="nlGo" type="button">Sign me up</button></div>
+    <p class="nlnote" id="nlNote">Opening soon. Nothing you type here is sent yet.</p>
+    <p class="nlstatus" id="nlStatus" role="status"></p>
   </div>
-  <div class="invite">
-    <div>
-      <h3>Don’t see your work?</h3>
-      <p>Tell us in a sentence, in any language. You’ll get four tasks split into your skills and AI support, a four-week start and a few guardrails. Free, with no sign-up.</p>
-      <p class="also">Starting out? <button class="linkish" type="button" data-open="early">Plan for starting out</button> <span aria-hidden="true">·</span> Run a team? <button class="linkish" type="button" data-open="owner">Plan for my team</button> <span aria-hidden="true">·</span> <a href="/how-it-works/">How it works</a></p>
-    </div>
-    <button class="btn blue" type="button" data-ask="">Tell us your situation</button>
-  </div>
-</section>
 </div>
+</section>
 
 <!-- The page is a main column with a rail of ads beside it on wide screens. Ads are self-hosted direct or house ads
      from src/data/ads.json (src/ads.js), each in a box of fixed size, so nothing moves when one arrives. -->
@@ -285,25 +244,6 @@
   <div class="ad tall stick" data-slot="tall"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
 </aside>
 </div>
-
-<!-- The weekly email. A placeholder until a mailing service is chosen: it isn't a form, so nothing can be sent, and
-     the button only says so (src/main.js). -->
-<section class="nl" id="newsletter" aria-labelledby="nlh">
-<div class="wrap wide nlin">
-  <div class="media r1x1 noimg tone-blue nlimg" data-img="newsletter" data-sizes="140px" aria-hidden="true"></div>
-  <div class="nltext">
-    <p class="kick">Weekly email</p>
-    <h2 id="nlh">This week in AI, in your inbox</h2>
-    <p>One short email a week: what changed, and one thing to try. Free, and easy to leave.</p>
-  </div>
-  <div class="nlform" role="group" aria-labelledby="nlLab">
-    <label id="nlLab" for="nlEmail">Your email</label>
-    <div class="nlrow"><input id="nlEmail" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="nlNote"><button class="btn sun" id="nlGo" type="button">Sign me up</button></div>
-    <p class="nlnote" id="nlNote">Opening soon. Nothing you type here is sent yet.</p>
-    <p class="nlstatus" id="nlStatus" role="status"></p>
-  </div>
-</div>
-</section>
 
 <div class="page wrap wide">
 <div class="col">

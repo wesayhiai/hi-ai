@@ -46,18 +46,6 @@
   --sec-ai:#E9E3FF; --sec-hi:#EBF8C9;
   color-scheme:light;
 }
-/* The dark palette is the handover's own event colours: ink background, panel cards, lime and lilac as text.
-   Nothing sets <html data-theme="dark"> yet: whether readers start in light or follow their device is the owner's
-   call (asked 7 Dec 2026). */
-:root[data-theme="dark"]{
-  --paper:#121218; --card:#1E1E28; --ink:#F3F3F6; --muted:#B9B9C6; --line:#30303C;
-  --ai-ink:#B6A4FF;      /* lilac: "ai" as text on dark, 8.7:1 */
-  --ai-soft:#25213F; --hi-soft:#1F2614; --hi-line:#C6FF3D;
-  --band:#1E1E28; --on-band:#F3F3F6; --band-muted:#B9B9C6; --band-line:#3A3A48;
-  --hard:#000000; --edge:#FFFFFF;
-  --sec-ai:#211D38; --sec-hi:#1B2311;
-  color-scheme:dark;
-}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
@@ -84,8 +72,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hiai{font-family:var(--brand);font-weight:900;font-size:26px;letter-spacing:-.045em;line-height:.9}
 .hiai .h{color:var(--ink)}
 .hiai .a{color:var(--ai)}
-:root[data-theme="dark"] .hiai .h{color:var(--hi)}
-:root[data-theme="dark"] .hiai .a{color:var(--ai-ink)}
 .nav{display:flex;align-items:center;gap:18px}
 .nav a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
 .nav a:hover{color:var(--ai-ink)}
@@ -122,7 +108,6 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero h1{grid-column:1;grid-row:1;margin:0}
 .hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6.2vw,66px);line-height:1.02;letter-spacing:-.03em}
 .hero h1 mark{background:none;color:var(--ai);padding:0}
-:root[data-theme="dark"] .hero h1 mark{color:var(--ai-ink)}
 .hero .lede{margin-top:16px;max-width:36em;font-size:18.5px;line-height:1.5;color:var(--muted)}
 .hero .lede b{color:var(--ink);font-weight:600}
 
@@ -334,6 +319,8 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .dlisten{grid-column:1/5}
   .dwatch{grid-column:5/9}
   .dtry{grid-column:9/13}
+  /* The step card takes up whatever height READ adds, so its links stay level with READ's foot. */
+  .dask .steps{flex:1 0 auto}
 }
 /* A tile: a white card with a label pill (READ, LISTEN, WATCH, TRY), a short heading and a link to the full section
    pinned to the bottom. */
@@ -352,13 +339,19 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .dbtn{appearance:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
 .dbtn:hover:not(:disabled){background:var(--hi)}
 .dbtn:disabled{border-color:var(--line);color:var(--edge-line);cursor:default}
-.dtrack{flex:1 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - 44px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px;min-height:228px}
+/* The track's floor is the tallest a card can be: photo 150, type 23, three title lines 66, three so-what lines 60, link
+   20, four 8px gaps, 14px padding, 2px border and the track's own 4px. So nothing moves when the cards arrive. */
+.dtrack{flex:1 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - 44px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px;min-height:371px}
 .dtrack::-webkit-scrollbar{display:none}
 @media (min-width:700px) and (max-width:999.98px){.dtrack{grid-auto-columns:calc(50% - 28px)}}
 .dtrack:focus-visible{outline-offset:-3px}
 /* Each card fills the row's height; its clamped lines never need more than the track's minimum. position:relative
    keeps each card's hidden link words inside the carousel; without it the page scrolled sideways. */
 .dn{position:relative;scroll-snap-align:start;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dn>.media{flex:none;height:150px;aspect-ratio:auto;margin:-14px -16px 0;border-radius:calc(var(--r-sm) - 1px) calc(var(--r-sm) - 1px) 0 0}
+.dn>.media .credit{font-size:10.5px;right:6px;bottom:6px}
+/* Beside the step card (from 1000px) the photo is shorter, 120 instead of 150, so the floor drops by 30 too. */
+@media (min-width:1000px){.dn>.media{height:120px}.dtrack{min-height:341px}}
 .dn .tys{height:23px;overflow:hidden;flex:none}
 .dn h3{font-size:18px;line-height:22px;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
 .dn .dso{font-size:14.5px;line-height:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
@@ -393,14 +386,16 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .dind{font-size:14px;font-weight:600;color:var(--muted)}
 .dind::before{content:"";display:inline-block;width:.5em;height:.85em;margin-right:.45em;border-right:2.5px solid var(--ai);border-bottom:2.5px solid var(--ai);transform:rotate(40deg) translateY(-.1em)}
 @media (min-width:700px){.dtools .dind{grid-column:2;grid-row:1/3;align-self:end}}
-.dtl{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:min(72%,240px);grid-template-rows:148px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px}
+.dtl{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:min(72%,240px);grid-template-rows:152px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px}
 .dtl::-webkit-scrollbar{display:none}
-@media (min-width:700px){.dtl{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,148px);overflow:visible;margin:0;padding:0}}
-@media (min-width:1100px){.dtl{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:148px}}
+@media (min-width:700px){.dtl{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,152px);overflow:visible;margin:0;padding:0}}
+@media (min-width:1100px){.dtl{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:152px}}
 .tm{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;color:var(--ink);text-decoration:none}
 .tm:hover{border-color:var(--ink)}
 .tm:hover b{color:var(--ai-ink)}
-.tm b{font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmh{display:flex;align-items:center;gap:8px;height:24px;min-width:0}
+.tm .ticon{flex:none;width:24px;height:24px;object-fit:contain}
+.tm b{min-width:0;font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tmby{font-size:13px;line-height:17px;color:var(--muted)}
 .tmnew{margin-top:4px;font-size:13.5px;line-height:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .tmp{margin-top:auto;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:16px;color:var(--ai-ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -422,7 +417,9 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .tgrid{display:grid;gap:14px}
 @container (min-width:640px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tc{position:relative;container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:84px}
-.tc h3{font-size:21px;letter-spacing:-.015em}
+.tc h3{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.015em}
+/* The maker's own icon beside the name: a fixed box, so the heading doesn't move when it loads. */
+.tc .ticon{flex:none;width:32px;height:32px;object-fit:contain}
 .tc .dby{font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
 .tc p,.tc li{font-size:15px}
 .tc .src{font-weight:600;font-size:14.5px}
@@ -500,7 +497,6 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .split b{display:table;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px 2px;margin-bottom:8px}
 .ai{background:var(--ai-soft)} .ai b{background:var(--ai-ink);color:#fff}
 .me{background:var(--hi-soft)} .me b{background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
-:root[data-theme="dark"] .ai b{background:var(--ai);color:#fff}
 .tool{padding:14px 22px;font-size:15px;border-top:1px solid var(--line)}
 .tool b{font-weight:600}
 .tool .tlinks{display:block;margin-top:6px;color:var(--muted)}.tool .tlinks a{font-weight:600}
@@ -921,7 +917,6 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .mx:hover{border-color:var(--ink)}
 .nudge{position:fixed;left:12px;bottom:12px;right:12px;max-width:400px;z-index:40;background:#121218;color:#F3F3F6;border-radius:var(--r);padding:16px 18px;box-shadow:0 6px 0 rgba(18,18,24,.3),0 14px 34px rgba(0,0,0,.22)}
 .nudge[hidden]{display:none}
-:root[data-theme="dark"] .nudge{background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.5)}
 .nudge b{display:block;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
 .nudge p{font-size:15px;color:#B9B9C6}
 .nudge .row{display:flex;gap:10px;margin-top:12px}
@@ -975,7 +970,6 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .send:hover{background:#4A2DD6}
 .send:hover svg{transform:translateX(3px)}
 .send:disabled{opacity:.5;cursor:progress}
-:root[data-theme="dark"] .send{background:var(--ai)}
 @media (min-width:640px){
   .ask{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic lab bar" "ic text bar";column-gap:14px;padding:14px 14px 14px 22px}
   .askic{align-self:start;margin-top:1px}
