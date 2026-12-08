@@ -21,6 +21,8 @@ import ADS from "./data/ads.json" with { type: "json" };
 import SECTION_IMAGES from "./data/section-images.json" with { type: "json" };
 
 const $ = id => document.getElementById(id);
+// Version C's landing: three questions, one at a time ("three steps" below). Null on the other versions.
+const STEPS = $("steps");
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /* "2026-12-06" to "6 December 2026", without depending on the browser's locale. */
@@ -64,9 +66,13 @@ $("role").innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}
 // Nothing is sent anywhere.
 const PICK_NONE = '<option value="">Pick one</option>';
 const pickOpts = list => PICK_NONE + list.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
-$("pkRole").innerHTML = pickOpts(Object.entries(ROLES).map(([k, r]) => [k, r.label]));
-$("pkAud").innerHTML = pickOpts(["early", "person", "owner"].filter(k => Object.hasOwn(OPTIONS.audience, k)).map(k => [k, OPTIONS.audience[k]]));
-$("pkExp").innerHTML = pickOpts(Object.entries(OPTIONS.experience));
+// The dropdowns; the three-step landing (version C) has none and asks the same things one at a time.
+const PICKS = $("pkRole") ? ["pkRole", "pkAud", "pkExp"] : [];
+if (PICKS.length) {
+  $("pkRole").innerHTML = pickOpts(Object.entries(ROLES).map(([k, r]) => [k, r.label]));
+  $("pkAud").innerHTML = pickOpts(["early", "person", "owner"].filter(k => Object.hasOwn(OPTIONS.audience, k)).map(k => [k, OPTIONS.audience[k]]));
+  $("pkExp").innerHTML = pickOpts(Object.entries(OPTIONS.experience));
+}
 const PICK_HINT = "The page changes to fit, and nothing leaves your device.";
 const PICKED = 'Done. See <a href="#people" data-go="people">People like you</a>, <a href="#learn" data-go="learn">videos</a> and <a href="#weekly" data-go="weekly">This week</a>.';
 const PEOPLE_CARDS = [...document.querySelectorAll(".pgrid .pc")];
@@ -91,12 +97,14 @@ function applyPicks() {
   renderVideos(experience);
   $("pkOut").innerHTML = only.length ? PICKED : esc(PICK_HINT);
 }
-for (const id of ["pkRole", "pkAud", "pkExp"]) $(id).addEventListener("change", applyPicks);
+for (const id of PICKS) $(id).addEventListener("change", applyPicks);
 /* After the box or the question sheet, the picks show what was settled on, and the same parts of the page follow. */
 function syncPicks(a) {
-  if (Object.hasOwn(ROLES, a.role)) $("pkRole").value = a.role;
-  if (Object.hasOwn(OPTIONS.audience, a.audience)) $("pkAud").value = a.audience;
-  if (Object.hasOwn(OPTIONS.experience, a.experience)) $("pkExp").value = a.experience;
+  if (PICKS.length) {
+    if (Object.hasOwn(ROLES, a.role)) $("pkRole").value = a.role;
+    if (Object.hasOwn(OPTIONS.audience, a.audience)) $("pkAud").value = a.audience;
+    if (Object.hasOwn(OPTIONS.experience, a.experience)) $("pkExp").value = a.experience;
+  }
   markPeople(a.role);
   renderVideos(a.experience);
 }
@@ -535,6 +543,7 @@ function updateCount() {
 }
 /* Take the visitor to the box: every "get my plan" button on the page leads here now. */
 function focusAsk() {
+  if (STEPS) goStep(1);
   $("ask").scrollIntoView({ behavior: "smooth", block: "center" });
   sit.focus({ preventScroll: true });
 }
@@ -601,6 +610,7 @@ function showReply(a, known, welcome, lang) {
    question sheet on it. */
 function fallback(text) {
   const g = readSituation(guessFromText(text), { place, language: $("aiLang").value });
+  if (STEPS) { finishSteps(g.answers, g.known, ""); return; }
   setAnswers(g.answers, [...g.known, ...LISTS]);
   openModal(undefined, g.known.length
     ? "We’ve filled in what we could from what you wrote. Check these and add anything we missed."
@@ -617,6 +627,13 @@ async function askSituation(e) {
     sit.focus();
     return;
   }
+  if (STEPS) { stepText = text; st.textContent = ""; goStep(2); focusStep(2); return; }
+  readText(text);
+}
+/* Read the note: the AI if it's on, else the word list here. Shapes the page and shows the plan, or opens the
+   question sheet when there's too little to go on. On the stepped landing, the step answers win (finishSteps). */
+async function readText(text) {
+  const st = $("askStatus");
   if (aiKnown && !aiLive) { st.textContent = ""; fallback(text); return; }
   asking = true;
   $("send").disabled = true;
@@ -638,6 +655,7 @@ async function askSituation(e) {
   const a = check.answers;
   const known = Array.isArray(r.known) ? r.known.filter(k => FIELDS.includes(k)) : [];
   const welcome = cleanWelcome(r.welcome);
+  if (STEPS) { finishSteps(a, r.understood === true ? known : known.filter(k => k === "place" || k === "language"), welcome, known.includes("language") ? a.language : ""); return; }
   if (r.understood !== true) {
     // Not enough to go on: the role and audience it picked are only guesses, so keep just where and which language.
     setAnswers(a, known.filter(k => k === "place" || k === "language"));
@@ -661,6 +679,71 @@ document.querySelectorAll("[data-fill]").forEach(b => b.addEventListener("click"
   sit.focus();
 }));
 document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", focusAsk));
+
+/* ---------- three steps (version C) ---------- */
+// The landing as three questions, one at a time: your work in a sentence (the box), where you are in your work, and
+// how much you use AI. The four states share one grid cell, so the card keeps its height as you go; the ones not
+// showing are inert. The last answer reads the sentence, and the step answers win for stage and AI use.
+let stepText = "", stepAt = 0;
+const stepPick = { audience: "", experience: "" };
+// Next and each step's choices sit in the same place, so a quick double-click would also answer the next step.
+// Clicks that land this soon after a step appears are ignored.
+const STEP_SETTLE_MS = 350;
+const settling = () => performance.now() - stepAt < STEP_SETTLE_MS;
+function goStep(n) {
+  if (!STEPS) return;
+  stepAt = performance.now();
+  STEPS.dataset.step = String(n);
+  for (const s of STEPS.querySelectorAll(".step")) {
+    const on = s.dataset.n === String(n);
+    s.classList.toggle("on", on);
+    s.inert = !on;
+  }
+  STEPS.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("on", i < n));
+  $("stepN").textContent = n > 3 ? "Done" : `${n} of 3`;
+}
+/* Move focus to a step's question, so a screen reader reads it out and Tab goes on to its choices. */
+function focusStep(n) {
+  if (n === 1) { sit.focus({ preventScroll: true }); return; }
+  STEPS.querySelector(`.step[data-n="${n}"] .stepq`)?.focus({ preventScroll: true });
+}
+/* Mark the chosen option in a step (aria-pressed), so going back shows what was picked. */
+function pressOnly(b) {
+  for (const x of b.parentNode.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+}
+/* The end of the steps: what was read from the sentence, with the step answers for stage and AI use, and "Something
+   else" as the work when the sentence named none. Shapes the page, shows the reply and the plan. */
+function finishSteps(read, known, welcome, lang = "") {
+  const a = { ...read }, k = known.filter(f => FIELDS.includes(f));
+  for (const f of ["audience", "experience"]) if (stepPick[f]) { a[f] = stepPick[f]; if (!k.includes(f)) k.push(f); }
+  if (!k.includes("role")) { a.role = "other"; k.push("role"); }
+  setAnswers(a, [...k, ...LISTS]);
+  showReply(answers(), k, welcome, lang);
+  showPlan(true);
+}
+if (STEPS) {
+  STEPS.querySelectorAll("[data-aud]").forEach(b => b.addEventListener("click", () => {
+    if (settling()) return;
+    stepPick.audience = b.dataset.aud;
+    pressOnly(b);
+    goStep(3);
+    focusStep(3);
+  }));
+  STEPS.querySelectorAll("[data-exp]").forEach(b => b.addEventListener("click", () => {
+    if (settling()) return;
+    stepPick.experience = b.dataset.exp;
+    pressOnly(b);
+    goStep(4);
+    focusStep(4);
+    readText(stepText);
+  }));
+  STEPS.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => {
+    const n = Number(STEPS.dataset.step) - 1;
+    goStep(n);
+    focusStep(n);
+  }));
+  STEPS.querySelector("[data-restart]").addEventListener("click", () => { goStep(1); focusStep(1); });
+}
 
 /* ---------- the question sheet and the nudge ---------- */
 let lastFocus = null;

@@ -269,7 +269,18 @@ in a first step, with reference material at the end. Two versions were built for
   put, Have a listen, More to read, Courses and official help).
 - **B, people first:** hero, People like you, then the column: Try it, Videos, This week, the weekly email band, Find
   your people, Help near you, the pledge, Good to know (as A).
-- On the branch, B is the last commit on top of A: revert it to go with A.
+- **C, three steps:** B's order under a different landing (owner, 8 Dec 2026: "a more dynamic landing, just a
+  field, work, then career stage then use"). No dropdowns: one card asks one thing at a time. Step 1 is the box,
+  "What's your work?" with a Next button; step 2 "Where are you in your work?" (starting out or a student; working,
+  in a job or freelance; running a business or a team); step 3 "How much do you use AI?" (not tried it yet; dabbled
+  a bit; use it most weeks). The last answer reads the sentence (the AI if it's on, else the word list in the
+  browser, `finishSteps()` in `src/main.js`), and the step answers win for stage and AI use; a sentence that names
+  no work gets "Something else". Then the reply and the plan show and the page shapes itself as with the picks. All
+  four states share one grid cell (`.stepcells`), the hidden ones `inert`, so the card keeps its height. Back on
+  steps 2 and 3, "Start again" at the end; every "Tell us your situation" button goes back to step 1. The example
+  chips stay under the field (the local editions rewrite them), and "Rather pick from a list?" goes.
+- On the branch the versions are stacked: A, then B's order, then C's landing (the tip). Revert C to go with B;
+  revert C and then B to go with A.
 
 What changed, in both:
 

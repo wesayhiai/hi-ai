@@ -35,37 +35,58 @@
   <h1><span class="vh">We say HI AI: Human Intelligence boosted by AI. Your skills, supported by AI.</span><span class="unfold" aria-hidden="true"><span class="line">We say <b>H</b><span class="x">uman </span><b>I</b><span class="x">ntelligence boosted by</span> <b>AI</b>.</span></span><span class="big" aria-hidden="true">Your skills, <mark>supported by AI.</mark></span></h1>
   <p class="lede">Tell us about your work, in any language. We’ll show you where AI can help, and what stays yours.</p>
 
-  <!-- Three quick picks (8 Dec 2026, the owner: "define industry and career stage and AI literacy first when
-       landing"). Each fills the same answer in the question sheet and reshapes the page at once: your kind of work
-       leads People like you, the videos start at your level, This week and the reading list follow. Nothing is sent
-       anywhere. The options come from src/data (roles and options) in src/main.js; the status line keeps its space. -->
-  <div class="picks" role="group" aria-labelledby="pkH">
-    <p class="pkh" id="pkH">Start with three quick picks</p>
-    <div class="pkrow">
-      <label class="pk"><span>My work</span><select id="pkRole"><option value="">Pick one</option></select></label>
-      <label class="pk"><span>Where I am</span><select id="pkAud"><option value="">Pick one</option></select></label>
-      <label class="pk"><span>AI so far</span><select id="pkExp"><option value="">Pick one</option></select></label>
-    </div>
-    <p class="pkout" id="pkOut" role="status">The page changes to fit, and nothing leaves your device.</p>
+  <!-- Version C (8 Dec 2026, the owner: "a more dynamic landing, just a field, work, then career stage then use"):
+       one question at a time. Step 1 is the box, asking about your work in a sentence; step 2 where you are in your
+       work; step 3 how much you use AI. The last answer reads the sentence (the AI if it's on, else the word list in
+       the browser), and the step answers win for stage and AI use. All four states share one grid cell, so the card
+       keeps its height as you go (src/main.js, "three steps"). -->
+  <div class="steps" id="steps" data-step="1">
+    <div class="stepbar"><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span id="stepN" aria-live="polite">1 of 3</span></div>
+    <div class="stepcells">
+      <div class="step on" data-n="1">
+        <form class="ask" id="ask" novalidate>
+          <svg class="askic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <label class="asklab" for="sit">What’s your work?</label>
+          <textarea id="sit" name="situation" rows="2" maxlength="500" placeholder="I run a small café in Palma and lose hours to social posts" autocomplete="off" aria-describedby="askNote"></textarea>
+          <div class="askbar">
+            <span class="count" id="sitCount"></span>
+            <button class="send" id="send" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Next</span></button>
+          </div>
+        </form>
+        <div class="eg" role="group" aria-label="Examples to try">
+          <button type="button" data-fill="I’m a freelance designer and spend too long resizing work for clients">Freelance designer</button>
+          <button type="button" data-fill="I’m a student and want to use AI without cutting corners on my learning">Student</button>
+          <button type="button" data-fill="I manage a team of 12 and some of them are nervous about AI">Team of 12</button>
+          <button type="button" data-fill="I’m a plumber and quotes and invoices eat my evenings">Plumber</button>
+          <button type="button" data-fill="Llevo la contabilidad de pequeñas empresas en Valencia y nunca he probado la IA" lang="es">En español</button>
   </div>
-
-  <form class="ask" id="ask" novalidate>
-    <svg class="askic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    <label class="asklab" for="sit">What’s your situation?</label>
-    <textarea id="sit" name="situation" rows="2" maxlength="500" placeholder="I run a small café in Palma and lose hours to social posts" autocomplete="off" aria-describedby="askNote"></textarea>
-    <div class="askbar">
-      <span class="count" id="sitCount"></span>
-      <button class="send" id="send" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get my plan</span></button>
+        <p class="asknote" id="askNote">Please leave out names and private details. We don’t keep what you type. <a href="/how-it-works/#your-words">How this works</a></p>
+      </div>
+      <div class="step" data-n="2" role="group" aria-labelledby="s2q" inert>
+        <p class="stepq" id="s2q" tabindex="-1">Where are you in your work?</p>
+        <div class="opts">
+          <button type="button" data-aud="early" aria-pressed="false">Starting out or a student</button>
+          <button type="button" data-aud="person" aria-pressed="false">Working, in a job or freelance</button>
+          <button type="button" data-aud="owner" aria-pressed="false">Running a business or a team</button>
+        </div>
+        <button class="linkish back" type="button" data-back="">Back</button>
+      </div>
+      <div class="step" data-n="3" role="group" aria-labelledby="s3q" inert>
+        <p class="stepq" id="s3q" tabindex="-1">How much do you use AI?</p>
+        <div class="opts">
+          <button type="button" data-exp="never" aria-pressed="false">Not tried it yet</button>
+          <button type="button" data-exp="dabbled" aria-pressed="false">Dabbled a bit</button>
+          <button type="button" data-exp="weekly" aria-pressed="false">Use it most weeks</button>
+        </div>
+        <button class="linkish back" type="button" data-back="">Back</button>
+      </div>
+      <div class="step" data-n="4" inert>
+        <p class="stepq" id="s4q" tabindex="-1">All set.</p>
+        <p class="stepsub">The page below now fits your work, where you are and how much you use AI.</p>
+        <p class="stepgo"><a class="btn sm" href="#plan" data-go="plan">See my plan</a> <button class="linkish" type="button" data-restart="">Start again</button></p>
+      </div>
     </div>
-  </form>
-  <div class="eg" role="group" aria-label="Examples to try">
-    <button type="button" data-fill="I’m a freelance designer and spend too long resizing work for clients">Freelance designer</button>
-    <button type="button" data-fill="I’m a student and want to use AI without cutting corners on my learning">Student</button>
-    <button type="button" data-fill="I manage a team of 12 and some of them are nervous about AI">Team of 12</button>
-    <button type="button" data-fill="I’m a plumber and quotes and invoices eat my evenings">Plumber</button>
-    <button type="button" data-fill="Llevo la contabilidad de pequeñas empresas en Valencia y nunca he probado la IA" lang="es">En español</button>
   </div>
-  <p class="asknote" id="askNote">Please leave out names and private details. We don’t keep what you type. <a href="/how-it-works/#your-words">How this works</a></p>
   <p class="askstatus" id="askStatus" role="status"></p>
 
   <div class="reply" id="reply" hidden>
@@ -75,7 +96,6 @@
     <button class="btn alt sm" type="button" data-open="">Change my answers</button>
   </div>
 
-  <p class="orlist">Rather pick from a list? <button class="linkish" type="button" data-open="">Answer a few quick questions</button></p>
 </section>
 </div>
 

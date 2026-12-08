@@ -169,7 +169,7 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero h1{grid-row:1}
   .hero .lede{grid-row:2}
   .hero .hlogo{grid-column:2;grid-row:1/3;justify-self:center;align-self:center;width:250px;margin:6px 64px 0 0}
-  .hero .picks{grid-row:3}
+  .hero .picks,.hero .steps{grid-row:3}
   .hero .ask{grid-row:4}
   .hero .eg{grid-row:5}
   .hero .asknote{grid-row:6}
@@ -268,6 +268,45 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .pkrow{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pk{grid-template-columns:none;gap:6px}
   .pkout{height:1.45em;white-space:nowrap;text-overflow:ellipsis}
+}
+
+/* ---------- Three steps (version C, 8 Dec 2026) ----------
+   The landing as one question at a time, in one white card: the box (your work), then two rows of big choices. All
+   four states sit in the same grid cell and only the current one shows, so the card keeps the height of the tallest
+   and nothing under it moves between steps. Inside the card the box loses its own card look. */
+.steps{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--float);padding:16px 18px 20px}
+.stepbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stepbar .dots{display:flex;gap:5px}
+.stepbar .dots i{width:24px;height:6px;border-radius:99px;background:var(--line);transition:background .2s}
+.stepbar .dots i.on{background:var(--ai)}
+.stepcells{display:grid}
+.stepcells>.step{grid-area:1/1;min-width:0}
+.stepcells>.step:not(.on){visibility:hidden}
+.stepq{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px;outline:none}
+.stepsub{font-size:16px;color:var(--muted);margin-bottom:12px}
+.steps .ask{margin:0;padding:0;border:0;background:none;box-shadow:none;grid-template-columns:minmax(0,1fr);grid-template-areas:"lab" "text" "bar"}
+.steps .ask:focus-within{box-shadow:none}
+.steps .askic{display:none}
+.steps .asklab{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+/* A fixed height (three lines on phones, two wider, enough for the example) so the card never grows or shrinks
+   while someone types; longer notes scroll inside the field. */
+.steps .ask textarea{border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:var(--paper);field-sizing:fixed;min-height:0;max-height:none;height:calc(4.35em + 27px);overflow-y:auto}
+.steps .ask textarea:focus{border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.steps .askbar{margin-top:10px}
+.steps .eg{margin-top:4px}
+.steps .asknote{margin-top:10px}
+.step .opts{display:grid;gap:10px}
+.step .opts button{appearance:none;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:var(--r-sm);padding:15px 18px;font-weight:600;font-size:16.5px;line-height:1.3;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:background .12s,transform .12s}
+.step .opts button:hover{background:var(--hi);transform:translateY(-1px)}
+.step .opts button[aria-pressed="true"]{background:var(--hi)}
+.step .back{margin-top:16px}
+.stepgo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:4px}
+@media (min-width:640px){
+  .steps{padding:18px 24px 22px}
+  .steps .ask{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab lab" "text bar";column-gap:12px}
+  .steps .askbar{margin-top:0;align-self:end}
+  .steps .ask textarea{height:calc(2.9em + 27px)}
+  .step .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* ---------- From zero to confident, on video (8 Dec 2026) ----------
