@@ -32,7 +32,6 @@ const SIZES = {
   half: "(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw",
   thumb: "88px",
   role: "(min-width: 1100px) 240px, 28vw",
-  feat: "(min-width: 1000px) 400px, (min-width: 700px) 45vw, 100vw",
 };
 
 /* Fill a row of pill choices (radio or checkbox). Values are option keys; defs are ticked to start. */
@@ -57,6 +56,37 @@ chips("hours", "hours", "radio", OPTIONS.learningHours, [DEFAULTS.learningHours]
 const lang0 = languageFor(navigator.languages || [navigator.language]);
 $("aiLang").innerHTML = Object.entries(OPTIONS.language).map(([k, v]) => `<option value="${k}" lang="${k}"${k === lang0 ? " selected" : ""}>${esc(v)}</option>`).join("");
 $("role").innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === DEFAULTS.role ? " selected" : ""}>${esc(r.label)}</option>`).join("");
+
+/* ---------- long lists ---------- */
+/* This week's stories, the podcasts and the reading list show their first few items, with a "Show all" button under
+   them, so the page stays short and the story of the page reads on. Everything is in the page all along (only
+   hidden), and the button opens the rest. The button's space is in the HTML from the start, so nothing jumps when
+   the lists arrive. key: the list's id; its button is key + "More". */
+// Phones show fewer stories: each one is a tall card there.
+const CLIP = { stories: matchMedia("(max-width: 640px)").matches ? 3 : 5, pods: 4, feed: 4 };
+const CLIP_LABEL = { stories: n => `Show all ${n} stories`, pods: n => `Show all ${n} episodes`, feed: () => "Show the full list" };
+const clipOpen = new Set();
+function clip(key) {
+  const list = $(key), btn = $(`${key}More`);
+  const items = [...list.children].filter(el => el.matches("article, a"));
+  const open = clipOpen.has(key);
+  items.forEach((el, i) => { el.hidden = !open && i >= CLIP[key]; });
+  btn.hidden = open || items.length <= CLIP[key];
+  btn.textContent = CLIP_LABEL[key](items.length);
+}
+/* "Show all": open the rest of the list and move focus to the first item it revealed (its heading, or the link
+   itself in the reading list), so keyboard and screen reader users land on the new items. */
+for (const key of Object.keys(CLIP)) {
+  $(`${key}More`).addEventListener("click", () => {
+    const first = [...$(key).children].find(el => el.hidden);
+    clipOpen.add(key);
+    clip(key);
+    const target = first?.matches("a") ? first : first?.querySelector("h3");
+    if (!target) return;
+    if (!target.matches("a")) target.tabIndex = -1;
+    target.focus();
+  });
+}
 
 /* ---------- communities ---------- */
 /* Communities (communities.json): groups, meetups and learning networks that already exist. We link to them, we
@@ -88,10 +118,10 @@ function commCard(c, i, lead) {
     + `<div class="commfoot">${ext(c.url, `Visit <span class="on">${esc(c.where)}</span>`, "btn sm")}<span class="chk">Checked ${esc(shortDate(c.checked))}</span></div>`
     + `</div></article>`;
 }
-/* The first few cards show; the rest wait behind "Show all", so a long list doesn't push the page down. Groups marked
-   askFirst (volunteer-run ones we haven't heard back from) show in previews only: the build hides them on the live
-   site (vite.config.js) until the flag is taken off. */
-const COMM_FIRST = 7;
+/* The spotlight and the next few cards show; the rest wait behind "Show all", so a long list doesn't push the page
+   down. Groups marked askFirst (volunteer-run ones we haven't heard back from) show in previews only: the build hides
+   them on the live site (vite.config.js) until the flag is taken off. */
+const COMM_FIRST = 3;
 let commOpen = false;
 function renderComms() {
   const items = COMMS.items.filter(c => !c.askFirst || __SHOW_ASK_FIRST__);
@@ -361,12 +391,6 @@ function renderIssue() {
   $("tryWeek").innerHTML = i.tryThisWeek.map(x => `<li>${esc(x)}</li>`).join("");
   $("issueDate").textContent = longDate(i.date);
 }
-/* The feature card at the top of the page is the issue's cover: renderIssue fills its headline and intro, and this
-   gives it the lead story's photo. On an edition the nearest story leads, as it does in "This week". */
-function renderCover() {
-  const s = localFirst(ISSUE.stories, ED?.near)[0];
-  if (s) $("featMedia").innerHTML = mediaHtml(s.images, { ratio: "4x3", tone: "sun", sizes: SIZES.feat });
-}
 /* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
    placeholder tints take turns so a page of them still has some rhythm. A story tagged with places says where it's
    from, and on an edition the ones from nearby go first (src/editions.js). */
@@ -381,6 +405,7 @@ function renderStories() {
     + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
     + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`;
   }).join("") || '<p class="empty">Nothing for this world this week.</p>';
+  clip("stories");
 }
 /* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. Each source line
    already says where it's from; on an edition, nearby items go first. */
@@ -391,6 +416,7 @@ function renderFeed() {
     ext(n.url, `<span class="txt"><span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span class="gist">${esc(n.summary)}</span><em>${esc(n.source)}</em></span>`
       + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
+  clip("feed");
 }
 /* Podcasts (podcasts.json): free episodes on keeping your skills while you use AI, newest first. No cover art (it
    isn't ours to use): a headphones tile instead. Each card has its "So what for you" and "Keep in mind", like the
@@ -404,6 +430,7 @@ function renderPods() {
     + `<div class="so"><b>So what for you:</b> ${esc(p.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(p.keepInMind)}</p>`
     + ext(p.url, `Listen free <span class="on">on ${esc(p.where)}</span>`, "btn sm") + `</div></article>`).join("");
   $("podDate").textContent = longDate(PODS.lastUpdated);
+  clip("pods");
 }
 renderPods();
 // "Show all" opens the rest of the list and moves focus to the first group it revealed.
@@ -418,7 +445,6 @@ chips("worldf", "world", "radio", ISSUE.worlds, ["all"]);
 chips("newsf", "nf", "radio", FEED.filters, ["all"]);
 $("feedDate").textContent = longDate(FEED.lastUpdated);
 renderIssue();
-renderCover();
 renderStories();
 renderFeed();
 
@@ -611,6 +637,11 @@ $("mclose").onclick = closeModal;
 $("ov").addEventListener("click", e => { if (e.target === $("ov")) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("ov").hidden) closeModal(); });
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openModal(b.getAttribute("data-open") || undefined)));
+// "People like you": each card's button starts the plan with that kind of work picked.
+document.querySelectorAll("[data-role]").forEach(b => b.addEventListener("click", () => {
+  if (Object.hasOwn(ROLES, b.dataset.role)) $("role").value = b.dataset.role;
+  openModal();
+}));
 // data-go links scroll smoothly; the plan adds one of its own after this runs, so listen on the document.
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-go]");

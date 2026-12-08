@@ -17,6 +17,21 @@ const EDS = Object.entries(EDITIONS.editions);
 /* Section ids in page order, and data-slot / data-img values, for comparing a page with the home page. */
 const sectionIds = h => [...h.matchAll(/\n<section [^>]*\bid="([\w-]+)"/g)].map(m => m[1]);
 const all = (h, re) => [...h.matchAll(re)].map(m => m[1]).sort();
+/* The section bar's links go where they say, in the order those parts come down the page, so the bar reads like a
+   contents list. Checked on the home page and on every edition built from it. */
+function assertBarInOrder(h, what) {
+  const bar = h.match(/<nav class="cats"[\s\S]*?<\/nav>/)[0];
+  const ids = [...bar.matchAll(/data-go="([\w-]+)"/g)].map(m => m[1]);
+  assert.ok(ids.length >= 5, `${what}: section bar`);
+  const at = ids.map(id => h.indexOf(` id="${id}"`));
+  ids.forEach((id, i) => assert.ok(at[i] > 0, `${what}: the bar links to #${id}, which isn't on the page`));
+  assert.deepEqual(at, [...at].sort((x, y) => x - y), `${what}: the bar isn't in page order: ${ids.join(", ")}`);
+}
+
+test("the home page's section bar is in page order", () => {
+  /** A bar out of step with the page sends people up and down it; the story only works read in order. */
+  assertBarInOrder(home, "home page");
+});
 
 test("editions.json: every edition is complete and points at things that exist", () => {
   /** A missing field would show as a blank on the page, and a wrong place or section would break the build. */
@@ -51,11 +66,10 @@ test("each edition's page is the home page, rearranged: nothing lost or doubled"
     assert.deepEqual([...sectionIds(h)].sort(), [...sectionIds(home)].sort(), `${key}: same sections`);
     assert.deepEqual(all(h, /data-slot="(\w+)"/g), all(home, /data-slot="(\w+)"/g), `${key}: same ad slots`);
     assert.deepEqual(all(h, /data-img="([\w-]+)"/g), all(home, /data-img="([\w-]+)"/g), `${key}: same image slots`);
-    // The lead sections sit right under the first ad, in the order given, and lead the section bar too.
+    // The lead sections sit right under the first ad, in the order given, and the section bar follows the page.
     const afterAd = h.slice(h.indexOf('data-slot="leaderboard"'));
     assert.deepEqual(sectionIds(afterAd).slice(0, ed.lead.length), ed.lead, `${key}: lead sections under the ad`);
-    const bar = h.match(/<nav class="cats"[\s\S]*?<\/nav>/)[0];
-    assert.deepEqual([...bar.matchAll(/data-go="([\w-]+)"/g)].map(m => m[1]).slice(0, ed.lead.length), ed.lead, `${key}: section bar`);
+    assertBarInOrder(h, key);
     // Its own examples, with their languages, and the footer marks this edition as the current page.
     const eg = h.match(/<div class="eg"[\s\S]*?<\/div>/)[0];
     assert.equal([...eg.matchAll(/data-fill="/g)].length, ed.examples.length, `${key}: examples`);

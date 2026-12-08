@@ -1,8 +1,9 @@
 /* HI AI styles. Design tokens are the :root block. Fonts are self-hosted (src/fonts.js), so nothing loads from Google.
 
    The look ("clean cards", 7 Dec 2026): a light grey page with white cards. Big rounded corners, thin edges, plenty of
-   space, one solid button per card. The top of the home page is laid out like an account home: the one question as a
-   wide white bar with a solid button, a feature card beside a column of quick routes, then a row of ways in.
+   space, one solid button per card. The top of the home page is the one question as a wide white bar with a solid
+   button. Under it the page reads as a story (8 Dec 2026): a promise or people like you, something to try, this
+   week's news, people to learn with, help near you, then "Good to know" for reference.
 
    The brand comes from the owner's design handover ("we say hiai"): human = lime, AI = violet, and it never swaps.
    On light paper, lime is only ever a fill (behind ink text, never as text), and "hi" is set in ink with "ai" in
@@ -37,7 +38,7 @@
   --r:20px;              /* card corners */
   --r-lg:24px;           /* big cards: the feature, the product cards, the email band */
   --r-sm:12px;           /* buttons, fields, small tiles */
-  --edge-line:#CFCFD6;   /* the outline of a quick-route row: a step stronger than a card's edge */
+  --edge-line:#CFCFD6;   /* outlined pills and the dashed "get listed" edge: a step stronger than a card's edge */
   --float:0 1px 2px rgba(18,18,24,.04),0 10px 30px rgba(18,18,24,.07); /* the soft lift under the question bar */
   /* Section panels down the page take these in turn (violet, then lime), so each section is clearly its own. */
   --sec-ai:#E9E3FF; --sec-hi:#EBF8C9;
@@ -176,70 +177,45 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero .orlist{grid-row:8}
 }
 
-/* ---------- Under the question: the feature card and the quick routes ----------
-   The feature is this week's lead story (src/main.js fills it): a pill label, a big bold heading, one button, the
-   photo on the right. Beside it from 1000px, "Hi there" over outlined rows into the page, each with an icon, a label
-   and a chevron. */
-.start{display:grid;gap:28px;padding:22px 0 0}
-@media (min-width:1000px){.start{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:stretch}}
-.feat{position:relative;display:grid;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 24px}
-.feattext{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+/* ---------- The story under the box (8 Dec 2026) ----------
+   Full width, above the column and its rail: the pledge (when it opens the page) and "People like you". Each is its
+   own container, so its grid follows its own width. */
+.opener>section{margin-top:30px;container-type:inline-size}
 .pill{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px}
-.feat h2{font-family:var(--body);font-weight:700;font-size:clamp(27px,2.5vw,36px);line-height:1.08;letter-spacing:-.03em}
-.featdek{color:var(--muted);font-size:16px;line-height:1.5;max-width:30em}
-.feattext .btn{margin-top:6px}
-.featimg{position:relative;order:-1;min-width:0}
-.featimg .media{border-radius:16px;border:1px solid var(--line)}
-@media (min-width:700px){
-  .feat{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:36px;padding:36px 34px 36px 40px}
-  .featimg{order:0}
+
+/* People like you: a soft violet panel, one white card per kind of work ("Your skills" first, then "AI support", as
+   in the plan), and a card that invites everyone else to the box. Phones: the cards are a row you swipe, with the
+   next one peeking in, so the invitation stays near. */
+.people{position:relative;padding:32px 30px 30px;border-radius:var(--r-lg);background:var(--sec-ai)}
+.phead{max-width:46em;margin-bottom:24px;padding-right:128px}
+.phead h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.08;letter-spacing:-.025em}
+.phead p{margin-top:10px;color:var(--muted);font-size:17.5px}
+.people .stk.nametag{top:-12px;right:22px}
+.pgrid{display:grid;gap:14px}
+@container (max-width:599.98px){
+  .pgrid{grid-auto-flow:column;grid-auto-columns:min(84%,320px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px}
+  .pgrid::-webkit-scrollbar{display:none}
+  .pc{scroll-snap-align:start}
 }
-
-.routes{position:relative;display:flex;flex-direction:column;min-width:0}
-.hey{font-weight:600;font-size:18px;line-height:1.3;padding-top:4px}
-.routes h2{font-family:var(--body);font-weight:700;font-size:clamp(26px,2.3vw,32px);line-height:1.1;letter-spacing:-.03em;margin:6px 0 20px;padding-right:112px}
-.routes ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.route{appearance:none;display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:16px 18px 16px 20px;background:var(--card);border:1px solid var(--edge-line);border-radius:16px;color:var(--ink);font:inherit;font-weight:600;font-size:17px;line-height:1.25;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .12s,box-shadow .12s}
-.route:hover{border-color:var(--ink);box-shadow:0 8px 22px rgba(18,18,24,.08)}
-.route>span{flex:1;min-width:0}
-.route .ic{flex:none;width:24px;height:24px}
-.route .chev{flex:none;width:20px;height:20px;transition:transform .12s}
-.route:hover .chev{transform:translateX(3px)}
-
-/* ---------- More ways to start: product-style cards ----------
-   A soft violet panel with the keycap stickers and the heading, then one card per way in: a coloured icon tile,
-   a title, two lines, a small lime tag and a black button. Stacked on phones, two by two on tablets, one row from
-   1000px. */
-.ways{display:grid;gap:16px;padding:30px 0 6px}
-@media (min-width:700px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.ways{grid-template-columns:minmax(0,.9fr) repeat(3,minmax(0,1fr))}}
-/* What is HI AI? A soft lime panel high on the page: the goal in one line, then three cards (the goal, what you get,
-   the pledge), each with a straight icon tile. The pledge card links down to the pledge itself. */
-.about{margin-top:30px;padding:32px 30px 30px;border-radius:var(--r-lg);background:var(--sec-hi);scroll-margin-top:84px}
-.abhead{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:50em;margin-bottom:24px}
-.about h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.08;letter-spacing:-.025em}
-.abdek{color:var(--muted);font-size:17.5px;max-width:44em}
-.abgrid{display:grid;gap:16px}
-@media (min-width:800px){.abgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.abc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.abc h3{font-size:20px}
-.abc p{font-size:15.5px;color:var(--muted);flex:1}
-@media (max-width:640px){.about{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}}
-.waysart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:24px;border-radius:var(--r-lg);overflow:hidden;background:
-  radial-gradient(circle,color-mix(in srgb,var(--ai) 22%,transparent) 1.3px,transparent 1.8px) 0 0/16px 16px,var(--ai-soft)}
-.waysart h2{position:relative;font-family:var(--body);font-weight:700;font-size:clamp(26px,2.5vw,32px);line-height:1.08;letter-spacing:-.03em;max-width:7em}
-.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
-.pcard h3{font-size:21px;line-height:1.18;letter-spacing:-.02em}
-.pcard p{font-size:15.5px;color:var(--muted);flex:1}
-.pcard .btn{margin-top:6px}
-/* Icon tiles: flat fills with an ink edge, kept straight (only stickers tilt). */
-.ptile{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;margin-bottom:8px;border:1.5px solid #121218;box-shadow:0 3px 0 #121218}
-.ptile svg{width:26px;height:26px}
-.ptile.t-ai{background:var(--ai);color:#fff}
-.ptile.t-hi{background:var(--hi);color:#121218}
-.ptile.t-ink{background:#121218;color:var(--hi)}
-/* The "yellow tag" of the layout, in the brand's lime. */
-.ptag{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:#121218;background:var(--hi);border-radius:6px;padding:3px 8px 2px;margin-top:4px}
+@container (min-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:940px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* position:relative keeps each card's hidden button words inside the swipe row; without it they sat out past the
+   phone's edge and the whole page scrolled sideways. */
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.pc h3{font-size:20px;letter-spacing:-.015em}
+.pc .split{grid-template-columns:1fr;width:100%;flex:1;border-radius:var(--r-sm);overflow:hidden}
+.pc .split>div{padding:12px 14px 13px;font-size:15px}
+.invite{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 4px 0 var(--ink);padding:22px 24px}
+.invite>div{flex:1 1 380px;min-width:0}
+.invite h3{font-size:22px;letter-spacing:-.015em;margin-bottom:6px}
+.invite p{font-size:15.5px;color:var(--muted);max-width:42em}
+.invite .also{margin-top:10px;font-size:15px;color:var(--ink)}
+.invite .also a{font-weight:600}
+@media (max-width:640px){
+  .people{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}
+  .phead{padding-right:92px}
+  .people .stk.nametag{top:-18px;right:6px;transform:rotate(7deg) scale(.66);transform-origin:top right}
+}
 
 /* ---------- Stickers ----------
    The Gen Z touches, from the handover's sticker sheet: flat die-cut shapes with a white edge, a hard shadow and a
@@ -263,7 +239,25 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .key.ai{left:68px;top:34px;color:#fff;background:var(--ai);transform:rotate(8deg);box-shadow:0 7px 0 #121218}
 .keys .cursor{position:absolute;left:138px;top:76px;width:38px;height:38px;overflow:visible;transform:rotate(-8deg);filter:drop-shadow(0 4px 0 rgba(18,18,24,.42))}
 .keys .cursor path{fill:var(--pop);stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
-@media (min-width:1000px){.waysart{min-height:300px}.keys{left:24px;top:24px}}
+/* On "Try it", the keys sit in the panel's top corner, a little smaller. Too big for phones, so they show from a
+   640px column. */
+.try{position:relative}
+.try .keys{display:none}
+@container (min-width:640px){
+  .try .keys{display:block;left:auto;right:14px;top:-30px;transform:scale(.7);transform-origin:top right}
+  .try .sechead{padding-right:150px}
+}
+
+/* ---------- Good to know: where the story ends and the reference part of the page starts ----------
+   A big heading with a short split rule above it, a line, and links to each part below. Not a panel: the sections
+   under it are. */
+.gtk{margin:56px 0 0;padding:0 4px;scroll-margin-top:84px}
+.gtk::before{content:"";display:block;width:56px;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--hi) 50%,var(--ai) 50%);margin-bottom:16px}
+.gtk h2{font-family:var(--display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.03em}
+.gtk>p{margin-top:8px;color:var(--muted);font-size:17px;max-width:40em}
+.gtkl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.gtkl a{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:8px 15px}
+.gtkl a:hover{border-color:var(--ink);color:var(--ai-ink)}
 
 /* ---------- The plan (built in src/main.js) ---------- */
 .plansec{padding:34px 0 20px}
@@ -348,10 +342,11 @@ ul.tight li{margin:4px 0;font-size:15.5px}
 }
 section[id]{scroll-margin-top:84px}
 .col>section{margin-top:28px;padding:30px 28px;border-radius:var(--r-lg);background:var(--sec)}
-/* Panels alternate violet and lime down each column. nth-of-type counts sections only, so the ads between them, and
-   an edition moving sections up, keep the turn. */
-.col>section:nth-of-type(odd){--sec:var(--sec-ai)}
-.col>section:nth-of-type(even){--sec:var(--sec-hi)}
+/* Panels alternate lime and violet down each column, starting on lime so the first one ("Try it") differs from the
+   violet "People like you" above it. nth-of-type counts sections only, so the ads between them, and an edition
+   moving sections up, keep the turn. */
+.col>section:nth-of-type(odd){--sec:var(--sec-hi)}
+.col>section:nth-of-type(even){--sec:var(--sec-ai)}
 @media (max-width:640px){.col>section{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}}
 /* The plan sits right under the question, at a reading width. */
 .planwrap>section{max-width:880px}
@@ -400,8 +395,12 @@ section[id]{scroll-margin-top:84px}
 .media.tone-sun{--tint:var(--hi-line);--k:1.9}
 .media.tone-ink{--tint:var(--ink)}
 
-/* ---------- This week in AI: the stories (the issue's headline and intro are on the cover at the top). The first
-   story leads, across the column. */
+/* ---------- This week in AI: the editor's note (the issue's number, headline and intro), then the stories. The
+   first story leads, across the column. */
+.wnote{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px 20px;margin:-6px 0 22px;max-width:52em}
+.wmeta{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ai-ink);margin-bottom:6px}
+.wtitle{font-weight:800;font-size:clamp(20px,2.6vw,24px);line-height:1.15;letter-spacing:-.02em;margin-bottom:6px}
+.wnote>p:last-child{color:var(--muted);font-size:16px}
 .wl{margin:4px 0 8px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sgrid{display:grid;gap:18px;margin-top:22px}
 @container (min-width:560px){
@@ -456,8 +455,8 @@ section[id]{scroll-margin-top:84px}
 .commfoot .btn .on{font-weight:500;opacity:.8}
 .commfoot .chk{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:420px){.comm{flex-direction:column;gap:12px;padding:18px}}
-.commmore{margin-top:16px;text-align:center}
-.commmore:has(>[hidden]){display:none}
+.commmore,.showall{margin-top:16px;text-align:center}
+.commmore:has(>[hidden]),.showall:has(>[hidden]){display:none}
 .commadd{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;border:2px dashed var(--edge-line);border-radius:var(--r);padding:20px 22px;background:color-mix(in srgb,var(--card) 70%,transparent)}
 .commadd>div{flex:1 1 320px;min-width:0}
 .commadd h3{font-size:19px;line-height:1.2;margin-bottom:4px}
@@ -508,7 +507,8 @@ section[id]{scroll-margin-top:84px}
 .tp .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto}
 .tnote{margin-top:14px;font-size:14.5px;color:var(--muted)}
 
-/* Why this matters now. */
+/* Why this matters now: research links at the end of the reading list. */
+.news .subh{font-size:21px;letter-spacing:-.015em;margin:30px 0 12px}
 .sig{display:grid;gap:14px}
 @container (min-width:640px){.sig{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sig a{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;transition:box-shadow .12s,border-color .12s}
@@ -517,17 +517,6 @@ section[id]{scroll-margin-top:84px}
 .sig b{display:block;font-size:19px;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px}
 .sig span{display:block;font-size:15.5px;color:var(--muted)}
 .sig em{display:block;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ai-ink);margin-top:auto;padding-top:10px;font-weight:700}
-
-/* Your skills first, How it works, Who it's for. */
-.steps,.audg{display:grid;gap:14px}
-@container (min-width:640px){.steps,.audg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.steps>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
-.steps i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset;font-style:normal;font-family:var(--display);font-weight:800;font-size:14px;margin-bottom:12px}
-.steps b{display:block;font-size:19px;letter-spacing:-.015em;margin-bottom:4px}
-.steps span{font-size:15.5px;color:var(--muted)}
-.audg>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.audg b{font-size:20px;letter-spacing:-.015em}
-.audg span{font-size:15.5px;color:var(--muted);flex:1}
 
 /* Help near you and official help: groups of links as cards. */
 .lfeat{display:grid;gap:14px}
@@ -553,13 +542,24 @@ section[id]{scroll-margin-top:84px}
 .hg b{display:block;font-size:16.5px;margin-bottom:2px}
 .hg span{font-size:14.5px;color:var(--muted)}
 
-/* The pledge: a bold lime moment, with the split circle as its seal. */
-.col>section.pledge{background:none;margin:36px 0 0;padding:0 0 44px}
-.pl{background:var(--hi);border:1.5px solid #121218;border-radius:var(--r-lg);color:#121218;box-shadow:0 6px 0 #121218}
+/* The pledge: a bold lime moment, with the split circle as its seal and the slogan sticker on it. "What is HI AI?"
+   lives here too (#about is its text). It works full width at the top of the page or in the column. */
+.pledge{container-type:inline-size}
+#about{scroll-margin-top:84px}
+.col>section.pledge{background:none;margin:36px 0 0;padding:0 0 14px}
+.pl{position:relative;background:var(--hi);border:1.5px solid #121218;border-radius:var(--r-lg);color:#121218;box-shadow:0 6px 0 #121218}
+.pl>.body{gap:12px;padding:26px 24px 28px}
+@container (min-width:560px){.pl>.body{padding:34px 36px 36px}}
+.pl .pill{background:#121218;color:var(--hi)}
+.pl .stk.slogan{left:16px;top:16px;bottom:auto}
+.pl .pldek{font-size:17px;max-width:34em}
+.pl .plget{font-size:15px;max-width:38em;border-top:1.5px solid rgba(18,18,24,.2);padding-top:12px;margin-top:4px}
 .pl .media.noimg{--base:var(--hi);--tint:#121218;--k:.7;background-color:var(--hi)}
 .pl .media.noimg::after{width:clamp(70px,34%,150px);opacity:1;box-shadow:0 0 0 5px #fff,0 6px 0 5px rgba(18,18,24,.4)}
 @container (min-width:560px){.pl{flex-direction:row}.pl>.media{flex:0 0 40%;aspect-ratio:auto;min-height:280px}}
-.pl h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,3.8vw,29px);letter-spacing:-.015em;margin-bottom:8px}
+/* Phones: a shorter strip, so the promises come sooner. */
+@container (max-width:559.98px){.pl>.media{aspect-ratio:5/2}}
+.pl h2{font-family:var(--display);font-weight:800;font-size:clamp(25px,3.6vw,36px);line-height:1.06;letter-spacing:-.02em}
 .pl ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
 .pl li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:16.5px}
 .pl li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#121218;color:var(--hi);font-family:var(--display);font-weight:800;font-size:13px}
@@ -791,6 +791,8 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .sheetnote{margin:12px 0 8px;background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:15.5px}
 /* Hidden from sight, read by screen readers. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* hidden always hides, even on cards that set their own display (a hidden .comm or .pod stayed visible before). */
+[hidden]{display:none!important}
 /* The home page's top line (src/unfold.js): "We say HI AI." unfolds letter by letter into "We say Human Intelligence
    boosted by AI." The invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing
    below moves. Two tones, like the wordmark: the HI letters in ink, AI in violet. */

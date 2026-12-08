@@ -110,11 +110,7 @@ Since the "clean cards" pass (see "The look") the top of the home page sits full
 - Under the header, a light bar of section links (scrolls sideways on phones). It's on every page.
 - The page is a main column (`.col`) with a 300px rail of ads beside it from 1100px (`.rail`). Grids inside the column
   use container queries on the column's width, so they fit with or without the rail.
-- Order: hero (full width), plan and written plan (once asked), the start block (the issue's feature card beside
-  "Where would you like to start?"), "More ways to start" (three cards), "What is HI AI?" (`#about`), then the
-  column: leaderboard ad, This week (stories as cards, the first one leading across the column), reading list (cards
-  with a square thumbnail), the weekly email band (full width), then Start here, Simply put, Try it, Why this matters
-  now, Have a listen (`#listen`), How it works, Who it's for, Help near you, Official help, the pledge.
+- Order: since 8 Dec 2026 the page reads as a story; see "The story order" below for the order and the two versions.
 - Focused copy (the owner, 7 Dec 2026: "the landing paragraph is long, in fact there is a lot of copy. try a version
   that is more focused"): no label above the headline, a two-sentence lede, no three promises under the box, one-line
   section intros, shorter card text, and no "Your skills first. AI in support." section (its message is in "What is
@@ -186,14 +182,15 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   column (the owner, 7 Dec 2026: "add a bit more colour to the sections to help it be clearer"). It's done with
   `nth-of-type`, so ads in between and an edition's reordering keep the turn; the pledge keeps its own lime card. On
   phones the panels reach 8px further out. A grey third tint was tried and dropped as too flat.
-- The start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
+- Gone since the story order (8 Dec 2026), kept here for the history: the start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
   cover of this week's issue. Its heading and intro are `#issueTitle` / `#issueIntro` (moved out of `#weekly`), and
   its photo is the lead story's (`renderCover()` in `src/main.js`), so on the Mallorca edition it's the Balearic
   story's. Beside it, `.routes`: "Hi there / Where would you like to start?" with outlined rows (icon, label, chevron)
   to the plan, Simply put, This week and Help near you.
-- "More ways to start" (`#ways`): three product cards (`.pcard`: coloured icon tile, title, two lines, a small lime
+- Also gone (8 Dec 2026): "More ways to start" (`#ways`): three product cards (`.pcard`: coloured icon tile, title, two lines, a small lime
   tag, a black button).
-- "What is HI AI?" (`#about`, owner's request, 7 Dec 2026: "explains the pledge and goal"): a soft lime panel high on
+- Folded into the pledge (8 Dec 2026), and `#about` now points at the pledge's text: "What is HI AI?" (`#about`,
+  owner's request, 7 Dec 2026: "explains the pledge and goal"): a soft lime panel high on
   the page with the goal in a line and three cards: the goal (keep people's skills growing as AI gets better), what
   you get, and the pledge in one line ("starting with your skills first") with a "Read the pledge" button to
   `#pledge`. The section bar ends with a link to it on every page.
@@ -208,9 +205,9 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   came from a publisher we could vouch for. `tests/podcasts.test.mjs` checks the fields, dates and order.
 - Stickers are flat (no gloss or gradients; the owner: "go back to the flat sticker design"): a solid fill, a white
   or ink edge, a hard offset shadow, a slight tilt. Add one as `<span class="stk …" aria-hidden="true">` tucked into a
-  card corner; the card must read the same without it. Today: `.slogan` ("No slop. Just skills.") on the feature
-  photo, `.nametag` ("Hello, my name is human") on the routes, the "hi" and "ai" keys with a pink cursor beside "More
-  ways to start". Icons that do a job (the route icons, the card tiles) stay straight: only stickers tilt.
+  card corner; the card must read the same without it. Today (since 8 Dec 2026): `.slogan` ("No slop. Just skills.")
+  on the pledge card, `.nametag` ("Hello, my name is human") on People like you, the "hi" and "ai" keys with a pink
+  cursor in Try it's top corner. Icons that do a job (the podcast and group tiles) stay straight: only stickers tilt.
 - Vite never inlines font files (`assetsInlineLimit` in `vite.config.js`): a data: font breaks the CSP.
 
 ### Images
@@ -261,6 +258,52 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   without JavaScript; pressing it says "Not open yet, so nothing was sent." (a test checks this). When the service
   is chosen: double opt-in, a privacy page section, and the CSP's `form-action`/`connect-src` if it posts elsewhere.
 
+## The story order (8 Dec 2026)
+
+The owner: "I think there could be a tighter flow of content, more inspirational. Could we start with the pledge or
+the sectors and inspire and encourage use." The page under the box now reads as a story that pulls you in and ends
+in a first step, with reference material at the end. Two versions were built for the owner to pick from:
+
+- **A, pledge first:** hero, the pledge (a promise), People like you, then the column: Try it, This week, the weekly
+  email band, Find your people, Help near you, Good to know (Questions, Simply put, Have a listen, More to read,
+  Courses and official help).
+- **B, people first:** hero, People like you, then the column: Try it, This week, the weekly email band, Find your
+  people, Help near you, the pledge, Good to know (as A).
+
+What changed, in both:
+
+- Cut as repeats: the start block (feature card plus "Where would you like to start?" routes), "More ways to start",
+  "How it works" (`#how`) and "Who it's for" (`#who`). The routes and cards only pointed at sections; the three steps
+  and the audiences are now one line and two links in People like you's closing card, which also links
+  /how-it-works/.
+- "What is HI AI?" is part of the pledge: pill "The HI AI pledge", the heading "Use AI, and keep getting better at
+  what you do.", the goal in a line, the five promises (unchanged), then what you get. `#about` is the pledge's text,
+  so old links land there. "Why this matters now" (`#signals`) is the end of the reading list (`#news`).
+- The issue's number, headline and intro sit in a small editor's note at the top of This week (`.wnote`), since the
+  feature card has gone.
+- People like you (`#people`, `.people`): six kinds of work (café, bar or shop; a trade; designer; teacher or
+  trainer; bookkeeper or accountant; team lead or manager), each card "Your skills" then "AI support" (shortened from
+  the tasks in `roles.json`) and a "Get my plan" button that opens the question sheet with that role picked
+  (`data-role`, in `src/main.js`). The last card, "Don't see your work?", sends everyone else to the box, with links to
+  plans for starting out and for a team. On phones the six cards are a row you swipe. Each card is
+  `position:relative` so its hidden button words stay inside that row (without it the page scrolled sideways).
+- Good to know (`#more`, `.gtk`): a big heading, a line and links to each reference section. It's a `div`, not a
+  section, so the panel colours keep alternating.
+- Long lists show their first few and a "Show all" button (`clip()` in `src/main.js`): stories 5 (3 on phones),
+  podcasts 4, reading list 4, communities the spotlight and 3. The button's space is in the HTML, so nothing jumps.
+  `[hidden]{display:none!important}` in the CSS makes `hidden` win over a card's own `display`: before it, hidden
+  community cards still showed and "Show all groups" did nothing.
+- Stickers moved with their sections: the slogan to the pledge card, the name tag to People like you, the hi/ai keys
+  to Try it (from a 640px column).
+- Column panels now start on lime (`nth-of-type(odd)`), so Try it differs from the violet People like you above it.
+- The section bar has seven stops in page order (A: Our promise, People like you, Try it, This week, Communities, Near
+  you, Good to know; B moves Our promise after Near you), on every page. On an edition the bar follows the edition's
+  own order (`applyEdition()` sorts the links by where their section now sits), and a test checks the bar is in page
+  order on the home page and every edition.
+- Page length at 1440px went from about 24,900px to 14,800px, and on a 390px phone from about 47,700px to 24,500px.
+- Copy: "Try one now. It takes ten minutes.", "Whatever your work, your skills lead.", "Courses and official help",
+  shorter Find your people and Help near you lines.
+
 ## Local editions (7 Dec 2026)
 
 A local edition is the home page at its own path with local things first: `/mallorca/` is the first. Where AI use is
@@ -268,7 +311,7 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 
 - Each edition is an entry in `src/data/editions.json`, keyed by its path: its `place` (the "Help near you" place it
   starts on), `near` (places whose stories go first), title and description, lede, example chips (with
-  `lang` for any not in English), `lead` (section ids moved up, under the first ad) and the main-site note (`ask`,
+  `lang` for any not in English), `lead` (section ids moved up, under the first ad; the section bar follows) and the main-site note (`ask`,
   `hint`). Its `<key>/index.html` is a stub; `vite.config.js` builds the page from `index.html` with
   `applyEdition()` (`scripts/editions.mjs`), so editions never drift from the home page. The build stops if a part
   of `index.html` it changes has gone, and a test checks nothing is lost or doubled.
@@ -308,7 +351,8 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   bar): cards built like the podcast cards from `src/data/communities.json`, an icon per kind of group (no logos:
   they aren't ours), what it is, where and what it costs, who runs it, "Why we like it", "Keep in mind", the date
   checked and one "Visit" link. The list follows the place picked in "Help near you" (`COMM_NEAR` in
-  `src/main.js`): groups there first, then online ones open to anyone, then the rest. Seven show, the rest behind
+  `src/main.js`): groups there first, then online ones open to anyone, then the rest. The spotlight and three more
+  show (seven until 8 Dec 2026), the rest behind
   "Show all". `spotlight` names this week's group for the main site (`main`) and for each edition (`mallorca`): it
   leads across the column, and it's the one the weekly email features.
 - The owner approved the 16 groups and the first spotlights (National Digital Inclusion Network on the main site,
