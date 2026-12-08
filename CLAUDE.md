@@ -35,6 +35,8 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 |---|---|
 | `index.html`, `how-it-works/`, `privacy/`, `404.html` | The pages (Vite multi-page). No inline styles or scripts: the CSP forbids them. |
 | `mallorca/index.html` | A stub. The build makes the Mallorca edition from `index.html` (see "Local editions"). Edit `index.html`, not this. |
+| `this-week/`, `podcasts/`, `videos/`, `try-it/`, `tools/`, `communities/`, `near-you/`, `our-promise/`, `good-to-know/` (and the same under `mallorca/`) | Stubs. The build makes each section page from `index.html` (see "Pages"). Edit `index.html`, not these. |
+| `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`) and each section page (`pageFrom()`), used by `vite.config.js`. |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
@@ -50,7 +52,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line). |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), podcasts (`podcasts.test.mjs`) and communities plus the Follow line (`communities.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), podcasts (`podcasts.test.mjs`) and communities plus the Follow line (`communities.test.mjs`). |
 
 ## Commands
 
@@ -295,7 +297,9 @@ in a first step, with reference material at the end. Two versions were built for
   nothing moves as they fill; `tests/dashboard.test.mjs` checks the shape. Under it: the weekly email band, then the
   column in the tiles' order (This week, Have a listen, Videos, Try it, Latest AI tools), Find your people, Help near
   you, the pledge, Good to know (Questions, Simply put, More to read, Courses and official help). The bar has nine
-  stops in that order. The email band, footer and plan summary are white now (`--band` is light).
+  stops in that order. The email band, footer and plan summary are white now (`--band` is light). Since the pages
+  (see "Pages"), that column is in `index.html` only: the built home page stops after the weekly email, and each tile,
+  link and bar stop goes to its own page.
 - D, second round (owner, 8 Dec 2026: "the news should have the images, the tools should have the icons of the
   tools, remove the whatever your work plan, have the newsletter container"): People like you ("Whatever your work,
   your skills lead.") is gone from D, and the weekly email band sits in its place; the step card's first link is
@@ -308,6 +312,16 @@ in a first step, with reference material at the end. Two versions were built for
   first after the last; it waits while the pointer or focus is on the tile, while it's off screen or the tab is
   hidden, stops for good once someone swipes, scrolls, clicks or types in it, and doesn't move at all for reduced
   motion (they can still swipe).
+- D, the kinds of work (owner, 8 Dec 2026: "have the industries under the headline, instead of the subcopy, when
+  clicked the content is tailored to that profession, broadly for now"): the line under the headline is gone; in its
+  place "Your work" and a pill per role in `roles.json` but "Something else" (short labels: Design, Photo and video,
+  Writing, Software…). Picking one (`pickWork()` in `src/main.js`) puts that work's world first in READ (and This
+  week's "Pick your world"), its reading-list filter, two prompts from its first two tasks at the front of TRY, and
+  sets the question sheet's kind of work; the line under the pills says so. Picking it again goes back to everyone.
+  The choice lasts the visit (`sessionStorage` "hiaiWork"), so the section pages follow it; a plan from the box or
+  sheet presses its role's pill. The pills never wrap by their own width (it changes when Figtree arrives and moved
+  the dashboard): four columns from 1000px, one row to swipe under that. An edition's `lede` now has nowhere to go
+  (applyEdition skips it when the page has none); it's kept for the earlier versions.
 - Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
   alphabetical order, each with what's new (linked to the maker's announcement), the price as the maker's page showed
   it (and where), good for, watch for, what stays yours, our take and one independent review (outlet, date, rating if
@@ -371,6 +385,36 @@ What changed, in both:
   channels only, no creator channels or affiliate links, and each playlist was opened and its owner, title, count and
   lengths read on 8 Dec 2026. We link out and embed nothing, so nothing from YouTube loads on the page.
   `tests/videos.test.mjs` checks the fields, the playlist links, the order and that nothing is embedded.
+
+## Pages (8 Dec 2026)
+
+The owner: "the dashboard links should lead to pages not linked down the page, pages with a landing section". Each
+dashboard tile and section-bar stop has its own page: `/this-week/`, `/podcasts/`, `/videos/`, `/try-it/`, `/tools/`,
+`/communities/`, `/near-you/`, `/our-promise/`, `/good-to-know/`, and the same under each edition
+(`/mallorca/this-week/`…).
+
+- `index.html` still holds every section: it's the one source. The build (`vite.config.js`, `madePages()`) cuts each
+  page from it: `homeFrom()` keeps the headline, the dashboard, the plan, the weekly email and one ad (the try prompts
+  stay as a `<template>` for TRY); `pageFrom()` makes a landing (the tile's pill, an h1, a line, and the split circle),
+  then the page's sections with the leaderboard, an inline ad and the rail, then the plan and the weekly email. An
+  edition's changes go in first. Each page's `<html>` has `data-page`.
+- The landing's h1 and line come from the first section's own heading and line, which then leave the section so
+  they aren't said twice; Our promise sets `h1` and `lede` in `pages.json`; Good to know takes its index (`head`).
+- Links: the section bar goes to the pages (the one you're on marked `aria-current`); any other `href="#id"
+  data-go="id"` link whose part isn't on the page goes to the page it's on (`hrefFor()`), and a link to nowhere stops
+  the build. Links the script writes (the tools strip, the plan, the reply, the ads) do the same (`goAttrs()`,
+  `pointLinks()`). The footer's editions link to the same page in each edition. A tool's review is `#review-<slug>`
+  (`tool-<slug>` is the sheet's checkboxes). The other pages' bars link to the pages too.
+- `src/main.js` runs on every page; each part does nothing when it isn't there. "Tell us your situation" off the home
+  page goes to `/#ask` (or the edition's), which puts the cursor in the box once the browser's own jump is done.
+- A section page's lists are near the top, so the parts under the landing stay hidden (`visibility`) until
+  `main.js` has filled them (`data-ready` on `<html>`), or two seconds if it fails; only where scripts run
+  (`@media (scripting:enabled)`). Load shift is under 0.025 on every page at 1440, 820, 390 and 360px.
+- House ads never point at the page you're on.
+- Adding a page: an entry in `pages.json`, stubs at `<key>/index.html` and `<edition>/<key>/index.html`, its section
+  in `index.html` with a bar link. `tests/pages.test.mjs` checks the stubs, the bar, every link and every page.
+- Previews as a Claude artifact: `PREVIEW_LINKS=1 npx vite build --base ./ …` makes links between pages relative
+  (`relativeHref()`), since the artifact viewer can't follow links from the site's root. Never set on Netlify.
 
 ## Local editions (7 Dec 2026)
 

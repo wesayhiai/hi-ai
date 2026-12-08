@@ -2,20 +2,32 @@
 // production build on Netlify refuses to finish while any of those values is empty, so the privacy page can't go
 // live without saying who runs the site. Images under src/images/ become WebP at build time through
 // vite-imagetools (see src/images.js), which also strips their EXIF and location data. Each local edition in
-// src/data/editions.json (/mallorca/) is index.html with that edition's changes (scripts/editions.mjs).
+// src/data/editions.json (/mallorca/) is index.html with that edition's changes (scripts/editions.mjs). The home page
+// and each section page in src/data/pages.json (/this-week/, /mallorca/this-week/…) are made from it too
+// (scripts/pages.mjs).
 import { defineConfig } from "vite";
 import { imagetools } from "vite-imagetools";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, relative, dirname } from "node:path";
 import site from "./site.config.json" with { type: "json" };
 import EDITIONS from "./src/data/editions.json" with { type: "json" };
 import { applyEdition } from "./scripts/editions.mjs";
+import { homeFrom, pageFrom } from "./scripts/pages.mjs";
+import { PAGES, relativeHref } from "./src/pages.js";
 import { followHtml } from "./scripts/follow.mjs";
 
 const root = import.meta.dirname;
-const editionFile = key => resolve(root, key, "index.html");
+const EDS = Object.keys(EDITIONS.editions);
+const PAGE_KEYS = Object.keys(PAGES.pages);
+// Every page made from index.html: home, each section page, and each of those in each edition. [path, edition, page]
+const MADE = [["", "", ""], ...PAGE_KEYS.map(k => [k, "", k]),
+  ...EDS.flatMap(e => [[e, e, ""], ...PAGE_KEYS.map(k => [`${e}/${k}`, e, k])])];
+const madeFile = path => resolve(root, path, "index.html");
 
 const production = process.env.CONTEXT === "production";
+// Previews published as a Claude artifact can't follow links from the site's root ("/this-week/"), so a build with
+// PREVIEW_LINKS=1 makes every link between pages relative and names index.html. Never set on Netlify.
+const relativeLinks = process.env.PREVIEW_LINKS === "1";
 
 /* Replace {{site.operator}}, {{site.contactEmail}} and {{site.domain}} in every page. */
 function siteValues() {
@@ -40,26 +52,47 @@ function followLine() {
   };
 }
 
-/* Build each edition's page from index.html. Its own <key>/index.html is only a stub that gives the build an entry;
-   runs first ("pre"), so the edition then gets the same treatment as the home page. Reads index.html fresh each
-   time, so the dev server shows edits to it on the edition too. */
-function editionPages() {
+/* Make the home page, each section page and each edition's pages from index.html. The section pages and editions
+   have only a stub at their path, which gives the build an entry; runs first ("pre"), so each page then gets the same
+   treatment as any other. Reads index.html fresh each time, so the dev server shows edits to it everywhere. An
+   edition's changes go in first (scripts/editions.mjs), then the page is cut from the result (scripts/pages.mjs). */
+function madePages() {
   return {
-    name: "edition-pages",
+    name: "made-pages",
     transformIndexHtml: {
       order: "pre",
       handler(html, ctx) {
-        const key = Object.keys(EDITIONS.editions).find(k => ctx.filename === editionFile(k));
-        return key ? applyEdition(readFileSync(resolve(root, "index.html"), "utf8"), key, EDITIONS.editions[key]) : html;
+        const made = MADE.find(([path]) => ctx.filename === madeFile(path));
+        if (!made) return html;
+        const [path, ed, page] = made;
+        let h = path === "" ? html : readFileSync(resolve(root, "index.html"), "utf8");
+        if (ed) h = applyEdition(h, ed, EDITIONS.editions[ed]);
+        return page ? pageFrom(h, page, ed ? { key: ed, name: EDITIONS.editions[ed].name } : null) : homeFrom(h, ed);
+      },
+    },
+  };
+}
+
+/* For a preview build (PREVIEW_LINKS=1): each page's links to other pages, relative to where the page sits. */
+function previewLinks() {
+  return {
+    name: "preview-links",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!relativeLinks) return html;
+        const dir = relative(root, dirname(ctx.filename));
+        const depth = dir ? dir.split(/[\\/]/).length : 0;
+        return html.replace(/(<a [^>]*?href=")(\/[^"]*)"/g, (m, open, href) => `${open}${relativeHref(href, depth)}"`);
       },
     },
   };
 }
 
 export default defineConfig({
-  plugins: [editionPages(), siteValues(), followLine(), imagetools()],
+  plugins: [madePages(), siteValues(), followLine(), imagetools(), previewLinks()],
   // Communities marked askFirst (src/data/communities.json) show in previews and local builds, never on the live site.
-  define: { __SHOW_ASK_FIRST__: JSON.stringify(!production) },
+  define: { __SHOW_ASK_FIRST__: JSON.stringify(!production), __RELATIVE_LINKS__: JSON.stringify(relativeLinks) },
   build: {
     // Never inline a font as a data: URL: the CSP's font-src 'self' blocks those, and some of the self-hosted font
     // subsets are small enough that Vite would. Everything else keeps Vite's default.
@@ -70,7 +103,7 @@ export default defineConfig({
         how: resolve(import.meta.dirname, "how-it-works/index.html"),
         privacy: resolve(import.meta.dirname, "privacy/index.html"),
         notFound: resolve(import.meta.dirname, "404.html"),
-        ...Object.fromEntries(Object.keys(EDITIONS.editions).map(k => [k, editionFile(k)])),
+        ...Object.fromEntries(MADE.filter(([path]) => path).map(([path]) => [path.replace("/", "-"), madeFile(path)])),
       },
     },
   },

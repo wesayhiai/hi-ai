@@ -86,9 +86,10 @@ test("each edition's page is the home page, rearranged: nothing lost or doubled"
 });
 
 test("an edition's build stops when index.html has lost a part it changes", () => {
-  /** Better a failed build than an edition quietly missing its own lede or examples. */
+  /** Better a failed build than an edition quietly missing its own title, sections or footer link. (Its lede is used
+      only where the page has a line under the headline: version D has the kinds of work there, 8 Dec 2026.) */
   const [key, ed] = EDS[0];
-  assert.throws(() => applyEdition(home.replace(/<p class="lede">[^<]*<\/p>/, ""), key, ed), /lede/);
+  assert.throws(() => applyEdition(home.replace(/<title>[^<]*<\/title>/, ""), key, ed), /title/);
   assert.throws(() => applyEdition(home, key, { ...ed, lead: ["nope"] }), /#nope/);
   assert.throws(() => applyEdition(home, "../x", ed), /path/);
   assert.throws(() => applyEdition(home.replace(`href="/${key}/"`, 'href="/elsewhere/"'), key, ed), /footer/);

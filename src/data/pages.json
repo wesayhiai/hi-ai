@@ -1,0 +1,75 @@
+{
+ "_about": "The site's pages (8 Dec 2026, the owner: 'the dashboard links should lead to pages not linked down the page, pages with a landing section'). Each key is a page's path (/this-week/), and needs a stub at <key>/index.html and at <edition>/<key>/index.html for every edition. The build (scripts/pages.mjs) makes each one from index.html: a landing section, then these sections in order, with the ads, the plan and the weekly email; the home page keeps the headline, the dashboard, the plan and the weekly email. nav: the bar's label. kicker: the pill over the heading, as on the dashboard tile; tone 'ai' makes it violet. The heading and lede come from the first section's own heading and line under it, unless h1 and lede are given. head: a block whose heading, line and links become the landing instead (Good to know's index).",
+ "pages": {
+  "this-week": {
+   "nav": "This week",
+   "kicker": "Read",
+   "sections": ["weekly"],
+   "title": "This week in AI",
+   "description": "What changed in AI this week, and what it means for your work. Every story links its source."
+  },
+  "podcasts": {
+   "nav": "Podcasts",
+   "kicker": "Listen",
+   "tone": "ai",
+   "sections": ["listen"],
+   "title": "Podcasts worth your time",
+   "description": "Free podcast episodes on using AI without letting your skills slip, each with what it means for you."
+  },
+  "videos": {
+   "nav": "Videos",
+   "kicker": "Watch",
+   "sections": ["learn"],
+   "title": "Free AI courses on video",
+   "description": "Free courses on YouTube from the companies that make each AI assistant, from zero to confident."
+  },
+  "try-it": {
+   "nav": "Try it",
+   "kicker": "Try",
+   "tone": "ai",
+   "sections": ["try"],
+   "title": "Try one now",
+   "description": "Three prompts to paste into any free AI assistant, and what stays yours with each."
+  },
+  "tools": {
+   "nav": "Tools",
+   "kicker": "Tools",
+   "sections": ["latest-tools"],
+   "title": "Latest AI tools, reviewed",
+   "description": "What's new in the AI tools people use most, what they cost and what to watch. Independent: nothing here is sponsored."
+  },
+  "communities": {
+   "nav": "Communities",
+   "kicker": "Meet",
+   "tone": "ai",
+   "sections": ["communities"],
+   "title": "Find your people",
+   "description": "Groups and meetups already helping people build their skills alongside AI, near you first."
+  },
+  "near-you": {
+   "nav": "Near you",
+   "kicker": "Near you",
+   "sections": ["local"],
+   "title": "Help near you",
+   "description": "Advice, training, your rights at work and business support, from official bodies where you work."
+  },
+  "our-promise": {
+   "nav": "Our promise",
+   "kicker": "Our promise",
+   "tone": "ai",
+   "sections": ["pledge"],
+   "title": "Our promise",
+   "h1": "Human made, AI supported.",
+   "lede": "Why HI AI exists, and the five promises behind everything on it.",
+   "description": "The HI AI pledge: use AI, and keep getting better at what you do."
+  },
+  "good-to-know": {
+   "nav": "Good to know",
+   "kicker": "Good to know",
+   "head": "more",
+   "sections": ["worries", "plain", "news", "help"],
+   "title": "Good to know",
+   "description": "Straight answers, the words people use, more to read and free courses on AI and your work."
+  }
+ }
+}

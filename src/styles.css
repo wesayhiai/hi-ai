@@ -113,6 +113,20 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero h1 mark{background:none;color:var(--ai);padding:0}
 .hero .lede{margin-top:16px;max-width:36em;font-size:18.5px;line-height:1.5;color:var(--muted)}
 .hero .lede b{color:var(--ink);font-weight:600}
+/* The kinds of work under the headline, in place of the line that was there (8 Dec 2026): a label, the pills, and a
+   line saying what picking one does, then what it did. The line keeps two lines' height, so nothing moves as it
+   changes. The pills never wrap by their own width, which changes when the font arrives and would move everything
+   under them: from 1000px they're a grid of four columns (three rows whatever the font); under that, one row you
+   swipe, which also keeps the dashboard close under the headline. */
+.hero .works{margin-top:18px;display:grid;gap:8px;min-width:0}
+.workl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;color:var(--muted)}
+.workr{display:flex;gap:8px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+.workr::-webkit-scrollbar{display:none}
+.workr button{appearance:none;flex:none;height:38px;font-family:var(--body);font-weight:600;font-size:15px;line-height:1.2;color:var(--ink);background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:0 14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workr button:hover{border-color:var(--ink)}
+.workr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.worknote{font-size:14.5px;line-height:1.5;height:3em;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media (min-width:1000px){.workr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:0}}
 
 /* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
    top and ARTIFICIAL INTELLIGENCE under the bottom as free-standing words, no ring band or die-cut edge (the owner,
@@ -150,14 +164,14 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 @media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .unfold{padding-right:86px}.hero .hlogo{z-index:1;overflow:hidden;align-self:start}.hlogo .words{display:none}.hlogo>svg{transform:scale(1.64)}}
 
 @media (min-width:680px) and (max-width:999.98px){
-  .hero .lede{grid-column:1;grid-row:2}
+  .hero .lede,.hero .works{grid-column:1;grid-row:2}
   .hero .hlogo{grid-row:1/3;width:184px;margin:0 34px 0 0}
 }
 @media (min-width:1000px){
   .hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:32px;padding-top:40px}
   .hero>*{grid-column:1}
   .hero h1{grid-row:1}
-  .hero .lede{grid-row:2}
+  .hero .lede,.hero .works{grid-row:2}
   .hero .hlogo{grid-column:2;grid-row:1/3;justify-self:center;align-self:center;width:250px;margin:6px 64px 0 0}
   .hero .picks,.hero .steps{grid-row:3}
   .hero .ask{grid-row:4}
@@ -167,6 +181,34 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero .reply{grid-row:8}
   .hero .orlist{grid-row:9}
 }
+
+/* ---------- A section page's landing (8 Dec 2026) ----------
+   Each dashboard tile and bar stop has its own page (src/data/pages.json, scripts/pages.mjs), which opens with this:
+   the tile's pill, the page's heading and what's on it, and the split circle beside them. A white card like the
+   tiles. Top-aligned: some ledes end in a date the script fills in, and centred they'd move when it arrives. */
+.land{margin:28px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start}
+.landt{display:grid;gap:12px;justify-items:start;min-width:0}
+.land .dk.ai{background:var(--ai);color:#fff;box-shadow:none}
+.land h1{font-family:var(--display);font-weight:850;font-size:clamp(32px,5.2vw,56px);line-height:1.04;letter-spacing:-.03em;max-width:16em}
+.land .lede{max-width:40em;font-size:18px;line-height:1.5;color:var(--muted)}
+.landl{display:flex;flex-wrap:wrap;gap:8px}
+.landl a{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:8px 15px}
+.landl a:hover{border-color:var(--ink);color:var(--ai-ink)}
+.landmk svg{display:block;width:140px;height:140px;transform:rotate(-7deg);filter:drop-shadow(0 5px 0 rgba(18,18,24,.22));overflow:visible}
+.landmk .rim{fill:#121218}
+.landmk .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
+/* Phones: the circle sits in the card's top corner beside the pill and heading, and the line under them runs the
+   card's full width. */
+@media (max-width:679.98px){.land{position:relative;padding:22px 18px;grid-template-columns:minmax(0,1fr)}.land h1{padding-right:64px}.landmk{position:absolute;top:18px;right:16px}.landmk svg{width:60px;height:60px}}
+/* A section page's lists are filled by src/main.js, and unlike the home page's they're near the top, so drawn empty
+   they'd jump as they fill. Where scripts run, everything under the landing waits for main.js to finish
+   (data-ready on <html>); the landing shows at once. If the script fails, it all shows after two seconds anyway. */
+@media (scripting:enabled){
+  html[data-page]:not([data-ready]) main>.page,html[data-page]:not([data-ready]) main>.nl,html[data-page]:not([data-ready]) .foot{visibility:hidden;animation:shownow 0s 2s forwards}
+}
+@keyframes shownow{to{visibility:visible}}
+/* The home page keeps one ad, under the weekly email. */
+.homead .ad{margin:28px 0 8px}
 
 /* ---------- The story under the box (8 Dec 2026) ----------
    Full width, above the column and its rail: the pledge (when it opens the page) and "People like you". Each is its
