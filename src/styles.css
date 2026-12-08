@@ -235,15 +235,8 @@ a.kgo:hover{transform:translateY(-2px)}
    card's full width. */
 @media (max-width:679.98px){.land{position:relative;padding:22px 18px;grid-template-columns:minmax(0,1fr)}.land h1{padding-right:64px}.landmk{position:absolute;top:18px;right:16px}.landmk svg{width:60px;height:60px}}
 
-/* A kind of work's page (/for/design/…, src/work.js). The landing ends with every kind of work to switch to, the same
-   pills as under the home headline: they wrap from 700px, and under that they're one row you swipe. */
+/* A kind of work's page (/for/design/…, src/work.js). */
 .land h1 mark{background:none;color:var(--ai);padding:0}
-.wsw{grid-column:1/-1;display:grid;gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:16px}
-.wsw .workr a{flex:none;display:inline-flex;align-items:center;height:38px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:0 14px;white-space:nowrap}
-.wsw .workr a:hover{border-color:var(--ink)}
-.wsw .workr a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-@media (min-width:700px){.wsw .workr{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
-@media (min-width:1000px){.wsw .workr{display:flex}}
 .wtasks .task:last-child{margin-bottom:0}
 .wtools{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-items:start}
 .wt{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}

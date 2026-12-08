@@ -464,7 +464,8 @@ pill under the headline has a page: `/for/design/`, `/for/photo-and-video/`, `/f
   `guardrails.json`, and one watch-out of its own (true for that work anywhere, naming no product). Its keys are
   `roles.json`'s but "other", in the pills' order; the test checks the pills' words match.
 - The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,
-  links to the sections, and every kind of work to switch to, this one marked), then Where AI can help (each task's
+  links to the sections; no switcher to the other kinds of work, the owner: "remove this from the landing of the
+  individual sector pages"), then Where AI can help (each task's
   your skills / AI support split and its free way in), Tools worth knowing (each paid tool the tasks name, in
   alphabetical order, with what to use it for, its official page and our review where there is one, then the free
   assistants), This week (four stories, that work's world first, filled by `main.js` with their photos), Guardrails

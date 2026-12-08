@@ -74,16 +74,16 @@ export function kitHtml(role, pageHref) {
 // The sections of a page for a kind of work, in order, for the landing's links.
 export const WORK_SECTIONS = [["w-tasks", "Where AI helps"], ["w-tools", "Tools"], ["w-news", "This week"], ["w-guards", "Guardrails"], ["w-prompts", "Prompts"]];
 
-/* The landing of a page for a kind of work: its heading, its craft, links to the sections below, and every kind of
-   work to switch to (this one marked). ed: the edition's key, "" on the main site. mark: the split circle. */
-export function workLanding(role, ed, mark) {
+/* The landing of a page for a kind of work: its heading, its craft and links to the sections below. No switcher to
+   the other kinds of work (the owner, 8 Dec 2026: "remove this from the landing of the individual sector pages").
+   mark: the split circle. */
+export function workLanding(role, mark) {
   const w = WORK[role], r = ROLES[role];
-  const kinds = Object.entries(WORK).map(([k, x]) => `<a href="${workHref(k, ed)}"${k === role ? ' aria-current="page"' : ""}>${esc(x.chip)}</a>`).join("");
   return `<div class="wrap wide">\n<section class="land wland" aria-labelledby="pageH">\n  <div class="landt">\n`
     + `    <p class="dk">Your work</p>\n    <h1 id="pageH">Your ${esc(w.skills)} skills, <mark>supported by AI.</mark></h1>\n`
     + `    <p class="lede">${esc(r.craft)} That stays yours. Here’s where AI can support it.</p>\n`
     + `    <nav class="landl" aria-label="On this page">${WORK_SECTIONS.map(([id, t]) => `<a href="#${id}" data-go="${id}">${t}</a>`).join("")}</nav>\n`
-    + `  </div>\n  ${mark}\n  <nav class="wsw" aria-label="Kinds of work"><p class="workl">Not your work? Switch</p><div class="workr">${kinds}</div></nav>\n</section>\n</div>\n`;
+    + `  </div>\n  ${mark}\n</section>\n</div>\n`;
 }
 
 /* The sections of a page for a kind of work. to(id): the address of a part of the site from this page (src/pages.js

@@ -46,18 +46,18 @@ test("each kind of work's page has its stub on the main site and in every editio
   }
 });
 
-test("a kind of work's page: its heading, its sections, the switcher, the prompts and its title", () => {
-  /** Says "your skills" in the heading, has every section the landing links to, marks itself among the others,
-      and its Copy buttons copy a prompt that's there. */
+test("a kind of work's page: its heading, its sections, the prompts and its title, and no switcher", () => {
+  /** Says "your skills" in the heading, has every section the landing links to, and its Copy buttons copy a prompt
+      that's there. The owner took the switcher to the other kinds of work off the landing ("remove this from the
+      landing of the individual sector pages"). */
   for (const [k, w] of KINDS) {
     const h = workFrom(src, k);
     assert.ok(h.includes(`<h1 id="pageH">Your ${w.skills} skills, <mark>supported by AI.</mark></h1>`), `${k}: heading`);
     assert.match(h, new RegExp(`<html lang="en"[^>]* data-page="for/${w.slug}" data-kind="${k}">`), `${k}: data-page`);
     assert.ok(h.includes(`<title>${w.chip}, supported by AI | HI AI</title>`), `${k}: title`);
     for (const [id] of WORK_SECTIONS) assert.ok(h.includes(`<section class="wsec" id="${id}">`), `${k}: #${id}`);
-    const sw = h.match(/<nav class="wsw"[\s\S]*?<\/nav>/)[0];
-    assert.equal([...sw.matchAll(/aria-current="page"/g)].length, 1, `${k}: one kind of work marked`);
-    assert.ok(h.includes(`<a href="${workHref(k)}" aria-current="page">${w.chip}</a>`), `${k}: marks itself`);
+    const land = h.match(/<section class="land wland"[\s\S]*?<\/section>/)[0];
+    assert.ok(!land.includes("/for/") && !land.includes("Not your work"), `${k}: no switcher on the landing`);
     for (const [, id] of h.matchAll(/data-src="([\w-]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${k}: copies #${id}`);
     assert.ok(h.includes(w.watch.title), `${k}: its own guardrail`);
     assert.ok(h.includes(`href="/for/${w.slug}/"`), `${k}: footer editions point here`);
@@ -79,7 +79,7 @@ test("on an edition, a kind of work's page links within the edition, and privacy
   /** Someone on the Mallorca edition stays on it, and the privacy guardrail points at the Spanish regulator. */
   for (const [ek, ed] of Object.entries(EDITIONS.editions)) {
     const h = workFrom(applyEdition(src, ek, ed), "finance", { key: ek, name: ed.name, place: ed.place });
-    assert.ok(h.includes(`<a href="/${ek}/for/finance/" aria-current="page">Finance</a>`));
+    assert.ok(h.includes(`href="/${ek}/for/finance/"`), "the footer's edition link stays on this page");
     assert.ok(h.includes(`<a href="/${ek}/this-week/">All this week’s stories</a>`) || h.includes(`href="/${ek}/this-week/"`), "This week in the edition");
     assert.match(h, /aepd\.es/, "the regulator there");
   }

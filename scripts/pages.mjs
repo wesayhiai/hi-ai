@@ -133,8 +133,8 @@ function dress(html, { attrs, path, title, description }, ed) {
   return once(h, /<p class="eds">[\s\S]*?<\/p>/, m => m.replace(/href="(\/(?:[a-z][\w-]*\/)?)"/g, (x, base) => `href="${base}${path}/"`), "footer editions list");
 }
 
-/* The page for a kind of work (src/data/work.json, src/work.js): a landing with its heading, its craft and every
-   other kind of work to switch to, then where AI helps, the tools, this week's stories for it (filled by the page
+/* The page for a kind of work (src/data/work.json, src/work.js): a landing with its heading, its craft and links to
+   its sections, then where AI helps, the tools, this week's stories for it (filled by the page
    script, with their photos), its guardrails and two prompts. role: a key of work.json; ed as for pageFrom. */
 export function workFrom(html, role, ed = null) {
   const w = WORK[role];
@@ -146,7 +146,7 @@ export function workFrom(html, role, ed = null) {
     if (!href) throw new Error(`pages: the ${w.slug} page links to #${id}, which isn't on any page`);
     return href;
   };
-  const main = laidOut(p, workLanding(role, edKey, MARK), workSections(role, { to, place: ed?.place ?? "" }));
+  const main = laidOut(p, workLanding(role, MARK), workSections(role, { to, place: ed?.place ?? "" }));
   const title = `${w.chip}, supported by AI`;
   const description = `${w.chip}, with AI in support: where it helps, the tools worth knowing, this week’s news, guardrails and prompts to copy.`;
   const h = dress(p.pre + main + p.post, { attrs: ` data-page="for/${w.slug}" data-kind="${role}"`, path: `for/${w.slug}`, title, description }, ed);
