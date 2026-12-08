@@ -70,3 +70,18 @@ test("the dashboard's lists keep a fixed height", () => {
     assert.match(css, rule);
   }
 });
+
+test("the news carousel moves on its own, with no arrows or count", () => {
+  /** The owner: "remove this, have the carousel move through the news" (the arrows and the "1 / 15" count). It waits on
+      hover and focus, stops once someone moves it themselves, and stays still for anyone who asks for reduced motion. */
+  const main = fs.readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /id="dPrev"|id="dNext"|id="dCount"|class="dnav"/);
+  assert.doesNotMatch(css, /\.dnav\{|\.dbtn\{|\.dcount\{/);
+  const auto = main.match(/function autoDNews\(\) \{[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.ok(auto, "no autoDNews");
+  assert.match(auto, /prefers-reduced-motion: reduce/);
+  for (const t of ["pointerenter", "focusin", "pointerdown", "wheel", "touchstart", "keydown", "visibilitychange", "IntersectionObserver"]) {
+    assert.ok(auto.includes(t), `autoDNews doesn't handle ${t}`);
+  }
+  assert.match(main, /if \(DASH\) \{[\s\S]*?autoDNews\(\);/);
+});

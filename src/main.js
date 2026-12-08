@@ -152,21 +152,39 @@ function renderDNews(w = "all") {
       + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
   }).join("");
   track.scrollLeft = 0;
-  dNewsNav();
 }
-/* The width of one story card plus the gap: how far the arrows move the carousel. */
+/* The width of one story card plus the gap: how far the carousel moves each time. */
 function dNewsStep() {
   const track = $("dNews"), card = track.firstElementChild;
   return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth;
 }
-/* Keep the arrows and the "2 / 6" count in step with where the carousel is. */
-function dNewsNav() {
-  const track = $("dNews"), n = track.children.length;
-  const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-  $("dPrev").disabled = track.scrollLeft < 4;
-  $("dNext").disabled = atEnd;
-  const i = atEnd ? n - 1 : Math.min(n - 1, Math.round(track.scrollLeft / dNewsStep()));
-  $("dCount").textContent = n > 1 ? `${i + 1} / ${n}` : "";
+/* READ moves through the stories on its own, one card every few seconds, and back to the first after the last. It
+   waits while the pointer or keyboard focus is on it, while it is off screen or the tab is hidden, and stops for good
+   once someone swipes, scrolls or clicks it themselves. Anyone who asks for reduced motion gets no movement. */
+const DNEWS_EVERY = 6000;
+function autoDNews() {
+  const track = $("dNews"), tile = track.closest(".dread");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let held = false, seen = false, stopped = false, timer = 0;
+  const go = () => {
+    clearTimeout(timer);
+    if (stopped || held || !seen || document.hidden) return;
+    timer = setTimeout(() => {
+      if (stopped || held || !seen || document.hidden) return;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + dNewsStep(), behavior: "smooth" });
+      go();
+    }, DNEWS_EVERY);
+  };
+  const hold = on => () => { held = on; go(); };
+  const stop = () => { stopped = true; clearTimeout(timer); };
+  tile.addEventListener("pointerenter", hold(true));
+  tile.addEventListener("pointerleave", () => { if (!tile.contains(document.activeElement)) hold(false)(); });
+  tile.addEventListener("focusin", hold(true));
+  tile.addEventListener("focusout", e => { if (!tile.contains(e.relatedTarget)) hold(false)(); });
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(t => track.addEventListener(t, stop, { passive: true }));
+  document.addEventListener("visibilitychange", go);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: 0.5 }).observe(track);
 }
 /* TRY: the three prompts from "Try it", one at a time in the same space ("Another one"), with a Copy button. */
 let dTryAt = 0;
@@ -183,13 +201,7 @@ if (DASH) {
   showDTry(0);
   $("dAnother").addEventListener("click", () => showDTry((dTryAt + 1) % tries.length));
   $("dCopy").addEventListener("click", () => copyText($("dPrompts").querySelector(".dp.on .dpr").textContent, $("dCopied")));
-  const track = $("dNews");
-  let frame = 0;
-  const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(dNewsNav); };
-  track.addEventListener("scroll", later, { passive: true });
-  addEventListener("resize", later);
-  $("dPrev").addEventListener("click", () => track.scrollBy({ left: -dNewsStep(), behavior: smooth() }));
-  $("dNext").addEventListener("click", () => track.scrollBy({ left: dNewsStep(), behavior: smooth() }));
+  autoDNews();
 }
 
 /* ---------- from zero to confident, on video ---------- */

@@ -287,7 +287,7 @@ in a first step, with reference material at the end. Two versions were built for
   independent review, state somewhere that nothing is sponsored"). In `#dash` (`.dash`, `src/main.js` "the
   dashboard"): the step card with no example chips (the status line inside it) and four links into the page under it
   (People like you, Find your people, Help near you, Our promise); READ beside them, this week's stories as a carousel
-  (arrows, an "n / 15" count, swipe; nearby stories first on an edition, then your world's); then LISTEN (three
+  (it moves on its own, see below; nearby stories first on an edition, then your world's); then LISTEN (three
   newest episodes), WATCH (the five courses, in the videos section's order) and TRY (the three prompts one at a time,
   "Another one" and Copy); then TOOLS, a card per tool that jumps to its review. Every tile links to its full
   section. Lists sit in boxes of fixed size (rows of fixed height, clamped lines, a minimum the cards never pass), so
@@ -302,6 +302,11 @@ in a first step, with reference material at the end. Two versions were built for
   where the step card stretches to READ's height). Each tool shows its maker's icon (`src/images/tools/<slug>.png`,
   taken from the maker's own site with the owner's OK; one 64px WebP each via `toolIconHtml()` in `src/images.js`,
   kept out of the photo glob). A new tool needs its icon file: `tests/tools.test.mjs` checks.
+- D, READ moves on its own (owner, 8 Dec 2026: "remove this, have the carousel move through the news", about the
+  arrows and the "1 / 15" count): no arrows or count. `autoDNews()` moves one card every 6 seconds and back to the
+  first after the last; it waits while the pointer or focus is on the tile, while it's off screen or the tab is
+  hidden, stops for good once someone swipes, scrolls, clicks or types in it, and doesn't move at all for reduced
+  motion (they can still swipe).
 - Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
   alphabetical order, each with what's new (linked to the maker's announcement), the price as the maker's page showed
   it (and where), good for, watch for, what stays yours, our take and one independent review (outlet, date, rating if

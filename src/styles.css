@@ -333,13 +333,8 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .dth h2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em}
 .dmore{margin-top:auto;align-self:flex-start;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--hi-line);padding-bottom:1px}
 .dmore:hover{color:var(--ai-ink)}
-/* READ: the arrows and the count sit right of the heading; the stories are a row you swipe or step through, one card
-   wide with the next peeking in. Each card is the same fixed height, its lines clamped. */
-.dnav{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:8px}
-.dcount{font-family:var(--body);font-size:12.5px;font-weight:700;color:var(--muted);width:4.6em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dbtn{appearance:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
-.dbtn:hover:not(:disabled){background:var(--hi)}
-.dbtn:disabled{border-color:var(--line);color:var(--edge-line);cursor:default}
+/* READ: the stories are a row that moves on its own, one card at a time, with the next peeking in. Each card is the
+   same fixed height, its lines clamped. */
 /* The track's floor is the tallest a card can be: photo 150, type 23, three title lines 66, three so-what lines 60, link
    20, four 8px gaps, 14px padding, 2px border and the track's own 4px. So nothing moves when the cards arrive. */
 .dtrack{flex:1 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - 44px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px;min-height:371px}
