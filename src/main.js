@@ -1,5 +1,5 @@
-// The home page: the three quick picks, the situation box ("What's your situation?"), the question sheet, the plan,
-// the AI-written starter plan, the video courses, the weekly issue, the reading list, local help, the image slots,
+// The home page: the three quick picks or steps, the dashboard (version D), the situation box, the question sheet, the plan,
+// the AI-written starter plan, the video courses, the latest tools, the weekly issue, the reading list, local help, the image slots,
 // the ad slots and the weekly email placeholder. Behaviour follows the prototype (docs/prototype.html); the
 // plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js. The same script runs
 // each local edition (/mallorca/), which the build marks with data-edition on <html> (src/editions.js).
@@ -15,6 +15,7 @@ import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
 import VIDEOS from "./data/videos.json" with { type: "json" };
+import TOOLS from "./data/tools.json" with { type: "json" };
 import COMMS from "./data/communities.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 import ADS from "./data/ads.json" with { type: "json" };
@@ -109,6 +110,85 @@ function syncPicks(a) {
   renderVideos(a.experience);
 }
 
+/* ---------- the dashboard (version D) ---------- */
+// Under the step card: READ (this week's stories, a carousel), LISTEN (podcasts), WATCH (the video courses) and TRY
+// (one prompt at a time). Each is a short version of a section further down, filled from the same data, and links to
+// it. Every list sits in a box of fixed size (src/styles.css), so nothing moves when it fills. Without the dashboard
+// (#dash) all of this does nothing.
+const DASH = $("dash");
+const PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+/* One row in LISTEN or WATCH: an icon, a bold line and a quiet line, linking out. main and sub are HTML. */
+function dRow(url, icon, main, sub) {
+  return `<li>${ext(url, `<span class="dic" aria-hidden="true">${icon}</span><span class="dtx"><b>${main}</b><span class="dsub">${sub}</span></span><span class="vh">, opens in a new tab</span>`, "drow")}</li>`;
+}
+/* WATCH: the basics and a course per assistant, in the order of the videos section (basics last for weekly users). */
+function renderDVids(exp = "") {
+  if (!DASH) return;
+  const row = (c, basic = false) => dRow(c.url, PLAY,
+    `${esc(basic ? c.label : c.assistant)} <span class="dby">from ${esc(c.by)}</span>`, `${esc(c.title)} · ${esc(c.length)}`);
+  const courses = VIDEOS.courses.map(c => row(c)), basics = row(VIDEOS.basics, true);
+  $("dVids").innerHTML = (exp === "weekly" ? [...courses, basics] : [basics, ...courses]).join("");
+}
+/* LISTEN: the three newest episodes. */
+function renderDPods() {
+  if (!DASH) return;
+  $("dPods").innerHTML = PODS.items.slice(0, 3).map(p => dRow(p.url, HEADPHONES, esc(p.title), `${esc(p.minutes)} min · ${esc(p.show)}`)).join("");
+}
+/* READ: every story this week, nearby ones first on an edition, then the ones for your world (nothing hidden). Each
+   card says what it means for you and links its source; "All this week's stories" goes to the full ones. */
+function renderDNews(w = "all") {
+  if (!DASH) return;
+  const all = localFirst(ISSUE.stories, ED?.near);
+  const list = w === "all" ? all : [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))];
+  const track = $("dNews");
+  track.innerHTML = list.map(s => {
+    const where = placeLabel(s.places), l = s.links[0];
+    return `<article class="dn"><p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
+      + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
+      + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
+  }).join("");
+  track.scrollLeft = 0;
+  dNewsNav();
+}
+/* The width of one story card plus the gap: how far the arrows move the carousel. */
+function dNewsStep() {
+  const track = $("dNews"), card = track.firstElementChild;
+  return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth;
+}
+/* Keep the arrows and the "2 / 6" count in step with where the carousel is. */
+function dNewsNav() {
+  const track = $("dNews"), n = track.children.length;
+  const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  $("dPrev").disabled = track.scrollLeft < 4;
+  $("dNext").disabled = atEnd;
+  const i = atEnd ? n - 1 : Math.min(n - 1, Math.round(track.scrollLeft / dNewsStep()));
+  $("dCount").textContent = n > 1 ? `${i + 1} / ${n}` : "";
+}
+/* TRY: the three prompts from "Try it", one at a time in the same space ("Another one"), with a Copy button. */
+let dTryAt = 0;
+function showDTry(i) {
+  dTryAt = i;
+  $("dPrompts").querySelectorAll(".dp").forEach((p, j) => { p.classList.toggle("on", j === i); p.inert = j !== i; });
+  $("dCopied").textContent = "";
+}
+if (DASH) {
+  const tries = [...document.querySelectorAll("#try .tp")];
+  $("dPrompts").innerHTML = tries.map(t => `<div class="dp"><h3>${esc(t.querySelector("h3").textContent)}</h3>`
+    + `<p class="dpr">${esc(t.querySelector(".pr").textContent)}</p>`
+    + `<p class="dkeep"><b>Stays yours:</b> ${esc(t.querySelector(".keep").textContent.replace(/^Stays yours:\s*/, ""))}</p></div>`).join("");
+  showDTry(0);
+  $("dAnother").addEventListener("click", () => showDTry((dTryAt + 1) % tries.length));
+  $("dCopy").addEventListener("click", () => copyText($("dPrompts").querySelector(".dp.on .dpr").textContent, $("dCopied")));
+  const track = $("dNews");
+  let frame = 0;
+  const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(dNewsNav); };
+  track.addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", later);
+  $("dPrev").addEventListener("click", () => track.scrollBy({ left: -dNewsStep(), behavior: smooth() }));
+  $("dNext").addEventListener("click", () => track.scrollBy({ left: dNewsStep(), behavior: smooth() }));
+}
+
 /* ---------- from zero to confident, on video ---------- */
 // Free courses from the company that makes each assistant (src/data/videos.json). "AI so far" sets the note, and
 // puts the basics first for anyone new and last for anyone who uses AI most weeks. Links open YouTube; nothing from
@@ -133,6 +213,7 @@ function renderVideos(exp = "") {
   const basics = vidCard(VIDEOS.basics, true), courses = VIDEOS.courses.map(c => vidCard(c)).join("");
   $("videos").innerHTML = exp === "weekly" ? courses + basics : basics + courses;
   $("learnNote").textContent = LEARN_NOTE[exp] ?? LEARN_NOTE[""];
+  renderDVids(exp);
 }
 $("vidDate").textContent = longDate(VIDEOS.checked);
 renderVideos();
@@ -486,6 +567,7 @@ function renderStories() {
     + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`;
   }).join("") || '<p class="empty">Nothing for this world this week.</p>';
   clip("stories");
+  renderDNews(w);
 }
 /* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. Each source line
    already says where it's from; on an edition, nearby items go first. */
@@ -511,8 +593,39 @@ function renderPods() {
     + ext(p.url, `Listen free <span class="on">on ${esc(p.where)}</span>`, "btn sm") + `</div></article>`).join("");
   $("podDate").textContent = longDate(PODS.lastUpdated);
   clip("pods");
+  renderDPods();
 }
 renderPods();
+
+/* ---------- latest tools, reviewed ---------- */
+/* The tools people use most (src/data/tools.json), in alphabetical order with no favourite: what's new, the price,
+   what it's good for and what to watch, what stays yours, our take and one independent review, each linked. Nothing
+   is sponsored and no link is an affiliate link (tests/tools.test.mjs checks the links). The dashboard's TOOLS strip
+   has a small card per tool that jumps to its review. */
+const toolId = t => `tool-${t.slug}`;
+const siteOf = url => new URL(url).hostname.replace(/^www\./, "");
+const bullets = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+function toolCard(t) {
+  const r = t.review;
+  return `<article class="tc" id="${toolId(t)}">
+    <h3>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></h3>
+    <p class="tnew"><b>New:</b> ${esc(t.latest.what)}. ${ext(t.latest.url, `Announced ${esc(shortDate(t.latest.date))}<span class="vh"> by ${esc(t.by)}, opens in a new tab</span>`, "src")}</p>
+    <dl class="tprice"><div><dt>Free</dt><dd>${esc(t.price.free)}</dd></div><div><dt>Paid from</dt><dd>${esc(t.price.paid)}</dd></div></dl>
+    <p class="tps">${ext(t.price.url, `Prices on ${esc(siteOf(t.price.url))}<span class="vh">, opens in a new tab</span>`, "src")}, as shown in ${esc(t.price.shown)}</p>
+    <div class="tcols"><div><p class="th">Good for</p>${bullets(t.goodFor)}</div><div><p class="th">Watch for</p>${bullets(t.watchFor)}</div></div>
+    <p class="keep2"><b>Stays yours:</b> ${esc(t.staysYours)}</p>
+    <div class="so"><b>Our take:</b> ${esc(t.ourTake)}</div>
+    <div class="trev"><p class="th">Independent review</p><p class="trm"><b>${esc(r.outlet)}</b>${r.rating ? ` · ${esc(r.rating)}` : ""} · ${esc(shortDate(r.date))}</p>`
+    + `<p>${esc(r.gist)}</p>${ext(r.url, `Read the review<span class="vh"> of ${esc(t.name)}</span> on ${esc(r.outlet)}<span class="vh">, opens in a new tab</span>`, "src")}</div>
+  </article>`;
+}
+function renderTools() {
+  $("toolsList").innerHTML = TOOLS.tools.map(toolCard).join("");
+  $("toolsDate").textContent = longDate(TOOLS.checked);
+  if (DASH) $("dTools").innerHTML = TOOLS.tools.map(t => `<a class="tm" href="#${toolId(t)}" data-go="${toolId(t)}">`
+    + `<b>${esc(t.name)}</b><span class="tmby">${esc(t.by)}</span><span class="tmnew">${esc(t.latest.what)}</span><span class="tmp">${esc(t.price.short)}</span></a>`).join("");
+}
+renderTools();
 // "Show all" opens the rest of the list and moves focus to the first group it revealed.
 $("commMore").addEventListener("click", () => {
   const shown = $("commg").children.length - $("commg").querySelectorAll("article[hidden]").length;

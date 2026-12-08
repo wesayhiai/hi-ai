@@ -122,7 +122,8 @@ Since the "clean cards" pass (see "The look") the top of the home page sits full
 
 ### Light only, and links in the plan (7 Dec 2026)
 
-- The site is light whatever the device prefers (the owner's steer). The dark palette only applies under
+- The site is light whatever the device prefers (the owner's steer, and again on 8 Dec 2026: "light mode only", so
+  the ink bands went white too). The dark palette only applies under
   `<html data-theme="dark">`, which nothing sets: keep it for a switch if one is ever asked for. One `theme-color`.
   Since the design refresh both palettes come from the handover; whether readers start in light or follow their
   device is asked of the owner (7 Dec 2026), so don't wire a switch until they answer.
@@ -279,8 +280,32 @@ in a first step, with reference material at the end. Two versions were built for
   four states share one grid cell (`.stepcells`), the hidden ones `inert`, so the card keeps its height. Back on
   steps 2 and 3, "Start again" at the end; every "Tell us your situation" button goes back to step 1. The example
   chips stay under the field (the local editions rewrite them), and "Rather pick from a list?" goes.
-- On the branch the versions are stacked: A, then B's order, then C's landing (the tip). Revert C to go with B;
-  revert C and then B to go with A.
+- **D, a compact dashboard:** C's step card under a dashboard (owner, 8 Dec 2026: "a simpler flow and links to
+  page content, a bit more of a compact dashboard, news carousel, podcast and YouTube containers, LISTEN WATCH TRY,
+  use the field container from C, remove the job examples, light mode only"; then "a latest tools section with an
+  independent review, state somewhere that nothing is sponsored"). In `#dash` (`.dash`, `src/main.js` "the
+  dashboard"): the step card with no example chips (the status line inside it) and four links into the page under it
+  (People like you, Find your people, Help near you, Our promise); READ beside them, this week's stories as a carousel
+  (arrows, an "n / 15" count, swipe; nearby stories first on an edition, then your world's); then LISTEN (three
+  newest episodes), WATCH (the five courses, in the videos section's order) and TRY (the three prompts one at a time,
+  "Another one" and Copy); then TOOLS, a card per tool that jumps to its review. Every tile links to its full
+  section. Lists sit in boxes of fixed size (rows of fixed height, clamped lines, a minimum the cards never pass), so
+  nothing moves as they fill; `tests/dashboard.test.mjs` checks the shape. Under it: People like you, then the column
+  in the tiles' order (This week, Have a listen, Videos, Try it, Latest AI tools), the email band, Find your people,
+  Help near you, the pledge, Good to know (Questions, Simply put, More to read, Courses and official help). The bar
+  has ten stops in that order. The email band, footer and plan summary are white now (`--band` is light).
+- Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
+  alphabetical order, each with what's new (linked to the maker's announcement), the price as the maker's page showed
+  it (and where), good for, watch for, what stays yours, our take and one independent review (outlet, date, rating if
+  any, gist, link). Our take is written from the maker's pages and that review: we don't claim hands-on testing.
+  "Nothing here is sponsored" sits in the section and in every page's footer (`.indep`): no tool maker pays to be
+  reviewed or listed, no affiliate links, ads marked and kept apart. Keep that true: `tests/tools.test.mjs` rejects
+  tracking or affiliate codes in links and a review on the maker's own site. Recheck prices and versions before each
+  refresh, and change `checked`.
+- The local editions' example chips are optional now (`applyEdition()` skips them when the page has none), so
+  `examples` in `editions.json` only fills the chips on a page that has them.
+- On the branch the versions are stacked: A, then B's order, then C's landing, then D's dashboard (the tip). Revert
+  D to go with C; D and C for B; D, C and B's order for A.
 
 What changed, in both:
 

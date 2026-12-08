@@ -29,10 +29,13 @@ export function applyEdition(html, key, ed) {
     (m, inner) => `<a class="mark" href="/${key}/" aria-label="HI AI ${esc(ed.name)}, home">${inner}<span class="edn" aria-hidden="true">${esc(ed.name)}</span></a>`,
     "mark");
   h = once(h, /<p class="lede">[^<]*<\/p>/, () => `<p class="lede">${esc(ed.lede)}</p>`, "lede");
-  h = once(h, /(<div class="eg" role="group" aria-label="Examples to try">)[\s\S]*?(\n {2}<\/div>)/,
-    (m, open, close) => open + ed.examples.map(x =>
-      `\n    <button type="button" data-fill="${esc(x.text)}"${x.lang ? ` lang="${esc(x.lang)}"` : ""}>${esc(x.label)}</button>`).join("") + close,
-    "examples group");
+  // The example chips under the box, when the page has them (version D's dashboard has none, 8 Dec 2026).
+  if (h.includes('<div class="eg" role="group" aria-label="Examples to try">')) {
+    h = once(h, /(<div class="eg" role="group" aria-label="Examples to try">)[\s\S]*?(\n {2}<\/div>)/,
+      (m, open, close) => open + ed.examples.map(x =>
+        `\n    <button type="button" data-fill="${esc(x.text)}"${x.lang ? ` lang="${esc(x.lang)}"` : ""}>${esc(x.label)}</button>`).join("") + close,
+      "examples group");
+  }
 
   // The lead sections move up, in the order given, to just under the first ad.
   const blocks = ed.lead.map(id => {

@@ -24,7 +24,9 @@
   --ai-soft:#EEEAFF;     /* the "AI support" half of a task */
   --hi-soft:#F1FBD9;     /* the "your skills" half of a task */
   --hi-line:#A9E22C;     /* lime for rules and borders on light, a step deeper so it shows on white */
-  --band:#121218; --on-band:#F3F3F6; --band-muted:#B9B9C6; --band-line:#34343F;
+  /* The bands (the weekly email, the footer, the plan's summary) are light too since version D (the owner, 8 Dec 2026:
+     "light mode only"): white cards with a thin edge, ink text. */
+  --band:#FFFFFF; --on-band:#121218; --band-muted:#585866; --band-line:#E2E2E7;
   --hard:#121218;        /* the hard, unblurred shadow under stickers and the situation box */
   --edge:#FFFFFF;        /* a sticker's die-cut edge */
   --on-ai:#FFFFFF; --on-hi:#121218;
@@ -309,6 +311,140 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .step .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+/* ---------- The dashboard (version D, 8 Dec 2026) ----------
+   Under the headline, full width: the step card with four links into the page under it, and READ (this week's
+   stories as a carousel) beside them; then LISTEN, WATCH and TRY. Phones: one column. From 700px: two columns, the
+   card, READ and TRY across. From 1000px: the card and READ share a row (7 and 5 of 12), the three tiles the next.
+   Every list keeps its space (rows of fixed height, a minimum the clamped cards never pass), so nothing moves as
+   src/main.js fills it, and the tiles in a row end level. */
+.hero .dash{grid-column:1/-1}
+.dash{margin-top:24px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.dask{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dask .steps{margin-top:0}
+.steps .askstatus{margin-top:8px;min-height:1.5em;font-size:14.5px}
+@media (min-width:700px){
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dask,.dread,.dtry,.dtools{grid-column:1/-1}
+}
+@media (min-width:1000px){
+  .hero .dash{grid-row:3}
+  .dash{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .dask{grid-column:1/8}
+  .dread{grid-column:8/13}
+  .dlisten{grid-column:1/5}
+  .dwatch{grid-column:5/9}
+  .dtry{grid-column:9/13}
+}
+/* A tile: a white card with a label pill (READ, LISTEN, WATCH, TRY), a short heading and a link to the full section
+   pinned to the bottom. */
+.dt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.dth{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}
+.dth>*{grid-column:1}
+.dk{justify-self:start;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;color:#121218;background:var(--hi);border-radius:99px;padding:6px 11px 5px;box-shadow:0 0 0 1.5px #121218 inset}
+.dlisten .dk,.dtry .dk{background:var(--ai);color:#fff;box-shadow:none}
+.dth h2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em}
+.dmore{margin-top:auto;align-self:flex-start;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--hi-line);padding-bottom:1px}
+.dmore:hover{color:var(--ai-ink)}
+/* READ: the arrows and the count sit right of the heading; the stories are a row you swipe or step through, one card
+   wide with the next peeking in. Each card is the same fixed height, its lines clamped. */
+.dnav{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:8px}
+.dcount{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--muted);width:4.6em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dbtn{appearance:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.dbtn:hover:not(:disabled){background:var(--hi)}
+.dbtn:disabled{border-color:var(--line);color:var(--edge-line);cursor:default}
+.dtrack{flex:1 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - 44px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px;min-height:228px}
+.dtrack::-webkit-scrollbar{display:none}
+@media (min-width:700px) and (max-width:999.98px){.dtrack{grid-auto-columns:calc(50% - 28px)}}
+.dtrack:focus-visible{outline-offset:-3px}
+/* Each card fills the row's height; its clamped lines never need more than the track's minimum. position:relative
+   keeps each card's hidden link words inside the carousel; without it the page scrolled sideways. */
+.dn{position:relative;scroll-snap-align:start;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dn .tys{height:23px;overflow:hidden;flex:none}
+.dn h3{font-size:18px;line-height:22px;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
+.dn .dso{font-size:14.5px;line-height:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
+.dn .src{margin-top:auto;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+/* LISTEN and WATCH: rows of fixed height, an icon, a bold line and a quiet line. */
+.dl{list-style:none;margin:0 -10px;padding:0;display:grid;gap:2px;align-content:start}
+.dlisten .dl{grid-template-rows:repeat(3,76px);height:232px}
+.dwatch .dl{grid-template-rows:repeat(5,56px);height:288px}
+.drow{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:12px;height:100%;padding:0 10px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none}
+.drow:hover{background:var(--paper)}
+.drow:hover b{color:var(--ai-ink)}
+.dic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ai-soft);color:var(--ai)}
+.dwatch .dic{background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
+.dic svg{width:18px;height:18px}
+.dtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dtx b{font-size:15.5px;line-height:20px;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dwatch .dtx b{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
+.dtx .dby{font-weight:500;color:var(--muted)}
+.dsub{font-size:13.5px;line-height:18px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* TRY: the three prompts share one grid cell, so "Another one" never changes the tile's height. */
+.dps{display:grid}
+.dp{grid-area:1/1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dp:not(.on){visibility:hidden}
+.dp h3{font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.dpr{white-space:pre-wrap;font-family:var(--mono);font-size:13.5px;line-height:1.55;background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:11px 13px}
+.dkeep{font-size:14.5px;line-height:1.45}
+.dpbar{display:flex;align-items:center;gap:8px}
+.dpbar .ok{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* TOOLS: across the dashboard, a small card per tool that jumps to its review, and the promise that nothing is
+   sponsored beside the heading. A row you swipe on phones, two rows of three from 700px, one row of six from 1100px;
+   each card has a fixed height and clamped lines. */
+.dind{font-size:14px;font-weight:600;color:var(--muted)}
+.dind::before{content:"";display:inline-block;width:.5em;height:.85em;margin-right:.45em;border-right:2.5px solid var(--ai);border-bottom:2.5px solid var(--ai);transform:rotate(40deg) translateY(-.1em)}
+@media (min-width:700px){.dtools .dind{grid-column:2;grid-row:1/3;align-self:end}}
+.dtl{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:min(72%,240px);grid-template-rows:148px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px}
+.dtl::-webkit-scrollbar{display:none}
+@media (min-width:700px){.dtl{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,148px);overflow:visible;margin:0;padding:0}}
+@media (min-width:1100px){.dtl{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:148px}}
+.tm{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;color:var(--ink);text-decoration:none}
+.tm:hover{border-color:var(--ink)}
+.tm:hover b{color:var(--ai-ink)}
+.tm b{font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmby{font-size:13px;line-height:17px;color:var(--muted)}
+.tmnew{margin-top:4px;font-size:13.5px;line-height:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tmp{margin-top:auto;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:16px;color:var(--ai-ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+/* Four links into the page, under the step card: two by two, or a row of four when the card runs full width. */
+.dgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
+@media (min-width:700px) and (max-width:999.98px){.dgo{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dgo a{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 34px 13px 16px;color:var(--ink);text-decoration:none}
+.dgo a::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.dgo a:hover{border-color:var(--ink)}
+.dgo a:hover b{color:var(--ai-ink)}
+.dgo b{font-size:15.5px;line-height:1.25}
+.dgo span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+
+/* ---------- Latest AI tools, reviewed (version D, 8 Dec 2026) ----------
+   The promise that nothing is sponsored, then a card per tool (src/data/tools.json): what's new, the price, good for
+   and watch for side by side, what stays yours, our take, and the independent review in its own box. */
+.indep{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 3px 0 var(--ink);padding:14px 18px;margin:-6px 0 18px;font-size:15.5px;max-width:52em}
+.tgrid{display:grid;gap:14px}
+@container (min-width:640px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc{position:relative;container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:84px}
+.tc h3{font-size:21px;letter-spacing:-.015em}
+.tc .dby{font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
+.tc p,.tc li{font-size:15px}
+.tc .src{font-weight:600;font-size:14.5px}
+.tnew .src{white-space:nowrap}
+.tc .so{background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:15px}
+.tprice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.tprice>div{background:var(--paper);border-radius:var(--r-sm);padding:9px 12px}
+.tprice dt{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tprice dd{margin:2px 0 0;font-size:14.5px;font-weight:600}
+.tps{font-size:13.5px!important;color:var(--muted)}
+.tcols{display:grid;gap:10px}
+@container (min-width:360px){.tcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc .th{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.tc ul{margin:0;padding-left:18px}
+.tc li{margin:2px 0}
+.tc .keep2{color:var(--ink)}
+.trev{margin-top:auto;background:var(--ai-soft);border-radius:var(--r-sm);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.trm{font-size:14px!important}
+.tfoot{margin-top:14px;font-size:14.5px;color:var(--muted)}
+.foot .indep{max-width:60em}
+.foot .indep b{color:var(--on-band)}
+
 /* ---------- From zero to confident, on video (8 Dec 2026) ----------
    A wide card for the basics, then one card per assistant (src/data/videos.json). The note under the heading
    follows the "AI so far" pick; its space is kept. */
@@ -345,12 +481,12 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 /* ---------- The plan (built in src/main.js) ---------- */
 .plansec{padding:34px 0 20px}
 .tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.sum{background:var(--band);color:var(--on-band);border-radius:var(--r-lg);padding:28px 26px}
+.sum{background:var(--band);color:var(--on-band);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px}
 .sum h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,4.4vw,32px);letter-spacing:-.015em;line-height:1.08}
 .sum p{margin-top:12px;max-width:36em;color:var(--band-muted)}
 .sum .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.sum .row span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 13px;font-size:14.5px}
-.sum mark{background:none;color:var(--hi);padding:0}
+.sum .row span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14.5px}
+.sum mark{background:none;color:var(--ai-ink);padding:0}
 .ph{margin:38px 0 12px;font-size:24px}
 .pnote{color:var(--muted);margin:-4px 0 14px;font-size:15.5px}
 .task{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
@@ -668,7 +804,7 @@ section[id]{scroll-margin-top:84px}
 .adlink.house{--bg:#5B3DF0;--fg:#FFFFFF;--cbg:#FFFFFF;--cfg:#121218;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);color:var(--fg)}
 .adlink.ad-sun{--bg:var(--hi-soft);--fg:var(--ink);--cbg:var(--hi);--cfg:#121218;box-shadow:0 0 0 1.5px var(--hi-line) inset}
 .adlink.ad-sun .adcta{box-shadow:0 0 0 1.5px #121218 inset}
-.adlink.ad-ink{--bg:var(--band);--fg:#F3F3F6;--cbg:var(--hi);--cfg:#121218}
+.adlink.ad-ink{--bg:#121218;--fg:#F3F3F6;--cbg:var(--hi);--cfg:#121218}
 .adlink.ad-human{--bg:var(--card);--fg:var(--ink);--cbg:var(--ink);--cfg:var(--paper);box-shadow:0 0 0 1px var(--line) inset,0 5px 0 var(--hi-line) inset}
 /* The badge is the split circle: "hi" on lime over "ai" on violet, with a white die-cut edge. The HTML says "HI"
    for the text; the circle draws its own two halves. */
@@ -707,11 +843,11 @@ section[id]{scroll-margin-top:84px}
 .tall .adlink.house::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:radial-gradient(circle,color-mix(in srgb,var(--fg) 26%,transparent) 1.6px,transparent 2.2px) 0 0/18px 18px;mask-image:linear-gradient(transparent,#000 70%)}
 .tall .adcta{position:relative;z-index:1}
 
-/* The weekly email: the ink colour moment, as one big rounded card across the page, in the handover's event colours.
+/* The weekly email: one big rounded white card across the page (it was the ink colour moment until version D).
    A placeholder until a mailing service is chosen (src/main.js says so if pressed). */
 .nl{color:var(--on-band);margin:40px 0 4px}
 .nlin{display:grid;gap:18px 30px;align-items:center}
-.nl .nlin{background:var(--band);border-radius:var(--r-lg);width:calc(100% - 36px);max-width:1200px;padding:32px 24px}
+.nl .nlin{background:var(--band);border:1px solid var(--line);border-radius:var(--r-lg);width:calc(100% - 36px);max-width:1200px;padding:32px 24px}
 @media (min-width:640px){.nl .nlin{padding:36px 36px}}
 .nl .media{--base:var(--band);--tint:var(--hi);--k:.8}
 .nl .media.noimg::after{width:clamp(48px,58%,96px);opacity:1;box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(0,0,0,.5)}
@@ -723,38 +859,32 @@ section[id]{scroll-margin-top:84px}
 .nltext>p:last-child{color:var(--band-muted);max-width:34em}
 .nlform label{display:block;font-weight:600;margin-bottom:6px}
 .nlrow{display:flex;flex-wrap:wrap;gap:8px}
-.nlrow input{flex:1 1 13em;min-width:0;padding:13px 16px;border:1.5px solid transparent;border-radius:var(--r-sm);background:#fff;color:#121218;font-size:17px}
+.nlrow input{flex:1 1 13em;min-width:0;padding:13px 16px;border:1.5px solid var(--edge-line);border-radius:var(--r-sm);background:var(--paper);color:#121218;font-size:17px}
 .nlrow input::placeholder{color:#6A6A78}
-.nl .btn.sun{border-color:#fff;box-shadow:0 3px 0 #fff}
-.nl .btn.sun:hover{box-shadow:0 4px 0 #fff}
-.nl .btn.sun:active{box-shadow:0 1px 0 #fff}
 .nlnote{margin-top:8px;font-size:14px;color:var(--band-muted)}
-.nlstatus{height:1.5em;margin-top:4px;font-size:15px;font-weight:600;color:var(--hi)}
-.nl :focus-visible{outline-color:var(--hi)}
+.nlstatus{height:1.5em;margin-top:4px;font-size:15px;font-weight:600;color:var(--ai-ink)}
 
 /* The plan's summary, when the role has a picture. */
 .sum.withimg{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,28%);gap:16px;align-items:start}
 .sum .media{border-radius:var(--r-sm);--base:var(--band)}
 
-/* ---------- Footer: the last colour moment, with the mark and a bold sign-off ---------- */
-.foot{background:var(--band);color:var(--band-muted);padding:36px 0 56px;font-size:14px;margin-top:20px}
+/* ---------- Footer: white, with the mark and a bold sign-off ---------- */
+.foot{background:var(--band);border-top:1px solid var(--line);color:var(--band-muted);padding:36px 0 56px;font-size:14px;margin-top:20px}
 .foot p+p{margin-top:8px}
 .foot a{color:var(--on-band)}
 .footbrand{display:flex;align-items:center;gap:14px;margin-bottom:22px;color:var(--on-band)}
-.footbrand svg{width:54px;height:54px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 rgba(0,0,0,.5));overflow:visible}
+.footbrand svg{width:54px;height:54px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 rgba(18,18,24,.22));overflow:visible}
 .footbrand .wm small{color:var(--band-muted)}
 .footbrand .hiai{font-size:30px}
-.footbrand .hiai .h{color:var(--hi)}
-.footbrand .hiai .a{color:#B6A4FF}
 .footbrand .sign{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.25;letter-spacing:-.2px;color:var(--on-band);margin-left:auto}
 @media (max-width:420px){.footbrand{flex-wrap:wrap}.footbrand .sign{margin-left:0;flex-basis:100%}}
 /* "Follow HI AI": plain links to our own social pages (site.config.json "social", scripts/follow.mjs). */
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 14px}
 .follow>span:first-child{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted)}
 .follow a{color:var(--on-band);font-weight:600;text-decoration:none}
-.follow a:hover{color:var(--hi);text-decoration:underline}
+.follow a:hover{color:var(--ai-ink);text-decoration:underline}
 .follow .soon{color:var(--band-muted);font-style:italic}
-.footbrand svg .rim{fill:#fff}
+.footbrand svg .rim{fill:#121218}
 .footbrand svg .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
 
 .formsec{padding:12px 0 8px}
@@ -802,13 +932,13 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 
 /* Added in the move off the prototype: classes that replace inline styles (the CSP allows no inline styles),
    the footer links, and the plain pages (how it works, privacy). */
-.tag.on-ink{color:var(--hi)}
+.tag.on-ink{color:var(--ai-ink)}
 .wk.one{grid-template-columns:1fr}
 .mt12{margin-top:12px}
 .local .sub,.help .sub{color:var(--muted)}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
 .foot nav a{color:var(--on-band);font-weight:600;text-decoration:none}
-.foot nav a:hover{color:var(--hi);text-decoration:underline}
+.foot nav a:hover{color:var(--ai-ink);text-decoration:underline}
 /* The plain pages are one white card on the grey page. */
 .prose{max-width:46em;margin:32px 0 40px;padding:30px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg)}
 @media (min-width:640px){.prose{padding:44px 48px}}
@@ -898,6 +1028,6 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .foot .eds{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
 .foot .eds span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted);padding-top:1px}
 .foot .eds a{color:var(--on-band);text-decoration:none}
-.foot .eds a:hover{color:var(--hi)}
-.foot .eds a[aria-current]{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:2px;text-underline-offset:4px}
+.foot .eds a:hover{color:var(--ai-ink)}
+.foot .eds a[aria-current]{text-decoration:underline;text-decoration-color:var(--ai);text-decoration-thickness:2px;text-underline-offset:4px}
 .nudge a.btn{display:inline-block;text-decoration:none}

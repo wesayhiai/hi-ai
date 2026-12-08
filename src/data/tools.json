@@ -1,0 +1,222 @@
+{
+ "_about": "Latest AI tools, reviewed (#latest-tools and the Tools tile). Checked by hand on the date below: news and prices from each maker's own pages, opened from Spain, and one independent review per tool. Nobody pays to be listed, there are no affiliate links, and the order is alphabetical. Re-check every price and date before you change 'checked'.",
+ "checked": "2026-12-08",
+ "tools": [
+  {
+   "name": "Adobe Firefly",
+   "by": "Adobe",
+   "slug": "adobe-firefly",
+   "latest": {
+    "what": "Firefly’s AI Assistant (beta) now shows you its plan before it runs, and lets you pick the model it uses",
+    "date": "2026-11-10",
+    "url": "https://news.adobe.com/news/2026/11/adobe-firefly-expands"
+   },
+   "price": {
+    "free": "Free daily generations for images, video and audio.",
+    "paid": "Firefly Standard, €11.17 a month with VAT: 2,000 credits, or up to 400 images and 20 five-second videos.",
+    "shown": "Spain, in euros with VAT",
+    "short": "Free tier · from €11.17 a month",
+    "url": "https://www.adobe.com/products/firefly/plans.html"
+   },
+   "goodFor": [
+    "Images for social posts and marketing, with tools like Generative Fill and Relight",
+    "Jobs in several steps by chat, with a plan you check first",
+    "Sketching visual ideas with others on Firefly Boards"
+   ],
+   "watchFor": [
+    "The AI Assistant is still in beta. On paid plans its actions use your monthly credits, and unused credits don’t roll over.",
+    "Adobe’s “safe for commercial use” promise covers its own models, not the partner models from Google, OpenAI and others."
+   ],
+   "staysYours": "The idea, the final pick, and making sure you have the right to use what goes out.",
+   "ourTake": "A good fit if you already make visuals for work, and the free tier is enough to try it. Check which model made an image before you use it commercially.",
+   "review": {
+    "outlet": "TechRadar",
+    "title": "Adobe Firefly AI video editor review",
+    "date": "2026-07-21",
+    "url": "https://www.techradar.com/computing/creative-software/adobe-firefly-ai-video-editor-review",
+    "rating": null,
+    "gist": "Affordable, with a generous free tier and accurate images. The video tools and the assistant were still early. This review came out before the November update."
+   }
+  },
+  {
+   "name": "Canva",
+   "by": "Canva",
+   "slug": "canva",
+   "latest": {
+    "what": "A new AI Controls switch on Free and Pro turns generative AI off across Canva, and you can choose to see less AI-made content",
+    "date": "2026-11-19",
+    "url": "https://www.canva.com/newsroom/news/ai-controls-canva/"
+   },
+   "price": {
+    "free": "€0. Design tools and templates, with a small AI allowance.",
+    "paid": "Canva Pro, €12 a month or €110 a year for one person, with more AI use.",
+    "shown": "Spain, in euros",
+    "short": "Free plan · Pro €12 a month",
+    "url": "https://www.canva.com/en_gb/pricing/"
+   },
+   "goodFor": [
+    "Social posts, slides and flyers from templates",
+    "Help writing and translating the words in a design",
+    "Quick photo fixes, like removing a background"
+   ],
+   "watchFor": [
+    "The free AI allowance is small. TechRadar reckons it lasts about five image prompts a month.",
+    "AI stays on unless you switch it off yourself, in Settings under Permissions."
+   ],
+   "staysYours": "Your brand, your message, and the final look.",
+   "ourTake": "Easy to start and good for everyday visuals. The new switch is welcome if you’d rather keep AI out of some of your work.",
+   "review": {
+    "outlet": "TechRadar",
+    "title": "Canva claims its new AI image generator is second only to OpenAI — so I put Canva Craft and ChatGPT head-to-head in 5 image tests using their free versions to see which one really comes out on top",
+    "date": "2026-11-14",
+    "url": "https://www.techradar.com/ai-platforms-assistants/canva-claims-its-new-ai-image-generator-is-second-only-to-openai-so-i-put-canva-craft-and-chatgpt-head-to-head-in-5-image-tests-using-their-free-versions-to-see-which-one-really-comes-out-on-top",
+    "rating": null,
+    "gist": "In five image tests on the free plans, the reviewer preferred ChatGPT overall, but Canva came close. Canva’s free AI allowance runs out much sooner."
+   }
+  },
+  {
+   "name": "ChatGPT",
+   "by": "OpenAI",
+   "slug": "chatgpt",
+   "latest": {
+    "what": "GPT-6.2 arrived on paid plans, and OpenAI says it follows complicated instructions better",
+    "date": "2026-11-17",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+   },
+   "price": {
+    "free": "€0. Unlimited text chats with GPT-6, with limits on uploads, images and voice.",
+    "paid": "Go, €8 a month, and it may show ads. Plus, with GPT-6.2, is €23 a month.",
+    "shown": "Spain, in euros",
+    "short": "Free plan · from €8 a month",
+    "url": "https://chatgpt.com/pricing/"
+   },
+   "goodFor": [
+    "Drafting and reworking emails, reports and posts, also inside Word",
+    "Plans with lots of conditions, like a week of meals on a budget",
+    "Images, tables and quick charts"
+   ],
+   "watchFor": [
+    "Your chats can train OpenAI’s models unless you turn that off.",
+    "The newest model needs Plus at €23 a month, and some new features are US-only."
+   ],
+   "staysYours": "The facts, the numbers, and anything that goes out under your name.",
+   "ourTake": "The all-rounder most people start with, and the free plan goes a long way. Double-check anything about money or deadlines.",
+   "review": {
+    "outlet": "TechRadar",
+    "title": "OpenAI says GPT-6.2 is better at following complicated instructions in ChatGPT — so I tested what happens when you change the plan halfway through",
+    "date": "2026-11-27",
+    "url": "https://www.techradar.com/ai-platforms-assistants/openai-says-gpt-6-2-is-better-at-following-complicated-instructions-in-chatgpt-so-i-tested-what-happens-when-you-change-the-plan-halfway-through",
+    "rating": null,
+    "gist": "In two planning tests, GPT-6.2 kept to layered instructions even when the plan changed halfway. The writer still checks anything involving money or fixed deadlines."
+   }
+  },
+  {
+   "name": "Claude",
+   "by": "Anthropic",
+   "slug": "claude",
+   "latest": {
+    "what": "Claude Fable 5.2 arrived, Anthropic’s most capable model, aimed at hard coding and long technical work",
+    "date": "2026-11-09",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   },
+   "price": {
+    "free": "$0. Chat, web search, file creation and memory, with limits that reset every five hours and every week.",
+    "paid": "Pro, $20 a month, or $17 a month paid yearly, before tax.",
+    "shown": "US dollars, even from Spain",
+    "short": "Free plan · Pro $20 a month",
+    "url": "https://claude.com/pricing"
+   },
+   "goodFor": [
+    "Thorough answers to planning and decision questions",
+    "Drafting documents and slides",
+    "Reading and summing up long files and reports"
+   ],
+   "watchFor": [
+    "Every plan has usage caps, and long chats use them up faster.",
+    "Chats can be used for training unless you turn that off, and the newest model costs extra credits on Pro."
+   ],
+   "staysYours": "The decision, and the facts you rely on.",
+   "ourTake": "Strong at careful, longer work like reading reports and drafting documents. The caps can bite if you use it all day.",
+   "review": {
+    "outlet": "Tom’s Guide",
+    "title": "I tested ChatGPT-6 vs Claude Opus 5.5 with 5 everyday prompts — it wasn’t even close",
+    "date": "2026-09-24",
+    "url": "https://www.tomsguide.com/ai/i-tested-chatgpt-6-vs-claude-opus-5-5-with-5-everyday-prompts-it-wasnt-even-close",
+    "rating": null,
+    "gist": "Claude Opus 5.5 beat ChatGPT-6 in four of five everyday tasks by digging deeper. ChatGPT gave tighter answers and won the last one. Opus is on paid plans only."
+   }
+  },
+  {
+   "name": "Copilot",
+   "by": "Microsoft",
+   "slug": "copilot",
+   "latest": {
+    "what": "Copilot Home, one place to start chats and tasks, is out for business users, and a personal agent called Autopilot is in early access",
+    "date": "2026-11-17",
+    "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
+   },
+   "price": {
+    "free": "A free Copilot app for chat, images and files, within limits.",
+    "paid": "Microsoft 365 Personal, $9.99 a month, adds Copilot in Word, Excel, PowerPoint and Outlook.",
+    "shown": "the US, in dollars",
+    "short": "Free app · from $9.99 a month",
+    "url": "https://www.microsoft.com/en-us/copilot/pricing/individuals"
+   },
+   "goodFor": [
+    "Quick, exact edits in Word when you know what you want",
+    "Drafting and summing up documents and emails in Word and Outlook",
+    "Help with the spreadsheets and decks you keep in OneDrive"
+   ],
+   "watchFor": [
+    "Paid plans run on AI credits, and features pause when they run out.",
+    "The Copilot app is changing. Sign in to the new one by 31 December 2026 to keep your old chats."
+   ],
+   "staysYours": "What your document says, and whether its numbers are right.",
+   "ourTake": "Worth it if you already work in Word, Excel and Outlook. For open-ended questions, the review found ChatGPT more flexible.",
+   "review": {
+    "outlet": "TechRadar",
+    "title": "‘Copilot worked best when I knew what I wanted. ChatGPT was better when I didn’t’ — I tested both AI assistants in Word, and I wasn’t expecting the difference to be so obvious",
+    "date": "2026-09-22",
+    "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/copilot-worked-best-when-i-knew-what-i-wanted-chatgpt-was-better-when-i-didnt-i-tested-both-ai-assistants-in-word-and-i-wasnt-expecting-the-difference-to-be-so-obvious",
+    "rating": null,
+    "gist": "Copilot’s deeper Word integration made it better for quick, exact edits. ChatGPT was more flexible for fuzzier problems. The test covered Word only."
+   }
+  },
+  {
+   "name": "Gemini",
+   "by": "Google",
+   "slug": "gemini",
+   "latest": {
+    "what": "Gemini 4 Hydrogen, a faster everyday model, is now the default in the Gemini app, free plan included",
+    "date": "2026-11-12",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+   },
+   "price": {
+    "free": "€0 with a Google account. Images, Deep Research, Gemini Live and 15 GB of storage.",
+    "paid": "Google AI Plus, €4.99 a month: twice the free use, Gemini in Gmail and 400 GB of storage.",
+    "shown": "Spain, in euros",
+    "short": "Free plan · from €4.99 a month",
+    "url": "https://gemini.google/subscriptions/"
+   },
+   "goodFor": [
+    "Research and planning in several steps that keeps track of what you asked for",
+    "Turning answers into checklists, documents and small tools with Canvas",
+    "Creating and editing images on the free plan"
+   ],
+   "watchFor": [
+    "People at Google read some chats, and keep the ones they review for up to three years, even if you delete them.",
+    "The stronger models need a pricier plan, and some new features start outside Europe."
+   ],
+   "staysYours": "What you share about other people, and every fact you pass on.",
+   "ourTake": "A strong free plan and the cheapest paid one here, handy if you live in Gmail and Drive. Keep private details out of your chats.",
+   "review": {
+    "outlet": "TechRadar",
+    "title": "Google’s new Gemini 4 Hydrogen promises to fix one of the most annoying things about AI — having to ask it the same thing over and over again — I tried it and I’m impressed",
+    "date": "2026-11-16",
+    "url": "https://www.techradar.com/ai-platforms-assistants/googles-new-gemini-4-hydrogen-promises-to-fix-one-of-the-most-annoying-things-about-ai-having-to-ask-it-the-same-thing-over-and-over-again-i-tried-it-and-im-impressed",
+    "rating": null,
+    "gist": "Over a weekend project, Hydrogen remembered the writer’s requirements and needed far fewer follow-up prompts. It is one writer’s test, not a full review."
+   }
+  }
+ ]
+}

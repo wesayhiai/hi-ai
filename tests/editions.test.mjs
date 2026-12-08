@@ -71,9 +71,12 @@ test("each edition's page is the home page, rearranged: nothing lost or doubled"
     assert.deepEqual(sectionIds(afterAd).slice(0, ed.lead.length), ed.lead, `${key}: lead sections under the ad`);
     assertBarInOrder(h, key);
     // Its own examples, with their languages, and the footer marks this edition as the current page.
-    const eg = h.match(/<div class="eg"[\s\S]*?<\/div>/)[0];
-    assert.equal([...eg.matchAll(/data-fill="/g)].length, ed.examples.length, `${key}: examples`);
-    for (const x of ed.examples.filter(e => e.lang)) assert.ok(eg.includes(`lang="${x.lang}">${x.label}<`), `${key}: ${x.label} lang`);
+    // A page without example chips (version D's dashboard) gets none on the edition either.
+    const eg = h.match(/<div class="eg"[\s\S]*?<\/div>/)?.[0];
+    if (home.includes('<div class="eg"')) {
+      assert.equal([...eg.matchAll(/data-fill="/g)].length, ed.examples.length, `${key}: examples`);
+      for (const x of ed.examples.filter(e => e.lang)) assert.ok(eg.includes(`lang="${x.lang}">${x.label}<`), `${key}: ${x.label} lang`);
+    } else assert.equal(eg, undefined, `${key}: examples on a page without them`);
     assert.match(h, new RegExp(`<p class="eds">.*href="/${key}/" aria-current="page"`), `${key}: footer`);
     assert.equal([...h.matchAll(/aria-current="page"/g)].length, 1, `${key}: one current page`);
     // The CSP still holds.
