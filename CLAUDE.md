@@ -177,8 +177,9 @@ fonts.
 The owner sent a screenshot of an account home page they find "clean and clear" and asked for that feel, with room
 for the Gen Z stickers. Only the layout and feel were taken: nothing of that site's logo, name, artwork or font.
 
-- Light grey page, white cards, big rounded corners (`--r` 20px, `--r-lg` 24px, `--r-sm` 12px), thin edges, plenty of
-  space, one solid button per card.
+- Light grey page, white cards, small rounded corners (`--r` 10px, `--r-lg` 12px, `--r-sm` 6px; halved from 20/24/12
+  on 8 Dec 2026, the owner: "reduce rounded corner size on all containers"), thin edges, plenty of space, one solid
+  button per card.
 - The question box is one wide white bar with a solid "Get my plan" button.
 - Each section in the column sits on its own soft panel, alternating violet `--sec-ai` and lime `--sec-hi` down the
   column (the owner, 7 Dec 2026: "add a bit more colour to the sections to help it be clearer"). It's done with

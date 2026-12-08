@@ -38,9 +38,11 @@
   /* No mono font anywhere (the owner, 8 Dec 2026: "change the mono font to this", then "remove all mono font"):
      kickers, datelines, labels and the prompts to copy are Figtree (--body) like everything people read. */
   --hand:'Caveat Variable','Caveat','Bradley Hand','Segoe Print',cursive;
-  --r:20px;              /* card corners */
-  --r-lg:24px;           /* big cards: the feature, the product cards, the email band */
-  --r-sm:12px;           /* buttons, fields, small tiles */
+  /* Corners halved (the owner, 8 Dec 2026: "reduce rounded corner size on all containers"). Pills stay round and
+     the stickers and the hi/ai keys went down with them. */
+  --r:10px;              /* card corners */
+  --r-lg:12px;           /* big cards: the feature, the product cards, the email band */
+  --r-sm:6px;            /* buttons, fields, small tiles */
   --edge-line:#CFCFD6;   /* outlined pills and the dashed "get listed" edge: a step stronger than a card's edge */
   --float:0 1px 2px rgba(18,18,24,.04),0 10px 30px rgba(18,18,24,.07); /* the soft lift under the question bar */
   /* Section panels down the page take these in turn (violet, then lime), so each section is clearly its own. */
@@ -217,17 +219,17 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
    position:relative and give it a place. */
 .stk{position:absolute;z-index:2;pointer-events:none;user-select:none}
 /* A slogan pill from the handover's lines that tested well, stuck over the photo's edge. */
-.stk.slogan{left:-14px;top:16px;font-family:var(--brand);font-weight:900;font-size:14px;line-height:1.12;letter-spacing:-.02em;color:var(--hi);background:#121218;border-radius:14px;padding:10px 14px 11px;transform:rotate(-6deg);box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(18,18,24,.3)}
+.stk.slogan{left:-14px;top:16px;font-family:var(--brand);font-weight:900;font-size:14px;line-height:1.12;letter-spacing:-.02em;color:var(--hi);background:#121218;border-radius:8px;padding:10px 14px 11px;transform:rotate(-6deg);box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(18,18,24,.3)}
 @media (min-width:700px){.stk.slogan{left:-30px;top:auto;bottom:26px;font-size:15px}}
 /* A name tag: "Hello, my name is" over a handwritten "human". */
-.stk.nametag{top:-6px;right:6px;width:108px;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;border:1.5px solid #121218;border-radius:14px;overflow:hidden;transform:rotate(7deg);box-shadow:0 5px 0 #121218}
+.stk.nametag{top:-6px;right:6px;width:108px;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;border:1.5px solid #121218;border-radius:8px;overflow:hidden;transform:rotate(7deg);box-shadow:0 5px 0 #121218}
 .stk.nametag b{display:block;background:var(--ai);color:#fff;font-family:var(--brand);font-weight:900;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1;padding:9px 0 2px}
 .stk.nametag i{display:block;background:var(--ai);color:#fff;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.02em;line-height:1;padding:3px 0 7px}
 .stk.nametag em{display:block;font-family:var(--hand);font-style:normal;font-weight:700;font-size:31px;line-height:1;color:var(--ink);padding:7px 0 11px}
 /* Two keycaps, "hi" in lime and "ai" in violet (board 21's keycaps), and a cursor: flat, with an ink edge and the
    hard shadow standing in for the key's depth. */
 .keys{position:absolute;left:22px;top:20px;width:190px;height:128px}
-.key{position:absolute;display:grid;place-items:center;width:76px;height:76px;border-radius:20px;border:1.5px solid #121218;font-family:var(--brand);font-weight:900;font-size:27px;letter-spacing:-.045em;line-height:1;padding-bottom:2px}
+.key{position:absolute;display:grid;place-items:center;width:76px;height:76px;border-radius:10px;border:1.5px solid #121218;font-family:var(--brand);font-weight:900;font-size:27px;letter-spacing:-.045em;line-height:1;padding-bottom:2px}
 .key.hi{left:0;top:6px;color:#121218;background:var(--hi);transform:rotate(-8deg);box-shadow:0 7px 0 #121218}
 .key.ai{left:68px;top:34px;color:#fff;background:var(--ai);transform:rotate(8deg);box-shadow:0 7px 0 #121218}
 .keys .cursor{position:absolute;left:138px;top:76px;width:38px;height:38px;overflow:visible;transform:rotate(-8deg);filter:drop-shadow(0 4px 0 rgba(18,18,24,.42))}

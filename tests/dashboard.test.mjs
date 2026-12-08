@@ -85,3 +85,11 @@ test("the news carousel moves on its own, with no arrows or count", () => {
   }
   assert.match(main, /if \(DASH\) \{[\s\S]*?autoDNews\(\);/);
 });
+
+test("containers have small corners", () => {
+  /** The owner: "reduce rounded corner size on all containers". Every card, tile and field takes its corner from these
+      three, so they're the whole of it; pills (99px) and circles stay round. */
+  const px = name => Number(css.match(new RegExp(`--${name}:(\\d+)px`))?.[1]);
+  assert.ok(px("r") <= 10 && px("r-lg") <= 12 && px("r-sm") <= 6, `--r ${px("r")}, --r-lg ${px("r-lg")}, --r-sm ${px("r-sm")}`);
+  for (const m of css.matchAll(/border-radius:(\d+)px/g)) assert.ok(+m[1] <= 12 || +m[1] >= 99, `a hard-coded ${m[1]}px corner`);
+});
