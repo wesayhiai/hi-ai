@@ -1145,7 +1145,7 @@ else if (location.hash.length > 1) {
   if (t) requestAnimationFrame(() => t.scrollIntoView());
 }
 
-/* ---------- the top line: the wordmark unfolds into "human intelligence, with ai support" ---------- */
+/* ---------- the header's wordmark unfolds into "human intelligence, with ai support" ---------- */
 unfold();
 // and the headline turns through the kinds of work, unless one is picked
 turnKinds();

@@ -128,11 +128,15 @@ test("the headline turns through every kind of work, in the chips' order and wit
   for (const [k, w] of KINDS) assert.ok((w.word ?? w.skills).length <= "hospitality".length, `${k}: short enough to turn`);
 });
 
-test("the top line is the wordmark, unfolding into human intelligence, with ai support", () => {
-  /** The owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support". Folded, the line reads
-      hiai; the hidden text says it in full for screen readers. */
-  const line = src.match(/<span class="unfold" aria-hidden="true"><span class="line">(.*?)<\/span><\/span><span class="big"/)[1];
+test("the header's wordmark unfolds into human intelligence, with ai support, and nothing sits above the headline", () => {
+  /** The owner, 8 Dec 2026: "the animated logo should be in the nav, lighter font colour and simpler font", then
+      "remove above the headline". Folded, the line reads hiai, the same as the plain wordmark under it that holds
+      the space. The link's label is what screen readers get, and the headline's hidden text is the headline. */
+  const mark = src.match(/<a class="mark" href="\/" aria-label="HI AI home"><span class="wm" aria-hidden="true"><span class="hiai unfold">(.*?)<\/a>/)[1];
+  const line = mark.match(/<span class="line">(.*)<\/span><\/span><\/span>$/)[1];
+  assert.equal(mark.slice(0, mark.indexOf('<span class="line">')).replace(/<[^>]+>/g, ""), "hiai");
   assert.equal(line.replace(/<span class="x">.*?<\/span>/g, "").replace(/<[^>]+>/g, ""), "hiai");
   assert.equal(line.replace(/<[^>]+>/g, ""), "human intelligence, with ai support");
-  assert.match(src, /<span class="vh">HI AI: Human Intelligence, with AI support\. Your skills, supported by AI\.<\/span>/);
+  assert.match(src, /<h1><span class="vh">Your skills, supported by AI\.<\/span><span class="big" aria-hidden="true">Your <span class="kinds"/);
+  assert.doesNotMatch(src.slice(src.indexOf('<section class="hero">')), /class="unfold"/);
 });

@@ -2,13 +2,20 @@
 
 A free resource and movement site: anyone tells us their situation and gets a rules-based plan in the browser, plus
 an optional AI-written starter plan. HI AI means human intelligence plus AI, but the page says "your skills", never
-"human intelligence" (the owner's call, 6 Dec 2026). The one exception is the home page's top line. In version D
-it's the wordmark itself (the owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support"):
-"hiai" in Unbounded, in its two tones, unfolds letter by letter into "human intelligence, with ai support" and folds
-back (`src/unfold.js`; an invisible unfolded copy holds the space so nothing moves; reduced motion shows the full
-phrase). Its two halves never break inside: one line from 680px, two on phones beside the round mark, where the
-line is as tall as the mark. Before D it read "We say HI AI." into "We say Human Intelligence boosted by AI.", with
-H, I and AI in violet (7 Dec 2026). Under it, D's headline turns through the kinds of work (the owner, 8 Dec 2026:
+"human intelligence" (the owner's call, 6 Dec 2026). The one exception is the unfolding wordmark. In version D it's
+the header's logo (the owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support", then
+"the animated logo should be in the nav, lighter font colour and simpler font", "remove above the headline" and
+"actually use the same font just lighter weight and colour"): "hiai" unfolds letter by letter into "human
+intelligence, with ai support" and folds back (`src/unfold.js`). The wordmark's own letters stay as they are; the
+ones that grow are Unbounded too, regular (400, against the wordmark's 900; 400 because every weight in styles.css
+needs a Figtree stand-in measured) and grey (#8A8A97), at six tenths of their size (half on phones). The plain
+"hiai" holds the space and the unfolding line lies over it, so the header never moves. Open, the line is about 335px
+(under 290px on phones, so it fits a 320px screen): an edition's name beside the mark steps aside while it's open, and under 440px so does "Human
+made, AI supported.". The header stays on screen, so it only plays while the page is near its top (it folds away
+once you scroll down); without JavaScript and with reduced motion it's the plain wordmark. Every page made from
+index.html has it; the 404, privacy and how-it-works pages keep the plain one. Before D it was the home page's top
+line, over the headline: "We say HI AI." into "We say Human Intelligence boosted by AI.", with H, I and AI in violet
+(7 Dec 2026). D has nothing above the headline. D's headline turns through the kinds of work (the owner, 8 Dec 2026:
 "have the sectors rotate between your skills"): "Your skills,", "Your design skills,", "Your media skills,"… over
 "supported by AI." (`src/turn.js`). Every version sits in one grid cell at the end of the first line, so nothing
 moves; the kind of work has a lime underline. Picking a pill stops it on that work, picking it again sets it turning;
@@ -46,7 +53,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `for/<slug>/` (and the same under `mallorca/`) | Stubs. The build makes each kind of work's page (see "Pages for each kind of work"). Edit `src/work.js` and its data, not these. |
 | `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`), each section page (`pageFrom()`) and each kind of work's page (`workFrom()`), used by `vite.config.js`. |
 | `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its two prompts (`workTries()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
-| `src/unfold.js`, `src/turn.js` | The home page's top line (the wordmark unfolding into "human intelligence, with ai support") and its headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
+| `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, with ai support", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
@@ -179,14 +186,15 @@ fonts.
   white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
   under the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi
   ai previous logo with the words around it, not in a container"; "SUPPORTED BY AI" underneath was tried and
-  dropped the same day: "change the logo back to artificial intelligence"). With the top line
+  dropped the same day: "change the logo back to artificial intelligence"). With the unfolding wordmark
   it's the only place that spells out Human Intelligence; the page copy still says "your skills". It's tilted 6
   degrees and sits a little left of its column's centre (64px right margin on desktop, 34px on tablets). As the page
   opens the words turn once around the circle while the "hi" waves hello twice, all done within five seconds, and
   both again on hover. The owner asked for the pause button to go ("remove the logo animation player"), so the words
   no longer turn all the time: anything that moves for more than five seconds needs a pause control. The global
-  reduced-motion rule stops it, leaving it still and complete. Under 680px the words would be unreadable, so phones
-  show the tilted circle alone (72px, clipped to its box) in the headline's top corner, beside the top line.
+  reduced-motion rule stops it, leaving it still and complete. Under 680px the words would be unreadable; phones
+  showed the tilted circle alone (72px) in the headline's top corner, beside the top line. In D, with nothing above
+  the headline, phones don't show it at all (it would sit on "Your hospitality skills,").
   Keep any new motion to that standard.
 
 ### Clean cards (7 Dec 2026)
@@ -252,10 +260,9 @@ everything under them moved down. Now it's 0.0000 to 0.0003 on `/` and `/mallorc
   same jump on phones at 390px.
 - Not fonts: the unfolding top line moves its own letters on purpose, about 0.026 on phones and 0.004 on desktop as
   it first opens, 1.1 s in. `layout-shift.mjs` reports it as "later"; with reduced motion it's 0.
-- D's top line is in Unbounded, which has no stand-in, so its two halves never break inside and its room is set so
-  it's one line from 680px and two on phones in Unbounded and in Arial Black alike. Checked at every 5px from 320 to
-  1,700px with the web fonts and with them blocked: the top line, the turning headline (always two lines), the
-  pills' rows and the dashboard's top come out the same.
+- D: the unfolding wordmark lies over the plain one, so it moves nothing whatever the fonts (the header is 67px open
+  or folded, at every width). The turning headline (always two lines), the pills' rows and the dashboard's top come
+  out the same with the web fonts and with them blocked, checked at every 5px from 320 to 1,700px.
 
 ### Images
 
