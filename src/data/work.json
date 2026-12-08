@@ -1,5 +1,5 @@
 {
- "_about": "A page for each kind of work (8 Dec 2026, the owner: 'just need an industry and there is an industry specific page, best tools, news, guard rails etc'). Each key is a key of roles.json (not 'other'); the page is /for/<slug>/ and /<edition>/for/<slug>/, made at build time from index.html and roles.json (scripts/pages.mjs, src/work.js), with a stub at each path. chip: the button under the headline, in this order, and the page's title. skills: the word in the page's heading, 'Your <skills> skills, supported by AI.'. world: the This week stories that go first (a key of stories.json worlds). guards: three keys of guardrails.json for this work. watch: one guardrail of its own for this work, shown first. Every line is short, true for anyone doing that work anywhere, and names no product.",
+ "_about": "A page for each kind of work (8 Dec 2026, the owner: 'just need an industry and there is an industry specific page, best tools, news, guard rails etc'). Each key is a key of roles.json (not 'other'); the page is /for/<slug>/ and /<edition>/for/<slug>/, made at build time from index.html and roles.json (scripts/pages.mjs, src/work.js), with a stub at each path. chip: the button under the headline, in this order, and the page's title. skills: the word in the page's heading, 'Your <skills> skills, supported by AI.', and in the home page's turning headline unless word gives a shorter one (that line has to fit phones). world: the This week stories that go first (a key of stories.json worlds). guards: three keys of guardrails.json for this work. watch: one guardrail of its own for this work, shown first. Every line is short, true for anyone doing that work anywhere, and names no product.",
  "work": {
   "designer": {
    "slug": "design", "chip": "Design", "skills": "design", "world": "creative",
@@ -7,7 +7,7 @@
    "watch": { "title": "Never ship a raw generation", "text": "Treat AI images as sketches to react to. The idea, the crops and the final file are yours to make and check." }
   },
   "creative": {
-   "slug": "photo-and-video", "chip": "Photo and video", "skills": "photo and video", "world": "creative",
+   "slug": "media", "chip": "Media", "skills": "media", "world": "creative",
    "guards": ["ethics", "privacy", "disclose"],
    "watch": { "title": "Real faces and voices need a yes", "text": "Don’t upload, alter or clone a client’s or subject’s face or voice without their clear say-so." }
   },
@@ -47,7 +47,7 @@
    "watch": { "title": "Read it before it sends", "text": "Check every AI-drafted email, invite or invoice before it goes out. Wrong names and dates are the usual slips." }
   },
   "support": {
-   "slug": "sales-and-support", "chip": "Sales and support", "skills": "sales and support", "world": "office",
+   "slug": "sales-and-support", "chip": "Sales and support", "skills": "sales and support", "word": "sales", "world": "office",
    "guards": ["privacy", "disclose", "quality"],
    "watch": { "title": "No promises it can’t keep", "text": "AI can offer refunds, dates or features that don’t exist. Check each reply against your real policy before it goes." }
   },

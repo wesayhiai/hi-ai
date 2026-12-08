@@ -2,11 +2,18 @@
 
 A free resource and movement site: anyone tells us their situation and gets a rules-based plan in the browser, plus
 an optional AI-written starter plan. HI AI means human intelligence plus AI, but the page says "your skills", never
-"human intelligence" (the owner's call, 6 Dec 2026). The one exception is the home page's top line, which the owner
-asked for on 7 Dec 2026: "We say HI AI." unfolds letter by letter into "We say Human Intelligence boosted by AI."
-and folds back, above "Your skills, supported by AI." ("boosted" in the unfold is on trial from 7 Dec 2026).
-(`src/unfold.js`; an invisible unfolded copy holds the space so
-nothing moves; reduced motion shows the full phrase). Its H, I and AI are all violet (the owner, 7 Dec 2026). The brand is HI AI everywhere (it was "Say Hi
+"human intelligence" (the owner's call, 6 Dec 2026). The one exception is the home page's top line. In version D
+it's the wordmark itself (the owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support"):
+"hiai" in Unbounded, in its two tones, unfolds letter by letter into "human intelligence, with ai support" and folds
+back (`src/unfold.js`; an invisible unfolded copy holds the space so nothing moves; reduced motion shows the full
+phrase). Its two halves never break inside: one line from 680px, two on phones beside the round mark, where the
+line is as tall as the mark. Before D it read "We say HI AI." into "We say Human Intelligence boosted by AI.", with
+H, I and AI in violet (7 Dec 2026). Under it, D's headline turns through the kinds of work (the owner, 8 Dec 2026:
+"have the sectors rotate between your skills"): "Your skills,", "Your design skills,", "Your media skills,"… over
+"supported by AI." (`src/turn.js`). Every version sits in one grid cell at the end of the first line, so nothing
+moves; the kind of work has a lime underline. Picking a pill stops it on that work, picking it again sets it turning;
+reduced motion doesn't turn. The words are `work.json`'s `skills` (or its shorter `word`: "sales"), in index.html,
+kept in step by `tests/work.test.mjs`. The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
 handover's "hiai" wordmark in two tones, without its "we say" line (the owner, 7 Dec 2026: "make the nav logo just
 hiai"; the footer keeps "we say"). On the right of the header, "Human made, AI supported." links to the pledge
@@ -39,6 +46,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `for/<slug>/` (and the same under `mallorca/`) | Stubs. The build makes each kind of work's page (see "Pages for each kind of work"). Edit `src/work.js` and its data, not these. |
 | `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`), each section page (`pageFrom()`) and each kind of work's page (`workFrom()`), used by `vite.config.js`. |
 | `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its two prompts (`workTries()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
+| `src/unfold.js`, `src/turn.js` | The home page's top line (the wordmark unfolding into "human intelligence, with ai support") and its headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
@@ -178,7 +186,7 @@ fonts.
   both again on hover. The owner asked for the pause button to go ("remove the logo animation player"), so the words
   no longer turn all the time: anything that moves for more than five seconds needs a pause control. The global
   reduced-motion rule stops it, leaving it still and complete. Under 680px the words would be unreadable, so phones
-  show the tilted circle alone (72px, clipped to its box) in the headline's top corner, beside the "We say" line.
+  show the tilted circle alone (72px, clipped to its box) in the headline's top corner, beside the top line.
   Keep any new motion to that standard.
 
 ### Clean cards (7 Dec 2026)
@@ -244,6 +252,10 @@ everything under them moved down. Now it's 0.0000 to 0.0003 on `/` and `/mallorc
   same jump on phones at 390px.
 - Not fonts: the unfolding top line moves its own letters on purpose, about 0.026 on phones and 0.004 on desktop as
   it first opens, 1.1 s in. `layout-shift.mjs` reports it as "later"; with reduced motion it's 0.
+- D's top line is in Unbounded, which has no stand-in, so its two halves never break inside and its room is set so
+  it's one line from 680px and two on phones in Unbounded and in Arial Black alike. Checked at every 5px from 320 to
+  1,700px with the web fonts and with them blocked: the top line, the turning headline (always two lines), the
+  pills' rows and the dashboard's top come out the same.
 
 ### Images
 
@@ -344,18 +356,20 @@ in a first step, with reference material at the end. Two versions were built for
   motion (they can still swipe).
 - D, the kinds of work (owner, 8 Dec 2026: "have the industries under the headline, instead of the subcopy, when
   clicked the content is tailored to that profession, broadly for now"): the line under the headline is gone; in its
-  place "Your work" and a pill per role in `roles.json` but "Something else" (short labels: Design, Photo and video,
+  place "Your work" and a pill per role in `roles.json` but "Something else" (short labels: Design, Media,
   Writing, Software…). Picking one (`pickWork()` in `src/main.js`) puts that work's world first in READ (and This
   week's "Pick your world"), its reading-list filter, two prompts from its first two tasks at the front of TRY, and
   sets the question sheet's kind of work; the line under the pills says so. Picking it again goes back to everyone.
   The choice lasts the visit (`sessionStorage` "hiaiWork"), so the section pages follow it; a plan from the box or
-  sheet presses its role's pill. The pills never wrap by their own width (it changes when Figtree arrives and moved
-  the dashboard): four columns from 1000px, one row to swipe under that. An edition's `lede` now has nowhere to go
+  sheet presses its role's pill. Small pills (the owner, 8 Dec 2026: "make the pills smaller": 32px, 13.5px type).
+  Under 1000px one row to swipe; from 1000px they wrap at their own width, always in two rows (they were four
+  columns while a wrap could change rows when Figtree arrived). An edition's `lede` now has nowhere to go
   (applyEdition skips it when the page has none); it's kept for the earlier versions.
 - D, the quick start (owner, 8 Dec 2026: "i feel like the tailored plan is lost, something that quickly adds value…
   just need an industry and there is an industry specific page"): a click on a pill also opens `#kit` under the pills
   (`kitHtml()` in `src/work.js`): the work's first task as "AI support", what stays yours as "Your skills", the
-  work's own watch-out, and "Everything for design · Open it" to its page. Four across from 1000px, two by two from
+  work's own watch-out, and "Everything for design · Open it" to its page. The pick also stops the headline on that
+  work ("Your design skills,"). Four across from 1000px, two by two from
   600px, and on phones the three cards swipe with the page link as a bar under them. It opens only on a click, never
   for a choice kept from earlier, so nothing moves while the page loads. Not a pop-up: it stays in the page.
 - Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
@@ -455,12 +469,14 @@ dashboard tile and section-bar stop has its own page: `/this-week/`, `/podcasts/
 ## Pages for each kind of work (8 Dec 2026)
 
 The owner: "just need an industry and there is an industry specific page, best tools, news, guard rails etc". Each
-pill under the headline has a page: `/for/design/`, `/for/photo-and-video/`, `/for/writing/`, `/for/software/`,
+pill under the headline has a page: `/for/design/`, `/for/media/` (was "Photo and video", renamed Media on 8 Dec
+2026), `/for/writing/`, `/for/software/`,
 `/for/finance/`, `/for/teaching/`, `/for/trades/`, `/for/hospitality/`, `/for/admin/`, `/for/sales-and-support/`,
 `/for/managing-people/`, and the same under each edition.
 
 - `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
-  <skills> skills, supported by AI."), the stories' world that goes first, three guardrail keys from
+  <skills> skills, supported by AI.", and in the home page's turning headline unless `word` is shorter), the
+  stories' world that goes first, three guardrail keys from
   `guardrails.json`, and one watch-out of its own (true for that work anywhere, naming no product). Its keys are
   `roles.json`'s but "other", in the pills' order; the test checks the pills' words match.
 - The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,

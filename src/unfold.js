@@ -1,12 +1,13 @@
-// The top line of the home page: "We say HI AI." unfolds into "We say Human Intelligence boosted by AI." and folds
-// back, on a gentle loop.
+// The top line of the home page: the wordmark, "hiai", unfolds into "human intelligence, with ai support" and folds
+// back, on a gentle loop (the owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support").
 //
-// The hidden letters are split into one span each and grown from font-size 0, so the words open up in place and wrap
-// like ordinary text. An invisible unfolded copy sits in the same grid cell, so the line always has room for the long
-// version and nothing below it moves. Without JavaScript the line just reads "We say HI AI."; screen readers get the
-// h1's hidden text instead of any of this.
+// The hidden letters are split into one span each and grown from font-size 0, so the words open up in place. The
+// phrase is two halves that never break inside ("human intelligence," and "with ai support"), so it's one line from
+// 680px and at most two on phones, and an invisible unfolded copy sits in the same grid cell, so the line always has
+// room for the long version and nothing below it moves. Without JavaScript the line is just the wordmark; screen
+// readers get the h1's hidden text instead of any of this.
 
-const HOLD_SHUT = 3200; // ms "HI AI" stays before unfolding
+const HOLD_SHUT = 3200; // ms the wordmark stays before unfolding
 const HOLD_OPEN = 4200; // ms the full phrase stays before folding back
 const STEP = 22; // ms between letters
 

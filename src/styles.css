@@ -111,24 +111,37 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero{padding:34px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
 .hero>*{grid-column:1/-1}
 .hero h1{grid-column:1;grid-row:1;margin:0}
-.hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6.2vw,66px);line-height:1.02;letter-spacing:-.03em}
+.hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6vw,66px);line-height:1.02;letter-spacing:-.03em}
 .hero h1 mark{background:none;color:var(--ai);padding:0}
+.hero h1 .big mark{display:block}
+/* The headline turns through the kinds of work (src/turn.js): every version shares one grid cell at the end of the
+   first line, so the line is always as long as the longest ("Your hospitality skills,") and only the words move, by
+   fading and sliding, never the text around them. The sizes here keep that longest line on one line from 360px:
+   phones a touch smaller than before (9vw), 6vw from 680px. The kind of work has a lime underline, like the human
+   half of the mark. */
+.kinds{display:inline-grid}
+.kinds>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(.32em);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.kinds>.on{opacity:1;transform:none}
+.kinds>.out{transform:translateY(-.32em)}
+.kinds i{font-style:normal;background:linear-gradient(transparent 66%,var(--hi) 66% 92%,transparent 92%)}
+@media (prefers-reduced-motion:reduce){.kinds>span{transition:none}}
 .hero .lede{margin-top:16px;max-width:36em;font-size:18.5px;line-height:1.5;color:var(--muted)}
 .hero .lede b{color:var(--ink);font-weight:600}
 /* The kinds of work under the headline, in place of the line that was there (8 Dec 2026): a label, the pills, and a
    line saying what picking one does, then what it did. The line keeps two lines' height, so nothing moves as it
-   changes. The pills never wrap by their own width, which changes when the font arrives and would move everything
-   under them: from 1000px they're a grid of four columns (three rows whatever the font); under that, one row you
-   swipe, which also keeps the dashboard close under the headline. */
-.hero .works{margin-top:18px;display:grid;gap:8px;min-width:0}
+   changes. Small pills (the owner, 8 Dec 2026: "make the pills smaller"). Under 1000px they're one row you swipe,
+   which keeps the dashboard close under the headline. From 1000px they wrap at their own width, which shifts a
+   little when Figtree arrives, but all eleven take two rows in any font at any width there (about 1,040px of pills
+   in a 620 to 780px column), so nothing under them moves. */
+.hero .works{margin-top:16px;display:grid;gap:7px;min-width:0}
 .workl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;color:var(--muted)}
-.workr{display:flex;gap:8px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+.workr{display:flex;gap:6px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
 .workr::-webkit-scrollbar{display:none}
-.workr button{appearance:none;flex:none;height:38px;font-family:var(--body);font-weight:600;font-size:15px;line-height:1.2;color:var(--ink);background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:0 14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workr button{appearance:none;flex:none;height:32px;font-family:var(--body);font-weight:600;font-size:13.5px;line-height:1.2;color:var(--ink);background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:0 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .workr button:hover{border-color:var(--ink)}
 .workr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .worknote{font-size:14.5px;line-height:1.5;height:3em;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media (min-width:1000px){.workr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:0}}
+@media (min-width:1000px){.workr{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
 /* The quick start a pick opens under the chips (src/work.js kitHtml): what AI can support in the first task, what stays
    yours, the one thing to watch in that work, and the way to its page, in the same stickers as the plan. Four across
    from 1000px, two by two from 600px, and under that the three cards are one row you swipe with the way to the page
@@ -193,9 +206,9 @@ a.kgo:hover{transform:translateY(-2px)}
   0%,100%{transform:none}
   14%{transform:rotate(-16deg)} 34%{transform:rotate(12deg)} 54%{transform:rotate(-11deg)} 74%{transform:rotate(7deg)} 90%{transform:none}
 }
-/* Phones: the headline runs full width and the mark sits in its top corner, beside the short "We say" line, so "Your
-   skills, supported by AI." keeps its two lines. */
-@media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .unfold{padding-right:86px}.hero .hlogo{z-index:1;overflow:hidden;align-self:start}.hlogo .words{display:none}.hlogo>svg{transform:scale(1.64)}}
+/* Phones: the headline runs full width and the mark sits in its top corner, beside the top line, which is as tall as
+   the mark, so "Your … skills, supported by AI." keeps its two lines and never runs under it. */
+@media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .big{font-size:clamp(28px,9vw,42px)}.hero h1 .unfold{padding-right:86px}.hero .hlogo{z-index:1;overflow:hidden;align-self:start}.hlogo .words{display:none}.hlogo>svg{transform:scale(1.64)}}
 
 @media (min-width:680px) and (max-width:999.98px){
   .hero .lede,.hero .works{grid-column:1;grid-row:2}
@@ -1097,18 +1110,26 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* hidden always hides, even on cards that set their own display (a hidden .comm or .pod stayed visible before). */
 [hidden]{display:none!important}
-/* The home page's top line (src/unfold.js): "We say HI AI." unfolds letter by letter into "We say Human Intelligence
-   boosted by AI." The invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing
-   below moves. Two tones, like the wordmark: the HI letters in ink, AI in violet. */
-.hero h1 .unfold{display:grid;font-family:var(--body);font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.01em;margin-bottom:.55em;text-wrap:wrap;color:var(--muted)}
+/* The home page's top line (src/unfold.js): the wordmark, "hiai", unfolds letter by letter into "human intelligence,
+   with ai support" (the owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support"). In the
+   brand face, the wordmark's letters heavy in its two tones and the letters that grow lighter and grey. The two
+   halves never break inside, so the phrase is one line from 680px (about 20em of a column of at least 21em, in
+   Unbounded or in Arial Black before it arrives) and at most two on phones, which always keep two lines' room. The
+   invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing below moves. */
+.hero h1 .unfold{display:grid;font-family:var(--brand);font-size:clamp(16px,2.5vw,28px);font-weight:500;line-height:1.25;letter-spacing:-.02em;margin-bottom:.45em;color:var(--muted)}
 .hero h1 .unfold>.line{grid-area:1/1}
+.unfold .pt{white-space:nowrap}
 .unfold .ghost{visibility:hidden}
 .unfold:not(.ready) .x{display:none}
-/* H, I and AI all in violet (the owner, 7 Dec 2026: "make hi in the sub head purple too"). */
-.unfold b{color:var(--ai-ink);font-weight:700}
+.unfold b{font-weight:900;letter-spacing:-.045em}
+.unfold b.h{color:var(--ink)}
+.unfold b.a{color:var(--ai)}
 .unfold .c{font-size:0;opacity:0;line-height:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 /* line-height 0: a letter mid-grow never stretches its line, so the line's height comes from the full-size text alone. */
 .unfold .open .c{font-size:1em;opacity:1}
+/* Phones: smaller, and as tall as the round mark beside it (72px, at most two lines of text, centred on it), so the
+   headline always starts under the mark: "Your hospitality skills," runs the full width. */
+@media (max-width:679.98px){.hero h1 .unfold{font-size:clamp(16px,5vw,20px);min-height:72px;align-content:center}}
 
 /* ---------- Local editions (/mallorca/, src/data/editions.json) ---------- */
 /* The edition's name beside the wordmark, as a small lime sticker. */

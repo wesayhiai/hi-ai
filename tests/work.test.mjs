@@ -114,3 +114,25 @@ test("the words for each kind of work follow the tone rules", () => {
       "human intelligence". */
   assert.doesNotMatch(JSON.stringify(WORK) + read("src/work.js"), /plain English|human intelligence|game.?chang|supercharg|unlock|revolutionar|best.in.class/i);
 });
+
+test("the headline turns through every kind of work, in the chips' order and with their words", () => {
+  /** "Your skills," first, which is all it reads without JavaScript, then each kind of work, so the headline and the
+      chips under it never disagree. They're marked data-turn, never data-work, which would make each one a chip. The
+      longest has to fit "Your … skills," on one line of a 360px phone (src/styles.css, .kinds): "hospitality" does. */
+  const box = src.match(/<span class="kinds" id="kinds">(.*?)<\/span> <mark>supported by AI\.<\/mark>/);
+  assert.ok(box, "the turning words sit just before supported by AI.");
+  const items = [...box[1].matchAll(/<span(?: class="on"| data-turn="([\w-]+)")>(.*?)<\/span>/g)].map(m => [m[1] ?? "", m[2]]);
+  assert.deepEqual(items, [["", "skills,"], ...KINDS.map(([k, w]) => [k, `<i>${w.word ?? w.skills}</i> skills,`])]);
+  assert.equal((box[1].match(/class="on"/g) ?? []).length, 1, "one shows at a time");
+  assert.doesNotMatch(box[1], /data-work/);
+  for (const [k, w] of KINDS) assert.ok((w.word ?? w.skills).length <= "hospitality".length, `${k}: short enough to turn`);
+});
+
+test("the top line is the wordmark, unfolding into human intelligence, with ai support", () => {
+  /** The owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support". Folded, the line reads
+      hiai; the hidden text says it in full for screen readers. */
+  const line = src.match(/<span class="unfold" aria-hidden="true"><span class="line">(.*?)<\/span><\/span><span class="big"/)[1];
+  assert.equal(line.replace(/<span class="x">.*?<\/span>/g, "").replace(/<[^>]+>/g, ""), "hiai");
+  assert.equal(line.replace(/<[^>]+>/g, ""), "human intelligence, with ai support");
+  assert.match(src, /<span class="vh">HI AI: Human Intelligence, with AI support\. Your skills, supported by AI\.<\/span>/);
+});

@@ -12,6 +12,7 @@ import {
 } from "./plan/engine.js";
 import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
 import { unfold } from "./unfold.js";
+import { turnTo, turnKinds } from "./turn.js";
 import { deal, adHtml } from "./ads.js";
 import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
@@ -948,6 +949,7 @@ let work = "";
 function showWork(role, open = false) {
   work = Object.hasOwn(WORK, role) ? role : "";
   document.querySelectorAll("[data-work]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.work === work)));
+  turnTo(work); // the headline stops on it: "Your design skills," (src/turn.js)
   const kit = $("kit");
   if (kit && work && open) {
     kit.innerHTML = kitHtml(work, fromHere(workHref(work, ED?.key)));
@@ -1143,7 +1145,9 @@ else if (location.hash.length > 1) {
   if (t) requestAnimationFrame(() => t.scrollIntoView());
 }
 
-/* ---------- the top line: "HI AI" unfolds into "Human Intelligence boosted by AI" ---------- */
+/* ---------- the top line: the wordmark unfolds into "human intelligence, with ai support" ---------- */
 unfold();
+// and the headline turns through the kinds of work, unless one is picked
+turnKinds();
 // Everything's filled: a section page shows what's under its landing now (src/styles.css, "data-ready").
 document.documentElement.dataset.ready = "";
