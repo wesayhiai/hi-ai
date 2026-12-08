@@ -94,8 +94,34 @@ function previewLinks() {
   };
 }
 
+/* Preload Figtree's Latin file (about 20 KB, every weight) from each page's head, so it starts downloading with the
+   stylesheet instead of after it and is usually there before the first paint. When it isn't, the stand-ins in
+   src/font-fallbacks.css take the same room, so nothing moves. A plain <link>, so the CSP is untouched. The build
+   stops if the file can't be found, rather than quietly dropping the preload. With a relative base (the private
+   previews are built with --base ./) the link is relative to each page, as Vite's own links are. */
+function preloadFont() {
+  let base = "/";
+  return {
+    name: "preload-font",
+    configResolved(config) {
+      base = config.base;
+    },
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!ctx.bundle) return html; // the dev server serves fonts straight from node_modules
+        const font = Object.keys(ctx.bundle).find(f => /^assets\/figtree-latin-wght-normal-[\w-]+\.woff2$/.test(f));
+        if (!font) throw new Error("preload-font: Figtree's Latin file is missing from the build");
+        const depth = ctx.path.split("/").length - 2; // "/index.html" 0, "/mallorca/index.html" 1
+        const href = base === "./" || base === "" ? `${"../".repeat(depth) || "./"}${font}` : `${base}${font}`;
+        return [{ tag: "link", attrs: { rel: "preload", href, as: "font", type: "font/woff2", crossorigin: true }, injectTo: "head-prepend" }];
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [madePages(), siteValues(), followLine(), imagetools(), previewLinks()],
+  plugins: [madePages(), siteValues(), followLine(), preloadFont(), imagetools(), previewLinks()],
   // Communities marked askFirst (src/data/communities.json) show in previews and local builds, never on the live site.
   define: { __SHOW_ASK_FIRST__: JSON.stringify(!production), __RELATIVE_LINKS__: JSON.stringify(relativeLinks) },
   build: {

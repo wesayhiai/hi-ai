@@ -31,9 +31,11 @@
   --edge:#FFFFFF;        /* a sticker's die-cut edge */
   --on-ai:#FFFFFF; --on-hi:#121218;
   /* Figtree for everything people read, headlines in its heavy weights (the owner, 7 Dec 2026: "a simpler main font,
-     bold but more approachable"). Unbounded only for the brand marks: the wordmark, the hero mark and the stickers. */
-  --display:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --body:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+     bold but more approachable"). Unbounded only for the brand marks: the wordmark, the hero mark and the stickers.
+     Until Figtree arrives the page draws in the 'Figtree Fallback' stand-ins (src/font-fallbacks.css): Arial or Roboto
+     resized to Figtree's widths, so the headline wraps the same way and nothing moves when it swaps in. */
+  --display:'Figtree Variable','Figtree','Figtree Fallback','Figtree Fallback Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Figtree Variable','Figtree','Figtree Fallback','Figtree Fallback Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
   --brand:'Unbounded Variable','Unbounded','Arial Black',system-ui,sans-serif;
   /* No mono font anywhere (the owner, 8 Dec 2026: "change the mono font to this", then "remove all mono font"):
      kickers, datelines, labels and the prompts to copy are Figtree (--body) like everything people read. */
@@ -1044,6 +1046,9 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .prose ul{padding-left:22px;margin:8px 0}
 .prose li{margin:5px 0}
 .prose .lede{font-size:19px;color:var(--muted)}
+/* The 404 heading fits one line in Figtree's stand-in but not in Figtree on narrow phones, so it would gain a line
+   as Figtree arrives. Two lines there whatever the font. */
+@media (max-width:420px){.prose h1 .brk{display:block}}
 .prose .updated{margin-top:26px;font-family:var(--body);font-size:12.5px;color:var(--muted)}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r-sm)}
 .skip:focus{left:8px}

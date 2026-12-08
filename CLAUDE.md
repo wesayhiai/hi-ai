@@ -48,19 +48,24 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
+| `src/font-fallbacks.css` | Stand-ins for Figtree while it loads (see "No jump when the fonts arrive"). Made by `scripts/font-fallbacks.mjs`; don't edit by hand. |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
-| `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line). |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`) and communities plus the Follow line (`communities.test.mjs`). |
+| `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
 
 ## Commands
 
 - `npm test`: all tests (no network, no spend).
 - `npm run build`: static site into `dist/`.
 - `npm run links`: check every outside link. Exit 1 on dead links or links that now land on a home page.
+- `node scripts/layout-shift.mjs` (after a build): how much `/` and `/mallorca/` move as they load, at 390 and 1440px, in
+  headless Chrome with the live CSP. Exit 1 at 0.01 or more. `--font-delay=800` holds the fonts back like a slow
+  connection; `--reduced-motion`; or name the paths (`/privacy/`). Needs playwright-core (`PLAYWRIGHT_CORE`, by
+  default the copy in launch-service's install UI) and Playwright's Chrome.
 - Preview: start `hi-ai` with the preview tools (`~/Sites/.claude/launch.json`, port 4340). It builds, then serves
   `dist/` through `netlify dev` with the live headers and CSP, and both APIs answered by the fake API (it reads the
   box with the word list, so the preview reacts to what you type). If another session already has 4340, the preview
@@ -216,6 +221,29 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   on the pledge card, `.nametag` ("Hello, my name is human") on People like you, the "hi" and "ai" keys with a pink
   cursor in Try it's top corner. Icons that do a job (the podcast and group tiles) stay straight: only stickers tilt.
 - Vite never inlines font files (`assetsInlineLimit` in `vite.config.js`): a data: font breaks the CSP.
+
+### No jump when the fonts arrive (8 Dec 2026)
+
+Phones jumped as the page loaded (a layout shift of 0.021, 0.048 with reduced motion; 0.002 to 0.022 on desktop):
+the page first drew in the system font, then Figtree swapped in, the headline and the top line re-wrapped and
+everything under them moved down. Now it's 0.0000 to 0.0003 on `/` and `/mallorca/`, even with the fonts held back.
+
+- Until Figtree arrives, `--display` and `--body` draw in stand-ins (`src/font-fallbacks.css`): Arial (or Liberation
+  Sans or Arimo, which share its widths) and then Roboto for Android, resized per weight band (`size-adjust`) to
+  Figtree's widths, measured on the site's own text, with Figtree's ascent and descent. Plain `@font-face` with
+  `local()`, so no download and the CSP holds. A device with neither falls to the system font, as before, and so does
+  text in scripts Figtree lacks (the stand-ins share its `unicode-range`).
+- Each page's head preloads Figtree's Latin file (20 KB, every weight; `preloadFont()` in `vite.config.js`), so it
+  usually arrives before the first paint. The build stops if it can't find the file.
+- A new Figtree weight in `styles.css` fails `tests/fonts.test.mjs` until it's measured: add it to `WEIGHTS` in
+  `scripts/font-fallbacks.mjs`, then `npm run build && node scripts/font-fallbacks.mjs`. Do the same after a Figtree
+  update. It needs Arial and Roboto on the machine (this Mac has both).
+- Unbounded and Caveat have no stand-ins: they're in the wordmark, the hero mark (SVG) and stickers, which don't
+  push anything when they swap (measured 0.0001). Space Mono isn't loaded any more (no mono font, 8 Dec 2026).
+- Merged into version D on 8 Dec 2026 (the owner: "Yes, merge it"), after the pages for each kind of work showed the
+  same jump on phones at 390px.
+- Not fonts: the unfolding top line moves its own letters on purpose, about 0.026 on phones and 0.004 on desktop as
+  it first opens, 1.1 s in. `layout-shift.mjs` reports it as "later"; with reduced motion it's 0.
 
 ### Images
 
@@ -445,8 +473,9 @@ pill under the headline has a page: `/for/design/`, `/for/photo-and-video/`, `/f
 - `<html>` has `data-page="for/<slug>"` (two folders down, which `main.js` uses for relative links) and
   `data-kind="<role>"`. Never `data-work` there: the pills are found by `[data-work]`, and an `<html data-work>`
   caught every click on the page. Arriving on a work page makes that work the visit's choice.
-- Load shift: under 0.025 at 1440, 820 and 360px; at 390px the longer headings move 0.05 to 0.11 when Figtree
-  arrives (one line fewer). The font fix on `refs/heads/claude/font-shift-fix` is meant for exactly this.
+- Load shift: the longer headings moved 0.05 to 0.11 at 390px when Figtree arrived, until the font fix (Figtree's
+  stand-ins and the preload, "No jump when the fonts arrive") was merged in. Now every page is under 0.021 at 1440,
+  820, 390 and 360px; what's left on the home page is the top line unfolding, on purpose.
 
 ## Local editions (7 Dec 2026)
 
