@@ -22,7 +22,7 @@
 </header>
 <nav class="cats" aria-label="Sections">
 <div class="wrap wide">
-  <a href="#pledge" data-go="pledge">Our promise</a><a href="#people" data-go="people">People like you</a><a href="#try" data-go="try">Try it</a><a href="#weekly" data-go="weekly">This week</a><a href="#communities" data-go="communities">Communities</a><a href="#local" data-go="local">Near you</a><a href="#more" data-go="more">Good to know</a>
+  <a href="#pledge" data-go="pledge">Our promise</a><a href="#people" data-go="people">People like you</a><a href="#try" data-go="try">Try it</a><a href="#learn" data-go="learn">Videos</a><a href="#weekly" data-go="weekly">This week</a><a href="#communities" data-go="communities">Communities</a><a href="#local" data-go="local">Near you</a><a href="#more" data-go="more">Good to know</a>
 </div>
 </nav>
 <main id="main">
@@ -34,6 +34,20 @@
   <div class="hlogo" id="hlogo"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><defs><path id="hlTop" d="M48 200A152 152 0 0 1 352 200"/><path id="hlBot" d="M29 200A171 171 0 0 0 371 200"/></defs><g class="turn"><g class="words"><text class="w hw1"><textPath href="#hlTop" startOffset="50%" text-anchor="middle" textLength="432" lengthAdjust="spacing">HUMAN INTELLIGENCE</textPath></text><text class="w aw1"><textPath href="#hlBot" startOffset="50%" text-anchor="middle" textLength="492" lengthAdjust="spacing">ARTIFICIAL INTELLIGENCE</textPath></text><circle cx="36" cy="200" r="8" fill="#C6FF3D" stroke="#121218" stroke-width="3"/><circle cx="364" cy="200" r="8" fill="#7C5CFF"/></g></g><path d="M78 200a122 122 0 0 1 244 0z" fill="#C6FF3D"/><path d="M78 200a122 122 0 0 0 244 0z" fill="#7C5CFF"/><circle cx="200" cy="200" r="122" fill="none" stroke="#121218" stroke-width="5"/><g class="hello"><text class="t wave" x="200" y="151" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text></g><text class="t" x="200" y="249" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></div>
   <h1><span class="vh">We say HI AI: Human Intelligence boosted by AI. Your skills, supported by AI.</span><span class="unfold" aria-hidden="true"><span class="line">We say <b>H</b><span class="x">uman </span><b>I</b><span class="x">ntelligence boosted by</span> <b>AI</b>.</span></span><span class="big" aria-hidden="true">Your skills, <mark>supported by AI.</mark></span></h1>
   <p class="lede">Tell us about your work, in any language. We’ll show you where AI can help, and what stays yours.</p>
+
+  <!-- Three quick picks (8 Dec 2026, the owner: "define industry and career stage and AI literacy first when
+       landing"). Each fills the same answer in the question sheet and reshapes the page at once: your kind of work
+       leads People like you, the videos start at your level, This week and the reading list follow. Nothing is sent
+       anywhere. The options come from src/data (roles and options) in src/main.js; the status line keeps its space. -->
+  <div class="picks" role="group" aria-labelledby="pkH">
+    <p class="pkh" id="pkH">Start with three quick picks</p>
+    <div class="pkrow">
+      <label class="pk"><span>My work</span><select id="pkRole"><option value="">Pick one</option></select></label>
+      <label class="pk"><span>Where I am</span><select id="pkAud"><option value="">Pick one</option></select></label>
+      <label class="pk"><span>AI so far</span><select id="pkExp"><option value="">Pick one</option></select></label>
+    </div>
+    <p class="pkout" id="pkOut" role="status">The page changes to fit, and nothing leaves your device.</p>
+  </div>
 
   <form class="ask" id="ask" novalidate>
     <svg class="askic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -79,7 +93,7 @@
 </div>
 
 <!-- The story under the box: a promise first (the pledge), then what people like you do with their skills, with AI in
-     support. Then something to try now, this week's news, people to learn with and help near you. Reference material
+     support. Then something to try now, courses on video, this week's news, people to learn with and help near you. Reference material
      follows under "Good to know". -->
 <div class="wrap wide opener">
 <section class="pledge" id="pledge" aria-labelledby="pledgeH">
@@ -113,31 +127,37 @@
   </div>
   <div class="pgrid">
     <article class="pc">
+      <p class="you" hidden>Your kind of work</p>
       <h3>Café, bar or shop</h3>
       <div class="split"><div class="me"><b>Your skills</b>The welcome, and the last word on every reply.</div><div class="ai"><b>AI support</b>Drafts kind, specific replies to reviews and enquiries.</div></div>
       <button class="btn sm" type="button" data-role="hospitality">Get my plan<span class="vh"> for a café, bar or shop</span></button>
     </article>
     <article class="pc">
+      <p class="you" hidden>Your kind of work</p>
       <h3>Plumber, electrician or builder</h3>
       <div class="split"><div class="me"><b>Your skills</b>Pricing, scope and what you sign your name to.</div><div class="ai"><b>AI support</b>Turns a voice note or a photo into a tidy quote.</div></div>
       <button class="btn sm" type="button" data-role="trades">Get my plan<span class="vh"> for a plumber, electrician or builder</span></button>
     </article>
     <article class="pc">
+      <p class="you" hidden>Your kind of work</p>
       <h3>Designer</h3>
       <div class="split"><div class="me"><b>Your skills</b>The idea, the taste, and a check of every crop.</div><div class="ai"><b>AI support</b>Makes the size versions for every channel.</div></div>
       <button class="btn sm" type="button" data-role="designer">Get my plan<span class="vh"> for a designer</span></button>
     </article>
     <article class="pc">
+      <p class="you" hidden>Your kind of work</p>
       <h3>Teacher or trainer</h3>
       <div class="split"><div class="me"><b>Your skills</b>Knowing each learner, and the personal touch.</div><div class="ai"><b>AI support</b>Drafts feedback comments from your bullet points.</div></div>
       <button class="btn sm" type="button" data-role="teacher">Get my plan<span class="vh"> for a teacher or trainer</span></button>
     </article>
     <article class="pc">
+      <p class="you" hidden>Your kind of work</p>
       <h3>Bookkeeper or accountant</h3>
       <div class="split"><div class="me"><b>Your skills</b>Judgement, sign-off and the tax position.</div><div class="ai"><b>AI support</b>Suggests categories and flags odd items to check.</div></div>
       <button class="btn sm" type="button" data-role="finance">Get my plan<span class="vh"> for a bookkeeper or accountant</span></button>
     </article>
     <article class="pc">
+      <p class="you" hidden>Your kind of work</p>
       <h3>Team lead or manager</h3>
       <div class="split"><div class="me"><b>Your skills</b>The decision, and what you say to whom.</div><div class="ai"><b>AI support</b>Turns long meetings and threads into short updates.</div></div>
       <button class="btn sm" type="button" data-role="manager">Get my plan<span class="vh"> for a team lead or manager</span></button>
@@ -170,6 +190,17 @@
     <article class="mcard tp"><div class="media r3x2 noimg tone-human" data-img="try-3" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>3. Be my critic</h3><div class="pr" id="p3">Here is my work: [paste it]. Tell me the three weakest points and why. Do not rewrite it.</div><p class="keep">Stays yours: the work itself. AI only points.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p3">Copy</button><span class="ok" role="status"></span></div></div></article>
   </div>
   <p class="tnote">Keep customer names, health, money and confidential details out of free tools, and read every answer critically.</p>
+</section>
+
+<!-- From zero to confident, on video (8 Dec 2026, the owner: "links to zero to hero AI YouTube content for the main
+     AI platforms"). Free courses from the company that makes each assistant, from src/data/videos.json: one for
+     starting from zero, then one per assistant in alphabetical order. The "AI so far" pick sets the note and puts the
+     basics first or last. Links open YouTube; nothing is embedded. -->
+<section class="learn" id="learn" aria-labelledby="learnH">
+  <div class="sechead"><h2 id="learnH">From zero to confident, on video</h2><p class="dek">Free courses on YouTube from the companies that make each assistant.</p></div>
+  <p class="lnote" id="learnNote">New to AI? Start with the basics. Already using it? Go to the course for your assistant.</p>
+  <div class="vgrid" id="videos"></div>
+  <p class="vfoot">Links open YouTube. Nothing from YouTube loads on this page. Each course checked on <span id="vidDate"></span>.</p>
 </section>
 
 <section class="weekly" id="weekly">

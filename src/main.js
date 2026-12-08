@@ -1,6 +1,6 @@
-// The home page: the situation box ("What's your situation?"), the question sheet, the plan, the AI-written starter
-// plan, the weekly issue, the reading list, local help, the image slots, the ad slots and the weekly email
-// placeholder. Behaviour follows the prototype (docs/prototype.html); the
+// The home page: the three quick picks, the situation box ("What's your situation?"), the question sheet, the plan,
+// the AI-written starter plan, the video courses, the weekly issue, the reading list, local help, the image slots,
+// the ad slots and the weekly email placeholder. Behaviour follows the prototype (docs/prototype.html); the
 // plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js. The same script runs
 // each local edition (/mallorca/), which the build marks with data-edition on <html> (src/editions.js).
 import "./fonts.js";
@@ -14,6 +14,7 @@ import { adUrl, imgHtml, mediaHtml, fillSlots } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
+import VIDEOS from "./data/videos.json" with { type: "json" };
 import COMMS from "./data/communities.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 import ADS from "./data/ads.json" with { type: "json" };
@@ -56,6 +57,77 @@ chips("hours", "hours", "radio", OPTIONS.learningHours, [DEFAULTS.learningHours]
 const lang0 = languageFor(navigator.languages || [navigator.language]);
 $("aiLang").innerHTML = Object.entries(OPTIONS.language).map(([k, v]) => `<option value="${k}" lang="${k}"${k === lang0 ? " selected" : ""}>${esc(v)}</option>`).join("");
 $("role").innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === DEFAULTS.role ? " selected" : ""}>${esc(r.label)}</option>`).join("");
+
+/* ---------- three quick picks ---------- */
+// Under the headline: kind of work, career stage and AI so far (the owner, 8 Dec 2026). Each fills the same answer
+// in the question sheet and reshapes the page at once: People like you, the videos, This week and the reading list.
+// Nothing is sent anywhere.
+const PICK_NONE = '<option value="">Pick one</option>';
+const pickOpts = list => PICK_NONE + list.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+$("pkRole").innerHTML = pickOpts(Object.entries(ROLES).map(([k, r]) => [k, r.label]));
+$("pkAud").innerHTML = pickOpts(["early", "person", "owner"].filter(k => Object.hasOwn(OPTIONS.audience, k)).map(k => [k, OPTIONS.audience[k]]));
+$("pkExp").innerHTML = pickOpts(Object.entries(OPTIONS.experience));
+const PICK_HINT = "The page changes to fit, and nothing leaves your device.";
+const PICKED = 'Done. See <a href="#people" data-go="people">People like you</a>, <a href="#learn" data-go="learn">videos</a> and <a href="#weekly" data-go="weekly">This week</a>.';
+const PEOPLE_CARDS = [...document.querySelectorAll(".pgrid .pc")];
+/* Put the People like you card for this kind of work first and mark it. A role with no card keeps the usual order. */
+function markPeople(role) {
+  const grid = PEOPLE_CARDS[0]?.parentNode;
+  if (!grid) return;
+  const mine = PEOPLE_CARDS.find(c => c.querySelector("[data-role]")?.dataset.role === role);
+  for (const c of mine ? [mine, ...PEOPLE_CARDS.filter(x => x !== mine)] : PEOPLE_CARDS) {
+    c.classList.toggle("mine", c === mine);
+    c.querySelector(".you").hidden = c !== mine;
+    grid.append(c);
+  }
+  grid.scrollLeft = 0;
+}
+function applyPicks() {
+  const role = $("pkRole").value, audience = $("pkAud").value, experience = $("pkExp").value;
+  const only = [role && "role", audience && "audience", experience && "experience"].filter(Boolean);
+  setAnswers({ role, audience, experience }, only);
+  if (role || audience) tailor(answers());
+  markPeople(role);
+  renderVideos(experience);
+  $("pkOut").innerHTML = only.length ? PICKED : esc(PICK_HINT);
+}
+for (const id of ["pkRole", "pkAud", "pkExp"]) $(id).addEventListener("change", applyPicks);
+/* After the box or the question sheet, the picks show what was settled on, and the same parts of the page follow. */
+function syncPicks(a) {
+  if (Object.hasOwn(ROLES, a.role)) $("pkRole").value = a.role;
+  if (Object.hasOwn(OPTIONS.audience, a.audience)) $("pkAud").value = a.audience;
+  if (Object.hasOwn(OPTIONS.experience, a.experience)) $("pkExp").value = a.experience;
+  markPeople(a.role);
+  renderVideos(a.experience);
+}
+
+/* ---------- from zero to confident, on video ---------- */
+// Free courses from the company that makes each assistant (src/data/videos.json). "AI so far" sets the note, and
+// puts the basics first for anyone new and last for anyone who uses AI most weeks. Links open YouTube; nothing from
+// YouTube loads on this page.
+const LEARN_NOTE = {
+  "": "New to AI? Start with the basics. Already using it? Go to the course for your assistant.",
+  never: "Starting from zero is fine. Begin with the basics, then the short course for whichever assistant you try.",
+  dabbled: "You’ve tried it. Pick the assistant you use and work through its course.",
+  weekly: "You use it most weeks, so skip the basics. Go straight to the course for your assistant.",
+};
+function vidCard(c, basic = false) {
+  return `<article class="vc${basic ? " basic" : ""}">
+    <p class="vby"><b>${esc(basic ? c.label : c.assistant)}</b> <span>from ${esc(c.by)}</span></p>
+    <h3>${esc(c.title)}</h3>
+    <p class="vlen">${esc(c.length)}</p>
+    <p class="vwhat">${esc(c.what)}</p>
+    <p class="keep2"><b>Keep in mind:</b> ${esc(c.keepInMind)}</p>
+    ${ext(c.url, `Watch on YouTube<span class="vh">: ${esc(c.title)}, opens in a new tab</span>`, "btn sm")}
+  </article>`;
+}
+function renderVideos(exp = "") {
+  const basics = vidCard(VIDEOS.basics, true), courses = VIDEOS.courses.map(c => vidCard(c)).join("");
+  $("videos").innerHTML = exp === "weekly" ? courses + basics : basics + courses;
+  $("learnNote").textContent = LEARN_NOTE[exp] ?? LEARN_NOTE[""];
+}
+$("vidDate").textContent = longDate(VIDEOS.checked);
+renderVideos();
 
 /* ---------- long lists ---------- */
 /* This week's stories, the podcasts and the reading list show their first few items, with a "Show all" button under
@@ -622,6 +694,7 @@ function showPlan(fromBox = false) {
   syncAI();
   const a = answers();
   tailor(a);
+  syncPicks(a);
   hideNudge(true);
   if (fromBox) {
     $("reply").scrollIntoView({ behavior: "smooth", block: "nearest" });

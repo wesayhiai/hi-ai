@@ -169,12 +169,13 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .hero h1{grid-row:1}
   .hero .lede{grid-row:2}
   .hero .hlogo{grid-column:2;grid-row:1/3;justify-self:center;align-self:center;width:250px;margin:6px 64px 0 0}
-  .hero .ask{grid-row:3}
-  .hero .eg{grid-row:4}
-  .hero .asknote{grid-row:5}
-  .hero .askstatus{grid-row:6}
-  .hero .reply{grid-row:7}
-  .hero .orlist{grid-row:8}
+  .hero .picks{grid-row:3}
+  .hero .ask{grid-row:4}
+  .hero .eg{grid-row:5}
+  .hero .asknote{grid-row:6}
+  .hero .askstatus{grid-row:7}
+  .hero .reply{grid-row:8}
+  .hero .orlist{grid-row:9}
 }
 
 /* ---------- The story under the box (8 Dec 2026) ----------
@@ -205,6 +206,10 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .pc h3{font-size:20px;letter-spacing:-.015em}
 .pc .split{grid-template-columns:1fr;width:100%;flex:1;border-radius:var(--r-sm);overflow:hidden}
 .pc .split>div{padding:12px 14px 13px;font-size:15px}
+/* The card for the kind of work picked at the top: first in the row, a violet ring (an outline, so nothing inside
+   moves) and a small "Your kind of work" tag. */
+.pc.mine{outline:2.5px solid var(--ai);outline-offset:-1px}
+.pc .you{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;background:var(--ai);color:#fff;border-radius:99px;padding:4px 10px 3px}
 .invite{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 4px 0 var(--ink);padding:22px 24px}
 .invite>div{flex:1 1 380px;min-width:0}
 .invite h3{font-size:22px;letter-spacing:-.015em;margin-bottom:6px}
@@ -247,6 +252,45 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   .try .keys{display:block;left:auto;right:14px;top:-30px;transform:scale(.7);transform-origin:top right}
   .try .sechead{padding-right:150px}
 }
+
+/* ---------- Three quick picks (8 Dec 2026) ----------
+   The first thing under the headline: three labelled dropdowns, in a row on wider screens and as label-beside-
+   dropdown rows on phones. The line under them keeps its height (two lines on phones, one wider), so nothing below
+   moves when it changes. */
+.picks{margin-top:22px}
+.pkh{font-weight:700;font-size:15.5px;margin-bottom:10px}
+.pkrow{display:grid;gap:10px}
+.pk{display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:center;gap:10px;font-weight:600;font-size:15px}
+.pk select{max-width:none;padding:10px 12px}
+.pkout{margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--muted);height:2.9em;overflow:hidden}
+.pkout a{color:var(--ai-ink);font-weight:600}
+@media (min-width:640px){
+  .pkrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pk{grid-template-columns:none;gap:6px}
+  .pkout{height:1.45em;white-space:nowrap;text-overflow:ellipsis}
+}
+
+/* ---------- From zero to confident, on video (8 Dec 2026) ----------
+   A wide card for the basics, then one card per assistant (src/data/videos.json). The note under the heading
+   follows the "AI so far" pick; its space is kept. */
+.learn .lnote{margin:-8px 0 16px;font-weight:600;font-size:16px;min-height:3em}
+.vgrid{display:grid;gap:14px}
+@container (min-width:600px){
+  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vc.basic{grid-column:1/-1}
+  .learn .lnote{min-height:1.5em}
+}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.vc.basic{background:var(--hi-soft);border-color:var(--hi-line)}
+.vby{font-size:14px;color:var(--muted)}
+.vby b{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hi);background:#121218;border-radius:99px;padding:4px 10px 3px;margin-right:4px}
+.vc h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.vlen{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.vc .vwhat{font-size:15.5px}
+.vc .keep2{font-size:14.5px;color:var(--muted)}
+.vc .keep2 b{color:var(--ink)}
+.vc .btn{margin-top:auto}
+.vfoot{margin-top:14px;font-size:14px;color:var(--muted)}
 
 /* ---------- Good to know: where the story ends and the reference part of the page starts ----------
    A big heading with a short split rule above it, a line, and links to each part below. Not a panel: the sections

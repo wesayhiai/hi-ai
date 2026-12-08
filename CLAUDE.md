@@ -264,11 +264,12 @@ The owner: "I think there could be a tighter flow of content, more inspirational
 the sectors and inspire and encourage use." The page under the box now reads as a story that pulls you in and ends
 in a first step, with reference material at the end. Two versions were built for the owner to pick from:
 
-- **A, pledge first:** hero, the pledge (a promise), People like you, then the column: Try it, This week, the weekly
-  email band, Find your people, Help near you, Good to know (Questions, Simply put, Have a listen, More to read,
-  Courses and official help).
-- **B, people first:** hero, People like you, then the column: Try it, This week, the weekly email band, Find your
-  people, Help near you, the pledge, Good to know (as A).
+- **A, pledge first:** hero (with the three quick picks), the pledge (a promise), People like you, then the column:
+  Try it, Videos, This week, the weekly email band, Find your people, Help near you, Good to know (Questions, Simply
+  put, Have a listen, More to read, Courses and official help).
+- **B, people first:** hero, People like you, then the column: Try it, Videos, This week, the weekly email band, Find
+  your people, Help near you, the pledge, Good to know (as A).
+- On the branch, B is the last commit on top of A: revert it to go with A.
 
 What changed, in both:
 
@@ -296,13 +297,30 @@ What changed, in both:
 - Stickers moved with their sections: the slogan to the pledge card, the name tag to People like you, the hi/ai keys
   to Try it (from a 640px column).
 - Column panels now start on lime (`nth-of-type(odd)`), so Try it differs from the violet People like you above it.
-- The section bar has seven stops in page order (A: Our promise, People like you, Try it, This week, Communities, Near
-  you, Good to know; B moves Our promise after Near you), on every page. On an edition the bar follows the edition's
+- The section bar has eight stops in page order (A: Our promise, People like you, Try it, Videos, This week,
+  Communities, Near you, Good to know; B moves Our promise after Near you), on every page. On an edition the bar follows the edition's
   own order (`applyEdition()` sorts the links by where their section now sits), and a test checks the bar is in page
   order on the home page and every edition.
 - Page length at 1440px went from about 24,900px to 14,800px, and on a 390px phone from about 47,700px to 24,500px.
 - Copy: "Try one now. It takes ten minutes.", "Whatever your work, your skills lead.", "Courses and official help",
   shorter Find your people and Help near you lines.
+- Three quick picks (`.picks`, owner's request, 8 Dec 2026: "define industry and career stage and AI literacy first
+  when landing"): under the lede and above the box, "My work" (the roles in `roles.json`), "Where I am" (the
+  audiences) and "AI so far" (the experience levels), each a plain dropdown. A pick fills the same answer in the
+  question sheet and at once puts that kind of work first in People like you (ringed, "Your kind of work"), sets the
+  videos' note and order, and picks This week's world and the reading-list filter (`tailor()`). Nothing is sent, and
+  the line under them keeps its height, so the box never moves (checked: same position before and after). After the
+  box or the sheet, `syncPicks()` writes what was settled back into the picks. Inline on purpose, not a pop-up on
+  landing: the box stays near the top and nothing blocks the page.
+- From zero to confident, on video (`#learn`, owner's request, 8 Dec 2026: "links to zero to hero AI YouTube content
+  for the main AI platforms"), after Try it: free YouTube courses from `src/data/videos.json`. A wide card for anyone
+  starting from zero (Google AI Essentials), then one course per assistant from the company that makes it, in
+  alphabetical order: ChatGPT (OpenAI Academy), Claude (Anthropic's AI Fluency course: there's no official Claude
+  basics playlist on YouTube), Copilot (Microsoft 365 Copilot Training, an hour per kind of job) and Gemini (Grow with
+  Google's Make AI Work for You). "AI so far" sets the note; "Use it most weeks" moves the basics to the end. Official
+  channels only, no creator channels or affiliate links, and each playlist was opened and its owner, title, count and
+  lengths read on 8 Dec 2026. We link out and embed nothing, so nothing from YouTube loads on the page.
+  `tests/videos.test.mjs` checks the fields, the playlist links, the order and that nothing is embedded.
 
 ## Local editions (7 Dec 2026)
 
