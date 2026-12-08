@@ -16,7 +16,7 @@ const ext = (url, inner) => `<a href="${esc(url)}" target="_blank" rel="noopener
 const NEW_TAB = '<span class="vh">, opens in a new tab</span>';
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 
-/* The page for a kind of work, from edition ed ("" on the main site): /for/design/ or /mallorca/for/design/. */
+/* The page for a kind of work, from edition ed ("" on the main site): /for/creative/ or /mallorca/for/creative/. */
 export function workHref(role, ed = "") {
   return `/${ed ? `${ed}/` : ""}for/${WORK[role].slug}/`;
 }
@@ -75,6 +75,12 @@ export function kitHtml(role, pageHref) {
 // The sections of a page for a kind of work, in order, for the landing's links.
 export const WORK_SECTIONS = [["w-tasks", "Where AI helps"], ["w-tools", "Tools"], ["w-news", "This week"], ["w-guards", "Guardrails"], ["w-prompts", "Prompts"]];
 
+/* The sections of one kind of work's page: a kind of work with disciplines in work.json (Creative: design, art
+   direction, copywriting…) shows them first. */
+export function workSectionsFor(role) {
+  return WORK[role]?.disciplines ? [["w-crafts", "Every craft"], ...WORK_SECTIONS] : WORK_SECTIONS;
+}
+
 /* The landing of a page for a kind of work: its heading, its craft and links to the sections below. No switcher to
    the other kinds of work (the owner, 8 Dec 2026: "remove this from the landing of the individual sector pages").
    mark: the split circle. */
@@ -83,7 +89,7 @@ export function workLanding(role, mark) {
   return `<div class="wrap wide">\n<section class="land wland" aria-labelledby="pageH">\n  <div class="landt">\n`
     + `    <p class="dk">Your work</p>\n    <h1 id="pageH">Your ${esc(w.skills)} skills, <mark>supported by AI.</mark></h1>\n`
     + `    <p class="lede">${esc(r.craft)} That stays yours. Here’s where AI can support it.</p>\n`
-    + `    <nav class="landl" aria-label="On this page">${WORK_SECTIONS.map(([id, t]) => `<a href="#${id}" data-go="${id}">${t}</a>`).join("")}</nav>\n`
+    + `    <nav class="landl" aria-label="On this page">${workSectionsFor(role).map(([id, t]) => `<a href="#${id}" data-go="${id}">${t}</a>`).join("")}</nav>\n`
     + `  </div>\n  ${mark}\n</section>\n</div>\n`;
 }
 
@@ -113,7 +119,13 @@ export function workSections(role, { to, place = "" }) {
     + `<div class="pr" id="wp${i + 1}">${esc(t.prompt)}</div><p class="keep">Stays yours: ${esc(lower(t.keep))}</p>`
     + `<div class="row"><button class="btn alt sm cp" type="button" data-src="wp${i + 1}">Copy</button><span class="ok" role="status"></span></div></div></article>`).join("\n");
 
+  // The kinds of work inside this one (Creative: design, art direction, copywriting…), each split the same way.
+  const crafts = (w.disciplines ?? []).map(d => `  <article class="task wcraft"><header><h3>${esc(d.name)}</h3></header>`
+    + `<div class="split"><div class="me"><b>Your skills</b>${esc(d.skills)}</div><div class="ai"><b>AI support</b>${esc(d.ai)}</div></div></article>`).join("\n");
+  const craftNames = (w.disciplines ?? []).slice(0, 3).map((d, i) => i ? lower(d.name) : d.name).join(", ");
+
   return [
+    ...(crafts ? [`<section class="wsec" id="w-crafts">\n${head(`Every ${esc(w.skills)} craft`, `${esc(craftNames)} and more. What stays yours in each, and where AI can support it.`)}<div class="wcrafts">\n${crafts}\n</div>\n</section>`] : []),
     `<section class="wsec" id="w-tasks">\n${head("Where AI can help", "Each one split into what your skills bring and where AI can support you.")}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
     `<section class="wsec" id="w-tools">\n${head("Tools worth knowing", "Start with what you already pay for, or a free assistant. In alphabetical order, and nobody pays to be here.")}<div class="wtools">\n${tools.join("\n")}\n</div>\n</section>`,
     `<section class="wsec" id="w-news">\n${head("This week, for your work", "What changed in AI, and what it means for you. Stories for your work come first.", `<a class="more" href="${to("weekly")}">All this week’s stories</a>`)}`

@@ -245,13 +245,27 @@ a.kgo:hover{transform:translateY(-2px)}
 .landmk svg{display:block;width:140px;height:140px;transform:rotate(-7deg);filter:drop-shadow(0 5px 0 rgba(18,18,24,.22));overflow:visible}
 .landmk .rim{fill:#121218}
 .landmk .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
+/* The small x between hi and ai on the round logo (the owner, 8 Dec 2026: "fit a small x in between the hi ai on the
+   roundel logo… HI x AI"), on the line where the halves meet. */
+.landmk .tx,.footbrand svg .tx{font-family:var(--brand);font-weight:700;font-size:26px}
+.hlogo .tx{font-family:var(--brand);font-weight:700;font-size:32px}
 /* Phones: the circle sits in the card's top corner beside the pill and heading, and the line under them runs the
    card's full width. */
 @media (max-width:679.98px){.land{position:relative;padding:22px 18px;grid-template-columns:minmax(0,1fr)}.land h1{padding-right:64px}.landmk{position:absolute;top:18px;right:16px}.landmk svg{width:60px;height:60px}}
 
-/* A kind of work's page (/for/design/…, src/work.js). */
+/* A kind of work's page (/for/creative/…, src/work.js). */
 .land h1 mark{background:none;color:var(--ai);padding:0}
+/* "supported by AI." on its own line, as in the home headline, so no heading sits on the edge of a line and wraps
+   differently once Figtree arrives ("Your creative skills, supported by AI." did at 1440px). */
+.wland h1 mark{display:block}
 .wtasks .task:last-child{margin-bottom:0}
+/* Creative's crafts (design, art direction, copywriting…): small cards, three across on wide screens, each with its two
+   halves stacked. */
+.wcrafts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.wcraft{display:flex;flex-direction:column;margin:0}
+.wcraft header{padding:16px 20px 10px}
+.wcraft .split{flex:1;grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.wcraft .split>div{padding:12px 20px 14px;font-size:15px}
 .wtools{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-items:start}
 .wt{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
 .wt h3{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.2}
@@ -408,6 +422,28 @@ a.kgo:hover{transform:translateY(-2px)}
   .steps .ask textarea{height:calc(2.9em + 27px)}
   .step .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* The card in colour (8 Dec 2026, the owner: "simplify this, should be get a free ai plan to support my skills, maybe
+   a colour"): violet with white type (6.2:1), the field white, Next in lime. The heading is what you get, bigger; the
+   dots alone show the step. Where the card is taller than its content (beside READ), the heading stays at the top and
+   the field sits at the foot. */
+.steps{background:var(--ai-ink);border-color:var(--ai-ink);color:#fff}
+.steps :focus-visible{outline-color:var(--hi)}
+.stepbar .dots i{background:rgba(255,255,255,.32)}
+.stepbar .dots i.on{background:var(--hi)}
+.steps .asklab{font-size:clamp(26px,3.4vw,42px);line-height:1.08;margin-bottom:14px;text-wrap:balance}
+.steps .ask textarea{color:var(--ink);background:#fff;border-color:#fff}
+.steps .ask textarea:focus{border-color:var(--hi);box-shadow:0 0 0 3px rgba(198,255,61,.45)}
+.steps .askbar .count,.steps .asknote,.steps .stepsub{color:#E4DEFF}
+.steps .asknote a,.steps .linkish,.steps .askstatus{color:#fff}
+.steps .send{background:var(--hi);color:var(--ink)}
+.steps .send:hover{background:#fff}
+.steps .stepgo a.btn{background:var(--hi);border-color:var(--hi);color:var(--ink)}
+.steps .stepgo a.btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.dask .steps{display:flex;flex-direction:column}
+.dask .stepcells{flex:1 0 auto}
+.stepcells>.step[data-n="1"]{display:flex;flex-direction:column}
+.steps .ask{flex:1 0 auto;grid-template-rows:1fr auto}
+.steps .asklab{align-self:start}
 
 /* ---------- The dashboard (version D, 8 Dec 2026) ----------
    Under the headline, full width: the step card with four links into the page under it, and READ (this week's
@@ -1123,14 +1159,17 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .top .unfold>.line{display:none;position:absolute;left:0;top:0;white-space:nowrap}
 .top .unfold.ready>.line{display:block}
 .top .unfold.ready>.h,.top .unfold.ready>.a{visibility:hidden}
-.unfold .x{font-weight:400;font-size:.6em;letter-spacing:-.02em;color:#8A8A97}
-@media (max-width:640px){.unfold .x{font-size:min(.5em,3.9vw)}}
+/* The light words nearly as big as the letters (the owner, 8 Dec 2026: "make the lighter text bigger"), as far as the
+   room allows: from 641px up to the motto beside it, on phones to the screen's edge (the motto steps aside while
+   the line is open). Measured with Figtree's wider letters, so the stand-ins fit too. */
+.unfold .x{font-weight:400;font-size:min(.85em,calc((100vw - 340px)/18));letter-spacing:-.02em;color:#8A8A97}
+@media (max-width:640px){.unfold .x{font-size:min(.85em,calc((100vw - 95px)/18.5))}}
 .unfold .c{font-size:0;opacity:0;line-height:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 /* line-height 0: a letter mid-grow never stretches its line, so the line's height comes from the wordmark's letters. */
 .unfold .open .c{font-size:1em;opacity:1}
 .top .nav,.mark .edn{transition:opacity .3s .8s,visibility 0s .8s}
 .top.open .mark .edn{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
-@media (max-width:439.98px){.top.open .nav{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}
+@media (max-width:640px){.top.open .nav{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}
 
 /* ---------- Local editions (/mallorca/, src/data/editions.json) ---------- */
 /* The edition's name beside the wordmark, as a small lime sticker. */

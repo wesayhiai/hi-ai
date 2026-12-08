@@ -1,10 +1,18 @@
 {
- "_about": "A page for each kind of work (8 Dec 2026, the owner: 'just need an industry and there is an industry specific page, best tools, news, guard rails etc'). Each key is a key of roles.json (not 'other'); the page is /for/<slug>/ and /<edition>/for/<slug>/, made at build time from index.html and roles.json (scripts/pages.mjs, src/work.js), with a stub at each path. chip: the button under the headline, in this order, and the page's title. skills: the word in the page's heading, 'Your <skills> skills, supported by AI.', and in the home page's turning headline unless word gives a shorter one (that line has to fit phones). world: the This week stories that go first (a key of stories.json worlds). guards: three keys of guardrails.json for this work. watch: one guardrail of its own for this work, shown first. Every line is short, true for anyone doing that work anywhere, and names no product.",
+ "_about": "A page for each kind of work (8 Dec 2026, the owner: 'just need an industry and there is an industry specific page, best tools, news, guard rails etc'). Each key is a key of roles.json (not 'other'); the page is /for/<slug>/ and /<edition>/for/<slug>/, made at build time from index.html and roles.json (scripts/pages.mjs, src/work.js), with a stub at each path. chip: the button under the headline, in this order, and the page's title. skills: the word in the page's heading, 'Your <skills> skills, supported by AI.', and in the home page's turning headline unless word gives a shorter one (that line has to fit phones). world: the This week stories that go first (a key of stories.json worlds). guards: three keys of guardrails.json for this work. watch: one guardrail of its own for this work, shown first. disciplines (optional, Creative only so far, 8 Dec 2026, the owner: 'add creative and then specify more on the page, so design, art direction, copywriting etc'): the kinds of work inside it, each split into your skills and AI support, shown first on its page. Every line is short, true for anyone doing that work anywhere, and names no product.",
  "work": {
   "designer": {
-   "slug": "design", "chip": "Design", "skills": "design", "world": "creative",
+   "slug": "creative", "chip": "Creative", "skills": "creative", "world": "creative",
    "guards": ["ethics", "disclose", "quality"],
-   "watch": { "title": "Never ship a raw generation", "text": "Treat AI images as sketches to react to. The idea, the crops and the final file are yours to make and check." }
+   "watch": { "title": "Never ship a raw generation", "text": "Treat AI images and lines as sketches to react to. The idea, the words and the final file are yours to make and check." },
+   "disciplines": [
+    { "name": "Design", "skills": "Layout, type and colour, and the system that holds a brand together.", "ai": "Resizes, extends and versions finished work for every channel." },
+    { "name": "Art direction", "skills": "The idea, the look and the call on what’s right.", "ai": "Rough moodboards and references to react to, fast." },
+    { "name": "Copywriting", "skills": "The line, the voice and knowing what to leave out.", "ai": "Lots of rough options, rewrites to length and a second pair of eyes." },
+    { "name": "Illustration", "skills": "Your hand, your style and the story in the picture.", "ai": "Reference hunting, colour tests and tidying files." },
+    { "name": "Motion", "skills": "Timing, rhythm and how things should feel as they move.", "ai": "Rough animatics, clean-up and cutting versions to length." },
+    { "name": "Brand and strategy", "skills": "The insight, the positioning and the argument for it.", "ai": "Summaries of a market, competitors and audiences, for you to check." }
+   ]
   },
   "creative": {
    "slug": "media", "chip": "Media", "skills": "media", "world": "creative",
@@ -45,6 +53,11 @@
    "slug": "admin", "chip": "Admin", "skills": "admin", "world": "office",
    "guards": ["privacy", "quality", "jobs"],
    "watch": { "title": "Read it before it sends", "text": "Check every AI-drafted email, invite or invoice before it goes out. Wrong names and dates are the usual slips." }
+  },
+  "projects": {
+   "slug": "project-management", "chip": "Project management", "skills": "project management", "word": "planning", "world": "office",
+   "guards": ["quality", "privacy", "disclose"],
+   "watch": { "title": "Dates and promises stay yours", "text": "AI guesses estimates and deadlines with confidence. Check each one with the people doing the work before you commit to it." }
   },
   "support": {
    "slug": "sales-and-support", "chip": "Sales and support", "skills": "sales and support", "word": "sales", "world": "office",

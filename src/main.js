@@ -3,7 +3,7 @@
 // the ad slots and the weekly email placeholder. Behaviour follows the prototype (docs/prototype.html); the
 // plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js. The same script runs
 // each local edition (/mallorca/), which the build marks with data-edition on <html> (src/editions.js), and each
-// section page (/this-week/…, src/data/pages.json) and each kind of work's page (/for/design/…, src/work.js), which
+// section page (/this-week/…, src/data/pages.json) and each kind of work's page (/for/creative/…, src/work.js), which
 // have only some of the parts: everything here does nothing when its part isn't on the page, and a link to a part
 // that's elsewhere goes to its page (src/pages.js).
 import "./fonts.js";
@@ -38,7 +38,7 @@ const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `
 const ED = editionFor(document.documentElement.dataset.edition);
 // Where a part of the site is, from this page (src/pages.js). A preview build (PREVIEW_LINKS=1, vite.config.js)
 // makes the address relative, since the artifact viewer can't follow links from the site's root.
-// A kind of work's page is two folders down (for/design).
+// A kind of work's page is two folders down (for/creative).
 const DEPTH = (ED ? 1 : 0) + (document.documentElement.dataset.page?.split("/").length ?? 0);
 const fromHere = href => (href && __RELATIVE_LINKS__ ? relativeHref(href, DEPTH) : href);
 const siteHref = id => fromHere(hrefFor(id, ED?.key));
@@ -974,7 +974,7 @@ function pickWork(role, open = false) {
 }
 document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => pickWork(b.dataset.work === work ? "" : b.dataset.work, true)));
 
-/* A kind of work's page (/for/design/…): this week's stories with the ones for that work first, four of them. */
+/* A kind of work's page (/for/creative/…): this week's stories with the ones for that work first, four of them. */
 function renderWorkNews(role) {
   const w = WORK[role].world, all = localFirst(ISSUE.stories, ED?.near);
   $("wNews").innerHTML = [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))].slice(0, 4).map(dnCard).join("");

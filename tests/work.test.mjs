@@ -111,6 +111,24 @@ test("a kind of work's page names its work on <html> as data-kind, never data-wo
   assert.ok(read("src/main.js").includes("document.documentElement.dataset.kind"));
 });
 
+test("Creative's page spells out the crafts inside it, first; other pages have none", () => {
+  /** The owner, 8 Dec 2026: "add creative and then specify more on the page, so design, art direction, copy writing
+      etc". Each craft is split into your skills and AI support like a task, and the landing links to them. */
+  const crafts = WORK.designer.disciplines;
+  assert.deepEqual(crafts.slice(0, 3).map(d => d.name), ["Design", "Art direction", "Copywriting"]);
+  const h = workFrom(src, "designer");
+  const sec = h.match(/<section class="wsec" id="w-crafts">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(sec, "Creative has its crafts");
+  assert.ok(h.indexOf('id="w-crafts"') < h.indexOf('id="w-tasks"'), "crafts come first");
+  assert.ok(h.includes('<a href="#w-crafts" data-go="w-crafts">Every craft</a>'), "the landing links to them");
+  for (const d of crafts) {
+    for (const t of [d.name, d.skills, d.ai]) assert.ok(t.trim() && sec.includes(t.replaceAll("&", "&amp;")), `${d.name}: ${t}`);
+  }
+  assert.equal((sec.match(/<b>Your skills<\/b>/g) ?? []).length, crafts.length);
+  assert.equal((sec.match(/<b>AI support<\/b>/g) ?? []).length, crafts.length);
+  for (const [k, w] of KINDS) if (!w.disciplines) assert.ok(!workFrom(src, k).includes('id="w-crafts"'), `${k}: no crafts`);
+});
+
 test("the words for each kind of work follow the tone rules", () => {
   /** Warm and plain, never hype, the site is multilingual, so never "plain English", and "your skills" rather than
       "human intelligence". */

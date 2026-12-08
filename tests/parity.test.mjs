@@ -17,7 +17,17 @@ const CHANGES = [
   [`'\\n   Power up with AI: '+t[2]+'\\n   Your craft: '+t[3]+'`, `'\\n   Your skills: '+t[3]+'\\n   AI support: '+t[2]+'`],
   // 6 Dec 2026: the brand on the page is HI AI, not Say Hi AI (the owner's steer).
   [`'SAY HI AI: PLAN FOR A '`, `'HI AI: PLAN FOR A '`],
+  // 8 Dec 2026: Design became Creative, covering design, art direction, copywriting and more (the owner: "add
+  // creative and then specify more on the page, so design, art direction, copy writing etc"). Same tasks.
+  [`designer:{n:'designer',craft:'Drawing, typography, composition and critique. The eye that knows why a layout works.'`,
+    `designer:{n:'creative',craft:'The idea, the eye and the craft, from a layout to a headline. Knowing why the work works.'`],
+  [`{designer:'Designer',creative:`, `{designer:'Designer or creative',creative:`],
 ];
+
+// The prototype's own kinds of work. Ones added since (8 Dec 2026: Project management) have nothing there to compare
+// with, so the random answers pick only from these; engine.test.mjs still builds a plan for every role.
+const PROTO_ROLES = JSON.parse(fs.readFileSync(new URL("../docs/prototype.html", import.meta.url), "utf8")
+  .match(/var ROLEORDER=(\[[^\]]*\])/)[1].replaceAll("'", '"'));
 
 /* A small seeded random generator, so failures repeat. */
 function rng(seed) {
@@ -29,7 +39,7 @@ const some = (r, arr, max = arr.length) => arr.filter(() => r() < 0.4).slice(0, 
 /* Random but valid answers. */
 function randomAnswers(r) {
   return {
-    audience: pick(r, Object.keys(OPTIONS.audience)), role: pick(r, Object.keys(ROLES)), place: pick(r, Object.keys(PLACES)),
+    audience: pick(r, Object.keys(OPTIONS.audience)), role: pick(r, PROTO_ROLES), place: pick(r, Object.keys(PLACES)),
     tools: some(r, Object.keys(OPTIONS.tools).filter(k => k !== "none")), budget: pick(r, Object.keys(OPTIONS.budget)),
     experience: pick(r, Object.keys(OPTIONS.experience)), timeSinks: some(r, Object.keys(OPTIONS.timeSinks), MAX_SINKS),
     worries: some(r, Object.keys(OPTIONS.worries)), teamSize: pick(r, Object.keys(OPTIONS.teamSize)),

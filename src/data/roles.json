@@ -1,8 +1,8 @@
 {
  "designer": {
-  "label": "Designer",
-  "name": "designer",
-  "craft": "Drawing, typography, composition and critique. The eye that knows why a layout works.",
+  "label": "Designer or creative",
+  "name": "creative",
+  "craft": "The idea, the eye and the craft, from a layout to a headline. Knowing why the work works.",
   "images": [],
   "tasks": [
    {
@@ -462,6 +462,70 @@
      "assistant": "Your existing assistant subscription."
     },
     "free": "A free assistant with web search. Open the sources."
+   }
+  ]
+ },
+ "projects": {
+  "label": "Project manager or producer",
+  "name": "project manager",
+  "craft": "Keeping people, time and money pointed the same way, and saying the hard thing early.",
+  "images": [],
+  "tasks": [
+   {
+    "sink": "comms",
+    "title": "Status updates and reports",
+    "ai": "Turns your notes and the tracker into a clear weekly update.",
+    "craft": "What’s really at risk, and how to say it to each person.",
+    "tools": {
+     "m365": "Copilot in Word and Outlook, if included.",
+     "google": "Gemini in Docs and Gmail, if included.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant, with client and staff names removed."
+   },
+   {
+    "sink": "admin",
+    "title": "Meeting notes and action lists",
+    "ai": "Turns a transcript into decisions, owners and dates.",
+    "craft": "Running the meeting, and chasing what matters.",
+    "tools": {
+     "m365": "Copilot in Teams, if included.",
+     "google": "Gemini in Meet, if included."
+    },
+    "free": "Built-in transcription in your meeting tool plus a free assistant. Tell people before you record."
+   },
+   {
+    "sink": "drafts",
+    "title": "Plans, timelines and scopes",
+    "ai": "Drafts a first plan, breaks the work into tasks and spots gaps.",
+    "craft": "Real estimates, dependencies and the trade-offs, agreed with the people doing the work.",
+    "tools": {
+     "m365": "Copilot in Excel and Word, if included.",
+     "google": "Gemini in Sheets and Docs, if included.",
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant. Check every date and estimate with the team."
+   },
+   {
+    "sink": "numbers",
+    "title": "Budgets and resourcing",
+    "ai": "Builds the spreadsheet, explains formulas and flags overspend.",
+    "craft": "The calls on money and people, and checking every figure.",
+    "tools": {
+     "m365": "Copilot in Excel, if included.",
+     "google": "Gemini in Sheets, if included."
+    },
+    "free": "A free assistant to explain formulas. Keep salaries and client figures out."
+   },
+   {
+    "sink": "research",
+    "title": "Risks and lessons learned",
+    "ai": "Lists likely risks from the plan and pulls themes from past reviews.",
+    "craft": "Judging which risks are real, and owning the call.",
+    "tools": {
+     "assistant": "Your existing assistant subscription."
+    },
+    "free": "A free assistant. Treat its list as a starting point, not the answer."
    }
   ]
  },

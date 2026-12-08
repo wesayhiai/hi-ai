@@ -8,15 +8,16 @@ the header's logo (the owner, 8 Dec 2026: "try with the animated subhead being t
 "actually use the same font just lighter weight and colour"): "hiai" unfolds letter by letter into "human
 intelligence, with ai support" and folds back (`src/unfold.js`). The wordmark's own letters stay as they are; the
 ones that grow are Unbounded too, regular (400, against the wordmark's 900; 400 because every weight in styles.css
-needs a Figtree stand-in measured) and grey (#8A8A97), at six tenths of their size (half on phones). The plain
-"hiai" holds the space and the unfolding line lies over it, so the header never moves. Open, the line is about 335px
-(under 290px on phones, so it fits a 320px screen): an edition's name beside the mark steps aside while it's open, and under 440px so does "Human
-made, AI supported.". The header stays on screen, so it only plays while the page is near its top (it folds away
+needs a Figtree stand-in measured) and grey (#8A8A97), at 0.85 of their size where there's room (the owner, 8 Dec
+2026: "make the lighter text bigger"; `.unfold .x` sizes them to fit: from 641px up to the motto, on phones to the
+screen's edge). The plain "hiai" holds the space and the unfolding line lies over it, so the header never moves.
+Open, the line is about 455px wide (360px at 641px, 275px on a 320px phone): an edition's name beside the mark
+steps aside while it's open, and up to 640px so does "Human made, AI supported.". The header stays on screen, so it only plays while the page is near its top (it folds away
 once you scroll down); without JavaScript and with reduced motion it's the plain wordmark. Every page made from
 index.html has it; the 404, privacy and how-it-works pages keep the plain one. Before D it was the home page's top
 line, over the headline: "We say HI AI." into "We say Human Intelligence boosted by AI.", with H, I and AI in violet
 (7 Dec 2026). D has nothing above the headline. D's headline turns through the kinds of work (the owner, 8 Dec 2026:
-"have the sectors rotate between your skills"): "Your skills,", "Your design skills,", "Your media skills,"… over
+"have the sectors rotate between your skills"): "Your skills,", "Your creative skills,", "Your media skills,"… over
 "supported by AI." (`src/turn.js`). Every version sits in one grid cell at the end of the first line, so nothing
 moves; the kind of work has a lime underline. Picking a pill stops it on that work, picking it again sets it turning;
 reduced motion doesn't turn. The words are `work.json`'s `skills` (or its shorter `word`: "sales"), in index.html,
@@ -183,7 +184,9 @@ fonts.
   colour moments (the weekly email band, the lime pledge card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
 - The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
-  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
+  white on violet, as in the footer, with a small ink "x" on the line between them: the owner, 8 Dec 2026, "fit a
+  small x in between the hi ai on the roundel logo… HI x AI"; the footer's and the landings' circles have it too,
+  the favicon has no letters) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
   under the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi
   ai previous logo with the words around it, not in a container"; "SUPPORTED BY AI" underneath was tried and
   dropped the same day: "change the logo back to artificial intelligence"). With the unfolding wordmark
@@ -337,7 +340,11 @@ in a first step, with reference material at the end. Two versions were built for
   page content, a bit more of a compact dashboard, news carousel, podcast and YouTube containers, LISTEN WATCH TRY,
   use the field container from C, remove the job examples, light mode only"; then "a latest tools section with an
   independent review, state somewhere that nothing is sponsored"). In `#dash` (`.dash`, `src/main.js` "the
-  dashboard"): the step card with no example chips (the status line inside it) and four links into the page under it
+  dashboard"): the step card with no example chips (the status line inside it) and four links into the page under it.
+  The step card is violet with white type and a lime Next, and its heading says what you get, "Get a free plan to
+  support your skills with AI." (the owner, 8 Dec 2026: "simplify this… maybe a colour", then that line); the
+  question it asks is in the label for screen readers, "1 of 3" too, and the dots alone show the step. Beside READ
+  the heading stays at the top and the field sits at the foot
   (People like you, Find your people, Help near you, Our promise); READ beside them, this week's stories as a carousel
   (it moves on its own, see below; nearby stories first on an edition, then your world's); then LISTEN (three
   newest episodes), WATCH (the five courses, in the videos section's order) and TRY (the three prompts one at a time,
@@ -363,8 +370,11 @@ in a first step, with reference material at the end. Two versions were built for
   motion (they can still swipe).
 - D, the kinds of work (owner, 8 Dec 2026: "have the industries under the headline, instead of the subcopy, when
   clicked the content is tailored to that profession, broadly for now"): the line under the headline is gone; in its
-  place "Your work" and a pill per role in `roles.json` but "Something else" (short labels: Design, Media,
-  Writing, Software…). Picking one (`pickWork()` in `src/main.js`) puts that work's world first in READ (and This
+  place "Your work" and a pill per role in `roles.json` but "Something else" (short labels: Creative, Media,
+  Writing, Software… Project management). Creative was Design (the owner, 8 Dec 2026: "add project management, add
+  creative and then specify more on the page, so design, art direction, copy writing etc"): the same role key
+  (`designer`, so kept choices and plans still work), now "Designer or creative", and its page lists the crafts
+  inside it. Project management is a new role (`projects`, "Project manager or producer"), after Admin. Picking one (`pickWork()` in `src/main.js`) puts that work's world first in READ (and This
   week's "Pick your world"), its reading-list filter, two prompts from its first two tasks at the front of TRY, and
   sets the question sheet's kind of work; the line under the pills says so. Picking it again goes back to everyone.
   The choice lasts the visit (`sessionStorage` "hiaiWork"), so the section pages follow it; a plan from the box or
@@ -477,16 +487,21 @@ dashboard tile and section-bar stop has its own page: `/this-week/`, `/podcasts/
 ## Pages for each kind of work (8 Dec 2026)
 
 The owner: "just need an industry and there is an industry specific page, best tools, news, guard rails etc". Each
-pill under the headline has a page: `/for/design/`, `/for/media/` (was "Photo and video", renamed Media on 8 Dec
-2026), `/for/writing/`, `/for/software/`,
-`/for/finance/`, `/for/teaching/`, `/for/trades/`, `/for/hospitality/`, `/for/admin/`, `/for/sales-and-support/`,
-`/for/managing-people/`, and the same under each edition.
+pill under the headline has a page: `/for/creative/` (was `/for/design/` until 8 Dec 2026), `/for/media/` (was
+"Photo and video", renamed Media on 8 Dec 2026), `/for/writing/`, `/for/software/`, `/for/finance/`,
+`/for/teaching/`, `/for/trades/`, `/for/hospitality/`, `/for/admin/`, `/for/project-management/` (new on 8 Dec
+2026), `/for/sales-and-support/`, `/for/managing-people/`, and the same under each edition. A new kind of work
+needs its role in `roles.json` (the parity test only picks the prototype's roles, so it needs no change there), its
+entry in `work.json`, its pill and turning word in `index.html`, its stubs and its words in `ROLE_WORDS`
+(`src/plan/situation.js`).
 
 - `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
   <skills> skills, supported by AI.", and in the home page's turning headline unless `word` is shorter), the
   stories' world that goes first, three guardrail keys from
   `guardrails.json`, and one watch-out of its own (true for that work anywhere, naming no product). Its keys are
-  `roles.json`'s but "other", in the pills' order; the test checks the pills' words match.
+  `roles.json`'s but "other", in the pills' order; the test checks the pills' words match. Optional `disciplines`
+  (Creative only: Design, Art direction, Copywriting, Illustration, Motion, Brand and strategy), each split into
+  your skills and AI support, make an "Every creative craft" section first on that page, with its own landing link.
 - The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,
   links to the sections; no switcher to the other kinds of work, the owner: "remove this from the landing of the
   individual sector pages"), then Where AI can help (each task's
@@ -500,7 +515,11 @@ pill under the headline has a page: `/for/design/`, `/for/media/` (was "Photo an
   caught every click on the page. Arriving on a work page makes that work the visit's choice.
 - Load shift: the longer headings moved 0.05 to 0.11 at 390px when Figtree arrived, until the font fix (Figtree's
   stand-ins and the preload, "No jump when the fonts arrive") was merged in. Now every page is under 0.021 at 1440,
-  820, 390 and 360px; what's left on the home page is the top line unfolding, on purpose.
+  820, 390 and 360px; what's left on the home page is the top line unfolding, on purpose. Since 8 Dec 2026
+  "supported by AI." has its own line in these headings, as on the home page: "Your creative skills, supported by
+  AI." sat on the edge of one line at 1440px and wrapped once Figtree arrived (0.048). Swept every 5px, a few
+  widths still wrap differently in the stand-ins; of the common phone and desktop widths only Hospitality at 360px and
+  Managing people at 390/393px, as before.
 
 ## Local editions (7 Dec 2026)
 

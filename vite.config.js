@@ -4,7 +4,7 @@
 // vite-imagetools (see src/images.js), which also strips their EXIF and location data. Each local edition in
 // src/data/editions.json (/mallorca/) is index.html with that edition's changes (scripts/editions.mjs). The home page
 // and each section page in src/data/pages.json (/this-week/, /mallorca/this-week/…) are made from it too, as is the
-// page for each kind of work in src/data/work.json (/for/design/, /mallorca/for/design/…) (scripts/pages.mjs).
+// page for each kind of work in src/data/work.json (/for/creative/, /mallorca/for/creative/…) (scripts/pages.mjs).
 import { defineConfig } from "vite";
 import { imagetools } from "vite-imagetools";
 import { readFileSync } from "node:fs";

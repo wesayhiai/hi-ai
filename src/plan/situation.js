@@ -141,11 +141,14 @@ export function readSituation(raw, fill = {}) {
 /* ---------- the no-AI fallback: a word list ---------- */
 
 // Words that point to an option. Matched at the start of a word, ignoring case and accents, so "design" also finds
-// "designer" and "diseñ" finds "diseñadora". A trailing "=" means the whole word only.
+// "designer" and "diseñ" finds "diseñadora". A trailing "=" means the whole word only. When two kinds of work match
+// at the same place, the first listed wins: projects comes first so "gestor de proyectos" isn't finance's "gestor",
+// and designer (Creative) before writer so "redactor publicitario" is a copywriter.
 const ROLE_WORDS = {
-  designer: ["design", "disen", "dissen", "graphiste", "gestalter", "illustrat"],
+  projects: ["project manag", "project lead", "project coordinat", "programme manag", "program manag", "producer", "scrum", "delivery manag", "pmo=", "jefe de proyecto", "jefa de proyecto", "gestor de proyecto", "gestora de proyecto", "cap de projecte", "chef de projet", "projektleit", "projektmanag"],
+  designer: ["design", "disen", "dissen", "graphiste", "gestalter", "illustrat", "art direct", "director de arte", "directora de arte", "direction artistique", "creative direct", "creativ", "copywrit", "redactor publicit", "animat", "motion graphic", "advertis", "publicidad", "branding"],
   creative: ["photograph", "fotograf", "photographe", "video", "videograph", "filmmak", "film maker"],
-  writer: ["writer", "copywrit", "marketing", "marketer", "content creat", "redactor", "escritor", "periodist", "journalist"],
+  writer: ["writer", "marketing", "marketer", "content creat", "redactor", "escritor", "periodist", "journalist"],
   dev: ["developer", "programm", "coder", "software", "desarrollador", "developpeur", "entwickler", "web dev"],
   finance: ["accountant", "accounting", "bookkeep", "contable", "contabilidad", "comptab", "buchhalt", "steuerberat", "payroll", "gestor="],
   teacher: ["teacher", "trainer", "tutor", "lecturer", "profesor", "docent", "maestr", "enseignant", "lehrer", "formador"],
