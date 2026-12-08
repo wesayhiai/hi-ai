@@ -43,7 +43,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
-| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Space Mono, Caveat. |
+| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
@@ -148,7 +148,8 @@ fonts.
 - Type: Figtree is the main font, for headlines (weights 800-850) and everything you read (the owner, 7 Dec 2026: "a
   simpler main font, bold but more approachable"; it replaced Unbounded headlines and Space Grotesk body copy).
   Unbounded (`--brand`) is only for the brand marks: the wordmark, the roundel, the slogan and keycap stickers, the
-  name tag's header and the ad badge. Space Mono for kickers, datelines and labels; Caveat only for "human" on the
+  name tag's header and the ad badge. No mono font anywhere since 8 Dec 2026 (the owner: "change the mono font to
+  this", pointing at a Figtree link, then "remove all mono font"): kickers, datelines and labels are Figtree too; Caveat only for "human" on the
   name tag sticker. No script font for words people read: "So what for you" and the footer sign-off, "Human made, AI
   supported." (the owner's wording, was "AI boosted"), are bold Figtree. Figtree ships Latin and Latin Extended only,
   so text in other scripts (a written plan in Russian, say) falls back to the system font.
