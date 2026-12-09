@@ -1,11 +1,12 @@
 // /api/plan end to end against the fake Anthropic API: what it accepts, what it sends Claude, how it streams, and
-// how it fails. Nothing here talks to the real API or spends money.
+// how it fails. Also /api/status, the on-load check that says whether plans are on. Nothing here talks to the real API or spends money.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { DEFAULTS } from "../src/plan/engine.js";
 import { start, setMode, last, PLAN } from "../scripts/fake-anthropic.mjs";
 
-let server, handler;
+let server, handler, status, planConfig, statusConfig;
 const SITE = "https://hi.example";
 const ctx = { geo: { country: { code: "ES" }, subdivision: { code: "IB" } }, deploy: { context: "deploy-preview" } };
 
@@ -13,7 +14,8 @@ before(async () => {
   server = await start(0);
   process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${server.address().port}`;
   process.env.ANTHROPIC_API_KEY = "sk-ant-test";
-  ({ default: handler } = await import("../netlify/functions/plan.mts"));
+  ({ default: handler, config: planConfig } = await import("../netlify/functions/plan.mts"));
+  ({ default: status, config: statusConfig } = await import("../netlify/functions/status.mts"));
 });
 after(() => server.close());
 
@@ -29,10 +31,29 @@ async function withEnv(vars, fn) {
   try { return await fn(); } finally { for (const [k, v] of Object.entries(old)) if (v === undefined) delete process.env[k]; else process.env[k] = v; }
 }
 
-test("GET says written plans are on and guesses the place", async () => {
+/* GET /api/status, as every page asks it on load. */
+const askStatus = () => status(new Request(`${SITE}/api/status`), ctx);
+
+test("GET /api/status says written plans are on and guesses the place", async () => {
   /** The page shows the button only when live, and pre-selects the Balearics for a visitor there. */
-  const r = await handler(new Request(`${SITE}/api/plan`), ctx);
+  const r = await askStatus();
   assert.deepEqual(await r.json(), { live: true, place: "pm" });
+  assert.equal(r.headers.get("cache-control"), "no-store");
+});
+
+test("page views never use up the plan limit", async () => {
+  /** Netlify counts a rate limit per function. While the on-load check was GET /api/plan, ten page views in a
+      minute used up a visitor's plan requests (live, 9 Dec 2026). So the check is its own function, with its own
+      path and a looser limit, and /api/plan takes POSTs only. */
+  assert.deepEqual(planConfig.method, ["POST"]);
+  assert.equal(planConfig.rateLimit.windowLimit, 10);
+  assert.equal(statusConfig.path, "/api/status");
+  assert.notEqual(statusConfig.path, planConfig.path);
+  assert.deepEqual(statusConfig.method, ["GET"]);
+  assert.ok(statusConfig.rateLimit.windowLimit >= 60, "a visitor clicking around must never hit it");
+  const page = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+  assert.match(page, /fetch\("\/api\/status"/);
+  for (const m of page.matchAll(/fetch\("\/api\/plan"([^)]*)\)/g)) assert.match(m[1], /method: "POST"/, "the page only POSTs to /api/plan");
 });
 
 test("a good request streams the plan, built from the server's own copy of the plan", async () => {
@@ -80,7 +101,7 @@ test("over the spend cap, it stops and says so", async () => {
 test("with no key, or switched off, written plans are off", async () => {
   /** The page hides the button; a direct POST gets "off". */
   await withEnv({ AI_OFF: "1" }, async () => {
-    assert.equal((await (await handler(new Request(`${SITE}/api/plan`), ctx)).json()).live, false);
+    assert.equal((await (await askStatus()).json()).live, false);
     const r = await post(DEFAULTS);
     assert.equal(r.status, 503);
     assert.equal((await r.json()).error, "off");

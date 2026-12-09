@@ -1,7 +1,5 @@
 // /api/plan: the AI-written starter plan (it replaces the prototype's artifact-only window.claude "sample" call).
 //
-// GET  → {live, place}: whether written plans are on for this deploy (the page hides the button if not), and a guess
-//        at where the visitor works from their connection's country, to pre-select "Where I work". Nothing is kept.
 // POST → the visitor's answers as JSON (option keys only, checked against src/plan/engine.js; anything else is
 //        rejected). The plan and the prompt are rebuilt here from those keys, never taken from the page, and the
 //        written plan streams back as plain text. A stream that goes wrong ends with a line like [[error:busy]].
@@ -9,8 +7,11 @@
 // Guards: Netlify's per-IP rate limit (config below), the spend meter's monthly, daily and plans-a-day caps
 // (netlify/lib/meter.mjs), a small body limit, a fixed max_tokens, and same-site requests only. Answers are never
 // logged or stored: logs carry only the kind of failure.
+//
+// POST only. Whether plans are on, and the place guess, come from GET /api/status (netlify/functions/status.mts), which
+// has its own limit: Netlify counts a limit per function, so page views must not share this one.
 import type { Config, Context } from "@netlify/functions";
-import { checkAnswers, buildPlan, planText, aiPrompt, placeFor } from "../../src/plan/engine.js";
+import { checkAnswers, buildPlan, planText, aiPrompt } from "../../src/plan/engine.js";
 import { settings, getClient, costUsd, errorKind, pageError } from "../lib/claude.mjs";
 import { meterStore, allowed, record } from "../lib/meter.mjs";
 import { json, readJsonPost } from "../lib/http.mjs";
@@ -19,11 +20,6 @@ const MAX_BODY = 4096;
 
 export default async (req: Request, context: Context) => {
   const cfg = settings();
-
-  if (req.method === "GET") {
-    return json({ live: cfg.live, place: placeFor(context.geo?.country?.code, context.geo?.subdivision?.code) });
-  }
-
   const read = await readJsonPost(req, MAX_BODY);
   if (!read.ok) return read.res;
   const check = checkAnswers(read.body);
@@ -101,6 +97,6 @@ export default async (req: Request, context: Context) => {
 
 export const config: Config = {
   path: "/api/plan",
-  method: ["GET", "POST"],
+  method: ["POST"],
   rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };

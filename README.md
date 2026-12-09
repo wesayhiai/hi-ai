@@ -1,8 +1,8 @@
 # HI AI
 
 Your skills, supported by AI: a free, multilingual guide and plan builder for using AI in your work. Static
-site (Vite) on Netlify, plus two functions: `/api/situation` reads the home page's "What's your situation?" box, and
-`/api/plan` writes the optional AI starter plan.
+site (Vite) on Netlify, plus three functions: `/api/situation` reads the home page's "What's your situation?" box,
+`/api/plan` writes the optional AI starter plan, and `/api/status` tells each page whether those are on.
 
 ```bash
 npm install

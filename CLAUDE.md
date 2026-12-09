@@ -65,13 +65,14 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
 | `src/font-fallbacks.css` | Stand-ins for Figtree while it loads (see "No jump when the fonts arrive"). Made by `scripts/font-fallbacks.mjs`; don't edit by hand. |
-| `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
+| `netlify/functions/plan.mts` | `POST /api/plan`: the written plan. |
+| `netlify/functions/status.mts` | `GET /api/status`: what every page asks on load (are the AI calls on, and a place guess). Its own function so its limit is its own. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan`, `/api/status` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
 
 ## Commands
 
@@ -96,6 +97,10 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
   the prompt itself. Answers are never logged or stored; logs carry only the kind of failure.
 - Guards: Netlify rate limit 10/min per IP, same-site Origin, 4 KB body, `max_tokens` 3000, spend meter with
   monthly, daily and plans-a-day caps. Over a cap the page says so and the rules-based plan carries on.
+- POST only. Every page asks `GET /api/status` on load (`{live, place}`), a separate function with a loose limit
+  (120/min per IP). Netlify counts a rate limit per function, and while the check was `GET /api/plan` every page view
+  used up one of the visitor's ten plan requests a minute (seen on live, 9 Dec 2026). Keep the on-load check off
+  `/api/plan` and `/api/situation`; a test checks it.
 - Env (Netlify, functions scope): `ANTHROPIC_API_KEY` (via `scripts/set-key.sh`), optional `AI_MODEL`,
   `AI_MONTHLY_CAP_USD`, `AI_DAILY_PLAN_CAP`, `AI_OFF=1`.
 - The page renders AI text with `textContent` only. Keep it that way.
@@ -123,7 +128,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
   the note; single answers the note didn't give keep what the page had.
 - Not understood (a greeting, off-topic): the sheet opens with the welcome as its note, keeping only place and language.
 - AI off, over a cap, busy, refused or failed: the page reads the note with the word list in the browser and opens
-  the sheet prefilled, with a note to check it. When `/api/plan` GET already said the AI is off, nothing is sent.
+  the sheet prefilled, with a note to check it. When `/api/status` already said the AI is off, nothing is sent.
 - Showing a plan from the sheet tailors the page the same way (world, reading list), with or without the box.
 
 ## The magazine layout (7 Dec 2026)

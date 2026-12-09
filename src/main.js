@@ -570,8 +570,9 @@ $("aiMake").onclick = writeAI;
 $("aiCopy").onclick = () => copyText(aiText, $("aiStatus"));
 
 /* Ask the server whether written plans are on, and for its guess at where the visitor works. Neither blocks
-   anything: without an answer the AI section stays hidden and the place stays as it is. */
-fetch("/api/plan", { headers: { Accept: "application/json" } })
+   anything: without an answer the AI section stays hidden and the place stays as it is. /api/status, not /api/plan:
+   it has its own limit, so browsing pages never uses up the visitor's plan requests. */
+fetch("/api/status", { headers: { Accept: "application/json" } })
   .then(r => (r.ok ? r.json() : null))
   .then(s => {
     aiLive = !!(s && s.live);
