@@ -7,8 +7,9 @@ the header's logo (the owner, 8 Dec 2026: "try with the animated subhead being t
 "the animated logo should be in the nav, lighter font colour and simpler font", "remove above the headline" and
 "actually use the same font just lighter weight and colour"): "hiai" unfolds letter by letter into "human
 intelligence, with ai support" and folds back (`src/unfold.js`). The wordmark's own letters stay as they are; the
-ones that grow are Unbounded too, regular (400, against the wordmark's 900; 400 because every weight in styles.css
-needs a Figtree stand-in measured) and grey (#8A8A97), at 0.85 of their size where there's room (the owner, 8 Dec
+ones that grow are Unbounded too, light (300, against the wordmark's 900; the owner, 9 Dec 2026: "lighter font on
+the logo animation"; every weight in styles.css needs a Figtree stand-in measured, so 300 was added to WEIGHTS in
+`scripts/font-fallbacks.mjs`) and grey (#8A8A97), at 0.85 of their size where there's room (the owner, 8 Dec
 2026: "make the lighter text bigger"; `.unfold .x` sizes them to fit: from 641px up to the motto, on phones to the
 screen's edge). The plain "hiai" holds the space and the unfolding line lies over it, so the header never moves.
 Open, the line is about 455px wide (360px at 641px, 275px on a 320px phone): an edition's name beside the mark
@@ -137,7 +138,9 @@ The owner asked for room for images and advertising, in a layout like moneysavin
 nothing of theirs is copied). The top is unchanged: the unfolding line, "Your skills, supported by AI." and the box.
 Since the "clean cards" pass (see "The look") the top of the home page sits full width above the column.
 
-- Under the header, a light bar of section links (scrolls sideways on phones). It's on every page.
+- Under the header, a light bar of section links. It's on every page. It shows every link (the owner, 9 Dec 2026,
+  read the sideways-scrolling row as cropped): up to 640px a fixed three by three grid, which can't change rows when
+  Figtree arrives; wider, one row, or two below about 880px.
 - The page is a main column (`.col`) with a 300px rail of ads beside it from 1100px (`.rail`). Grids inside the column
   use container queries on the column's width, so they fit with or without the rail.
 - Order: since 8 Dec 2026 the page reads as a story; see "The story order" below for the order and the two versions.
@@ -384,8 +387,10 @@ in a first step, with reference material at the end. Two versions were built for
   sets the question sheet's kind of work; the line under the pills says so. Picking it again goes back to everyone.
   The choice lasts the visit (`sessionStorage` "hiaiWork"), so the section pages follow it; a plan from the box or
   sheet presses its role's pill. Small pills (the owner, 8 Dec 2026: "make the pills smaller": 32px, 13.5px type).
-  Under 1000px one row to swipe; from 1000px they wrap at their own width, always in two rows (they were four
-  columns while a wrap could change rows when Figtree arrived). An edition's `lede` now has nowhere to go
+  They wrap at every width (the owner, 9 Dec 2026: "these elements are cropped on mobile"; they were one row to swipe
+  under 1000px): four rows on a phone, at 30px and 13px type under 600px. A wrap can change rows when Figtree
+  arrives, only in a few narrow bands (335–339, 441–443, 596–599, 637–641, 706–707 and 875–879px), none of them a
+  common screen width; recheck with a stand-in sweep after changing the pills. An edition's `lede` now has nowhere to go
   (applyEdition skips it when the page has none); it's kept for the earlier versions.
 - D, the quick start (owner, 8 Dec 2026: "i feel like the tailored plan is lost, something that quickly adds value…
   just need an industry and there is an industry specific page"): a click on a pill also opens `#kit` under the pills

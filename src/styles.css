@@ -129,19 +129,18 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero .lede b{color:var(--ink);font-weight:600}
 /* The kinds of work under the headline, in place of the line that was there (8 Dec 2026): a label, the pills, and a
    line saying what picking one does, then what it did. The line keeps two lines' height, so nothing moves as it
-   changes. Small pills (the owner, 8 Dec 2026: "make the pills smaller"). Under 1000px they're one row you swipe,
-   which keeps the dashboard close under the headline. From 1000px they wrap at their own width, which shifts a
-   little when Figtree arrives, but all eleven take two rows in any font at any width there (about 1,040px of pills
-   in a 620 to 780px column), so nothing under them moves. */
+   changes. Small pills (the owner, 8 Dec 2026: "make the pills smaller"). They wrap at every width: on phones they
+   were one row you swiped, and the owner read the pills cut at the screen's edge as cropped (9 Dec 2026), so all
+   twelve show now, in four rows on a phone, a touch smaller there. The stand-ins take the same room as Figtree, so the rows don't
+   change when it arrives (checked from 320 to 1440px). */
 .hero .works{margin-top:16px;display:grid;gap:7px;min-width:0}
 .workl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;color:var(--muted)}
-.workr{display:flex;gap:6px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
-.workr::-webkit-scrollbar{display:none}
+.workr{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .workr button{appearance:none;flex:none;height:32px;font-family:var(--body);font-weight:600;font-size:13.5px;line-height:1.2;color:var(--ink);background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:0 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .workr button:hover{border-color:var(--ink)}
 .workr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+@media (max-width:599px){.workr{gap:5px}.workr button{height:30px;font-size:13px;padding:0 10px}}
 .worknote{font-size:14.5px;line-height:1.5;height:3em;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media (min-width:1000px){.workr{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
 /* The quick start a pick opens under the chips (src/work.js kitHtml): the first task and what stays yours in it, then
    what AI can support (your skills first, as everywhere), the one thing to watch in that work, and the way to its page, in the same stickers as the plan. Four across
    from 1000px, two by two from 600px, and under that the three cards are one row you swipe with the way to the page
@@ -684,10 +683,17 @@ ul.tight li{margin:4px 0;font-size:15.5px}
 .wrap.wide{max-width:1236px}
 /* The section links: a light row under the header, scrolling sideways on phones. */
 .cats{background:var(--card);border-bottom:1px solid var(--line)}
-.cats .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-top:7px;padding-bottom:7px}
-.cats .wrap::-webkit-scrollbar{display:none}
-.cats a{flex:none;color:var(--ink);text-decoration:none;font-family:var(--body);font-weight:600;font-size:14.5px;line-height:1.2;padding:8px 13px;border-radius:99px}
-.cats a:first-child{margin-left:-13px}
+/* The section menu shows every link rather than running off the screen (the owner, 9 Dec 2026, read the links cut at
+   a phone's edge as cropped). Wide screens: one row, or two where it doesn't fit; each link sits 13px left of its
+   slot, so the words of every row start on the page's edge and the pill behind a hovered link has room. Phones: a
+   fixed three by three grid, so the rows never depend on the font and nothing moves when Figtree arrives; the text
+   shrinks a little under 375px so "Good to know" fits its column. */
+.cats .wrap{display:flex;flex-wrap:wrap;gap:2px;padding-top:7px;padding-bottom:7px}
+.cats a{flex:none;color:var(--ink);text-decoration:none;font-family:var(--body);font-weight:600;font-size:14.5px;line-height:1.2;padding:8px 13px;border-radius:99px;margin:0 13px 0 -13px;white-space:nowrap}
+@media (max-width:640px){
+  .cats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:4px 18px 4px 10px}
+  .cats a{margin:0;padding:6px 8px;font-size:min(14.5px,3.9vw)}
+}
 .cats a:hover{background:var(--paper);color:var(--ai-ink)}
 .cats a:focus-visible{outline:3px solid var(--ai);outline-offset:-3px}
 
@@ -1151,8 +1157,9 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
    2026: "the animated logo should be in the nav, lighter font colour and simpler font"). The plain "hiai" holds the
    space and the line lies over it, so the header never moves; the line is only shown once the script has split it,
    so without JavaScript or with reduced motion it's the plain wordmark. The wordmark's own letters stay as they are;
-   the ones that grow are the same face, regular (400, against the wordmark's 900) and grey (the owner: "actually use
-   the same font just lighter weight and colour"), at six tenths of their size, half on phones. Open, the line is
+   the ones that grow are the same face, light (300, against the wordmark's 900; 400 until the owner asked for a
+   "lighter font on the logo animation", 9 Dec 2026) and grey (the owner: "actually use the same font just lighter
+   weight and colour"), at six tenths of their size, half on phones. Open, the line is
    about 335px wide (under 290px on phones, so it fits a 320px screen): an edition's name beside the mark steps aside while it's open, and so does
    "Human made, AI supported." where they would meet (under 440px). They come back once it has folded. */
 .top .unfold{position:relative}
@@ -1162,7 +1169,7 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 /* The light words nearly as big as the letters (the owner, 8 Dec 2026: "make the lighter text bigger"), as far as the
    room allows: from 641px up to the motto beside it, on phones to the screen's edge (the motto steps aside while
    the line is open). Measured with Figtree's wider letters, so the stand-ins fit too. */
-.unfold .x{font-weight:400;font-size:min(.85em,calc((100vw - 340px)/18));letter-spacing:-.02em;color:#8A8A97}
+.unfold .x{font-weight:300;font-size:min(.85em,calc((100vw - 340px)/18));letter-spacing:-.02em;color:#8A8A97}
 @media (max-width:640px){.unfold .x{font-size:min(.85em,calc((100vw - 95px)/18.5))}}
 .unfold .c{font-size:0;opacity:0;line-height:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 /* line-height 0: a letter mid-grow never stretches its line, so the line's height comes from the wordmark's letters. */

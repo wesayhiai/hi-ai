@@ -22,7 +22,7 @@ const OUT = new URL("../src/font-fallbacks.css", import.meta.url);
 const FIGTREE_CSS = new URL("../node_modules/@fontsource-variable/figtree/wght.css", import.meta.url);
 
 // The Figtree weights in src/styles.css, and the weight band each one stands for (up to the midpoint of the next).
-const WEIGHTS = [400, 500, 600, 700, 800, 850, 900];
+const WEIGHTS = [300, 400, 500, 600, 700, 800, 850, 900];
 // From 550 up the stand-in is the bold face, as a browser would pick for a missing semibold.
 const BOLD_FROM = 550;
 const STANDINS = {
