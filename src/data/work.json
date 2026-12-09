@@ -1,0 +1,73 @@
+{
+ "_about": "A page for each kind of work (8 Dec 2026, the owner: 'just need an industry and there is an industry specific page, best tools, news, guard rails etc'). Each key is a key of roles.json (not 'other'); the page is /for/<slug>/ and /<edition>/for/<slug>/, made at build time from index.html and roles.json (scripts/pages.mjs, src/work.js), with a stub at each path. chip: the button under the headline, in this order, and the page's title. skills: the word in the page's heading, 'Your <skills> skills, supported by AI.', and in the home page's turning headline unless word gives a shorter one (that line has to fit phones). world: the This week stories that go first (a key of stories.json worlds). guards: three keys of guardrails.json for this work. watch: one guardrail of its own for this work, shown first. disciplines (optional, Creative only so far, 8 Dec 2026, the owner: 'add creative and then specify more on the page, so design, art direction, copywriting etc'): the kinds of work inside it, each split into your skills and AI support, shown first on its page. Every line is short, true for anyone doing that work anywhere, and names no product.",
+ "work": {
+  "designer": {
+   "slug": "creative", "chip": "Creative", "skills": "creative", "world": "creative",
+   "guards": ["ethics", "disclose", "quality"],
+   "watch": { "title": "Never ship a raw generation", "text": "Treat AI images and lines as sketches to react to. The idea, the words and the final file are yours to make and check." },
+   "disciplines": [
+    { "name": "Design", "skills": "Layout, type and colour, and the system that holds a brand together.", "ai": "Resizes, extends and versions finished work for every channel." },
+    { "name": "Art direction", "skills": "The idea, the look and the call on what’s right.", "ai": "Rough moodboards and references to react to, fast." },
+    { "name": "Copywriting", "skills": "The line, the voice and knowing what to leave out.", "ai": "Lots of rough options, rewrites to length and a second pair of eyes." },
+    { "name": "Illustration", "skills": "Your hand, your style and the story in the picture.", "ai": "Reference hunting, colour tests and tidying files." },
+    { "name": "Motion", "skills": "Timing, rhythm and how things should feel as they move.", "ai": "Rough animatics, clean-up and cutting versions to length." },
+    { "name": "Brand and strategy", "skills": "The insight, the positioning and the argument for it.", "ai": "Summaries of a market, competitors and audiences, for you to check." }
+   ]
+  },
+  "creative": {
+   "slug": "media", "chip": "Media", "skills": "media", "world": "creative",
+   "guards": ["ethics", "privacy", "disclose"],
+   "watch": { "title": "Real faces and voices need a yes", "text": "Don’t upload, alter or clone a client’s or subject’s face or voice without their clear say-so." }
+  },
+  "writer": {
+   "slug": "writing", "chip": "Writing", "skills": "writing", "world": "creative",
+   "guards": ["disclose", "ethics", "privacy"],
+   "watch": { "title": "Check every fact and quote", "text": "AI invents figures, sources and quotes that sound right. Find the original before anything goes out under your name." }
+  },
+  "dev": {
+   "slug": "software", "chip": "Software", "skills": "software", "world": "office",
+   "guards": ["quality", "privacy", "jobs"],
+   "watch": { "title": "Review it like a stranger wrote it", "text": "Read and test every line before it ships, and keep keys, passwords and customer data out of prompts." }
+  },
+  "finance": {
+   "slug": "finance", "chip": "Finance", "skills": "finance", "world": "office",
+   "guards": ["privacy", "quality", "jobs"],
+   "watch": { "title": "Every figure gets checked", "text": "Remove names before statements go into a tool, and check each number and tax rule against the source." }
+  },
+  "teacher": {
+   "slug": "teaching", "chip": "Teaching", "skills": "teaching", "world": "office",
+   "guards": ["privacy", "quality", "disclose"],
+   "watch": { "title": "Keep learners’ details out", "text": "Never paste names, marks or support needs into an AI tool, and follow your school’s or employer’s AI policy." }
+  },
+  "trades": {
+   "slug": "trades", "chip": "Trades", "skills": "trade", "world": "trades",
+   "guards": ["quality", "privacy", "cost"],
+   "watch": { "title": "Sizes and safety stay yours", "text": "Never take a measurement, quantity, price or safety step from AI without checking it against the spec and the regs." }
+  },
+  "hospitality": {
+   "slug": "hospitality", "chip": "Hospitality", "skills": "hospitality", "world": "trades",
+   "guards": ["privacy", "quality", "cost"],
+   "watch": { "title": "A person checks allergens", "text": "Never let AI write or change allergen or dietary information. Check every menu line against the recipe." }
+  },
+  "admin": {
+   "slug": "admin", "chip": "Admin", "skills": "admin", "world": "office",
+   "guards": ["privacy", "quality", "jobs"],
+   "watch": { "title": "Read it before it sends", "text": "Check every AI-drafted email, invite or invoice before it goes out. Wrong names and dates are the usual slips." }
+  },
+  "projects": {
+   "slug": "project-management", "chip": "Project management", "skills": "project management", "word": "planning", "world": "office",
+   "guards": ["quality", "privacy", "disclose"],
+   "watch": { "title": "Dates and promises stay yours", "text": "AI guesses estimates and deadlines with confidence. Check each one with the people doing the work before you commit to it." }
+  },
+  "support": {
+   "slug": "sales-and-support", "chip": "Sales and support", "skills": "sales and support", "word": "sales", "world": "office",
+   "guards": ["privacy", "disclose", "quality"],
+   "watch": { "title": "No promises it can’t keep", "text": "AI can offer refunds, dates or features that don’t exist. Check each reply against your real policy before it goes." }
+  },
+  "manager": {
+   "slug": "managing-people", "chip": "Managing people", "skills": "people", "world": "office",
+   "guards": ["jobs", "privacy", "disclose"],
+   "watch": { "title": "People decisions stay human", "text": "Don’t let AI decide hiring, pay or performance. Keep staff details out, and tell your team how you use it." }
+  }
+ }
+}

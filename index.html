@@ -16,52 +16,143 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <div class="wrap wide">
-  <a class="mark" href="/" aria-label="HI AI home"><span class="wm" aria-hidden="true"><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span></a>
+  <!-- The wordmark unfolds into "human intelligence, with ai support" and folds back while the page is near its top
+       (src/unfold.js; the owner, 8 Dec 2026: "the animated logo should be in the nav, lighter font colour and simpler
+       font", then "actually use the same font just lighter weight and colour"). The plain "hiai" holds the space; the unfolding line lies over it, so nothing in the header moves. -->
+  <a class="mark" href="/" aria-label="HI AI home"><span class="wm" aria-hidden="true"><span class="hiai unfold"><span class="h">hi</span><span class="a">ai</span><span class="line"><b class="h">h</b><span class="x">uman </span><b class="h">i</b><span class="x">ntelligence, with </span><b class="a">ai</b><span class="x"> support</span></span></span></span></a>
   <div class="nav"><a class="motto" href="#pledge" data-go="pledge"><span>Human made,</span> <span>AI supported.</span></a></div>
 </div>
 </header>
 <nav class="cats" aria-label="Sections">
 <div class="wrap wide">
-  <a href="#weekly" data-go="weekly">This week</a><a href="#news" data-go="news">Reading list</a><a href="#worries" data-go="worries">Start here</a><a href="#plain" data-go="plain">Simply put</a><a href="#try" data-go="try">Try it</a><a href="#listen" data-go="listen">Listen</a><a href="#communities" data-go="communities">Communities</a><a href="#local" data-go="local">Near you</a><a href="#help" data-go="help">Official help</a><a href="#newsletter" data-go="newsletter">Weekly email</a><a href="#about" data-go="about">What is HI AI?</a>
+  <a href="#weekly" data-go="weekly">This week</a><a href="#listen" data-go="listen">Podcasts</a><a href="#learn" data-go="learn">Videos</a><a href="#try" data-go="try">Try it</a><a href="#latest-tools" data-go="latest-tools">Tools</a><a href="#communities" data-go="communities">Communities</a><a href="#local" data-go="local">Near you</a><a href="#pledge" data-go="pledge">Our promise</a><a href="#more" data-go="more">Good to know</a>
 </div>
 </nav>
 <main id="main">
 
-<!-- The top of the home page, laid out like an account home: the one question as a wide bar, then a feature card
-     beside a column of quick routes, then a row of ways in. Full width, above the column and its rail of ads. -->
+<!-- The top of the home page: the headline, then a compact dashboard (version D): the step card and this week's
+     stories side by side, LISTEN, WATCH and TRY under them, then links into the page. Full width, above the column
+     and its rail of ads. -->
 <div class="wrap wide">
 <section class="hero">
-  <div class="hlogo" id="hlogo"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><defs><path id="hlTop" d="M48 200A152 152 0 0 1 352 200"/><path id="hlBot" d="M29 200A171 171 0 0 0 371 200"/></defs><g class="turn"><g class="words"><text class="w hw1"><textPath href="#hlTop" startOffset="50%" text-anchor="middle" textLength="432" lengthAdjust="spacing">HUMAN INTELLIGENCE</textPath></text><text class="w aw1"><textPath href="#hlBot" startOffset="50%" text-anchor="middle" textLength="492" lengthAdjust="spacing">ARTIFICIAL INTELLIGENCE</textPath></text><circle cx="36" cy="200" r="8" fill="#C6FF3D" stroke="#121218" stroke-width="3"/><circle cx="364" cy="200" r="8" fill="#7C5CFF"/></g></g><path d="M78 200a122 122 0 0 1 244 0z" fill="#C6FF3D"/><path d="M78 200a122 122 0 0 0 244 0z" fill="#7C5CFF"/><circle cx="200" cy="200" r="122" fill="none" stroke="#121218" stroke-width="5"/><g class="hello"><text class="t wave" x="200" y="151" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text></g><text class="t" x="200" y="249" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></div>
-  <h1><span class="vh">We say HI AI: Human Intelligence boosted by AI. Your skills, supported by AI.</span><span class="unfold" aria-hidden="true"><span class="line">We say <b>H</b><span class="x">uman </span><b>I</b><span class="x">ntelligence boosted by</span> <b>AI</b>.</span></span><span class="big" aria-hidden="true">Your skills, <mark>supported by AI.</mark></span></h1>
-  <p class="lede">Tell us about your work, in any language. We’ll show you where AI can help, and what stays yours.</p>
+  <div class="hlogo" id="hlogo"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><defs><path id="hlTop" d="M48 200A152 152 0 0 1 352 200"/><path id="hlBot" d="M29 200A171 171 0 0 0 371 200"/></defs><g class="turn"><g class="words"><text class="w hw1"><textPath href="#hlTop" startOffset="50%" text-anchor="middle" textLength="432" lengthAdjust="spacing">HUMAN INTELLIGENCE</textPath></text><text class="w aw1"><textPath href="#hlBot" startOffset="50%" text-anchor="middle" textLength="492" lengthAdjust="spacing">ARTIFICIAL INTELLIGENCE</textPath></text><circle cx="36" cy="200" r="8" fill="#C6FF3D" stroke="#121218" stroke-width="3"/><circle cx="364" cy="200" r="8" fill="#7C5CFF"/></g></g><path d="M78 200a122 122 0 0 1 244 0z" fill="#C6FF3D"/><path d="M78 200a122 122 0 0 0 244 0z" fill="#7C5CFF"/><circle cx="200" cy="200" r="122" fill="none" stroke="#121218" stroke-width="5"/><g class="hello"><text class="t wave" x="200" y="151" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text></g><text class="tx" x="200" y="200" text-anchor="middle" dominant-baseline="central" fill="#121218">x</text><text class="t" x="200" y="249" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></div>
+  <!-- The headline turns through the kinds of work, "Your design skills,", "Your media skills,"… (the owner, 8 Dec
+       2026: "have the sectors rotate between your skills"; src/turn.js). Every version shares one grid cell at the end
+       of the first line, so the line is always as long as the longest and nothing moves. The words come from
+       src/data/work.json, in the pills' order (tests/work.test.mjs keeps them in step). Screen readers read the hidden
+       text instead. Nothing above it (the owner, the same day: "remove above the headline"): the unfolding wordmark is
+       in the header now. -->
+  <h1><span class="vh">Your skills, supported by AI.</span><span class="big" aria-hidden="true">Your <span class="kinds" id="kinds"><span class="on">skills,</span><span data-turn="designer"><i>creative</i> skills,</span><span data-turn="creative"><i>media</i> skills,</span><span data-turn="writer"><i>writing</i> skills,</span><span data-turn="dev"><i>software</i> skills,</span><span data-turn="finance"><i>finance</i> skills,</span><span data-turn="teacher"><i>teaching</i> skills,</span><span data-turn="trades"><i>trade</i> skills,</span><span data-turn="hospitality"><i>hospitality</i> skills,</span><span data-turn="admin"><i>admin</i> skills,</span><span data-turn="projects"><i>planning</i> skills,</span><span data-turn="support"><i>sales</i> skills,</span><span data-turn="manager"><i>people</i> skills,</span></span> <mark>supported by AI.</mark></span></h1>
+  <!-- Under the headline, the kinds of work in place of the line that was here (8 Dec 2026, the owner: "have the
+       industries under the headline, instead of the subcopy, when clicked the content is tailored to that profession,
+       broadly for now"). Each is a key of src/data/roles.json; src/main.js ("your kind of work") does the tailoring.
+       Picking one also opens a quick start under them (#kit, src/work.js kitHtml), which leads to the page for that
+       work (/for/creative/…, the owner: "something that quickly adds value… just need an industry and there is an
+       industry specific page"). -->
+  <div class="works" role="group" aria-labelledby="workL"><p class="workl" id="workL">Your work</p><div class="workr"><button type="button" data-work="designer" aria-pressed="false">Creative</button><button type="button" data-work="creative" aria-pressed="false">Media</button><button type="button" data-work="writer" aria-pressed="false">Writing</button><button type="button" data-work="dev" aria-pressed="false">Software</button><button type="button" data-work="finance" aria-pressed="false">Finance</button><button type="button" data-work="teacher" aria-pressed="false">Teaching</button><button type="button" data-work="trades" aria-pressed="false">Trades</button><button type="button" data-work="hospitality" aria-pressed="false">Hospitality</button><button type="button" data-work="admin" aria-pressed="false">Admin</button><button type="button" data-work="projects" aria-pressed="false">Project management</button><button type="button" data-work="support" aria-pressed="false">Sales and support</button><button type="button" data-work="manager" aria-pressed="false">Managing people</button></div><p class="worknote" id="workNote" role="status">Pick yours for a quick start, and the page puts what fits your work first.</p><div class="kit" id="kit" hidden></div></div>
 
-  <form class="ask" id="ask" novalidate>
-    <svg class="askic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    <label class="asklab" for="sit">What’s your situation?</label>
-    <textarea id="sit" name="situation" rows="2" maxlength="500" placeholder="I run a small café in Palma and lose hours to social posts" autocomplete="off" aria-describedby="askNote"></textarea>
-    <div class="askbar">
-      <span class="count" id="sitCount"></span>
-      <button class="send" id="send" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get my plan</span></button>
+  <!-- Version D (8 Dec 2026, the owner: "simpler flow and links to page content, a bit more of a compact dashboard,
+       news carousel, podcast and YouTube containers, LISTEN WATCH TRY, use the field container from C, remove the job
+       examples, light mode only"). C's step card without its example chips, a READ carousel of this week's stories
+       beside it, four links into the page under the card, then LISTEN, WATCH and TRY tiles, then TOOLS (the owner, the
+       same day: "a latest tools section with an independent review, state somewhere that nothing is sponsored"). Every tile links to its full section
+       below. The lists are filled by src/main.js ("the dashboard") into boxes of fixed size, so nothing moves when
+       they arrive. The step card is violet and says what you get (the owner, the same day: "simplify this, should be
+       get a free ai plan to support my skills, maybe a colour", then "get a free plan to support your skills with
+       AI"); its "1 of 3" is for screen readers, the dots show it. -->
+  <div class="dash" id="dash">
+    <div class="dask">
+      <div class="steps" id="steps" data-step="1">
+        <div class="stepbar"><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="vh" id="stepN" aria-live="polite">1 of 3</span></div>
+        <div class="stepcells">
+          <div class="step on" data-n="1">
+            <form class="ask" id="ask" novalidate>
+              <svg class="askic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <label class="asklab" for="sit">Get a free plan to support your skills with AI.<span class="vh"> Tell us about your work in a sentence.</span></label>
+              <textarea id="sit" name="situation" rows="2" maxlength="500" placeholder="I run a small café in Palma and lose hours to social posts" autocomplete="off" aria-describedby="askNote"></textarea>
+              <div class="askbar">
+                <span class="count" id="sitCount"></span>
+                <button class="send" id="send" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Next</span></button>
+              </div>
+            </form>
+            <p class="asknote" id="askNote">Leave out names and private details. We don’t keep what you type. <a href="/how-it-works/#your-words">How this works</a></p>
+          </div>
+          <div class="step" data-n="2" role="group" aria-labelledby="s2q" inert>
+            <p class="stepq" id="s2q" tabindex="-1">Where are you in your work?</p>
+            <div class="opts">
+              <button type="button" data-aud="early" aria-pressed="false">Starting out or a student</button>
+              <button type="button" data-aud="person" aria-pressed="false">Working, in a job or freelance</button>
+              <button type="button" data-aud="owner" aria-pressed="false">Running a business or a team</button>
+            </div>
+            <button class="linkish back" type="button" data-back="">Back</button>
+          </div>
+          <div class="step" data-n="3" role="group" aria-labelledby="s3q" inert>
+            <p class="stepq" id="s3q" tabindex="-1">How much do you use AI?</p>
+            <div class="opts">
+              <button type="button" data-exp="never" aria-pressed="false">Not tried it yet</button>
+              <button type="button" data-exp="dabbled" aria-pressed="false">Dabbled a bit</button>
+              <button type="button" data-exp="weekly" aria-pressed="false">Use it most weeks</button>
+            </div>
+            <button class="linkish back" type="button" data-back="">Back</button>
+          </div>
+          <div class="step" data-n="4" inert>
+            <p class="stepq" id="s4q" tabindex="-1">All set.</p>
+            <p class="stepsub">The page below now fits your work, where you are and how much you use AI.</p>
+            <p class="stepgo"><a class="btn sm" href="#plan" data-go="plan">See my plan</a> <button class="linkish" type="button" data-restart="">Start again</button></p>
+          </div>
+        </div>
+        <p class="askstatus" id="askStatus" role="status"></p>
+      </div>
+      <div class="reply" id="reply" hidden>
+        <p class="hello" id="hello"></p>
+        <p class="picked"><span>We’ve shaped the page around:</span> <span id="picked"></span></p>
+        <nav class="jump" id="jump" aria-label="Made for you"></nav>
+        <button class="btn alt sm" type="button" data-open="">Change my answers</button>
+      </div>
+      <nav class="dgo" aria-label="More on this page">
+        <a href="#newsletter" data-go="newsletter"><b>Weekly email</b><span>One short email a week, free</span></a>
+        <a href="#communities" data-go="communities"><b>Find your people</b><span>Groups and meetups to learn with</span></a>
+        <a href="#local" data-go="local"><b>Help near you</b><span>Advice, training and your rights at work</span></a>
+        <a href="#pledge" data-go="pledge"><b>Our promise</b><span>Five promises we keep</span></a>
+      </nav>
     </div>
-  </form>
-  <div class="eg" role="group" aria-label="Examples to try">
-    <button type="button" data-fill="I’m a freelance designer and spend too long resizing work for clients">Freelance designer</button>
-    <button type="button" data-fill="I’m a student and want to use AI without cutting corners on my learning">Student</button>
-    <button type="button" data-fill="I manage a team of 12 and some of them are nervous about AI">Team of 12</button>
-    <button type="button" data-fill="I’m a plumber and quotes and invoices eat my evenings">Plumber</button>
-    <button type="button" data-fill="Llevo la contabilidad de pequeñas empresas en Valencia y nunca he probado la IA" lang="es">En español</button>
-  </div>
-  <p class="asknote" id="askNote">Please leave out names and private details. We don’t keep what you type. <a href="/how-it-works/#your-words">How this works</a></p>
-  <p class="askstatus" id="askStatus" role="status"></p>
 
-  <div class="reply" id="reply" hidden>
-    <p class="hello" id="hello"></p>
-    <p class="picked"><span>We’ve shaped the page around:</span> <span id="picked"></span></p>
-    <nav class="jump" id="jump" aria-label="Made for you"></nav>
-    <button class="btn alt sm" type="button" data-open="">Change my answers</button>
+    <div class="dt dread" role="group" aria-labelledby="dReadH">
+      <div class="dth">
+        <p class="dk">Read</p>
+        <h2 id="dReadH">This week in AI</h2>
+      </div>
+      <div class="dtrack" id="dNews" tabindex="0" role="region" aria-label="This week’s stories. They move on their own; hover, tap or scroll to stop."></div>
+      <a class="dmore" href="#weekly" data-go="weekly">All this week’s stories <span aria-hidden="true">›</span></a>
+    </div>
+
+    <div class="dt dlisten" role="group" aria-labelledby="dListenH">
+      <div class="dth"><p class="dk">Listen</p><h2 id="dListenH">Podcasts worth your time</h2></div>
+      <ul class="dl" id="dPods"></ul>
+      <a class="dmore" href="#listen" data-go="listen">All episodes <span aria-hidden="true">›</span></a>
+    </div>
+
+    <div class="dt dwatch" role="group" aria-labelledby="dWatchH">
+      <div class="dth"><p class="dk">Watch</p><h2 id="dWatchH">Free courses on YouTube</h2></div>
+      <ul class="dl" id="dVids"></ul>
+      <a class="dmore" href="#learn" data-go="learn">Which course is for you <span aria-hidden="true">›</span></a>
+    </div>
+
+    <div class="dt dtry" role="group" aria-labelledby="dTryH">
+      <div class="dth"><p class="dk">Try</p><h2 id="dTryH">A prompt for right now</h2></div>
+      <div class="dps" id="dPrompts"></div>
+      <div class="dpbar"><button class="btn sm" type="button" id="dCopy">Copy</button><button class="btn alt sm" type="button" id="dAnother">Another one</button><span class="ok" id="dCopied" role="status"></span></div>
+      <a class="dmore" href="#try" data-go="try">All three prompts <span aria-hidden="true">›</span></a>
+    </div>
+
+    <div class="dt dtools" role="group" aria-labelledby="dToolsH">
+      <div class="dth"><p class="dk">Tools</p><h2 id="dToolsH">Latest tools, reviewed</h2><p class="dind">Independent. Nothing here is sponsored.</p></div>
+      <div class="dtl" id="dTools"></div>
+      <a class="dmore" href="#latest-tools" data-go="latest-tools">Our reviews, with prices <span aria-hidden="true">›</span></a>
+    </div>
+
   </div>
 
-  <p class="orlist">Rather pick from a list? <button class="linkish" type="button" data-open="">Answer a few quick questions</button></p>
 </section>
 </div>
 
@@ -78,118 +169,11 @@
 </section>
 </div>
 
-<!-- The feature card is the cover of this week's issue: its headline and intro, with the lead story's photo (on an
-     edition, the nearest story's), filled by src/main.js. The words here are what shows without it. Beside it, quick
-     routes into the page. -->
-<div class="wrap wide">
-<section class="start" id="start" aria-label="This week and where to start">
-  <article class="feat">
-    <div class="feattext">
-      <p class="pill">This week in AI</p>
-      <h2 id="issueTitle">What changed in AI this week, and what it means for your work</h2>
-      <p class="featdek" id="issueIntro">Simply put, from a mix of sources, each one linked.</p>
-      <a class="btn" href="#weekly" data-go="weekly">Read this week</a>
-    </div>
-    <div class="featimg">
-      <div id="featMedia"><div class="media r4x3 noimg tone-sun" aria-hidden="true"></div></div>
-      <span class="stk slogan" aria-hidden="true">No slop.<br>Just skills.</span>
-    </div>
-  </article>
-  <nav class="routes" aria-labelledby="routesH">
-    <span class="stk nametag" aria-hidden="true"><b>Hello</b><i>my name is</i><em>human</em></span>
-    <p class="hey">Hi there</p>
-    <h2 id="routesH">Where would you like to start?</h2>
-    <ul>
-      <li><button class="route" type="button" data-open=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h11M8 12h11M8 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Get my plan from a few questions</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
-      <li><a class="route" href="#plain" data-go="plain"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI, simply put</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      <li><a class="route" href="#weekly" data-go="weekly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h11.5V18a2 2 0 0 0 2 2H6.5A1.5 1.5 0 0 1 5 18.5zM16.5 8.5H19v9.5a2 2 0 0 1-2 2M8 8.5h5.5M8 12h5.5M8 15.5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>This week’s stories</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      <li><a class="route" href="#local" data-go="local"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Help near you</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-    </ul>
-  </nav>
-</section>
-
-<section class="ways" id="ways" aria-labelledby="waysH">
-  <div class="waysart">
-    <div class="keys" aria-hidden="true"><span class="key hi">hi</span><span class="key ai">ai</span><svg class="cursor" viewBox="0 0 32 32" focusable="false"><path d="M7 4.5 25 17l-8.2 1.4 4.6 8.6-3.6 1.9-4.6-8.6L7 25.5z"/></svg></div>
-    <h2 id="waysH">More ways to start</h2>
-  </div>
-  <article class="pcard">
-    <span class="ptile t-ai"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.2 9.3a3 3 0 0 1 5.8 1c0 2-3 2.7-3 4.2M12 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <h3>Start here</h3>
-    <p>Straight answers to the questions people ask most.</p>
-    <span class="ptag">6 questions</span>
-    <a class="btn sm" href="#worries" data-go="worries">Read the answers</a>
-  </article>
-  <article class="pcard">
-    <span class="ptile t-hi"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5V13l2.4 1.6M10 3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <h3>Your first ten minutes</h3>
-    <p>Three prompts to try in any free AI assistant.</p>
-    <span class="ptag">10 minutes</span>
-    <a class="btn sm" href="#try" data-go="try">Try one</a>
-  </article>
-  <article class="pcard">
-    <span class="ptile t-ink"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5M6 9v10.5h12V9M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <h3>Help near you</h3>
-    <p>Advice, training and your rights, where you work.</p>
-    <span class="ptag">By place</span>
-    <a class="btn sm" href="#local" data-go="local">Find help</a>
-  </article>
-</section>
-
-<!-- What HI AI is for: the goal and the pledge in one place, high on the page, so a first-time visitor knows what
-     they've landed on. -->
-<section class="about" id="about" aria-labelledby="aboutH">
-  <div class="abhead">
-    <p class="pill">What is HI AI?</p>
-    <h2 id="aboutH">Keep your skills growing as AI gets better.</h2>
-    <p class="abdek">A free guide, and a movement, for anyone working alongside AI. Use it where it saves you time, and keep practising what makes you good at your work.</p>
-  </div>
-  <div class="abgrid">
-    <div class="abc"><span class="ptile t-hi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span><h3>The goal</h3><p>AI takes the repeatable parts. You keep the judgement, taste and know-how, and keep sharpening them.</p></div>
-    <div class="abc"><span class="ptile t-ai" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M5 4h14v16l-7-4-7 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><h3>What you get</h3><p>A free plan, a weekly round-up, podcasts and help near you. No sign-up, and we don’t keep what you type.</p></div>
-    <div class="abc"><span class="ptile t-ink" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>The pledge</h3><p>Five promises for using AI at work, starting with your skills first.</p><a class="btn sm" href="#pledge" data-go="pledge">Read the pledge</a></div>
-  </div>
-</section>
-</div>
-
-<!-- The page is a main column with a rail of ads beside it on wide screens. Ads are self-hosted direct or house ads
-     from src/data/ads.json (src/ads.js), each in a box of fixed size, so nothing moves when one arrives. -->
-<div class="page wrap wide">
-<div class="col">
-
-<div class="ad leaderboard" data-slot="leaderboard"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
-
-<section class="weekly" id="weekly">
-  <div class="sechead"><h2>This week in AI</h2><a class="more" href="#news" data-go="news">More to read <span aria-hidden="true">›</span></a><p class="dek" id="issueMeta"></p></div>
-  <p class="wl" id="wl">Pick your world</p>
-  <div class="chips" id="worldf" role="group" aria-labelledby="wl"></div>
-  <div class="sgrid" id="stories"></div>
-  <div class="after">
-    <div class="mcard"><div class="body"><h3>Jargon buster</h3><p id="jargon"></p></div></div>
-    <div class="mcard"><div class="body"><h3>Try this week</h3><ul id="tryWeek"></ul></div></div>
-  </div>
-  <div class="mix"><b>Where this comes from</b><span>Public bodies, researchers, universities, unions, industry and the press. Each story says which, and what to keep in mind.</span></div>
-  <p class="byline">Compiled on <span id="issueDate"></span>, in our own words, with figures as each source reports them. Not financial, legal or career advice.</p>
-</section>
-
-<div class="ad box inline" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
-
-<section class="news" id="news">
-  <div class="sechead"><h2>More to read</h2><p class="dek">Platform news, skills research and funding, each linked to its source.</p></div>
-  <div class="chips" id="newsf" role="group" aria-label="Show"></div>
-  <div class="fgrid" id="feed"></div>
-  <p class="stamp">Picked by hand, updated <span id="feedDate"></span>. A year alone means the source gives no exact date.</p>
-</section>
-
-</div>
-<aside class="rail" aria-label="Advertisements">
-  <div class="ad box" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
-  <div class="ad tall stick" data-slot="tall"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
-</aside>
-</div>
-
-<!-- The weekly email. A placeholder until a mailing service is chosen: it isn't a form, so nothing can be sent, and
-     the button only says so (src/main.js). -->
+<!-- Under the dashboard: the weekly email (8 Dec 2026, the owner: "remove the whatever your work plan, have the
+     newsletter container"). Then the tiles in full: this week's news, podcasts, courses on video, something to
+     try and the latest tools. Then people to learn with, help near you and the pledge. Reference material follows
+     under "Good to know". The weekly email is a placeholder until a mailing service is chosen: it isn't a form, so
+     nothing can be sent, and the button only says so (src/main.js). -->
 <section class="nl" id="newsletter" aria-labelledby="nlh">
 <div class="wrap wide nlin">
   <div class="media r1x1 noimg tone-blue nlimg" data-img="newsletter" data-sizes="140px" aria-hidden="true"></div>
@@ -207,8 +191,131 @@
 </div>
 </section>
 
+<!-- The page is a main column with a rail of ads beside it on wide screens. Ads are self-hosted direct or house ads
+     from src/data/ads.json (src/ads.js), each in a box of fixed size, so nothing moves when one arrives. -->
 <div class="page wrap wide">
 <div class="col">
+
+<div class="ad leaderboard" data-slot="leaderboard"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+
+<section class="weekly" id="weekly">
+  <div class="sechead"><h2>This week in AI</h2><a class="more" href="#news" data-go="news">Reading list <span aria-hidden="true">›</span></a><p class="dek">What changed, and what it means for your work.</p></div>
+  <div class="wnote"><p class="wmeta" id="issueMeta"></p><p class="wtitle" id="issueTitle">What changed in AI this week, and what it means for your work</p><p id="issueIntro">Simply put, from a mix of sources, each one linked.</p></div>
+  <p class="wl" id="wl">Pick your world</p>
+  <div class="chips" id="worldf" role="group" aria-labelledby="wl"></div>
+  <div class="sgrid" id="stories"></div>
+  <p class="showall"><button class="btn alt sm" type="button" id="storiesMore">Show all stories</button></p>
+  <div class="after">
+    <div class="mcard"><div class="body"><h3>Jargon buster</h3><p id="jargon"></p></div></div>
+    <div class="mcard"><div class="body"><h3>Try this week</h3><ul id="tryWeek"></ul></div></div>
+  </div>
+  <div class="mix"><b>Where this comes from</b><span>Public bodies, researchers, universities, unions, industry and the press. Each story says which, and what to keep in mind.</span></div>
+  <p class="byline">Compiled on <span id="issueDate"></span>, in our own words, with figures as each source reports them. Not financial, legal or career advice.</p>
+</section>
+
+<section class="listen" id="listen">
+  <div class="sechead"><h2>Have a listen</h2><p class="dek">Free episodes on using AI without letting your skills slip. Picked on <span id="podDate"></span>.</p></div>
+  <div class="pods" id="pods"></div>
+  <p class="showall"><button class="btn alt sm" type="button" id="podsMore">Show all episodes</button></p>
+</section>
+
+<!-- From zero to confident, on video (8 Dec 2026, the owner: "links to zero to hero AI YouTube content for the main
+     AI platforms"). Free courses from the company that makes each assistant, from src/data/videos.json: one for
+     starting from zero, then one per assistant in alphabetical order. The "AI so far" pick sets the note and puts the
+     basics first or last. Links open YouTube; nothing is embedded. -->
+<section class="learn" id="learn" aria-labelledby="learnH">
+  <div class="sechead"><h2 id="learnH">From zero to confident, on video</h2><p class="dek">Free courses on YouTube from the companies that make each assistant.</p></div>
+  <p class="lnote" id="learnNote">New to AI? Start with the basics. Already using it? Go to the course for your assistant.</p>
+  <div class="vgrid" id="videos"></div>
+  <p class="vfoot">Links open YouTube. Nothing from YouTube loads on this page. Each course checked on <span id="vidDate"></span>.</p>
+</section>
+
+<section class="try" id="try">
+  <div class="keys" aria-hidden="true"><span class="key hi">hi</span><span class="key ai">ai</span><svg class="cursor" viewBox="0 0 32 32" focusable="false"><path d="M7 4.5 25 17l-8.2 1.4 4.6 8.6-3.6 1.9-4.6-8.6L7 25.5z"/></svg></div>
+  <div class="sechead"><h2>Try one now. It takes ten minutes.</h2><p class="dek">Paste a prompt into any free AI assistant and swap the [brackets] for your own words.</p></div>
+  <div class="cgrid three">
+    <article class="mcard tp"><div class="media r3x2 noimg tone-sun" data-img="try-1" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>1. Explain it to me</h3><div class="pr" id="p1">Explain [a topic from my work] to me as if I’m new to it. Then ask me three questions to check I understood.</div><p class="keep">Stays yours: deciding what to do with what you learn.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p1">Copy</button><span class="ok" role="status"></span></div></div></article>
+    <article class="mcard tp"><div class="media r3x2 noimg tone-blue" data-img="try-2" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>2. Tidy my words</h3><div class="pr" id="p2">Here is a rough email I wrote: [paste it, with names removed]. Make it clearer and friendlier without changing what I mean.</div><p class="keep">Stays yours: what you mean, and pressing send.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p2">Copy</button><span class="ok" role="status"></span></div></div></article>
+    <article class="mcard tp"><div class="media r3x2 noimg tone-human" data-img="try-3" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>3. Be my critic</h3><div class="pr" id="p3">Here is my work: [paste it]. Tell me the three weakest points and why. Do not rewrite it.</div><p class="keep">Stays yours: the work itself. AI only points.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p3">Copy</button><span class="ok" role="status"></span></div></div></article>
+  </div>
+  <p class="tnote">Keep customer names, health, money and confidential details out of free tools, and read every answer critically.</p>
+</section>
+
+<!-- Latest tools, reviewed (8 Dec 2026, the owner: "a latest tools section with an independent review, state
+     somewhere that nothing is sponsored"). From src/data/tools.json, in alphabetical order (no favourite): what's new,
+     the price, what it's good for and what to watch, what stays yours, our take, and one independent review, each
+     linked. Nobody pays to be here; the note says so, and so does every footer. -->
+<section class="tools" id="latest-tools" aria-labelledby="toolsH">
+  <div class="sechead"><h2 id="toolsH">Latest AI tools, reviewed</h2><p class="dek">What’s new in the tools people use most, what they cost and what to watch. Checked on <span id="toolsDate"></span>.</p></div>
+  <p class="indep"><b>Nothing here is sponsored.</b> No tool maker pays to be reviewed or listed, and there are no affiliate links. Our take comes from each maker’s own pages and an independent review, both linked. Ads sit in boxes marked “Advertisement” and never shape what we write.</p>
+  <div class="tgrid" id="toolsList"></div>
+  <p class="tfoot">Prices and free plans change often, so check the maker’s page before you pay.</p>
+</section>
+
+<div class="ad box inline" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+
+</div>
+<aside class="rail" aria-label="Advertisements">
+  <div class="ad box" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+  <div class="ad tall stick" data-slot="tall"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
+</aside>
+</div>
+
+<div class="page wrap wide">
+<div class="col">
+
+<!-- Communities: groups, meetups and learning networks that already exist, near you first (src/data/communities.json,
+     rendered by src/main.js). We point to them; we don't run them. The "get listed" card is here, not in the JSON, so
+     its email comes from site.config.json at build time. -->
+<section class="comms" id="communities">
+  <div class="sechead"><h2>Find your people: learn with others</h2><p class="dek">Groups and meetups already helping people build their skills alongside AI. We point you to them; we don’t run them. Each one checked on <span id="commDate"></span>.</p></div>
+  <p class="commnote" id="commNote"></p>
+  <div class="commg" id="commg"></div>
+  <p class="commmore"><button class="btn alt sm" type="button" id="commMore" hidden>Show all groups</button></p>
+  <div class="commadd">
+    <div><h3>Run a group, a course or a meetup?</h3><p>If it helps people keep their skills sharp while they use AI, tell us. Listing is free. Each week the email puts one group in the spotlight.</p></div>
+    <a class="btn sm" href="mailto:{{site.contactEmail}}?subject=A%20group%20for%20HI%20AI">Suggest a group</a>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="sechead"><h2>Help near you</h2><p class="dek">Advice, training, your rights at work and business support, from official bodies.</p></div>
+  <div class="lfeat">
+    <div class="media r16x9 noimg tone-human" data-img="local" data-sizes="(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw" aria-hidden="true"></div>
+    <div class="mcard"><div class="body">
+      <div class="pick"><label for="loc2">I work in</label><select id="loc2"></select></div>
+      <p class="lfine">General information, not legal advice. Rules change, so check each site, and for a real dispute talk to a union, an advice service or a lawyer.</p>
+    </div></div>
+  </div>
+  <div id="localOut"></div>
+</section>
+
+<section class="pledge" id="pledge" aria-labelledby="pledgeH">
+  <div class="mcard pl">
+    <div class="media r4x3 noimg tone-sun" data-img="pledge" data-sizes="(min-width: 1100px) 340px, (min-width: 600px) 40vw, 100vw" aria-hidden="true"></div>
+    <span class="stk slogan" aria-hidden="true">No slop.<br>Just skills.</span>
+    <div class="body" id="about">
+      <p class="pill">The HI AI pledge</p>
+      <h2 id="pledgeH">Use AI, and keep getting better at what you do.</h2>
+      <p class="pldek">HI AI is free, for anyone working alongside AI. Five promises we keep, and hope you’ll keep too.</p>
+      <ol>
+        <li>Your skills first. Build the craft, then let AI support it.</li>
+        <li>Younger people get real reps at the craft, with AI as a coach along the way.</li>
+        <li>Start with what people already pay for. Spend only after the value is proven.</li>
+        <li>Say when AI helped. Protect other people’s data and work.</li>
+        <li>Time saved goes back into training, quality and customers first.</li>
+      </ol>
+      <p class="plget">You get a free plan, a weekly round-up, podcasts and help near you. No sign-up, and we don’t keep what you type.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Good to know: everything from here down is for dipping into. The links are a short index of it. -->
+<div class="gtk" id="more">
+  <h2>Good to know</h2>
+  <p>Straight answers, the words people use, more to read and free courses. Dip in when you want more.</p>
+  <nav class="gtkl" aria-label="Good to know"><a href="#worries" data-go="worries">Questions people ask</a><a href="#plain" data-go="plain">AI, simply put</a><a href="#news" data-go="news">More to read</a><a href="#help" data-go="help">Courses and official help</a></nav>
+</div>
 
 <section class="worries" id="worries">
   <div class="sechead"><h2>Wherever you are with AI, there’s a next step.</h2><p class="dek">The questions we hear most, with straight answers.</p></div>
@@ -243,20 +350,15 @@
   </div></div>
 </section>
 
-<section class="try" id="try">
-  <div class="sechead"><h2>Your first ten minutes</h2><p class="dek">Paste one into any free AI assistant and swap the [brackets] for your own words.</p></div>
-  <div class="cgrid three">
-    <article class="mcard tp"><div class="media r3x2 noimg tone-sun" data-img="try-1" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>1. Explain it to me</h3><div class="pr" id="p1">Explain [a topic from my work] to me as if I’m new to it. Then ask me three questions to check I understood.</div><p class="keep">Stays yours: deciding what to do with what you learn.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p1">Copy</button><span class="ok" role="status"></span></div></div></article>
-    <article class="mcard tp"><div class="media r3x2 noimg tone-blue" data-img="try-2" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>2. Tidy my words</h3><div class="pr" id="p2">Here is a rough email I wrote: [paste it, with names removed]. Make it clearer and friendlier without changing what I mean.</div><p class="keep">Stays yours: what you mean, and pressing send.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p2">Copy</button><span class="ok" role="status"></span></div></div></article>
-    <article class="mcard tp"><div class="media r3x2 noimg tone-human" data-img="try-3" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>3. Be my critic</h3><div class="pr" id="p3">Here is my work: [paste it]. Tell me the three weakest points and why. Do not rewrite it.</div><p class="keep">Stays yours: the work itself. AI only points.</p><div class="row"><button class="btn alt sm cp" type="button" data-src="p3">Copy</button><span class="ok" role="status"></span></div></div></article>
-  </div>
-  <p class="tnote">Keep customer names, health, money and confidential details out of free tools, and read every answer critically.</p>
-</section>
-
 <div class="ad box inline" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
 
-<section class="signals" id="signals">
-  <div class="sechead"><h2>Why this matters now</h2></div>
+<section class="news" id="news">
+  <div class="sechead"><h2>More to read</h2><p class="dek">Platform news, skills research and funding, each linked to its source.</p></div>
+  <div class="chips" id="newsf" role="group" aria-label="Show"></div>
+  <div class="fgrid" id="feed"></div>
+  <p class="showall"><button class="btn alt sm" type="button" id="feedMore">Show the full list</button></p>
+  <p class="stamp">Picked by hand, updated <span id="feedDate"></span>. A year alone means the source gives no exact date.</p>
+  <h3 class="subh">Why this matters now</h3>
   <div class="sig">
     <a href="https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html" target="_blank" rel="noopener noreferrer"><b>Employers still want creative people with AI skills</b><span>Adobe’s June 2026 research reports US creative job postings up 8% in seven months.</span><em>Adobe Research · vendor research</em></a>
     <a href="https://creativebloq.com/ai/replacing-creative-jobs-with-ai-could-have-a-hidden-cost-new-report-warns" target="_blank" rel="noopener noreferrer"><b>Learning on the job still matters</b><span>D&amp;AD’s 2026 report warns that removing entry-level work removes where judgement is learned.</span><em>Creative Bloq on D&amp;AD</em></a>
@@ -264,58 +366,8 @@
   </div>
 </section>
 
-
-<section class="listen" id="listen">
-  <div class="sechead"><h2>Have a listen</h2><p class="dek">Free episodes on using AI without letting your skills slip. Picked on <span id="podDate"></span>.</p></div>
-  <div class="pods" id="pods"></div>
-</section>
-
-<!-- Communities: groups, meetups and learning networks that already exist, near you first (src/data/communities.json,
-     rendered by src/main.js). We point to them; we don't run them. The "get listed" card is here, not in the JSON, so
-     its email comes from site.config.json at build time. -->
-<section class="comms" id="communities">
-  <div class="sechead"><h2>Find your people: learn with others</h2><p class="dek">Groups, meetups and learning networks that already help people build their skills alongside AI. We don’t run them, we point you to them. Each one checked on <span id="commDate"></span>.</p></div>
-  <p class="commnote" id="commNote"></p>
-  <div class="commg" id="commg"></div>
-  <p class="commmore"><button class="btn alt sm" type="button" id="commMore" hidden>Show all groups</button></p>
-  <div class="commadd">
-    <div><h3>Run a group, a course or a meetup?</h3><p>If it helps people keep their skills sharp while they use AI, tell us. Listing is free. Each week the email puts one group in the spotlight.</p></div>
-    <a class="btn sm" href="mailto:{{site.contactEmail}}?subject=A%20group%20for%20HI%20AI">Suggest a group</a>
-  </div>
-</section>
-
-<section class="how" id="how">
-  <div class="sechead"><h2>How it works</h2><a class="more" href="/how-it-works/">The details <span aria-hidden="true">›</span></a></div>
-  <div class="steps">
-    <div><i>1</i><b>Tell us your situation</b><span>A sentence or two, in any language. Or pick from a short list.</span></div>
-    <div><i>2</i><b>Get your plan</b><span>Four tasks, each split into your skills and AI support, with guardrails and a four-week start.</span></div>
-    <div><i>3</i><b>Start small</b><span>One task, twenty minutes a day. Pay for nothing until it proves its value.</span></div>
-  </div>
-</section>
-
-<section class="aud" id="who">
-  <div class="sechead"><h2>Who it’s for</h2></div>
-  <div class="audg">
-    <div><b>Anyone at work</b><span>Any kind of work, new to AI or already using it.</span><button class="btn alt sm" type="button" data-ask="">My plan</button></div>
-    <div><b>People starting out</b><span>Students and early-career, with AI as a coach, not a shortcut.</span><button class="btn alt sm" type="button" data-open="early">Plan for starting out</button></div>
-    <div><b>Small businesses</b><span>Bring your team along, with a 90-day plan and a one-page AI policy.</span><button class="btn alt sm" type="button" data-open="owner">Plan for my team</button></div>
-  </div>
-</section>
-
-<section class="local" id="local">
-  <div class="sechead"><h2>Help near you</h2><p class="dek">Advice, training, workplace rights and business support from official bodies.</p></div>
-  <div class="lfeat">
-    <div class="media r16x9 noimg tone-human" data-img="local" data-sizes="(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw" aria-hidden="true"></div>
-    <div class="mcard"><div class="body">
-      <div class="pick"><label for="loc2">I work in</label><select id="loc2"></select></div>
-      <p class="lfine">General information, not legal advice. Rules change, so check each site, and for a real dispute talk to a union, an advice service or a lawyer.</p>
-    </div></div>
-  </div>
-  <div id="localOut"></div>
-</section>
-
 <section class="help" id="help">
-  <div class="sechead"><h2>Official AI help and learning</h2><p class="dek">Straight from the source. Prices and free tiers change, so check each site.</p></div>
+  <div class="sechead"><h2>Courses and official help</h2><p class="dek">Straight from the source. Prices and free tiers change, so check each site.</p></div>
   <div class="cgrid three">
     <div class="mcard grp"><div class="media r16x9 noimg tone-blue" data-img="help-learn" data-sizes="(min-width: 1100px) 280px, (min-width: 800px) 33vw, 100vw" aria-hidden="true"></div><div class="body"><h3>Learn the basics</h3><div class="links">
       <a href="https://www.elementsofai.com" target="_blank" rel="noopener noreferrer"><b>Elements of AI</b><span>A free beginner course, no coding needed.</span></a>
@@ -337,22 +389,6 @@
   </div>
 </section>
 
-<section class="pledge" id="pledge">
-  <div class="mcard pl">
-    <div class="media r4x3 noimg tone-sun" data-img="pledge" data-sizes="(min-width: 1100px) 340px, (min-width: 600px) 40vw, 100vw" aria-hidden="true"></div>
-    <div class="body">
-      <h2>The HI AI pledge</h2>
-      <ol>
-        <li>Your skills first. Build the craft, then let AI support it.</li>
-        <li>Younger people get real reps at the craft, with AI as a coach along the way.</li>
-        <li>Start with what people already pay for. Spend only after the value is proven.</li>
-        <li>Say when AI helped. Protect other people’s data and work.</li>
-        <li>Time saved goes back into training, quality and customers first.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 </div>
 <aside class="rail" aria-label="Advertisements">
   <div class="ad box stick" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>
@@ -363,9 +399,10 @@
 
 <footer class="foot">
 <div class="wrap wide">
-  <div class="footbrand"><span aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span><span class="wm" aria-hidden="true"><small>we say</small><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span><p class="sign">Human made, AI supported.</p></div>
+  <div class="footbrand"><span aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="tx" x="110" y="110" text-anchor="middle" dominant-baseline="central" fill="#121218">x</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span><span class="wm" aria-hidden="true"><small>we say</small><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span><p class="sign">Human made, AI supported.</p></div>
   <nav aria-label="More"><a href="/how-it-works/">How this works</a><a href="/privacy/">Privacy</a></nav>
   <!--follow-->
+  <p class="indep"><b>Independent.</b> Nothing here is sponsored: no tool maker pays to be reviewed or listed, and there are no affiliate links. Ads are marked “Advertisement” and never shape what we write.</p>
   <p class="eds"><span>Editions</span><a href="/" aria-current="page">Everywhere</a><a href="/mallorca/">Mallorca</a></p>
   <p>Tools and plans change quickly, so check what your subscription includes. Adobe details are from its November 2026 announcements, and some features are still in beta. General guidance only, not legal, financial, HR or safety advice.</p>
 </div>

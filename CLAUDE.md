@@ -2,11 +2,26 @@
 
 A free resource and movement site: anyone tells us their situation and gets a rules-based plan in the browser, plus
 an optional AI-written starter plan. HI AI means human intelligence plus AI, but the page says "your skills", never
-"human intelligence" (the owner's call, 6 Dec 2026). The one exception is the home page's top line, which the owner
-asked for on 7 Dec 2026: "We say HI AI." unfolds letter by letter into "We say Human Intelligence boosted by AI."
-and folds back, above "Your skills, supported by AI." ("boosted" in the unfold is on trial from 7 Dec 2026).
-(`src/unfold.js`; an invisible unfolded copy holds the space so
-nothing moves; reduced motion shows the full phrase). Its H, I and AI are all violet (the owner, 7 Dec 2026). The brand is HI AI everywhere (it was "Say Hi
+"human intelligence" (the owner's call, 6 Dec 2026). The one exception is the unfolding wordmark. In version D it's
+the header's logo (the owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support", then
+"the animated logo should be in the nav, lighter font colour and simpler font", "remove above the headline" and
+"actually use the same font just lighter weight and colour"): "hiai" unfolds letter by letter into "human
+intelligence, with ai support" and folds back (`src/unfold.js`). The wordmark's own letters stay as they are; the
+ones that grow are Unbounded too, regular (400, against the wordmark's 900; 400 because every weight in styles.css
+needs a Figtree stand-in measured) and grey (#8A8A97), at 0.85 of their size where there's room (the owner, 8 Dec
+2026: "make the lighter text bigger"; `.unfold .x` sizes them to fit: from 641px up to the motto, on phones to the
+screen's edge). The plain "hiai" holds the space and the unfolding line lies over it, so the header never moves.
+Open, the line is about 455px wide (360px at 641px, 275px on a 320px phone): an edition's name beside the mark
+steps aside while it's open, and up to 640px so does "Human made, AI supported.". The header stays on screen, so it only plays while the page is near its top (it folds away
+once you scroll down); without JavaScript and with reduced motion it's the plain wordmark. Every page made from
+index.html has it; the 404, privacy and how-it-works pages keep the plain one. Before D it was the home page's top
+line, over the headline: "We say HI AI." into "We say Human Intelligence boosted by AI.", with H, I and AI in violet
+(7 Dec 2026). D has nothing above the headline. D's headline turns through the kinds of work (the owner, 8 Dec 2026:
+"have the sectors rotate between your skills"): "Your skills,", "Your creative skills,", "Your media skills,"… over
+"supported by AI." (`src/turn.js`). Every version sits in one grid cell at the end of the first line, so nothing
+moves; the kind of work has a lime underline. Picking a pill stops it on that work, picking it again sets it turning;
+reduced motion doesn't turn. The words are `work.json`'s `skills` (or its shorter `word`: "sales"), in index.html,
+kept in step by `tests/work.test.mjs`. The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
 handover's "hiai" wordmark in two tones, without its "we say" line (the owner, 7 Dec 2026: "make the nav logo just
 hiai"; the footer keeps "we say"). On the right of the header, "Human made, AI supported." links to the pledge
@@ -35,6 +50,11 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 |---|---|
 | `index.html`, `how-it-works/`, `privacy/`, `404.html` | The pages (Vite multi-page). No inline styles or scripts: the CSP forbids them. |
 | `mallorca/index.html` | A stub. The build makes the Mallorca edition from `index.html` (see "Local editions"). Edit `index.html`, not this. |
+| `this-week/`, `podcasts/`, `videos/`, `try-it/`, `tools/`, `communities/`, `near-you/`, `our-promise/`, `good-to-know/` (and the same under `mallorca/`) | Stubs. The build makes each section page from `index.html` (see "Pages"). Edit `index.html`, not these. |
+| `for/<slug>/` (and the same under `mallorca/`) | Stubs. The build makes each kind of work's page (see "Pages for each kind of work"). Edit `src/work.js` and its data, not these. |
+| `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`), each section page (`pageFrom()`) and each kind of work's page (`workFrom()`), used by `vite.config.js`. |
+| `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its two prompts (`workTries()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
+| `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, with ai support", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
@@ -43,20 +63,25 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
-| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Space Mono, Caveat. |
+| `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
+| `src/font-fallbacks.css` | Stand-ins for Figtree while it loads (see "No jump when the fonts arrive"). Made by `scripts/font-fallbacks.mjs`; don't edit by hand. |
 | `netlify/functions/plan.mts` | `GET/POST /api/plan`. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
-| `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line). |
-| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), podcasts (`podcasts.test.mjs`) and communities plus the Follow line (`communities.test.mjs`). |
+| `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
+| `tests/` | Engine and situation tests, `/api/plan` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
 
 ## Commands
 
 - `npm test`: all tests (no network, no spend).
 - `npm run build`: static site into `dist/`.
 - `npm run links`: check every outside link. Exit 1 on dead links or links that now land on a home page.
+- `node scripts/layout-shift.mjs` (after a build): how much `/` and `/mallorca/` move as they load, at 390 and 1440px, in
+  headless Chrome with the live CSP. Exit 1 at 0.01 or more. `--font-delay=800` holds the fonts back like a slow
+  connection; `--reduced-motion`; or name the paths (`/privacy/`). Needs playwright-core (`PLAYWRIGHT_CORE`, by
+  default the copy in launch-service's install UI) and Playwright's Chrome.
 - Preview: start `hi-ai` with the preview tools (`~/Sites/.claude/launch.json`, port 4340). It builds, then serves
   `dist/` through `netlify dev` with the live headers and CSP, and both APIs answered by the fake API (it reads the
   box with the word list, so the preview reacts to what you type). If another session already has 4340, the preview
@@ -110,11 +135,7 @@ Since the "clean cards" pass (see "The look") the top of the home page sits full
 - Under the header, a light bar of section links (scrolls sideways on phones). It's on every page.
 - The page is a main column (`.col`) with a 300px rail of ads beside it from 1100px (`.rail`). Grids inside the column
   use container queries on the column's width, so they fit with or without the rail.
-- Order: hero (full width), plan and written plan (once asked), the start block (the issue's feature card beside
-  "Where would you like to start?"), "More ways to start" (three cards), "What is HI AI?" (`#about`), then the
-  column: leaderboard ad, This week (stories as cards, the first one leading across the column), reading list (cards
-  with a square thumbnail), the weekly email band (full width), then Start here, Simply put, Try it, Why this matters
-  now, Have a listen (`#listen`), How it works, Who it's for, Help near you, Official help, the pledge.
+- Order: since 8 Dec 2026 the page reads as a story; see "The story order" below for the order and the two versions.
 - Focused copy (the owner, 7 Dec 2026: "the landing paragraph is long, in fact there is a lot of copy. try a version
   that is more focused"): no label above the headline, a two-sentence lede, no three promises under the box, one-line
   section intros, shorter card text, and no "Your skills first. AI in support." section (its message is in "What is
@@ -126,10 +147,11 @@ Since the "clean cards" pass (see "The look") the top of the home page sits full
 
 ### Light only, and links in the plan (7 Dec 2026)
 
-- The site is light whatever the device prefers (the owner's steer). The dark palette only applies under
-  `<html data-theme="dark">`, which nothing sets: keep it for a switch if one is ever asked for. One `theme-color`.
-  Since the design refresh both palettes come from the handover; whether readers start in light or follow their
-  device is asked of the owner (7 Dec 2026), so don't wire a switch until they answer.
+- The site is light whatever the device prefers (the owner's steer, and again on 8 Dec 2026: "light mode only", so
+  the ink bands went white too). There is no dark palette any more: the claude.ai preview viewer sets
+  `<html data-theme="dark">` when the app is dark, and the old `:root[data-theme="dark"]` rules turned previews dark
+  (owner, 8 Dec 2026: "its still in dark mode"). Don't add rules keyed on `data-theme` or `prefers-color-scheme`.
+  One `theme-color`.
 - No highlighter bands behind text (the headline's "supported by AI." and the Start here questions): the owner
   read them as strike-throughs. Short rules, borders and sticker labels are fine.
 - The plan from the quick questions links out, from `src/data/platforms.json`: each task links the official AI page
@@ -151,7 +173,8 @@ fonts.
 - Type: Figtree is the main font, for headlines (weights 800-850) and everything you read (the owner, 7 Dec 2026: "a
   simpler main font, bold but more approachable"; it replaced Unbounded headlines and Space Grotesk body copy).
   Unbounded (`--brand`) is only for the brand marks: the wordmark, the roundel, the slogan and keycap stickers, the
-  name tag's header and the ad badge. Space Mono for kickers, datelines and labels; Caveat only for "human" on the
+  name tag's header and the ad badge. No mono font anywhere since 8 Dec 2026 (the owner: "change the mono font to
+  this", pointing at a Figtree link, then "remove all mono font"): kickers, datelines and labels are Figtree too; Caveat only for "human" on the
   name tag sticker. No script font for words people read: "So what for you" and the footer sign-off, "Human made, AI
   supported." (the owner's wording, was "AI boosted"), are bold Figtree. Figtree ships Latin and Latin Extended only,
   so text in other scripts (a written plan in Russian, say) falls back to the system font.
@@ -161,17 +184,20 @@ fonts.
   colour moments (the weekly email band, the lime pledge card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
 - The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
-  white on violet, as in the footer) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
+  white on violet, as in the footer, with a small ink "x" on the line between them: the owner, 8 Dec 2026, "fit a
+  small x in between the hi ai on the roundel logo… HI x AI"; the footer's and the landings' circles have it too,
+  the favicon has no letters) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
   under the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi
   ai previous logo with the words around it, not in a container"; "SUPPORTED BY AI" underneath was tried and
-  dropped the same day: "change the logo back to artificial intelligence"). With the top line
+  dropped the same day: "change the logo back to artificial intelligence"). With the unfolding wordmark
   it's the only place that spells out Human Intelligence; the page copy still says "your skills". It's tilted 6
   degrees and sits a little left of its column's centre (64px right margin on desktop, 34px on tablets). As the page
   opens the words turn once around the circle while the "hi" waves hello twice, all done within five seconds, and
   both again on hover. The owner asked for the pause button to go ("remove the logo animation player"), so the words
   no longer turn all the time: anything that moves for more than five seconds needs a pause control. The global
-  reduced-motion rule stops it, leaving it still and complete. Under 680px the words would be unreadable, so phones
-  show the tilted circle alone (72px, clipped to its box) in the headline's top corner, beside the "We say" line.
+  reduced-motion rule stops it, leaving it still and complete. Under 680px the words would be unreadable; phones
+  showed the tilted circle alone (72px) in the headline's top corner, beside the top line. In D, with nothing above
+  the headline, phones don't show it at all (it would sit on "Your hospitality skills,").
   Keep any new motion to that standard.
 
 ### Clean cards (7 Dec 2026)
@@ -179,21 +205,23 @@ fonts.
 The owner sent a screenshot of an account home page they find "clean and clear" and asked for that feel, with room
 for the Gen Z stickers. Only the layout and feel were taken: nothing of that site's logo, name, artwork or font.
 
-- Light grey page, white cards, big rounded corners (`--r` 20px, `--r-lg` 24px, `--r-sm` 12px), thin edges, plenty of
-  space, one solid button per card.
+- Light grey page, white cards, small rounded corners (`--r` 10px, `--r-lg` 12px, `--r-sm` 6px; halved from 20/24/12
+  on 8 Dec 2026, the owner: "reduce rounded corner size on all containers"), thin edges, plenty of space, one solid
+  button per card.
 - The question box is one wide white bar with a solid "Get my plan" button.
 - Each section in the column sits on its own soft panel, alternating violet `--sec-ai` and lime `--sec-hi` down the
   column (the owner, 7 Dec 2026: "add a bit more colour to the sections to help it be clearer"). It's done with
   `nth-of-type`, so ads in between and an edition's reordering keep the turn; the pledge keeps its own lime card. On
   phones the panels reach 8px further out. A grey third tint was tried and dropped as too flat.
-- The start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
+- Gone since the story order (8 Dec 2026), kept here for the history: the start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
   cover of this week's issue. Its heading and intro are `#issueTitle` / `#issueIntro` (moved out of `#weekly`), and
   its photo is the lead story's (`renderCover()` in `src/main.js`), so on the Mallorca edition it's the Balearic
   story's. Beside it, `.routes`: "Hi there / Where would you like to start?" with outlined rows (icon, label, chevron)
   to the plan, Simply put, This week and Help near you.
-- "More ways to start" (`#ways`): three product cards (`.pcard`: coloured icon tile, title, two lines, a small lime
+- Also gone (8 Dec 2026): "More ways to start" (`#ways`): three product cards (`.pcard`: coloured icon tile, title, two lines, a small lime
   tag, a black button).
-- "What is HI AI?" (`#about`, owner's request, 7 Dec 2026: "explains the pledge and goal"): a soft lime panel high on
+- Folded into the pledge (8 Dec 2026), and `#about` now points at the pledge's text: "What is HI AI?" (`#about`,
+  owner's request, 7 Dec 2026: "explains the pledge and goal"): a soft lime panel high on
   the page with the goal in a line and three cards: the goal (keep people's skills growing as AI gets better), what
   you get, and the pledge in one line ("starting with your skills first") with a "Read the pledge" button to
   `#pledge`. The section bar ends with a link to it on every page.
@@ -208,10 +236,36 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   came from a publisher we could vouch for. `tests/podcasts.test.mjs` checks the fields, dates and order.
 - Stickers are flat (no gloss or gradients; the owner: "go back to the flat sticker design"): a solid fill, a white
   or ink edge, a hard offset shadow, a slight tilt. Add one as `<span class="stk …" aria-hidden="true">` tucked into a
-  card corner; the card must read the same without it. Today: `.slogan` ("No slop. Just skills.") on the feature
-  photo, `.nametag` ("Hello, my name is human") on the routes, the "hi" and "ai" keys with a pink cursor beside "More
-  ways to start". Icons that do a job (the route icons, the card tiles) stay straight: only stickers tilt.
+  card corner; the card must read the same without it. Today (since 8 Dec 2026): `.slogan` ("No slop. Just skills.")
+  on the pledge card, `.nametag` ("Hello, my name is human") on People like you, the "hi" and "ai" keys with a pink
+  cursor in Try it's top corner. Icons that do a job (the podcast and group tiles) stay straight: only stickers tilt.
 - Vite never inlines font files (`assetsInlineLimit` in `vite.config.js`): a data: font breaks the CSP.
+
+### No jump when the fonts arrive (8 Dec 2026)
+
+Phones jumped as the page loaded (a layout shift of 0.021, 0.048 with reduced motion; 0.002 to 0.022 on desktop):
+the page first drew in the system font, then Figtree swapped in, the headline and the top line re-wrapped and
+everything under them moved down. Now it's 0.0000 to 0.0003 on `/` and `/mallorca/`, even with the fonts held back.
+
+- Until Figtree arrives, `--display` and `--body` draw in stand-ins (`src/font-fallbacks.css`): Arial (or Liberation
+  Sans or Arimo, which share its widths) and then Roboto for Android, resized per weight band (`size-adjust`) to
+  Figtree's widths, measured on the site's own text, with Figtree's ascent and descent. Plain `@font-face` with
+  `local()`, so no download and the CSP holds. A device with neither falls to the system font, as before, and so does
+  text in scripts Figtree lacks (the stand-ins share its `unicode-range`).
+- Each page's head preloads Figtree's Latin file (20 KB, every weight; `preloadFont()` in `vite.config.js`), so it
+  usually arrives before the first paint. The build stops if it can't find the file.
+- A new Figtree weight in `styles.css` fails `tests/fonts.test.mjs` until it's measured: add it to `WEIGHTS` in
+  `scripts/font-fallbacks.mjs`, then `npm run build && node scripts/font-fallbacks.mjs`. Do the same after a Figtree
+  update. It needs Arial and Roboto on the machine (this Mac has both).
+- Unbounded and Caveat have no stand-ins: they're in the wordmark, the hero mark (SVG) and stickers, which don't
+  push anything when they swap (measured 0.0001). Space Mono isn't loaded any more (no mono font, 8 Dec 2026).
+- Merged into version D on 8 Dec 2026 (the owner: "Yes, merge it"), after the pages for each kind of work showed the
+  same jump on phones at 390px.
+- Not fonts: the unfolding top line moves its own letters on purpose, about 0.026 on phones and 0.004 on desktop as
+  it first opens, 1.1 s in. `layout-shift.mjs` reports it as "later"; with reduced motion it's 0.
+- D: the unfolding wordmark lies over the plain one, so it moves nothing whatever the fonts (the header is 67px open
+  or folded, at every width). The turning headline (always two lines), the pills' rows and the dashboard's top come
+  out the same with the web fonts and with them blocked, checked at every 5px from 320 to 1,700px.
 
 ### Images
 
@@ -261,6 +315,212 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
   without JavaScript; pressing it says "Not open yet, so nothing was sent." (a test checks this). When the service
   is chosen: double opt-in, a privacy page section, and the CSP's `form-action`/`connect-src` if it posts elsewhere.
 
+## The story order (8 Dec 2026)
+
+The owner: "I think there could be a tighter flow of content, more inspirational. Could we start with the pledge or
+the sectors and inspire and encourage use." The page under the box now reads as a story that pulls you in and ends
+in a first step, with reference material at the end. Two versions were built for the owner to pick from:
+
+- **A, pledge first:** hero (with the three quick picks), the pledge (a promise), People like you, then the column:
+  Try it, Videos, This week, the weekly email band, Find your people, Help near you, Good to know (Questions, Simply
+  put, Have a listen, More to read, Courses and official help).
+- **B, people first:** hero, People like you, then the column: Try it, Videos, This week, the weekly email band, Find
+  your people, Help near you, the pledge, Good to know (as A).
+- **C, three steps:** B's order under a different landing (owner, 8 Dec 2026: "a more dynamic landing, just a
+  field, work, then career stage then use"). No dropdowns: one card asks one thing at a time. Step 1 is the box,
+  "What's your work?" with a Next button; step 2 "Where are you in your work?" (starting out or a student; working,
+  in a job or freelance; running a business or a team); step 3 "How much do you use AI?" (not tried it yet; dabbled
+  a bit; use it most weeks). The last answer reads the sentence (the AI if it's on, else the word list in the
+  browser, `finishSteps()` in `src/main.js`), and the step answers win for stage and AI use; a sentence that names
+  no work gets "Something else". Then the reply and the plan show and the page shapes itself as with the picks. All
+  four states share one grid cell (`.stepcells`), the hidden ones `inert`, so the card keeps its height. Back on
+  steps 2 and 3, "Start again" at the end; every "Tell us your situation" button goes back to step 1. The example
+  chips stay under the field (the local editions rewrite them), and "Rather pick from a list?" goes.
+- **D, a compact dashboard:** C's step card under a dashboard (owner, 8 Dec 2026: "a simpler flow and links to
+  page content, a bit more of a compact dashboard, news carousel, podcast and YouTube containers, LISTEN WATCH TRY,
+  use the field container from C, remove the job examples, light mode only"; then "a latest tools section with an
+  independent review, state somewhere that nothing is sponsored"). In `#dash` (`.dash`, `src/main.js` "the
+  dashboard"): the step card with no example chips (the status line inside it) and four links into the page under it.
+  The step card is violet with white type and a lime Next, and its heading says what you get, "Get a free plan to
+  support your skills with AI." (the owner, 8 Dec 2026: "simplify this… maybe a colour", then that line); the
+  question it asks is in the label for screen readers, "1 of 3" too, and the dots alone show the step. Beside READ
+  the heading stays at the top and the field sits at the foot
+  (People like you, Find your people, Help near you, Our promise); READ beside them, this week's stories as a carousel
+  (it moves on its own, see below; nearby stories first on an edition, then your world's); then LISTEN (three
+  newest episodes), WATCH (the five courses, in the videos section's order) and TRY (the three prompts one at a time,
+  "Another one" and Copy); then TOOLS, a card per tool that jumps to its review. Every tile links to its full
+  section. Lists sit in boxes of fixed size (rows of fixed height, clamped lines, a minimum the cards never pass), so
+  nothing moves as they fill; `tests/dashboard.test.mjs` checks the shape. Under it: the weekly email band, then the
+  column in the tiles' order (This week, Have a listen, Videos, Try it, Latest AI tools), Find your people, Help near
+  you, the pledge, Good to know (Questions, Simply put, More to read, Courses and official help). The bar has nine
+  stops in that order. The email band, footer and plan summary are white now (`--band` is light). Since the pages
+  (see "Pages"), that column is in `index.html` only: the built home page stops after the weekly email, and each tile,
+  link and bar stop goes to its own page.
+- D, second round (owner, 8 Dec 2026: "the news should have the images, the tools should have the icons of the
+  tools, remove the whatever your work plan, have the newsletter container"): People like you ("Whatever your work,
+  your skills lead.") is gone from D, and the weekly email band sits in its place; the step card's first link is
+  "Weekly email". Each READ card leads with its story's photo in a box of fixed height (150px, 120px from 1000px
+  where the step card stretches to READ's height). Each tool shows its maker's icon (`src/images/tools/<slug>.png`,
+  taken from the maker's own site with the owner's OK; one 64px WebP each via `toolIconHtml()` in `src/images.js`,
+  kept out of the photo glob). A new tool needs its icon file: `tests/tools.test.mjs` checks.
+- D, READ moves on its own (owner, 8 Dec 2026: "remove this, have the carousel move through the news", about the
+  arrows and the "1 / 15" count): no arrows or count. `autoDNews()` moves one card every 6 seconds and back to the
+  first after the last; it waits while the pointer or focus is on the tile, while it's off screen or the tab is
+  hidden, stops for good once someone swipes, scrolls, clicks or types in it, and doesn't move at all for reduced
+  motion (they can still swipe).
+- D, the kinds of work (owner, 8 Dec 2026: "have the industries under the headline, instead of the subcopy, when
+  clicked the content is tailored to that profession, broadly for now"): the line under the headline is gone; in its
+  place "Your work" and a pill per role in `roles.json` but "Something else" (short labels: Creative, Media,
+  Writing, Software… Project management). Creative was Design (the owner, 8 Dec 2026: "add project management, add
+  creative and then specify more on the page, so design, art direction, copy writing etc"): the same role key
+  (`designer`, so kept choices and plans still work), now "Designer or creative", and its page lists the crafts
+  inside it. Project management is a new role (`projects`, "Project manager or producer"), after Admin. Picking one (`pickWork()` in `src/main.js`) puts that work's world first in READ (and This
+  week's "Pick your world"), its reading-list filter, two prompts from its first two tasks at the front of TRY, and
+  sets the question sheet's kind of work; the line under the pills says so. Picking it again goes back to everyone.
+  The choice lasts the visit (`sessionStorage` "hiaiWork"), so the section pages follow it; a plan from the box or
+  sheet presses its role's pill. Small pills (the owner, 8 Dec 2026: "make the pills smaller": 32px, 13.5px type).
+  Under 1000px one row to swipe; from 1000px they wrap at their own width, always in two rows (they were four
+  columns while a wrap could change rows when Figtree arrived). An edition's `lede` now has nowhere to go
+  (applyEdition skips it when the page has none); it's kept for the earlier versions.
+- D, the quick start (owner, 8 Dec 2026: "i feel like the tailored plan is lost, something that quickly adds value…
+  just need an industry and there is an industry specific page"): a click on a pill also opens `#kit` under the pills
+  (`kitHtml()` in `src/work.js`): the work's first task and what stays yours as "Your skills", then "AI support"
+  (skills first, as everywhere: the owner, 8 Dec 2026: "you skills should be first"), the
+  work's own watch-out, and "Everything for design · Open it" to its page. The pick also stops the headline on that
+  work ("Your design skills,"). Four across from 1000px, two by two from
+  600px, and on phones the three cards swipe with the page link as a bar under them. It opens only on a click, never
+  for a choice kept from earlier, so nothing moves while the page loads. Not a pop-up: it stays in the page.
+- Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
+  alphabetical order, each with what's new (linked to the maker's announcement), the price as the maker's page showed
+  it (and where), good for, watch for, what stays yours, our take and one independent review (outlet, date, rating if
+  any, gist, link). Our take is written from the maker's pages and that review: we don't claim hands-on testing.
+  "Nothing here is sponsored" sits in the section and in every page's footer (`.indep`): no tool maker pays to be
+  reviewed or listed, no affiliate links, ads marked and kept apart. Keep that true: `tests/tools.test.mjs` rejects
+  tracking or affiliate codes in links and a review on the maker's own site. Recheck prices and versions before each
+  refresh, and change `checked`.
+- The local editions' example chips are optional now (`applyEdition()` skips them when the page has none), so
+  `examples` in `editions.json` only fills the chips on a page that has them.
+- On the branch the versions are stacked: A, then B's order, then C's landing, then D's dashboard (the tip). Revert
+  D to go with C; D and C for B; D, C and B's order for A.
+
+What changed, in both:
+
+- Cut as repeats: the start block (feature card plus "Where would you like to start?" routes), "More ways to start",
+  "How it works" (`#how`) and "Who it's for" (`#who`). The routes and cards only pointed at sections; the three steps
+  and the audiences are now one line and two links in People like you's closing card, which also links
+  /how-it-works/.
+- "What is HI AI?" is part of the pledge: pill "The HI AI pledge", the heading "Use AI, and keep getting better at
+  what you do.", the goal in a line, the five promises (unchanged), then what you get. `#about` is the pledge's text,
+  so old links land there. "Why this matters now" (`#signals`) is the end of the reading list (`#news`).
+- The issue's number, headline and intro sit in a small editor's note at the top of This week (`.wnote`), since the
+  feature card has gone.
+- People like you (`#people`, `.people`): six kinds of work (café, bar or shop; a trade; designer; teacher or
+  trainer; bookkeeper or accountant; team lead or manager), each card "Your skills" then "AI support" (shortened from
+  the tasks in `roles.json`) and a "Get my plan" button that opens the question sheet with that role picked
+  (`data-role`, in `src/main.js`). The last card, "Don't see your work?", sends everyone else to the box, with links to
+  plans for starting out and for a team. On phones the six cards are a row you swipe. Each card is
+  `position:relative` so its hidden button words stay inside that row (without it the page scrolled sideways).
+- Good to know (`#more`, `.gtk`): a big heading, a line and links to each reference section. It's a `div`, not a
+  section, so the panel colours keep alternating.
+- Long lists show their first few and a "Show all" button (`clip()` in `src/main.js`): stories 5 (3 on phones),
+  podcasts 4, reading list 4, communities the spotlight and 3. The button's space is in the HTML, so nothing jumps.
+  `[hidden]{display:none!important}` in the CSS makes `hidden` win over a card's own `display`: before it, hidden
+  community cards still showed and "Show all groups" did nothing.
+- Stickers moved with their sections: the slogan to the pledge card, the name tag to People like you, the hi/ai keys
+  to Try it (from a 640px column).
+- Column panels now start on lime (`nth-of-type(odd)`), so Try it differs from the violet People like you above it.
+- The section bar has eight stops in page order (A: Our promise, People like you, Try it, Videos, This week,
+  Communities, Near you, Good to know; B moves Our promise after Near you), on every page. On an edition the bar follows the edition's
+  own order (`applyEdition()` sorts the links by where their section now sits), and a test checks the bar is in page
+  order on the home page and every edition.
+- Page length at 1440px went from about 24,900px to 14,800px, and on a 390px phone from about 47,700px to 24,500px.
+- Copy: "Try one now. It takes ten minutes.", "Whatever your work, your skills lead.", "Courses and official help",
+  shorter Find your people and Help near you lines.
+- Three quick picks (`.picks`, owner's request, 8 Dec 2026: "define industry and career stage and AI literacy first
+  when landing"): under the lede and above the box, "My work" (the roles in `roles.json`), "Where I am" (the
+  audiences) and "AI so far" (the experience levels), each a plain dropdown. A pick fills the same answer in the
+  question sheet and at once puts that kind of work first in People like you (ringed, "Your kind of work"), sets the
+  videos' note and order, and picks This week's world and the reading-list filter (`tailor()`). Nothing is sent, and
+  the line under them keeps its height, so the box never moves (checked: same position before and after). After the
+  box or the sheet, `syncPicks()` writes what was settled back into the picks. Inline on purpose, not a pop-up on
+  landing: the box stays near the top and nothing blocks the page.
+- From zero to confident, on video (`#learn`, owner's request, 8 Dec 2026: "links to zero to hero AI YouTube content
+  for the main AI platforms"), after Try it: free YouTube courses from `src/data/videos.json`. A wide card for anyone
+  starting from zero (Google AI Essentials), then one course per assistant from the company that makes it, in
+  alphabetical order: ChatGPT (OpenAI Academy), Claude (Anthropic's AI Fluency course: there's no official Claude
+  basics playlist on YouTube), Copilot (Microsoft 365 Copilot Training, an hour per kind of job) and Gemini (Grow with
+  Google's Make AI Work for You). "AI so far" sets the note; "Use it most weeks" moves the basics to the end. Official
+  channels only, no creator channels or affiliate links, and each playlist was opened and its owner, title, count and
+  lengths read on 8 Dec 2026. We link out and embed nothing, so nothing from YouTube loads on the page.
+  `tests/videos.test.mjs` checks the fields, the playlist links, the order and that nothing is embedded.
+
+## Pages (8 Dec 2026)
+
+The owner: "the dashboard links should lead to pages not linked down the page, pages with a landing section". Each
+dashboard tile and section-bar stop has its own page: `/this-week/`, `/podcasts/`, `/videos/`, `/try-it/`, `/tools/`,
+`/communities/`, `/near-you/`, `/our-promise/`, `/good-to-know/`, and the same under each edition
+(`/mallorca/this-week/`…).
+
+- `index.html` still holds every section: it's the one source. The build (`vite.config.js`, `madePages()`) cuts each
+  page from it: `homeFrom()` keeps the headline, the dashboard, the plan, the weekly email and one ad (the try prompts
+  stay as a `<template>` for TRY); `pageFrom()` makes a landing (the tile's pill, an h1, a line, and the split circle),
+  then the page's sections with the leaderboard, an inline ad and the rail, then the plan and the weekly email. An
+  edition's changes go in first. Each page's `<html>` has `data-page`.
+- The landing's h1 and line come from the first section's own heading and line, which then leave the section so
+  they aren't said twice; Our promise sets `h1` and `lede` in `pages.json`; Good to know takes its index (`head`).
+- Links: the section bar goes to the pages (the one you're on marked `aria-current`); any other `href="#id"
+  data-go="id"` link whose part isn't on the page goes to the page it's on (`hrefFor()`), and a link to nowhere stops
+  the build. Links the script writes (the tools strip, the plan, the reply, the ads) do the same (`goAttrs()`,
+  `pointLinks()`). The footer's editions link to the same page in each edition. A tool's review is `#review-<slug>`
+  (`tool-<slug>` is the sheet's checkboxes). The other pages' bars link to the pages too.
+- `src/main.js` runs on every page; each part does nothing when it isn't there. "Tell us your situation" off the home
+  page goes to `/#ask` (or the edition's), which puts the cursor in the box once the browser's own jump is done.
+- A section page's lists are near the top, so the parts under the landing stay hidden (`visibility`) until
+  `main.js` has filled them (`data-ready` on `<html>`), or two seconds if it fails; only where scripts run
+  (`@media (scripting:enabled)`). Load shift is under 0.025 on every page at 1440, 820, 390 and 360px.
+- House ads never point at the page you're on.
+- Adding a page: an entry in `pages.json`, stubs at `<key>/index.html` and `<edition>/<key>/index.html`, its section
+  in `index.html` with a bar link. `tests/pages.test.mjs` checks the stubs, the bar, every link and every page.
+- Previews as a Claude artifact: `PREVIEW_LINKS=1 npx vite build --base ./ …` makes links between pages relative
+  (`relativeHref()`), since the artifact viewer can't follow links from the site's root. Never set on Netlify.
+
+## Pages for each kind of work (8 Dec 2026)
+
+The owner: "just need an industry and there is an industry specific page, best tools, news, guard rails etc". Each
+pill under the headline has a page: `/for/creative/` (was `/for/design/` until 8 Dec 2026), `/for/media/` (was
+"Photo and video", renamed Media on 8 Dec 2026), `/for/writing/`, `/for/software/`, `/for/finance/`,
+`/for/teaching/`, `/for/trades/`, `/for/hospitality/`, `/for/admin/`, `/for/project-management/` (new on 8 Dec
+2026), `/for/sales-and-support/`, `/for/managing-people/`, and the same under each edition. A new kind of work
+needs its role in `roles.json` (the parity test only picks the prototype's roles, so it needs no change there), its
+entry in `work.json`, its pill and turning word in `index.html`, its stubs and its words in `ROLE_WORDS`
+(`src/plan/situation.js`).
+
+- `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
+  <skills> skills, supported by AI.", and in the home page's turning headline unless `word` is shorter), the
+  stories' world that goes first, three guardrail keys from
+  `guardrails.json`, and one watch-out of its own (true for that work anywhere, naming no product). Its keys are
+  `roles.json`'s but "other", in the pills' order; the test checks the pills' words match. Optional `disciplines`
+  (Creative only: Design, Art direction, Copywriting, Illustration, Motion, Brand and strategy), each split into
+  your skills and AI support, make an "Every creative craft" section first on that page, with its own landing link.
+- The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,
+  links to the sections; no switcher to the other kinds of work, the owner: "remove this from the landing of the
+  individual sector pages"), then Where AI can help (each task's
+  your skills / AI support split and its free way in), Tools worth knowing (each paid tool the tasks name, in
+  alphabetical order, with what to use it for, its official page and our review where there is one, then the free
+  assistants), This week (four stories, that work's world first, filled by `main.js` with their photos), Guardrails
+  (the watch-out, then the three) and two prompts to copy, with "Tell us your situation" for the full plan. Ads,
+  plan and weekly email as on the other pages. Everything comes from data that's already checked.
+- `<html>` has `data-page="for/<slug>"` (two folders down, which `main.js` uses for relative links) and
+  `data-kind="<role>"`. Never `data-work` there: the pills are found by `[data-work]`, and an `<html data-work>`
+  caught every click on the page. Arriving on a work page makes that work the visit's choice.
+- Load shift: the longer headings moved 0.05 to 0.11 at 390px when Figtree arrived, until the font fix (Figtree's
+  stand-ins and the preload, "No jump when the fonts arrive") was merged in. Now every page is under 0.021 at 1440,
+  820, 390 and 360px; what's left on the home page is the top line unfolding, on purpose. Since 8 Dec 2026
+  "supported by AI." has its own line in these headings, as on the home page: "Your creative skills, supported by
+  AI." sat on the edge of one line at 1440px and wrapped once Figtree arrived (0.048). Swept every 5px, a few
+  widths still wrap differently in the stand-ins; of the common phone and desktop widths only Hospitality at 360px and
+  Managing people at 390/393px, as before.
+
 ## Local editions (7 Dec 2026)
 
 A local edition is the home page at its own path with local things first: `/mallorca/` is the first. Where AI use is
@@ -268,7 +528,7 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
 
 - Each edition is an entry in `src/data/editions.json`, keyed by its path: its `place` (the "Help near you" place it
   starts on), `near` (places whose stories go first), title and description, lede, example chips (with
-  `lang` for any not in English), `lead` (section ids moved up, under the first ad) and the main-site note (`ask`,
+  `lang` for any not in English), `lead` (section ids moved up, under the first ad; the section bar follows) and the main-site note (`ask`,
   `hint`). Its `<key>/index.html` is a stub; `vite.config.js` builds the page from `index.html` with
   `applyEdition()` (`scripts/editions.mjs`), so editions never drift from the home page. The build stops if a part
   of `index.html` it changes has gone, and a test checks nothing is lost or doubled.
@@ -308,7 +568,8 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   bar): cards built like the podcast cards from `src/data/communities.json`, an icon per kind of group (no logos:
   they aren't ours), what it is, where and what it costs, who runs it, "Why we like it", "Keep in mind", the date
   checked and one "Visit" link. The list follows the place picked in "Help near you" (`COMM_NEAR` in
-  `src/main.js`): groups there first, then online ones open to anyone, then the rest. Seven show, the rest behind
+  `src/main.js`): groups there first, then online ones open to anyone, then the rest. The spotlight and three more
+  show (seven until 8 Dec 2026), the rest behind
   "Show all". `spotlight` names this week's group for the main site (`main`) and for each edition (`mallorca`): it
   leads across the column, and it's the one the weekly email features.
 - The owner approved the 16 groups and the first spotlights (National Digital Inclusion Network on the main site,

@@ -1,8 +1,9 @@
 /* HI AI styles. Design tokens are the :root block. Fonts are self-hosted (src/fonts.js), so nothing loads from Google.
 
    The look ("clean cards", 7 Dec 2026): a light grey page with white cards. Big rounded corners, thin edges, plenty of
-   space, one solid button per card. The top of the home page is laid out like an account home: the one question as a
-   wide white bar with a solid button, a feature card beside a column of quick routes, then a row of ways in.
+   space, one solid button per card. The top of the home page is the one question as a wide white bar with a solid
+   button. Under it the page reads as a story (8 Dec 2026): a promise or people like you, something to try, this
+   week's news, people to learn with, help near you, then "Good to know" for reference.
 
    The brand comes from the owner's design handover ("we say hiai"): human = lime, AI = violet, and it never swaps.
    On light paper, lime is only ever a fill (behind ink text, never as text), and "hi" is set in ink with "ai" in
@@ -23,37 +24,32 @@
   --ai-soft:#EEEAFF;     /* the "AI support" half of a task */
   --hi-soft:#F1FBD9;     /* the "your skills" half of a task */
   --hi-line:#A9E22C;     /* lime for rules and borders on light, a step deeper so it shows on white */
-  --band:#121218; --on-band:#F3F3F6; --band-muted:#B9B9C6; --band-line:#34343F;
+  /* The bands (the weekly email, the footer, the plan's summary) are light too since version D (the owner, 8 Dec 2026:
+     "light mode only"): white cards with a thin edge, ink text. */
+  --band:#FFFFFF; --on-band:#121218; --band-muted:#585866; --band-line:#E2E2E7;
   --hard:#121218;        /* the hard, unblurred shadow under stickers and the situation box */
   --edge:#FFFFFF;        /* a sticker's die-cut edge */
   --on-ai:#FFFFFF; --on-hi:#121218;
   /* Figtree for everything people read, headlines in its heavy weights (the owner, 7 Dec 2026: "a simpler main font,
-     bold but more approachable"). Unbounded only for the brand marks: the wordmark, the hero mark and the stickers. */
-  --display:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --body:'Figtree Variable','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+     bold but more approachable"). Unbounded only for the brand marks: the wordmark, the hero mark and the stickers.
+     Until Figtree arrives the page draws in the 'Figtree Fallback' stand-ins (src/font-fallbacks.css): Arial or Roboto
+     resized to Figtree's widths, so the headline wraps the same way and nothing moves when it swaps in. */
+  --display:'Figtree Variable','Figtree','Figtree Fallback','Figtree Fallback Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Figtree Variable','Figtree','Figtree Fallback','Figtree Fallback Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
   --brand:'Unbounded Variable','Unbounded','Arial Black',system-ui,sans-serif;
-  --mono:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  /* No mono font anywhere (the owner, 8 Dec 2026: "change the mono font to this", then "remove all mono font"):
+     kickers, datelines, labels and the prompts to copy are Figtree (--body) like everything people read. */
   --hand:'Caveat Variable','Caveat','Bradley Hand','Segoe Print',cursive;
-  --r:20px;              /* card corners */
-  --r-lg:24px;           /* big cards: the feature, the product cards, the email band */
-  --r-sm:12px;           /* buttons, fields, small tiles */
-  --edge-line:#CFCFD6;   /* the outline of a quick-route row: a step stronger than a card's edge */
+  /* Corners halved (the owner, 8 Dec 2026: "reduce rounded corner size on all containers"). Pills stay round and
+     the stickers and the hi/ai keys went down with them. */
+  --r:10px;              /* card corners */
+  --r-lg:12px;           /* big cards: the feature, the product cards, the email band */
+  --r-sm:6px;            /* buttons, fields, small tiles */
+  --edge-line:#CFCFD6;   /* outlined pills and the dashed "get listed" edge: a step stronger than a card's edge */
   --float:0 1px 2px rgba(18,18,24,.04),0 10px 30px rgba(18,18,24,.07); /* the soft lift under the question bar */
   /* Section panels down the page take these in turn (violet, then lime), so each section is clearly its own. */
   --sec-ai:#E9E3FF; --sec-hi:#EBF8C9;
   color-scheme:light;
-}
-/* The dark palette is the handover's own event colours: ink background, panel cards, lime and lilac as text.
-   Nothing sets <html data-theme="dark"> yet: whether readers start in light or follow their device is the owner's
-   call (asked 7 Dec 2026). */
-:root[data-theme="dark"]{
-  --paper:#121218; --card:#1E1E28; --ink:#F3F3F6; --muted:#B9B9C6; --line:#30303C;
-  --ai-ink:#B6A4FF;      /* lilac: "ai" as text on dark, 8.7:1 */
-  --ai-soft:#25213F; --hi-soft:#1F2614; --hi-line:#C6FF3D;
-  --band:#1E1E28; --on-band:#F3F3F6; --band-muted:#B9B9C6; --band-line:#3A3A48;
-  --hard:#000000; --edge:#FFFFFF;
-  --sec-ai:#211D38; --sec-hi:#1B2311;
-  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -81,8 +77,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hiai{font-family:var(--brand);font-weight:900;font-size:26px;letter-spacing:-.045em;line-height:.9}
 .hiai .h{color:var(--ink)}
 .hiai .a{color:var(--ai)}
-:root[data-theme="dark"] .hiai .h{color:var(--hi)}
-:root[data-theme="dark"] .hiai .a{color:var(--ai-ink)}
 .nav{display:flex;align-items:center;gap:18px}
 .nav a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
 .nav a:hover{color:var(--ai-ink)}
@@ -117,11 +111,69 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .hero{padding:34px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
 .hero>*{grid-column:1/-1}
 .hero h1{grid-column:1;grid-row:1;margin:0}
-.hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6.2vw,66px);line-height:1.02;letter-spacing:-.03em}
+.hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6vw,66px);line-height:1.02;letter-spacing:-.03em}
 .hero h1 mark{background:none;color:var(--ai);padding:0}
-:root[data-theme="dark"] .hero h1 mark{color:var(--ai-ink)}
+.hero h1 .big mark{display:block}
+/* The headline turns through the kinds of work (src/turn.js): every version shares one grid cell at the end of the
+   first line, so the line is always as long as the longest ("Your hospitality skills,") and only the words move, by
+   fading and sliding, never the text around them. The sizes here keep that longest line on one line from 360px:
+   phones a touch smaller than before (9vw), 6vw from 680px. The kind of work has a lime underline, like the human
+   half of the mark. */
+.kinds{display:inline-grid}
+.kinds>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(.32em);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.kinds>.on{opacity:1;transform:none}
+.kinds>.out{transform:translateY(-.32em)}
+.kinds i{font-style:normal;background:linear-gradient(transparent 66%,var(--hi) 66% 92%,transparent 92%)}
+@media (prefers-reduced-motion:reduce){.kinds>span{transition:none}}
 .hero .lede{margin-top:16px;max-width:36em;font-size:18.5px;line-height:1.5;color:var(--muted)}
 .hero .lede b{color:var(--ink);font-weight:600}
+/* The kinds of work under the headline, in place of the line that was there (8 Dec 2026): a label, the pills, and a
+   line saying what picking one does, then what it did. The line keeps two lines' height, so nothing moves as it
+   changes. Small pills (the owner, 8 Dec 2026: "make the pills smaller"). Under 1000px they're one row you swipe,
+   which keeps the dashboard close under the headline. From 1000px they wrap at their own width, which shifts a
+   little when Figtree arrives, but all eleven take two rows in any font at any width there (about 1,040px of pills
+   in a 620 to 780px column), so nothing under them moves. */
+.hero .works{margin-top:16px;display:grid;gap:7px;min-width:0}
+.workl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;color:var(--muted)}
+.workr{display:flex;gap:6px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+.workr::-webkit-scrollbar{display:none}
+.workr button{appearance:none;flex:none;height:32px;font-family:var(--body);font-weight:600;font-size:13.5px;line-height:1.2;color:var(--ink);background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:0 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workr button:hover{border-color:var(--ink)}
+.workr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.worknote{font-size:14.5px;line-height:1.5;height:3em;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media (min-width:1000px){.workr{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
+/* The quick start a pick opens under the chips (src/work.js kitHtml): the first task and what stays yours in it, then
+   what AI can support (your skills first, as everywhere), the one thing to watch in that work, and the way to its page, in the same stickers as the plan. Four across
+   from 1000px, two by two from 600px, and under that the three cards are one row you swipe with the way to the page
+   as a bar under them, so it's never off screen and the dashboard stays close. It opens only when someone picks, so
+   it moves nothing while the page loads. */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:2px}
+.kcs{display:contents}
+.kit:not([hidden]){animation:kitin .28s ease-out}
+@keyframes kitin{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.kit:not([hidden]){animation:none}}
+.kc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 15px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.kc>b{font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px 2px;line-height:1.3}
+.kc .kct{font-weight:700;font-size:16px;line-height:1.25;color:var(--ink)}
+.kai{background:var(--ai-soft)} .kai>b{background:var(--ai-ink);color:#fff}
+.kme{background:var(--hi-soft)} .kme>b{background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
+.kme p{color:var(--ink)}
+.kwatch>b{background:var(--ink);color:var(--paper)}
+a.kgo{background:var(--ink);border-color:var(--ink);color:#C9C9D2;text-decoration:none;transition:transform .12s}
+a.kgo>b{padding:0;font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--paper)}
+a.kgo:hover{transform:translateY(-2px)}
+.kgoa{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#121218;background:var(--hi);border-radius:99px;padding:8px 14px}
+@media (max-width:999.98px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599.98px){
+  .kit{display:grid;grid-template-columns:minmax(0,1fr)}
+  .kcs{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px;scroll-padding:0 18px}
+  .kcs::-webkit-scrollbar{display:none}
+  .kcs .kc{flex:0 0 78%;scroll-snap-align:start}
+  a.kgo{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px}
+  a.kgo>b{font-size:17px}
+  a.kgo>p{display:none}
+  .kgoa{margin:0;flex:none}
+}
 
 /* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
    top and ARTIFICIAL INTELLIGENCE under the bottom as free-standing words, no ring band or die-cut edge (the owner,
@@ -154,92 +206,135 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
   0%,100%{transform:none}
   14%{transform:rotate(-16deg)} 34%{transform:rotate(12deg)} 54%{transform:rotate(-11deg)} 74%{transform:rotate(7deg)} 90%{transform:none}
 }
-/* Phones: the headline runs full width and the mark sits in its top corner, beside the short "We say" line, so "Your
-   skills, supported by AI." keeps its two lines. */
-@media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .unfold{padding-right:86px}.hero .hlogo{z-index:1;overflow:hidden;align-self:start}.hlogo .words{display:none}.hlogo>svg{transform:scale(1.64)}}
+/* Phones: the headline runs full width, so "Your hospitality skills," fits its first line, and the round mark isn't
+   shown (8 Dec 2026, the owner: "remove above the headline"). It sat in the headline's top corner beside the top
+   line; with that line gone it would sit on the headline, and the header's wordmark now unfolds into the same words. */
+@media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .big{font-size:clamp(28px,9vw,42px)}.hero .hlogo{display:none}}
 
 @media (min-width:680px) and (max-width:999.98px){
-  .hero .lede{grid-column:1;grid-row:2}
+  .hero .lede,.hero .works{grid-column:1;grid-row:2}
   .hero .hlogo{grid-row:1/3;width:184px;margin:0 34px 0 0}
 }
 @media (min-width:1000px){
   .hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:32px;padding-top:40px}
   .hero>*{grid-column:1}
   .hero h1{grid-row:1}
-  .hero .lede{grid-row:2}
+  .hero .lede,.hero .works{grid-row:2}
   .hero .hlogo{grid-column:2;grid-row:1/3;justify-self:center;align-self:center;width:250px;margin:6px 64px 0 0}
-  .hero .ask{grid-row:3}
-  .hero .eg{grid-row:4}
-  .hero .asknote{grid-row:5}
-  .hero .askstatus{grid-row:6}
-  .hero .reply{grid-row:7}
-  .hero .orlist{grid-row:8}
+  .hero .picks,.hero .steps{grid-row:3}
+  .hero .ask{grid-row:4}
+  .hero .eg{grid-row:5}
+  .hero .asknote{grid-row:6}
+  .hero .askstatus{grid-row:7}
+  .hero .reply{grid-row:8}
+  .hero .orlist{grid-row:9}
 }
 
-/* ---------- Under the question: the feature card and the quick routes ----------
-   The feature is this week's lead story (src/main.js fills it): a pill label, a big bold heading, one button, the
-   photo on the right. Beside it from 1000px, "Hi there" over outlined rows into the page, each with an icon, a label
-   and a chevron. */
-.start{display:grid;gap:28px;padding:22px 0 0}
-@media (min-width:1000px){.start{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:stretch}}
-.feat{position:relative;display:grid;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 24px}
-.feattext{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
-.pill{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px}
-.feat h2{font-family:var(--body);font-weight:700;font-size:clamp(27px,2.5vw,36px);line-height:1.08;letter-spacing:-.03em}
-.featdek{color:var(--muted);font-size:16px;line-height:1.5;max-width:30em}
-.feattext .btn{margin-top:6px}
-.featimg{position:relative;order:-1;min-width:0}
-.featimg .media{border-radius:16px;border:1px solid var(--line)}
-@media (min-width:700px){
-  .feat{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:36px;padding:36px 34px 36px 40px}
-  .featimg{order:0}
+/* ---------- A section page's landing (8 Dec 2026) ----------
+   Each dashboard tile and bar stop has its own page (src/data/pages.json, scripts/pages.mjs), which opens with this:
+   the tile's pill, the page's heading and what's on it, and the split circle beside them. A white card like the
+   tiles. Top-aligned: some ledes end in a date the script fills in, and centred they'd move when it arrives. */
+.land{margin:28px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start}
+.landt{display:grid;gap:12px;justify-items:start;min-width:0}
+.land .dk.ai{background:var(--ai);color:#fff;box-shadow:none}
+.land h1{font-family:var(--display);font-weight:850;font-size:clamp(32px,5.2vw,56px);line-height:1.04;letter-spacing:-.03em;max-width:16em}
+.land .lede{max-width:40em;font-size:18px;line-height:1.5;color:var(--muted)}
+.landl{display:flex;flex-wrap:wrap;gap:8px}
+.landl a{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:8px 15px}
+.landl a:hover{border-color:var(--ink);color:var(--ai-ink)}
+.landmk svg{display:block;width:140px;height:140px;transform:rotate(-7deg);filter:drop-shadow(0 5px 0 rgba(18,18,24,.22));overflow:visible}
+.landmk .rim{fill:#121218}
+.landmk .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
+/* The small x between hi and ai on the round logo (the owner, 8 Dec 2026: "fit a small x in between the hi ai on the
+   roundel logo… HI x AI"), on the line where the halves meet. */
+.landmk .tx,.footbrand svg .tx{font-family:var(--brand);font-weight:700;font-size:26px}
+.hlogo .tx{font-family:var(--brand);font-weight:700;font-size:32px}
+/* Phones: the circle sits in the card's top corner beside the pill and heading, and the line under them runs the
+   card's full width. */
+@media (max-width:679.98px){.land{position:relative;padding:22px 18px;grid-template-columns:minmax(0,1fr)}.land h1{padding-right:64px}.landmk{position:absolute;top:18px;right:16px}.landmk svg{width:60px;height:60px}}
+
+/* A kind of work's page (/for/creative/…, src/work.js). */
+.land h1 mark{background:none;color:var(--ai);padding:0}
+/* "supported by AI." on its own line, as in the home headline, so no heading sits on the edge of a line and wraps
+   differently once Figtree arrives ("Your creative skills, supported by AI." did at 1440px). */
+.wland h1 mark{display:block}
+.wtasks .task:last-child{margin-bottom:0}
+/* Creative's crafts (design, art direction, copywriting…): small cards, three across on wide screens, each with its two
+   halves stacked. */
+.wcrafts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.wcraft{display:flex;flex-direction:column;margin:0}
+.wcraft header{padding:16px 20px 10px}
+.wcraft .split{flex:1;grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.wcraft .split>div{padding:12px 20px 14px;font-size:15px}
+.wtools{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-items:start}
+.wt{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
+.wt h3{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.2}
+.wti{flex:none;display:grid;place-items:center;width:28px;height:28px;color:var(--ai)}
+.wti img{display:block;width:28px;height:28px;border-radius:6px}
+.wt ul{margin:0;padding-left:18px;font-size:15px}
+.wt li{margin:4px 0}
+.wt p{font-size:15px;color:var(--muted)}
+.wt .wtl{margin-top:auto;font-size:14.5px}
+.wt .wtl a{font-weight:600}
+.wt.wfree{background:var(--hi-soft);border-color:var(--hi-line)}
+/* Four stories: two by two where there's room, else one under another. */
+.wnews{display:grid;gap:14px}
+@container (min-width:520px){.wnews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:620px){.cgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wcta p{margin-bottom:12px;font-size:17px;font-weight:600}
+/* A section page's lists are filled by src/main.js, and unlike the home page's they're near the top, so drawn empty
+   they'd jump as they fill. Where scripts run, everything under the landing waits for main.js to finish
+   (data-ready on <html>); the landing shows at once. If the script fails, it all shows after two seconds anyway. */
+@media (scripting:enabled){
+  html[data-page]:not([data-ready]) main>.page,html[data-page]:not([data-ready]) main>.nl,html[data-page]:not([data-ready]) .foot{visibility:hidden;animation:shownow 0s 2s forwards}
 }
+@keyframes shownow{to{visibility:visible}}
+/* The home page keeps one ad, under the weekly email. */
+.homead .ad{margin:28px 0 8px}
 
-.routes{position:relative;display:flex;flex-direction:column;min-width:0}
-.hey{font-weight:600;font-size:18px;line-height:1.3;padding-top:4px}
-.routes h2{font-family:var(--body);font-weight:700;font-size:clamp(26px,2.3vw,32px);line-height:1.1;letter-spacing:-.03em;margin:6px 0 20px;padding-right:112px}
-.routes ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.route{appearance:none;display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:16px 18px 16px 20px;background:var(--card);border:1px solid var(--edge-line);border-radius:16px;color:var(--ink);font:inherit;font-weight:600;font-size:17px;line-height:1.25;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .12s,box-shadow .12s}
-.route:hover{border-color:var(--ink);box-shadow:0 8px 22px rgba(18,18,24,.08)}
-.route>span{flex:1;min-width:0}
-.route .ic{flex:none;width:24px;height:24px}
-.route .chev{flex:none;width:20px;height:20px;transition:transform .12s}
-.route:hover .chev{transform:translateX(3px)}
+/* ---------- The story under the box (8 Dec 2026) ----------
+   Full width, above the column and its rail: the pledge (when it opens the page) and "People like you". Each is its
+   own container, so its grid follows its own width. */
+.opener>section{margin-top:30px;container-type:inline-size}
+.pill{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px}
 
-/* ---------- More ways to start: product-style cards ----------
-   A soft violet panel with the keycap stickers and the heading, then one card per way in: a coloured icon tile,
-   a title, two lines, a small lime tag and a black button. Stacked on phones, two by two on tablets, one row from
-   1000px. */
-.ways{display:grid;gap:16px;padding:30px 0 6px}
-@media (min-width:700px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.ways{grid-template-columns:minmax(0,.9fr) repeat(3,minmax(0,1fr))}}
-/* What is HI AI? A soft lime panel high on the page: the goal in one line, then three cards (the goal, what you get,
-   the pledge), each with a straight icon tile. The pledge card links down to the pledge itself. */
-.about{margin-top:30px;padding:32px 30px 30px;border-radius:var(--r-lg);background:var(--sec-hi);scroll-margin-top:84px}
-.abhead{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:50em;margin-bottom:24px}
-.about h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.08;letter-spacing:-.025em}
-.abdek{color:var(--muted);font-size:17.5px;max-width:44em}
-.abgrid{display:grid;gap:16px}
-@media (min-width:800px){.abgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.abc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.abc h3{font-size:20px}
-.abc p{font-size:15.5px;color:var(--muted);flex:1}
-@media (max-width:640px){.about{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}}
-.waysart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:24px;border-radius:var(--r-lg);overflow:hidden;background:
-  radial-gradient(circle,color-mix(in srgb,var(--ai) 22%,transparent) 1.3px,transparent 1.8px) 0 0/16px 16px,var(--ai-soft)}
-.waysart h2{position:relative;font-family:var(--body);font-weight:700;font-size:clamp(26px,2.5vw,32px);line-height:1.08;letter-spacing:-.03em;max-width:7em}
-.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
-.pcard h3{font-size:21px;line-height:1.18;letter-spacing:-.02em}
-.pcard p{font-size:15.5px;color:var(--muted);flex:1}
-.pcard .btn{margin-top:6px}
-/* Icon tiles: flat fills with an ink edge, kept straight (only stickers tilt). */
-.ptile{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;margin-bottom:8px;border:1.5px solid #121218;box-shadow:0 3px 0 #121218}
-.ptile svg{width:26px;height:26px}
-.ptile.t-ai{background:var(--ai);color:#fff}
-.ptile.t-hi{background:var(--hi);color:#121218}
-.ptile.t-ink{background:#121218;color:var(--hi)}
-/* The "yellow tag" of the layout, in the brand's lime. */
-.ptag{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:#121218;background:var(--hi);border-radius:6px;padding:3px 8px 2px;margin-top:4px}
+/* People like you: a soft violet panel, one white card per kind of work ("Your skills" first, then "AI support", as
+   in the plan), and a card that invites everyone else to the box. Phones: the cards are a row you swipe, with the
+   next one peeking in, so the invitation stays near. */
+.people{position:relative;padding:32px 30px 30px;border-radius:var(--r-lg);background:var(--sec-ai)}
+.phead{max-width:46em;margin-bottom:24px;padding-right:128px}
+.phead h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.08;letter-spacing:-.025em}
+.phead p{margin-top:10px;color:var(--muted);font-size:17.5px}
+.people .stk.nametag{top:-12px;right:22px}
+.pgrid{display:grid;gap:14px}
+@container (max-width:599.98px){
+  .pgrid{grid-auto-flow:column;grid-auto-columns:min(84%,320px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px}
+  .pgrid::-webkit-scrollbar{display:none}
+  .pc{scroll-snap-align:start}
+}
+@container (min-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:940px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* position:relative keeps each card's hidden button words inside the swipe row; without it they sat out past the
+   phone's edge and the whole page scrolled sideways. */
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.pc h3{font-size:20px;letter-spacing:-.015em}
+.pc .split{grid-template-columns:1fr;width:100%;flex:1;border-radius:var(--r-sm);overflow:hidden}
+.pc .split>div{padding:12px 14px 13px;font-size:15px}
+/* The card for the kind of work picked at the top: first in the row, a violet ring (an outline, so nothing inside
+   moves) and a small "Your kind of work" tag. */
+.pc.mine{outline:2.5px solid var(--ai);outline-offset:-1px}
+.pc .you{font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;background:var(--ai);color:#fff;border-radius:99px;padding:4px 10px 3px}
+.invite{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 4px 0 var(--ink);padding:22px 24px}
+.invite>div{flex:1 1 380px;min-width:0}
+.invite h3{font-size:22px;letter-spacing:-.015em;margin-bottom:6px}
+.invite p{font-size:15.5px;color:var(--muted);max-width:42em}
+.invite .also{margin-top:10px;font-size:15px;color:var(--ink)}
+.invite .also a{font-weight:600}
+@media (max-width:640px){
+  .people{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}
+  .phead{padding-right:92px}
+  .people .stk.nametag{top:-18px;right:6px;transform:rotate(7deg) scale(.66);transform-origin:top right}
+}
 
 /* ---------- Stickers ----------
    The Gen Z touches, from the handover's sticker sheet: flat die-cut shapes with a white edge, a hard shadow and a
@@ -248,46 +343,304 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
    position:relative and give it a place. */
 .stk{position:absolute;z-index:2;pointer-events:none;user-select:none}
 /* A slogan pill from the handover's lines that tested well, stuck over the photo's edge. */
-.stk.slogan{left:-14px;top:16px;font-family:var(--brand);font-weight:900;font-size:14px;line-height:1.12;letter-spacing:-.02em;color:var(--hi);background:#121218;border-radius:14px;padding:10px 14px 11px;transform:rotate(-6deg);box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(18,18,24,.3)}
+.stk.slogan{left:-14px;top:16px;font-family:var(--brand);font-weight:900;font-size:14px;line-height:1.12;letter-spacing:-.02em;color:var(--hi);background:#121218;border-radius:8px;padding:10px 14px 11px;transform:rotate(-6deg);box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(18,18,24,.3)}
 @media (min-width:700px){.stk.slogan{left:-30px;top:auto;bottom:26px;font-size:15px}}
 /* A name tag: "Hello, my name is" over a handwritten "human". */
-.stk.nametag{top:-6px;right:6px;width:108px;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;border:1.5px solid #121218;border-radius:14px;overflow:hidden;transform:rotate(7deg);box-shadow:0 5px 0 #121218}
+.stk.nametag{top:-6px;right:6px;width:108px;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;border:1.5px solid #121218;border-radius:8px;overflow:hidden;transform:rotate(7deg);box-shadow:0 5px 0 #121218}
 .stk.nametag b{display:block;background:var(--ai);color:#fff;font-family:var(--brand);font-weight:900;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1;padding:9px 0 2px}
 .stk.nametag i{display:block;background:var(--ai);color:#fff;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.02em;line-height:1;padding:3px 0 7px}
 .stk.nametag em{display:block;font-family:var(--hand);font-style:normal;font-weight:700;font-size:31px;line-height:1;color:var(--ink);padding:7px 0 11px}
 /* Two keycaps, "hi" in lime and "ai" in violet (board 21's keycaps), and a cursor: flat, with an ink edge and the
    hard shadow standing in for the key's depth. */
 .keys{position:absolute;left:22px;top:20px;width:190px;height:128px}
-.key{position:absolute;display:grid;place-items:center;width:76px;height:76px;border-radius:20px;border:1.5px solid #121218;font-family:var(--brand);font-weight:900;font-size:27px;letter-spacing:-.045em;line-height:1;padding-bottom:2px}
+.key{position:absolute;display:grid;place-items:center;width:76px;height:76px;border-radius:10px;border:1.5px solid #121218;font-family:var(--brand);font-weight:900;font-size:27px;letter-spacing:-.045em;line-height:1;padding-bottom:2px}
 .key.hi{left:0;top:6px;color:#121218;background:var(--hi);transform:rotate(-8deg);box-shadow:0 7px 0 #121218}
 .key.ai{left:68px;top:34px;color:#fff;background:var(--ai);transform:rotate(8deg);box-shadow:0 7px 0 #121218}
 .keys .cursor{position:absolute;left:138px;top:76px;width:38px;height:38px;overflow:visible;transform:rotate(-8deg);filter:drop-shadow(0 4px 0 rgba(18,18,24,.42))}
 .keys .cursor path{fill:var(--pop);stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
-@media (min-width:1000px){.waysart{min-height:300px}.keys{left:24px;top:24px}}
+/* On "Try it", the keys sit in the panel's top corner, a little smaller. Too big for phones, so they show from a
+   640px column. */
+.try{position:relative}
+.try .keys{display:none}
+@container (min-width:640px){
+  .try .keys{display:block;left:auto;right:14px;top:-30px;transform:scale(.7);transform-origin:top right}
+  .try .sechead{padding-right:150px}
+}
+
+/* ---------- Three quick picks (8 Dec 2026) ----------
+   The first thing under the headline: three labelled dropdowns, in a row on wider screens and as label-beside-
+   dropdown rows on phones. The line under them keeps its height (two lines on phones, one wider), so nothing below
+   moves when it changes. */
+.picks{margin-top:22px}
+.pkh{font-weight:700;font-size:15.5px;margin-bottom:10px}
+.pkrow{display:grid;gap:10px}
+.pk{display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:center;gap:10px;font-weight:600;font-size:15px}
+.pk select{max-width:none;padding:10px 12px}
+.pkout{margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--muted);height:2.9em;overflow:hidden}
+.pkout a{color:var(--ai-ink);font-weight:600}
+@media (min-width:640px){
+  .pkrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pk{grid-template-columns:none;gap:6px}
+  .pkout{height:1.45em;white-space:nowrap;text-overflow:ellipsis}
+}
+
+/* ---------- Three steps (version C, 8 Dec 2026) ----------
+   The landing as one question at a time, in one white card: the box (your work), then two rows of big choices. All
+   four states sit in the same grid cell and only the current one shows, so the card keeps the height of the tallest
+   and nothing under it moves between steps. Inside the card the box loses its own card look. */
+.steps{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--float);padding:16px 18px 20px}
+.stepbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stepbar .dots{display:flex;gap:5px}
+.stepbar .dots i{width:24px;height:6px;border-radius:99px;background:var(--line);transition:background .2s}
+.stepbar .dots i.on{background:var(--ai)}
+.stepcells{display:grid}
+.stepcells>.step{grid-area:1/1;min-width:0}
+.stepcells>.step:not(.on){visibility:hidden}
+.stepq{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px;outline:none}
+.stepsub{font-size:16px;color:var(--muted);margin-bottom:12px}
+.steps .ask{margin:0;padding:0;border:0;background:none;box-shadow:none;grid-template-columns:minmax(0,1fr);grid-template-areas:"lab" "text" "bar"}
+.steps .ask:focus-within{box-shadow:none}
+.steps .askic{display:none}
+.steps .asklab{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+/* A fixed height (three lines on phones, two wider, enough for the example) so the card never grows or shrinks
+   while someone types; longer notes scroll inside the field. */
+.steps .ask textarea{border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:var(--paper);field-sizing:fixed;min-height:0;max-height:none;height:calc(4.35em + 27px);overflow-y:auto}
+.steps .ask textarea:focus{border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.steps .askbar{margin-top:10px}
+.steps .eg{margin-top:4px}
+.steps .asknote{margin-top:10px}
+.step .opts{display:grid;gap:10px}
+.step .opts button{appearance:none;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:var(--r-sm);padding:15px 18px;font-weight:600;font-size:16.5px;line-height:1.3;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:background .12s,transform .12s}
+.step .opts button:hover{background:var(--hi);transform:translateY(-1px)}
+.step .opts button[aria-pressed="true"]{background:var(--hi)}
+.step .back{margin-top:16px}
+.stepgo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:4px}
+@media (min-width:640px){
+  .steps{padding:18px 24px 22px}
+  .steps .ask{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab lab" "text bar";column-gap:12px}
+  .steps .askbar{margin-top:0;align-self:end}
+  .steps .ask textarea{height:calc(2.9em + 27px)}
+  .step .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* The card in colour (8 Dec 2026, the owner: "simplify this, should be get a free ai plan to support my skills, maybe
+   a colour"): violet with white type (6.2:1), the field white, Next in lime. The heading is what you get, bigger; the
+   dots alone show the step. Where the card is taller than its content (beside READ), the heading stays at the top and
+   the field sits at the foot. */
+.steps{background:var(--ai-ink);border-color:var(--ai-ink);color:#fff}
+.steps :focus-visible{outline-color:var(--hi)}
+.stepbar .dots i{background:rgba(255,255,255,.32)}
+.stepbar .dots i.on{background:var(--hi)}
+.steps .asklab{font-size:clamp(26px,3.4vw,42px);line-height:1.08;margin-bottom:14px;text-wrap:balance}
+.steps .ask textarea{color:var(--ink);background:#fff;border-color:#fff}
+.steps .ask textarea:focus{border-color:var(--hi);box-shadow:0 0 0 3px rgba(198,255,61,.45)}
+.steps .askbar .count,.steps .asknote,.steps .stepsub{color:#E4DEFF}
+.steps .asknote a,.steps .linkish,.steps .askstatus{color:#fff}
+.steps .send{background:var(--hi);color:var(--ink)}
+.steps .send:hover{background:#fff}
+.steps .stepgo a.btn{background:var(--hi);border-color:var(--hi);color:var(--ink)}
+.steps .stepgo a.btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.dask .steps{display:flex;flex-direction:column}
+.dask .stepcells{flex:1 0 auto}
+.stepcells>.step[data-n="1"]{display:flex;flex-direction:column}
+.steps .ask{flex:1 0 auto;grid-template-rows:1fr auto}
+.steps .asklab{align-self:start}
+
+/* ---------- The dashboard (version D, 8 Dec 2026) ----------
+   Under the headline, full width: the step card with four links into the page under it, and READ (this week's
+   stories as a carousel) beside them; then LISTEN, WATCH and TRY. Phones: one column. From 700px: two columns, the
+   card, READ and TRY across. From 1000px: the card and READ share a row (7 and 5 of 12), the three tiles the next.
+   Every list keeps its space (rows of fixed height, a minimum the clamped cards never pass), so nothing moves as
+   src/main.js fills it, and the tiles in a row end level. */
+.hero .dash{grid-column:1/-1}
+.dash{margin-top:24px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.dask{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dask .steps{margin-top:0}
+.steps .askstatus{margin-top:8px;min-height:1.5em;font-size:14.5px}
+@media (min-width:700px){
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dask,.dread,.dtry,.dtools{grid-column:1/-1}
+}
+@media (min-width:1000px){
+  .hero .dash{grid-row:3}
+  .dash{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .dask{grid-column:1/8}
+  .dread{grid-column:8/13}
+  .dlisten{grid-column:1/5}
+  .dwatch{grid-column:5/9}
+  .dtry{grid-column:9/13}
+  /* The step card takes up whatever height READ adds, so its links stay level with READ's foot. */
+  .dask .steps{flex:1 0 auto}
+}
+/* A tile: a white card with a label pill (READ, LISTEN, WATCH, TRY), a short heading and a link to the full section
+   pinned to the bottom. */
+.dt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.dth{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}
+.dth>*{grid-column:1}
+.dk{justify-self:start;font-family:var(--body);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;color:#121218;background:var(--hi);border-radius:99px;padding:6px 11px 5px;box-shadow:0 0 0 1.5px #121218 inset}
+.dlisten .dk,.dtry .dk{background:var(--ai);color:#fff;box-shadow:none}
+.dth h2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em}
+.dmore{margin-top:auto;align-self:flex-start;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--hi-line);padding-bottom:1px}
+.dmore:hover{color:var(--ai-ink)}
+/* READ: the stories are a row that moves on its own, one card at a time, with the next peeking in. Each card is the
+   same fixed height, its lines clamped. */
+/* The track's floor is the tallest a card can be: photo 150, type 23, three title lines 66, three so-what lines 60, link
+   20, four 8px gaps, 14px padding, 2px border and the track's own 4px. So nothing moves when the cards arrive. */
+.dtrack{flex:1 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% - 44px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px;min-height:371px}
+.dtrack::-webkit-scrollbar{display:none}
+@media (min-width:700px) and (max-width:999.98px){.dtrack{grid-auto-columns:calc(50% - 28px)}}
+.dtrack:focus-visible{outline-offset:-3px}
+/* Each card fills the row's height; its clamped lines never need more than the track's minimum. position:relative
+   keeps each card's hidden link words inside the carousel; without it the page scrolled sideways. */
+.dn{position:relative;scroll-snap-align:start;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dn>.media{flex:none;height:150px;aspect-ratio:auto;margin:-14px -16px 0;border-radius:calc(var(--r-sm) - 1px) calc(var(--r-sm) - 1px) 0 0}
+.dn>.media .credit{font-size:10.5px;right:6px;bottom:6px}
+/* Beside the step card (from 1000px) the photo is shorter, 120 instead of 150, so the floor drops by 30 too. */
+@media (min-width:1000px){.dn>.media{height:120px}.dtrack{min-height:341px}}
+.dn .tys{height:23px;overflow:hidden;flex:none}
+.dn h3{font-size:18px;line-height:22px;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
+.dn .dso{font-size:14.5px;line-height:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
+.dn .src{margin-top:auto;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+/* LISTEN and WATCH: rows of fixed height, an icon, a bold line and a quiet line. */
+.dl{list-style:none;margin:0 -10px;padding:0;display:grid;gap:2px;align-content:start}
+.dlisten .dl{grid-template-rows:repeat(3,76px);height:232px}
+.dwatch .dl{grid-template-rows:repeat(5,56px);height:288px}
+.drow{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:12px;height:100%;padding:0 10px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none}
+.drow:hover{background:var(--paper)}
+.drow:hover b{color:var(--ai-ink)}
+.dic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ai-soft);color:var(--ai)}
+.dwatch .dic{background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
+.dic svg{width:18px;height:18px}
+.dtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dtx b{font-size:15.5px;line-height:20px;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dwatch .dtx b{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
+.dtx .dby{font-weight:500;color:var(--muted)}
+.dsub{font-size:13.5px;line-height:18px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* TRY: the three prompts share one grid cell, so "Another one" never changes the tile's height. */
+.dps{display:grid}
+.dp{grid-area:1/1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dp:not(.on){visibility:hidden}
+.dp h3{font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.dpr{white-space:pre-wrap;font-family:var(--body);font-size:13.5px;line-height:1.55;background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:11px 13px}
+.dkeep{font-size:14.5px;line-height:1.45}
+.dpbar{display:flex;align-items:center;gap:8px}
+.dpbar .ok{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* TOOLS: across the dashboard, a small card per tool that jumps to its review, and the promise that nothing is
+   sponsored beside the heading. A row you swipe on phones, two rows of three from 700px, one row of six from 1100px;
+   each card has a fixed height and clamped lines. */
+.dind{font-size:14px;font-weight:600;color:var(--muted)}
+.dind::before{content:"";display:inline-block;width:.5em;height:.85em;margin-right:.45em;border-right:2.5px solid var(--ai);border-bottom:2.5px solid var(--ai);transform:rotate(40deg) translateY(-.1em)}
+@media (min-width:700px){.dtools .dind{grid-column:2;grid-row:1/3;align-self:end}}
+.dtl{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:min(72%,240px);grid-template-rows:152px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px}
+.dtl::-webkit-scrollbar{display:none}
+@media (min-width:700px){.dtl{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,152px);overflow:visible;margin:0;padding:0}}
+@media (min-width:1100px){.dtl{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:152px}}
+.tm{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;color:var(--ink);text-decoration:none}
+.tm:hover{border-color:var(--ink)}
+.tm:hover b{color:var(--ai-ink)}
+.tmh{display:flex;align-items:center;gap:8px;height:24px;min-width:0}
+.tm .ticon{flex:none;width:24px;height:24px;object-fit:contain}
+.tm b{min-width:0;font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmby{font-size:13px;line-height:17px;color:var(--muted)}
+.tmnew{margin-top:4px;font-size:13.5px;line-height:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tmp{margin-top:auto;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:16px;color:var(--ai-ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+/* Four links into the page, under the step card: two by two, or a row of four when the card runs full width. */
+.dgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
+@media (min-width:700px) and (max-width:999.98px){.dgo{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dgo a{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 34px 13px 16px;color:var(--ink);text-decoration:none}
+.dgo a::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.dgo a:hover{border-color:var(--ink)}
+.dgo a:hover b{color:var(--ai-ink)}
+.dgo b{font-size:15.5px;line-height:1.25}
+.dgo span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+
+/* ---------- Latest AI tools, reviewed (version D, 8 Dec 2026) ----------
+   The promise that nothing is sponsored, then a card per tool (src/data/tools.json): what's new, the price, good for
+   and watch for side by side, what stays yours, our take, and the independent review in its own box. */
+.indep{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 3px 0 var(--ink);padding:14px 18px;margin:-6px 0 18px;font-size:15.5px;max-width:52em}
+.tgrid{display:grid;gap:14px}
+@container (min-width:640px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc{position:relative;container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:84px}
+.tc h3{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.015em}
+/* The maker's own icon beside the name: a fixed box, so the heading doesn't move when it loads. */
+.tc .ticon{flex:none;width:32px;height:32px;object-fit:contain}
+.tc .dby{font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
+.tc p,.tc li{font-size:15px}
+.tc .src{font-weight:600;font-size:14.5px}
+.tnew .src{white-space:nowrap}
+.tc .so{background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:15px}
+.tprice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.tprice>div{background:var(--paper);border-radius:var(--r-sm);padding:9px 12px}
+.tprice dt{font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tprice dd{margin:2px 0 0;font-size:14.5px;font-weight:600}
+.tps{font-size:13.5px!important;color:var(--muted)}
+.tcols{display:grid;gap:10px}
+@container (min-width:360px){.tcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc .th{font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.tc ul{margin:0;padding-left:18px}
+.tc li{margin:2px 0}
+.tc .keep2{color:var(--ink)}
+.trev{margin-top:auto;background:var(--ai-soft);border-radius:var(--r-sm);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.trm{font-size:14px!important}
+.tfoot{margin-top:14px;font-size:14.5px;color:var(--muted)}
+.foot .indep{max-width:60em}
+.foot .indep b{color:var(--on-band)}
+
+/* ---------- From zero to confident, on video (8 Dec 2026) ----------
+   A wide card for the basics, then one card per assistant (src/data/videos.json). The note under the heading
+   follows the "AI so far" pick; its space is kept. */
+.learn .lnote{margin:-8px 0 16px;font-weight:600;font-size:16px;min-height:3em}
+.vgrid{display:grid;gap:14px}
+@container (min-width:600px){
+  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vc.basic{grid-column:1/-1}
+  .learn .lnote{min-height:1.5em}
+}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.vc.basic{background:var(--hi-soft);border-color:var(--hi-line)}
+.vby{font-size:14px;color:var(--muted)}
+.vby b{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hi);background:#121218;border-radius:99px;padding:4px 10px 3px;margin-right:4px}
+.vc h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.vlen{font-family:var(--body);font-size:12.5px;color:var(--muted)}
+.vc .vwhat{font-size:15.5px}
+.vc .keep2{font-size:14.5px;color:var(--muted)}
+.vc .keep2 b{color:var(--ink)}
+.vc .btn{margin-top:auto}
+.vfoot{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* ---------- Good to know: where the story ends and the reference part of the page starts ----------
+   A big heading with a short split rule above it, a line, and links to each part below. Not a panel: the sections
+   under it are. */
+.gtk{margin:56px 0 0;padding:0 4px;scroll-margin-top:84px}
+.gtk::before{content:"";display:block;width:56px;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--hi) 50%,var(--ai) 50%);margin-bottom:16px}
+.gtk h2{font-family:var(--display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.03em}
+.gtk>p{margin-top:8px;color:var(--muted);font-size:17px;max-width:40em}
+.gtkl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.gtkl a{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:8px 15px}
+.gtkl a:hover{border-color:var(--ink);color:var(--ai-ink)}
 
 /* ---------- The plan (built in src/main.js) ---------- */
 .plansec{padding:34px 0 20px}
-.tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.sum{background:var(--band);color:var(--on-band);border-radius:var(--r-lg);padding:28px 26px}
+.tag{display:inline-block;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sum{background:var(--band);color:var(--on-band);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px}
 .sum h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,4.4vw,32px);letter-spacing:-.015em;line-height:1.08}
 .sum p{margin-top:12px;max-width:36em;color:var(--band-muted)}
 .sum .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.sum .row span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 13px;font-size:14.5px}
-.sum mark{background:none;color:var(--hi);padding:0}
+.sum .row span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14.5px}
+.sum mark{background:none;color:var(--ai-ink);padding:0}
 .ph{margin:38px 0 12px;font-size:24px}
 .pnote{color:var(--muted);margin:-4px 0 14px;font-size:15.5px}
 .task{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
 .task header{padding:18px 22px 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .task h3{font-size:20px}
-.cost{flex:none;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:4px 10px 3px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+.cost{flex:none;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:4px 10px 3px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
 .cost.have{background:var(--hi);border-color:#121218;color:#121218}
 .split{display:grid;grid-template-columns:1fr 1fr}
 .split>div{padding:16px 22px 18px;font-size:15.5px}
 /* "Your skills" and "AI support" as two small stickers: lime for the human half, violet for the AI half. */
-.split b{display:table;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px 2px;margin-bottom:8px}
+.split b{display:table;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px 2px;margin-bottom:8px}
 .ai{background:var(--ai-soft)} .ai b{background:var(--ai-ink);color:#fff}
 .me{background:var(--hi-soft)} .me b{background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
-:root[data-theme="dark"] .ai b{background:var(--ai);color:#fff}
 .tool{padding:14px 22px;font-size:15px;border-top:1px solid var(--line)}
 .tool b{font-weight:600}
 .tool .tlinks{display:block;margin-top:6px;color:var(--muted)}.tool .tlinks a{font-weight:600}
@@ -302,7 +655,7 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .tile.keep p{color:var(--ink)}
 .weeks{display:grid;gap:10px}
 .wk{display:grid;grid-template-columns:70px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
-.wk strong{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ai-ink);padding-top:2px}
+.wk strong{font-family:var(--body);font-size:14px;font-weight:700;color:var(--ai-ink);padding-top:2px}
 .wk p{font-size:15.5px}
 ul.tight{margin:6px 0 0;padding-left:20px}
 ul.tight li{margin:4px 0;font-size:15.5px}
@@ -348,10 +701,11 @@ ul.tight li{margin:4px 0;font-size:15.5px}
 }
 section[id]{scroll-margin-top:84px}
 .col>section{margin-top:28px;padding:30px 28px;border-radius:var(--r-lg);background:var(--sec)}
-/* Panels alternate violet and lime down each column. nth-of-type counts sections only, so the ads between them, and
-   an edition moving sections up, keep the turn. */
-.col>section:nth-of-type(odd){--sec:var(--sec-ai)}
-.col>section:nth-of-type(even){--sec:var(--sec-hi)}
+/* Panels alternate lime and violet down each column, starting on lime so the first one ("Try it") differs from the
+   violet "People like you" above it. nth-of-type counts sections only, so the ads between them, and an edition
+   moving sections up, keep the turn. */
+.col>section:nth-of-type(odd){--sec:var(--sec-hi)}
+.col>section:nth-of-type(even){--sec:var(--sec-ai)}
 @media (max-width:640px){.col>section{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}}
 /* The plan sits right under the question, at a reading width. */
 .planwrap>section{max-width:880px}
@@ -400,9 +754,13 @@ section[id]{scroll-margin-top:84px}
 .media.tone-sun{--tint:var(--hi-line);--k:1.9}
 .media.tone-ink{--tint:var(--ink)}
 
-/* ---------- This week in AI: the stories (the issue's headline and intro are on the cover at the top). The first
-   story leads, across the column. */
-.wl{margin:4px 0 8px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* ---------- This week in AI: the editor's note (the issue's number, headline and intro), then the stories. The
+   first story leads, across the column. */
+.wnote{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px 20px;margin:-6px 0 22px;max-width:52em}
+.wmeta{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ai-ink);margin-bottom:6px}
+.wtitle{font-weight:800;font-size:clamp(20px,2.6vw,24px);line-height:1.15;letter-spacing:-.02em;margin-bottom:6px}
+.wnote>p:last-child{color:var(--muted);font-size:16px}
+.wl{margin:4px 0 8px;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sgrid{display:grid;gap:18px;margin-top:22px}
 @container (min-width:560px){
   .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -410,7 +768,7 @@ section[id]{scroll-margin-top:84px}
   .story.lead>.media{flex:0 0 48%;aspect-ratio:auto;min-height:300px}
 }
 /* The kicker (type of story) in mono violet; the place it's from as a small lime sticker. */
-.ty{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ai-ink);padding:3px 0 2px}
+.ty{display:inline-block;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ai-ink);padding:3px 0 2px}
 .story h3{font-size:clamp(20px,3vw,22px);letter-spacing:-.02em}
 .story.lead h3{font-size:clamp(23px,3.6vw,31px);line-height:1.08;letter-spacing:-.025em}
 .story p{font-size:16px}
@@ -428,7 +786,7 @@ section[id]{scroll-margin-top:84px}
 .podic.tai{background:var(--ai);color:#fff}
 .podic.thi{background:var(--hi);color:#121218}
 .podb{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-.podk{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.podk{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .podshow{font-size:14.5px;color:var(--muted)}
 .podshow b{color:var(--ink)}
 .pod h3{font-size:19px;line-height:1.2;letter-spacing:-.012em}
@@ -454,10 +812,10 @@ section[id]{scroll-margin-top:84px}
 .comm .keep2 b{color:var(--ink)}
 .commfoot{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .commfoot .btn .on{font-weight:500;opacity:.8}
-.commfoot .chk{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.commfoot .chk{font-family:var(--body);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:420px){.comm{flex-direction:column;gap:12px;padding:18px}}
-.commmore{margin-top:16px;text-align:center}
-.commmore:has(>[hidden]){display:none}
+.commmore,.showall{margin-top:16px;text-align:center}
+.commmore:has(>[hidden]),.showall:has(>[hidden]){display:none}
 .commadd{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;border:2px dashed var(--edge-line);border-radius:var(--r);padding:20px 22px;background:color-mix(in srgb,var(--card) 70%,transparent)}
 .commadd>div{flex:1 1 320px;min-width:0}
 .commadd h3{font-size:19px;line-height:1.2;margin-bottom:4px}
@@ -468,7 +826,7 @@ section[id]{scroll-margin-top:84px}
 .after{display:grid;gap:14px;margin-top:16px}
 @container (min-width:560px){.after{grid-template-columns:1fr 1fr}}
 .mix{margin-top:18px;max-width:44em;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;font-size:15px}
-.mix b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
+.mix b{display:block;font-family:var(--body);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
 .mix span{color:var(--muted)}
 .byline{margin-top:14px;font-size:14px;color:var(--muted);max-width:44em}
 
@@ -479,7 +837,7 @@ section[id]{scroll-margin-top:84px}
 .lk:hover{border-color:var(--ink);box-shadow:0 8px 22px rgba(18,18,24,.08)}
 .lk .txt{flex:1;min-width:0}
 .lk .thumb{width:88px;border-radius:var(--r-sm)}
-.lk .dt{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.lk .dt{display:block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
 .lk b{display:block;font-size:17.5px;line-height:1.22;letter-spacing:-.01em;margin-bottom:4px}
 .lk .gist{display:block;font-size:15px;color:var(--muted)}
 .lk em{display:block;font-style:normal;font-size:13px;color:var(--ai-ink);margin-top:6px;font-weight:600}
@@ -503,12 +861,13 @@ section[id]{scroll-margin-top:84px}
 .gl dd{margin:0;font-size:15px;color:var(--muted)}
 
 /* Try it. */
-.tp .pr{white-space:pre-wrap;font-family:var(--mono);font-size:13.5px;line-height:1.55;background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:11px 13px;width:100%}
+.tp .pr{white-space:pre-wrap;font-family:var(--body);font-size:13.5px;line-height:1.55;background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:11px 13px;width:100%}
 .tp .keep{font-size:14.5px;color:var(--ink);font-weight:500}
 .tp .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto}
 .tnote{margin-top:14px;font-size:14.5px;color:var(--muted)}
 
-/* Why this matters now. */
+/* Why this matters now: research links at the end of the reading list. */
+.news .subh{font-size:21px;letter-spacing:-.015em;margin:30px 0 12px}
 .sig{display:grid;gap:14px}
 @container (min-width:640px){.sig{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sig a{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;transition:box-shadow .12s,border-color .12s}
@@ -516,18 +875,7 @@ section[id]{scroll-margin-top:84px}
 .sig a:hover{border-color:var(--ink);box-shadow:0 8px 22px rgba(18,18,24,.08)}
 .sig b{display:block;font-size:19px;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px}
 .sig span{display:block;font-size:15.5px;color:var(--muted)}
-.sig em{display:block;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ai-ink);margin-top:auto;padding-top:10px;font-weight:700}
-
-/* Your skills first, How it works, Who it's for. */
-.steps,.audg{display:grid;gap:14px}
-@container (min-width:640px){.steps,.audg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.steps>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
-.steps i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset;font-style:normal;font-family:var(--display);font-weight:800;font-size:14px;margin-bottom:12px}
-.steps b{display:block;font-size:19px;letter-spacing:-.015em;margin-bottom:4px}
-.steps span{font-size:15.5px;color:var(--muted)}
-.audg>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.audg b{font-size:20px;letter-spacing:-.015em}
-.audg span{font-size:15.5px;color:var(--muted);flex:1}
+.sig em{display:block;font-style:normal;font-family:var(--body);font-size:11.5px;letter-spacing:.04em;color:var(--ai-ink);margin-top:auto;padding-top:10px;font-weight:700}
 
 /* Help near you and official help: groups of links as cards. */
 .lfeat{display:grid;gap:14px}
@@ -553,13 +901,24 @@ section[id]{scroll-margin-top:84px}
 .hg b{display:block;font-size:16.5px;margin-bottom:2px}
 .hg span{font-size:14.5px;color:var(--muted)}
 
-/* The pledge: a bold lime moment, with the split circle as its seal. */
-.col>section.pledge{background:none;margin:36px 0 0;padding:0 0 44px}
-.pl{background:var(--hi);border:1.5px solid #121218;border-radius:var(--r-lg);color:#121218;box-shadow:0 6px 0 #121218}
+/* The pledge: a bold lime moment, with the split circle as its seal and the slogan sticker on it. "What is HI AI?"
+   lives here too (#about is its text). It works full width at the top of the page or in the column. */
+.pledge{container-type:inline-size}
+#about{scroll-margin-top:84px}
+.col>section.pledge{background:none;margin:36px 0 0;padding:0 0 14px}
+.pl{position:relative;background:var(--hi);border:1.5px solid #121218;border-radius:var(--r-lg);color:#121218;box-shadow:0 6px 0 #121218}
+.pl>.body{gap:12px;padding:26px 24px 28px}
+@container (min-width:560px){.pl>.body{padding:34px 36px 36px}}
+.pl .pill{background:#121218;color:var(--hi)}
+.pl .stk.slogan{left:16px;top:16px;bottom:auto}
+.pl .pldek{font-size:17px;max-width:34em}
+.pl .plget{font-size:15px;max-width:38em;border-top:1.5px solid rgba(18,18,24,.2);padding-top:12px;margin-top:4px}
 .pl .media.noimg{--base:var(--hi);--tint:#121218;--k:.7;background-color:var(--hi)}
 .pl .media.noimg::after{width:clamp(70px,34%,150px);opacity:1;box-shadow:0 0 0 5px #fff,0 6px 0 5px rgba(18,18,24,.4)}
 @container (min-width:560px){.pl{flex-direction:row}.pl>.media{flex:0 0 40%;aspect-ratio:auto;min-height:280px}}
-.pl h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,3.8vw,29px);letter-spacing:-.015em;margin-bottom:8px}
+/* Phones: a shorter strip, so the promises come sooner. */
+@container (max-width:559.98px){.pl>.media{aspect-ratio:5/2}}
+.pl h2{font-family:var(--display);font-weight:800;font-size:clamp(25px,3.6vw,36px);line-height:1.06;letter-spacing:-.02em}
 .pl ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
 .pl li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:16.5px}
 .pl li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#121218;color:var(--hi);font-family:var(--display);font-weight:800;font-size:13px}
@@ -570,7 +929,7 @@ section[id]{scroll-margin-top:84px}
 .ad{--w:300px;--h:250px;display:grid;grid-template-columns:min(var(--w),100%);justify-content:center;gap:4px;margin:28px 0}
 .rail .ad{margin:0}
 .ad.stick{position:sticky;top:84px}
-.adlab{height:16px;font-family:var(--mono);font-size:10.5px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adlab{height:16px;font-family:var(--body);font-size:10.5px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adby{letter-spacing:0;text-transform:none;font-family:var(--body);font-size:11.5px}
 .adbox{position:relative;overflow:hidden;width:100%;height:var(--h);border-radius:var(--r-sm);background:color-mix(in srgb,var(--line) 45%,var(--paper))}
 .ad.leaderboard{--w:320px;--h:100px}
@@ -585,7 +944,7 @@ section[id]{scroll-margin-top:84px}
 .adlink.house{--bg:#5B3DF0;--fg:#FFFFFF;--cbg:#FFFFFF;--cfg:#121218;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);color:var(--fg)}
 .adlink.ad-sun{--bg:var(--hi-soft);--fg:var(--ink);--cbg:var(--hi);--cfg:#121218;box-shadow:0 0 0 1.5px var(--hi-line) inset}
 .adlink.ad-sun .adcta{box-shadow:0 0 0 1.5px #121218 inset}
-.adlink.ad-ink{--bg:var(--band);--fg:#F3F3F6;--cbg:var(--hi);--cfg:#121218}
+.adlink.ad-ink{--bg:#121218;--fg:#F3F3F6;--cbg:var(--hi);--cfg:#121218}
 .adlink.ad-human{--bg:var(--card);--fg:var(--ink);--cbg:var(--ink);--cfg:var(--paper);box-shadow:0 0 0 1px var(--line) inset,0 5px 0 var(--hi-line) inset}
 /* The badge is the split circle: "hi" on lime over "ai" on violet, with a white die-cut edge. The HTML says "HI"
    for the text; the circle draws its own two halves. */
@@ -624,54 +983,48 @@ section[id]{scroll-margin-top:84px}
 .tall .adlink.house::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:radial-gradient(circle,color-mix(in srgb,var(--fg) 26%,transparent) 1.6px,transparent 2.2px) 0 0/18px 18px;mask-image:linear-gradient(transparent,#000 70%)}
 .tall .adcta{position:relative;z-index:1}
 
-/* The weekly email: the ink colour moment, as one big rounded card across the page, in the handover's event colours.
+/* The weekly email: one big rounded white card across the page (it was the ink colour moment until version D).
    A placeholder until a mailing service is chosen (src/main.js says so if pressed). */
 .nl{color:var(--on-band);margin:40px 0 4px}
 .nlin{display:grid;gap:18px 30px;align-items:center}
-.nl .nlin{background:var(--band);border-radius:var(--r-lg);width:calc(100% - 36px);max-width:1200px;padding:32px 24px}
+.nl .nlin{background:var(--band);border:1px solid var(--line);border-radius:var(--r-lg);width:calc(100% - 36px);max-width:1200px;padding:32px 24px}
 @media (min-width:640px){.nl .nlin{padding:36px 36px}}
 .nl .media{--base:var(--band);--tint:var(--hi);--k:.8}
 .nl .media.noimg::after{width:clamp(48px,58%,96px);opacity:1;box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(0,0,0,.5)}
 .nlimg{display:none;border-radius:var(--r)}
 @media (min-width:640px){.nlin{grid-template-columns:120px minmax(0,1fr)}.nlimg{display:block}.nlform{grid-column:1/-1}}
 @media (min-width:960px){.nlin{grid-template-columns:140px minmax(0,1.1fr) minmax(0,1fr)}.nlform{grid-column:auto}}
-.nl .kick{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:5px 12px 4px;margin-bottom:12px;transform:rotate(-2deg)}
+.nl .kick{display:inline-block;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:5px 12px 4px;margin-bottom:12px;transform:rotate(-2deg)}
 .nl h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,3.8vw,32px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px}
 .nltext>p:last-child{color:var(--band-muted);max-width:34em}
 .nlform label{display:block;font-weight:600;margin-bottom:6px}
 .nlrow{display:flex;flex-wrap:wrap;gap:8px}
-.nlrow input{flex:1 1 13em;min-width:0;padding:13px 16px;border:1.5px solid transparent;border-radius:var(--r-sm);background:#fff;color:#121218;font-size:17px}
+.nlrow input{flex:1 1 13em;min-width:0;padding:13px 16px;border:1.5px solid var(--edge-line);border-radius:var(--r-sm);background:var(--paper);color:#121218;font-size:17px}
 .nlrow input::placeholder{color:#6A6A78}
-.nl .btn.sun{border-color:#fff;box-shadow:0 3px 0 #fff}
-.nl .btn.sun:hover{box-shadow:0 4px 0 #fff}
-.nl .btn.sun:active{box-shadow:0 1px 0 #fff}
 .nlnote{margin-top:8px;font-size:14px;color:var(--band-muted)}
-.nlstatus{height:1.5em;margin-top:4px;font-size:15px;font-weight:600;color:var(--hi)}
-.nl :focus-visible{outline-color:var(--hi)}
+.nlstatus{height:1.5em;margin-top:4px;font-size:15px;font-weight:600;color:var(--ai-ink)}
 
 /* The plan's summary, when the role has a picture. */
 .sum.withimg{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,28%);gap:16px;align-items:start}
 .sum .media{border-radius:var(--r-sm);--base:var(--band)}
 
-/* ---------- Footer: the last colour moment, with the mark and a bold sign-off ---------- */
-.foot{background:var(--band);color:var(--band-muted);padding:36px 0 56px;font-size:14px;margin-top:20px}
+/* ---------- Footer: white, with the mark and a bold sign-off ---------- */
+.foot{background:var(--band);border-top:1px solid var(--line);color:var(--band-muted);padding:36px 0 56px;font-size:14px;margin-top:20px}
 .foot p+p{margin-top:8px}
 .foot a{color:var(--on-band)}
 .footbrand{display:flex;align-items:center;gap:14px;margin-bottom:22px;color:var(--on-band)}
-.footbrand svg{width:54px;height:54px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 rgba(0,0,0,.5));overflow:visible}
+.footbrand svg{width:54px;height:54px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 4px 0 rgba(18,18,24,.22));overflow:visible}
 .footbrand .wm small{color:var(--band-muted)}
 .footbrand .hiai{font-size:30px}
-.footbrand .hiai .h{color:var(--hi)}
-.footbrand .hiai .a{color:#B6A4FF}
 .footbrand .sign{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.25;letter-spacing:-.2px;color:var(--on-band);margin-left:auto}
 @media (max-width:420px){.footbrand{flex-wrap:wrap}.footbrand .sign{margin-left:0;flex-basis:100%}}
 /* "Follow HI AI": plain links to our own social pages (site.config.json "social", scripts/follow.mjs). */
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 14px}
-.follow>span:first-child{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted)}
+.follow>span:first-child{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted)}
 .follow a{color:var(--on-band);font-weight:600;text-decoration:none}
-.follow a:hover{color:var(--hi);text-decoration:underline}
+.follow a:hover{color:var(--ai-ink);text-decoration:underline}
 .follow .soon{color:var(--band-muted);font-style:italic}
-.footbrand svg .rim{fill:#fff}
+.footbrand svg .rim{fill:#121218}
 .footbrand svg .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
 
 .formsec{padding:12px 0 8px}
@@ -708,7 +1061,6 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .mx:hover{border-color:var(--ink)}
 .nudge{position:fixed;left:12px;bottom:12px;right:12px;max-width:400px;z-index:40;background:#121218;color:#F3F3F6;border-radius:var(--r);padding:16px 18px;box-shadow:0 6px 0 rgba(18,18,24,.3),0 14px 34px rgba(0,0,0,.22)}
 .nudge[hidden]{display:none}
-:root[data-theme="dark"] .nudge{background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.5)}
 .nudge b{display:block;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
 .nudge p{font-size:15px;color:#B9B9C6}
 .nudge .row{display:flex;gap:10px;margin-top:12px}
@@ -719,13 +1071,13 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 
 /* Added in the move off the prototype: classes that replace inline styles (the CSP allows no inline styles),
    the footer links, and the plain pages (how it works, privacy). */
-.tag.on-ink{color:var(--hi)}
+.tag.on-ink{color:var(--ai-ink)}
 .wk.one{grid-template-columns:1fr}
 .mt12{margin-top:12px}
 .local .sub,.help .sub{color:var(--muted)}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
 .foot nav a{color:var(--on-band);font-weight:600;text-decoration:none}
-.foot nav a:hover{color:var(--hi);text-decoration:underline}
+.foot nav a:hover{color:var(--ai-ink);text-decoration:underline}
 /* The plain pages are one white card on the grey page. */
 .prose{max-width:46em;margin:32px 0 40px;padding:30px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg)}
 @media (min-width:640px){.prose{padding:44px 48px}}
@@ -737,7 +1089,10 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .prose ul{padding-left:22px;margin:8px 0}
 .prose li{margin:5px 0}
 .prose .lede{font-size:19px;color:var(--muted)}
-.prose .updated{margin-top:26px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+/* The 404 heading fits one line in Figtree's stand-in but not in Figtree on narrow phones, so it would gain a line
+   as Figtree arrives. Two lines there whatever the font. */
+@media (max-width:420px){.prose h1 .brk{display:block}}
+.prose .updated{margin-top:26px;font-family:var(--body);font-size:12.5px;color:var(--muted)}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r-sm)}
 .skip:focus{left:8px}
 /* "Free first step" is a link on the plain pages: keep the button's colours, not the nav link's. */
@@ -756,13 +1111,12 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .ask textarea{grid-area:text;display:block;width:100%;border:0;background:transparent;resize:none;font-size:19px;line-height:1.45;padding:6px 0 4px;margin-top:4px;min-height:3.4em;max-height:12em;field-sizing:content;outline:none}
 .ask textarea::placeholder{color:var(--muted);opacity:.85}
 .askbar{grid-area:bar;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:52px}
-.askbar .count{min-width:5.5em;text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.askbar .count{min-width:5.5em;text-align:right;font-family:var(--body);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .send{appearance:none;border:0;flex:none;display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 22px 0 18px;border-radius:var(--r-sm);background:var(--ai-ink);color:#fff;font-weight:700;font-size:16.5px;cursor:pointer;transition:background .12s,transform .12s}
 .send svg{flex:none;transition:transform .12s}
 .send:hover{background:#4A2DD6}
 .send:hover svg{transform:translateX(3px)}
 .send:disabled{opacity:.5;cursor:progress}
-:root[data-theme="dark"] .send{background:var(--ai)}
 @media (min-width:640px){
   .ask{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic lab bar" "ic text bar";column-gap:14px;padding:14px 14px 14px 22px}
   .askic{align-self:start;margin-top:1px}
@@ -791,28 +1145,41 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .sheetnote{margin:12px 0 8px;background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;font-size:15.5px}
 /* Hidden from sight, read by screen readers. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* The home page's top line (src/unfold.js): "We say HI AI." unfolds letter by letter into "We say Human Intelligence
-   boosted by AI." The invisible unfolded copy shares the grid cell, so the line keeps its full size and nothing
-   below moves. Two tones, like the wordmark: the HI letters in ink, AI in violet. */
-.hero h1 .unfold{display:grid;font-family:var(--body);font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.01em;margin-bottom:.55em;text-wrap:wrap;color:var(--muted)}
-.hero h1 .unfold>.line{grid-area:1/1}
-.unfold .ghost{visibility:hidden}
-.unfold:not(.ready) .x{display:none}
-/* H, I and AI all in violet (the owner, 7 Dec 2026: "make hi in the sub head purple too"). */
-.unfold b{color:var(--ai-ink);font-weight:700}
+/* hidden always hides, even on cards that set their own display (a hidden .comm or .pod stayed visible before). */
+[hidden]{display:none!important}
+/* The header's wordmark unfolds (src/unfold.js): "hiai" into "human intelligence, with ai support" (the owner, 8 Dec
+   2026: "the animated logo should be in the nav, lighter font colour and simpler font"). The plain "hiai" holds the
+   space and the line lies over it, so the header never moves; the line is only shown once the script has split it,
+   so without JavaScript or with reduced motion it's the plain wordmark. The wordmark's own letters stay as they are;
+   the ones that grow are the same face, regular (400, against the wordmark's 900) and grey (the owner: "actually use
+   the same font just lighter weight and colour"), at six tenths of their size, half on phones. Open, the line is
+   about 335px wide (under 290px on phones, so it fits a 320px screen): an edition's name beside the mark steps aside while it's open, and so does
+   "Human made, AI supported." where they would meet (under 440px). They come back once it has folded. */
+.top .unfold{position:relative}
+.top .unfold>.line{display:none;position:absolute;left:0;top:0;white-space:nowrap}
+.top .unfold.ready>.line{display:block}
+.top .unfold.ready>.h,.top .unfold.ready>.a{visibility:hidden}
+/* The light words nearly as big as the letters (the owner, 8 Dec 2026: "make the lighter text bigger"), as far as the
+   room allows: from 641px up to the motto beside it, on phones to the screen's edge (the motto steps aside while
+   the line is open). Measured with Figtree's wider letters, so the stand-ins fit too. */
+.unfold .x{font-weight:400;font-size:min(.85em,calc((100vw - 340px)/18));letter-spacing:-.02em;color:#8A8A97}
+@media (max-width:640px){.unfold .x{font-size:min(.85em,calc((100vw - 95px)/18.5))}}
 .unfold .c{font-size:0;opacity:0;line-height:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
-/* line-height 0: a letter mid-grow never stretches its line, so the line's height comes from the full-size text alone. */
+/* line-height 0: a letter mid-grow never stretches its line, so the line's height comes from the wordmark's letters. */
 .unfold .open .c{font-size:1em;opacity:1}
+.top .nav,.mark .edn{transition:opacity .3s .8s,visibility 0s .8s}
+.top.open .mark .edn{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+@media (max-width:640px){.top.open .nav{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}
 
 /* ---------- Local editions (/mallorca/, src/data/editions.json) ---------- */
 /* The edition's name beside the wordmark, as a small lime sticker. */
-.mark .edn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#121218;background:var(--hi);border:1.5px solid #121218;border-radius:99px;padding:4px 9px 3px;transform:rotate(-4deg);box-shadow:0 2px 0 #121218}
+.mark .edn{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#121218;background:var(--hi);border:1.5px solid #121218;border-radius:99px;padding:4px 9px 3px;transform:rotate(-4deg);box-shadow:0 2px 0 #121218}
 @media (max-width:359px){.mark .edn{font-size:10px;padding:3px 7px 2px;letter-spacing:.03em}.mark{gap:9px}}
 .tys{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.where{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:3px 9px 2px;box-shadow:0 0 0 1.5px #121218 inset}
+.where{display:inline-block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:3px 9px 2px;box-shadow:0 0 0 1.5px #121218 inset}
 .foot .eds{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
-.foot .eds span{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted);padding-top:1px}
+.foot .eds span{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted);padding-top:1px}
 .foot .eds a{color:var(--on-band);text-decoration:none}
-.foot .eds a:hover{color:var(--hi)}
-.foot .eds a[aria-current]{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:2px;text-underline-offset:4px}
+.foot .eds a:hover{color:var(--ai-ink)}
+.foot .eds a[aria-current]{text-decoration:underline;text-decoration-color:var(--ai);text-decoration-thickness:2px;text-underline-offset:4px}
 .nudge a.btn{display:inline-block;text-decoration:none}

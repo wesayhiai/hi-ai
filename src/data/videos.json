@@ -1,0 +1,51 @@
+{
+  "_about": "Free video courses on YouTube for \"From zero to confident, on video\" (#learn on the home page). One course for anyone starting from zero, then one per main assistant from the company that makes it, in alphabetical order so no brand is favoured. Official channels only: no creator channels, no affiliate links. Every playlist was opened on the date in checked, and its owner, title, lesson count and lengths read from the playlist page. The page links out to YouTube and embeds nothing, so nothing from YouTube loads on our page.",
+  "checked": "2026-12-08",
+  "basics": {
+    "label": "New to AI?",
+    "by": "Google",
+    "title": "Google AI Essentials",
+    "length": "Five lessons, about 1 hour 40 minutes",
+    "what": "What AI is, how to ask it well and how to use it responsibly. Works with any assistant.",
+    "keepInMind": "Longer lessons, from 8 to 30 minutes each.",
+    "url": "https://www.youtube.com/playlist?list=PLTZYG7bZ1u6odEjsbShM_-zrzrgiBlm7I"
+  },
+  "courses": [
+    {
+      "assistant": "ChatGPT",
+      "by": "OpenAI",
+      "title": "OpenAI Academy",
+      "length": "13 short videos, most under 2 minutes",
+      "what": "Your first question, better questions, everyday tasks, spotting scams and what not to share.",
+      "keepInMind": "The last few are stories from small businesses rather than how-tos.",
+      "url": "https://www.youtube.com/playlist?list=PLOXw6I10VTv-b--yfoyxalr34VJ1ouY6_"
+    },
+    {
+      "assistant": "Claude",
+      "by": "Anthropic",
+      "title": "AI Fluency: Framework and Foundations",
+      "length": "12 lessons, about 70 minutes",
+      "what": "What to hand to AI, how to describe it, how to check what comes back and how to stay responsible.",
+      "keepInMind": "It teaches how to work with AI rather than which buttons to press, so it helps with any assistant.",
+      "url": "https://www.youtube.com/playlist?list=PLf2m23nhTg1NjL3-jL3s0qZCYzO07ZQPv"
+    },
+    {
+      "assistant": "Copilot",
+      "by": "Microsoft",
+      "title": "Microsoft 365 Copilot Training",
+      "length": "Hour-long sessions, one for each kind of job",
+      "what": "Start with the Copilot Chat session, then the one for your work: finance, sales, marketing, HR, legal, operations or IT.",
+      "keepInMind": "Made for people using Microsoft 365 at work.",
+      "url": "https://www.youtube.com/playlist?list=PLOMhzCoazpNFjJ7HL_vQLdo_mLzuc90Z2"
+    },
+    {
+      "assistant": "Gemini",
+      "by": "Google",
+      "title": "Make AI Work for You",
+      "length": "A 36-minute course, then 24 short how-tos",
+      "what": "Gemini for everyday work: customer replies, proposals, FAQs and spreadsheets.",
+      "keepInMind": "Some how-tos use Google Workspace tools such as Sheets.",
+      "url": "https://www.youtube.com/playlist?list=PLTZYG7bZ1u6pjtxBt4IQxPTYVH7J2dwOo"
+    }
+  ]
+}

@@ -107,6 +107,12 @@ test("the word list reads the example chips without AI", () => {
   assert.deepEqual([team.audience, team.role, team.teamSize], ["owner", "manager", "6-20"]);
   const plumber = read("I’m a plumber and quotes and invoices eat my evenings");
   assert.deepEqual([plumber.role, plumber.timeSinks], ["trades", ["numbers"]]);
+  // Creative covers art direction and copywriting too, and Project management isn't the manager of a team (8 Dec 2026).
+  assert.equal(read("I’m an art director at a small agency").role, "designer");
+  assert.equal(read("Freelance copywriter, mostly websites").role, "designer");
+  assert.equal(read("I’m a project manager and status reports eat my Fridays").role, "projects");
+  assert.equal(read("Soy gestor de proyectos en Palma").role, "projects");
+  assert.equal(read("Soy gestor en Palma").role, "finance");
   const es = read("Llevo la contabilidad de pequeñas empresas en Valencia y nunca he probado la IA");
   assert.deepEqual([es.role, es.place, es.experience], ["finance", "es", "never"]);
   assert.equal(guessFromText("hello there").understood, false);

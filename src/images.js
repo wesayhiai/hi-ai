@@ -11,7 +11,7 @@
 // Every slot has a fixed shape (aspect-ratio in CSS), so nothing moves when an image arrives. With no image, the slot
 // shows a quiet placeholder in the site's colours, hidden from screen readers.
 
-const PHOTOS = import.meta.glob(["./images/**/*.{jpg,jpeg,png,webp,avif}", "!./images/ads/**"], {
+const PHOTOS = import.meta.glob(["./images/**/*.{jpg,jpeg,png,webp,avif}", "!./images/ads/**", "!./images/tools/**"], {
   eager: true,
   import: "default",
   query: { w: "400;800;1200", format: "webp", as: "picture" },
@@ -22,10 +22,25 @@ const AD_FILES = import.meta.glob("./images/ads/**/*.{jpg,jpeg,png,webp}", {
   query: { format: "webp", quality: "86" },
 });
 
+// Each tool's own icon (src/images/tools/<slug>.png, from the maker's site), for "Latest AI tools, reviewed". They
+// show at 32px at most, so one 64px WebP is enough for sharp screens.
+const TOOL_ICONS = import.meta.glob("./images/tools/*.png", {
+  eager: true,
+  import: "default",
+  query: { w: "64", format: "webp" },
+});
+
 // The sides a crop can favour. A class, not a style attribute, because the CSP allows no inline styles.
 export const FOCUS = Object.freeze(["left", "right", "top", "bottom"]);
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/* The <img> for a tool's icon, or "" if there's no file for that slug. The icon is decoration beside the tool's
+   name, so its alt is empty. */
+export function toolIconHtml(slug, size) {
+  const url = TOOL_ICONS[`./images/tools/${slug}.png`];
+  return url ? `<img class="ticon" src="${esc(url)}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">` : "";
+}
 
 /* The built address of an ad image named in ads.json ("ads/acme-300x250.png"), or null if the file isn't there. */
 export const adUrl = path => AD_FILES[`./images/${path}`] ?? null;

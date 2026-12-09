@@ -1,42 +1,75 @@
-// The home page: the situation box ("What's your situation?"), the question sheet, the plan, the AI-written starter
-// plan, the weekly issue, the reading list, local help, the image slots, the ad slots and the weekly email
-// placeholder. Behaviour follows the prototype (docs/prototype.html); the
+// The home page: the three quick picks or steps, the dashboard (version D), the situation box, the question sheet, the plan,
+// the AI-written starter plan, the video courses, the latest tools, the weekly issue, the reading list, local help, the image slots,
+// the ad slots and the weekly email placeholder. Behaviour follows the prototype (docs/prototype.html); the
 // plan itself comes from src/plan/engine.js, and reading the box from src/plan/situation.js. The same script runs
-// each local edition (/mallorca/), which the build marks with data-edition on <html> (src/editions.js).
+// each local edition (/mallorca/), which the build marks with data-edition on <html> (src/editions.js), and each
+// section page (/this-week/…, src/data/pages.json) and each kind of work's page (/for/creative/…, src/work.js), which
+// have only some of the parts: everything here does nothing when its part isn't on the page, and a link to a part
+// that's elsewhere goes to its page (src/pages.js).
 import "./fonts.js";
 import {
   OPTIONS, ROLES, PLACES, MAX_SINKS, DEFAULTS, checkAnswers, buildPlan, planText, localHelp, localPicks, placeFor, languageFor,
 } from "./plan/engine.js";
 import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
 import { unfold } from "./unfold.js";
+import { turnTo, turnKinds } from "./turn.js";
 import { deal, adHtml } from "./ads.js";
-import { adUrl, imgHtml, mediaHtml, fillSlots } from "./images.js";
+import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
+import { hrefFor, pageOf, relativeHref } from "./pages.js";
+import { WORK, workHref, workTries, kitHtml } from "./work.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
+import VIDEOS from "./data/videos.json" with { type: "json" };
+import TOOLS from "./data/tools.json" with { type: "json" };
 import COMMS from "./data/communities.json" with { type: "json" };
 import ISSUE from "./data/stories.json" with { type: "json" };
 import ADS from "./data/ads.json" with { type: "json" };
 import SECTION_IMAGES from "./data/section-images.json" with { type: "json" };
 
 const $ = id => document.getElementById(id);
+// Version C's landing: three questions, one at a time ("three steps" below). Null on the other versions.
+const STEPS = $("steps");
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /* "2026-12-06" to "6 December 2026", without depending on the browser's locale. */
 const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 // The local edition this page is, or null on the main site.
 const ED = editionFor(document.documentElement.dataset.edition);
+// Where a part of the site is, from this page (src/pages.js). A preview build (PREVIEW_LINKS=1, vite.config.js)
+// makes the address relative, since the artifact viewer can't follow links from the site's root.
+// A kind of work's page is two folders down (for/creative).
+const DEPTH = (ED ? 1 : 0) + (document.documentElement.dataset.page?.split("/").length ?? 0);
+const fromHere = href => (href && __RELATIVE_LINKS__ ? relativeHref(href, DEPTH) : href);
+const siteHref = id => fromHere(hrefFor(id, ED?.key));
+/* A link to a part of the site, as attributes: on this page it scrolls there (data-go); anywhere else it goes to the
+   page that part is on (src/pages.js). */
+function goAttrs(id) {
+  return $(id) ? `href="#${esc(id)}" data-go="${esc(id)}"` : `href="${esc(siteHref(id) ?? `#${id}`)}"`;
+}
+/* The same for links put on the page from elsewhere (the ads link to sections): any whose part isn't on this page
+   goes to the page it's on instead. */
+function pointLinks(root = document) {
+  for (const a of root.querySelectorAll("a[data-go]")) {
+    const href = $(a.dataset.go) ? null : siteHref(a.dataset.go);
+    if (href) { a.setAttribute("href", href); a.removeAttribute("data-go"); }
+  }
+}
 const ext = (url, inner, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
 /* How wide each kind of image slot shows, for srcset. The rail appears from 1100px. */
 const SIZES = {
   half: "(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw",
   thumb: "88px",
   role: "(min-width: 1100px) 240px, 28vw",
-  feat: "(min-width: 1000px) 400px, (min-width: 700px) 45vw, 100vw",
+  dnews: "(min-width: 1000px) 420px, (min-width: 700px) 45vw, 90vw",
 };
+/* Placeholder tints for story pictures, in turn, while a story has no photo. */
+const STORY_TONES = ["sun", "blue", "human"];
 
-/* Fill a row of pill choices (radio or checkbox). Values are option keys; defs are ticked to start. */
+/* Fill a row of pill choices (radio or checkbox). Values are option keys; defs are ticked to start. Nothing when the
+   row isn't on this page. */
 function chips(id, name, type, opts, defs) {
+  if (!$(id)) return;
   $(id).innerHTML = Object.entries(opts).map(([k, text]) =>
     `<label><input type="${type}" name="${name}" id="${name}-${k}" value="${esc(k)}"${defs.includes(k) ? " checked" : ""}><span>${esc(text)}</span></label>`,
   ).join("");
@@ -57,6 +90,220 @@ chips("hours", "hours", "radio", OPTIONS.learningHours, [DEFAULTS.learningHours]
 const lang0 = languageFor(navigator.languages || [navigator.language]);
 $("aiLang").innerHTML = Object.entries(OPTIONS.language).map(([k, v]) => `<option value="${k}" lang="${k}"${k === lang0 ? " selected" : ""}>${esc(v)}</option>`).join("");
 $("role").innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === DEFAULTS.role ? " selected" : ""}>${esc(r.label)}</option>`).join("");
+
+/* ---------- three quick picks ---------- */
+// Under the headline: kind of work, career stage and AI so far (the owner, 8 Dec 2026). Each fills the same answer
+// in the question sheet and reshapes the page at once: People like you, the videos, This week and the reading list.
+// Nothing is sent anywhere.
+const PICK_NONE = '<option value="">Pick one</option>';
+const pickOpts = list => PICK_NONE + list.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+// The dropdowns; the three-step landing (version C) has none and asks the same things one at a time.
+const PICKS = $("pkRole") ? ["pkRole", "pkAud", "pkExp"] : [];
+if (PICKS.length) {
+  $("pkRole").innerHTML = pickOpts(Object.entries(ROLES).map(([k, r]) => [k, r.label]));
+  $("pkAud").innerHTML = pickOpts(["early", "person", "owner"].filter(k => Object.hasOwn(OPTIONS.audience, k)).map(k => [k, OPTIONS.audience[k]]));
+  $("pkExp").innerHTML = pickOpts(Object.entries(OPTIONS.experience));
+}
+const PICK_HINT = "The page changes to fit, and nothing leaves your device.";
+const PICKED = 'Done. See <a href="#people" data-go="people">People like you</a>, <a href="#learn" data-go="learn">videos</a> and <a href="#weekly" data-go="weekly">This week</a>.';
+const PEOPLE_CARDS = [...document.querySelectorAll(".pgrid .pc")];
+/* Put the People like you card for this kind of work first and mark it. A role with no card keeps the usual order. */
+function markPeople(role) {
+  const grid = PEOPLE_CARDS[0]?.parentNode;
+  if (!grid) return;
+  const mine = PEOPLE_CARDS.find(c => c.querySelector("[data-role]")?.dataset.role === role);
+  for (const c of mine ? [mine, ...PEOPLE_CARDS.filter(x => x !== mine)] : PEOPLE_CARDS) {
+    c.classList.toggle("mine", c === mine);
+    c.querySelector(".you").hidden = c !== mine;
+    grid.append(c);
+  }
+  grid.scrollLeft = 0;
+}
+function applyPicks() {
+  const role = $("pkRole").value, audience = $("pkAud").value, experience = $("pkExp").value;
+  const only = [role && "role", audience && "audience", experience && "experience"].filter(Boolean);
+  setAnswers({ role, audience, experience }, only);
+  if (role || audience) tailor(answers());
+  markPeople(role);
+  renderVideos(experience);
+  $("pkOut").innerHTML = only.length ? PICKED : esc(PICK_HINT);
+}
+for (const id of PICKS) $(id).addEventListener("change", applyPicks);
+/* After the box or the question sheet, the picks show what was settled on, and the same parts of the page follow. */
+function syncPicks(a) {
+  if (PICKS.length) {
+    if (Object.hasOwn(ROLES, a.role)) $("pkRole").value = a.role;
+    if (Object.hasOwn(OPTIONS.audience, a.audience)) $("pkAud").value = a.audience;
+    if (Object.hasOwn(OPTIONS.experience, a.experience)) $("pkExp").value = a.experience;
+  }
+  markPeople(a.role);
+  renderVideos(a.experience);
+  if (a.role !== "other" && a.role !== work) showWork(a.role);
+}
+
+/* ---------- the dashboard (version D) ---------- */
+// Under the step card: READ (this week's stories, a carousel), LISTEN (podcasts), WATCH (the video courses) and TRY
+// (one prompt at a time). Each is a short version of a section further down, filled from the same data, and links to
+// it. Every list sits in a box of fixed size (src/styles.css), so nothing moves when it fills. Without the dashboard
+// (#dash) all of this does nothing.
+const DASH = $("dash");
+const PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+/* One row in LISTEN or WATCH: an icon, a bold line and a quiet line, linking out. main and sub are HTML. */
+function dRow(url, icon, main, sub) {
+  return `<li>${ext(url, `<span class="dic" aria-hidden="true">${icon}</span><span class="dtx"><b>${main}</b><span class="dsub">${sub}</span></span><span class="vh">, opens in a new tab</span>`, "drow")}</li>`;
+}
+/* WATCH: the basics and a course per assistant, in the order of the videos section (basics last for weekly users). */
+function renderDVids(exp = "") {
+  if (!DASH) return;
+  const row = (c, basic = false) => dRow(c.url, PLAY,
+    `${esc(basic ? c.label : c.assistant)} <span class="dby">from ${esc(c.by)}</span>`, `${esc(c.title)} · ${esc(c.length)}`);
+  const courses = VIDEOS.courses.map(c => row(c)), basics = row(VIDEOS.basics, true);
+  $("dVids").innerHTML = (exp === "weekly" ? [...courses, basics] : [basics, ...courses]).join("");
+}
+/* LISTEN: the three newest episodes. */
+function renderDPods() {
+  if (!DASH) return;
+  $("dPods").innerHTML = PODS.items.slice(0, 3).map(p => dRow(p.url, HEADPHONES, esc(p.title), `${esc(p.minutes)} min · ${esc(p.show)}`)).join("");
+}
+/* READ: every story this week, nearby ones first on an edition, then the ones for your world (nothing hidden). Each
+   card says what it means for you and links its source; "All this week's stories" goes to the full ones. */
+function renderDNews(w = "all") {
+  if (!DASH) return;
+  const all = localFirst(ISSUE.stories, ED?.near);
+  const list = w === "all" ? all : [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))];
+  const track = $("dNews");
+  track.innerHTML = list.map(dnCard).join("");
+  track.scrollLeft = 0;
+}
+/* One story as a small card: its photo, what kind of story, where from, what it means for you and its source. */
+function dnCard(s, i) {
+  const where = placeLabel(s.places), l = s.links[0];
+  return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
+    + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
+    + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
+}
+/* The width of one story card plus the gap: how far the carousel moves each time. */
+function dNewsStep() {
+  const track = $("dNews"), card = track.firstElementChild;
+  return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth;
+}
+/* READ moves through the stories on its own, one card every few seconds, and back to the first after the last. It
+   waits while the pointer or keyboard focus is on it, while it is off screen or the tab is hidden, and stops for good
+   once someone swipes, scrolls or clicks it themselves. Anyone who asks for reduced motion gets no movement. */
+const DNEWS_EVERY = 6000;
+function autoDNews() {
+  const track = $("dNews"), tile = track.closest(".dread");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let held = false, seen = false, stopped = false, timer = 0;
+  const go = () => {
+    clearTimeout(timer);
+    if (stopped || held || !seen || document.hidden) return;
+    timer = setTimeout(() => {
+      if (stopped || held || !seen || document.hidden) return;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + dNewsStep(), behavior: "smooth" });
+      go();
+    }, DNEWS_EVERY);
+  };
+  const hold = on => () => { held = on; go(); };
+  const stop = () => { stopped = true; clearTimeout(timer); };
+  tile.addEventListener("pointerenter", hold(true));
+  tile.addEventListener("pointerleave", () => { if (!tile.contains(document.activeElement)) hold(false)(); });
+  tile.addEventListener("focusin", hold(true));
+  tile.addEventListener("focusout", e => { if (!tile.contains(e.relatedTarget)) hold(false)(); });
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach(t => track.addEventListener(t, stop, { passive: true }));
+  document.addEventListener("visibilitychange", go);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: 0.5 }).observe(track);
+}
+/* TRY: the three prompts from "Try it", one at a time in the same space ("Another one"), with a Copy button. */
+let dTryAt = 0;
+function showDTry(i) {
+  dTryAt = i;
+  $("dPrompts").querySelectorAll(".dp").forEach((p, j) => { p.classList.toggle("on", j === i); p.inert = j !== i; });
+  $("dCopied").textContent = "";
+}
+/* The three prompts from "Try it" (on the home page, a template of them), as { title, prompt, keep }. */
+const TRIES = [...($("tryTpl")?.content ?? document).querySelectorAll(".tp")].map(t => ({
+  title: t.querySelector("h3").textContent, prompt: t.querySelector(".pr").textContent,
+  keep: t.querySelector(".keep").textContent.replace(/^Stays yours:\s*/, ""),
+}));
+/* Fill TRY: the prompts for the picked kind of work first (src/work.js), then the three for anyone. */
+function renderDTry(role = "") {
+  if (!DASH) return;
+  $("dPrompts").innerHTML = [...workTries(role), ...TRIES].map(t => `<div class="dp"><h3>${esc(t.title)}</h3>`
+    + `<p class="dpr">${esc(t.prompt)}</p><p class="dkeep"><b>Stays yours:</b> ${esc(t.keep)}</p></div>`).join("");
+  showDTry(0);
+}
+if (DASH) {
+  renderDTry();
+  $("dAnother").addEventListener("click", () => showDTry((dTryAt + 1) % $("dPrompts").children.length));
+  $("dCopy").addEventListener("click", () => copyText($("dPrompts").querySelector(".dp.on .dpr").textContent, $("dCopied")));
+  autoDNews();
+}
+
+/* ---------- from zero to confident, on video ---------- */
+// Free courses from the company that makes each assistant (src/data/videos.json). "AI so far" sets the note, and
+// puts the basics first for anyone new and last for anyone who uses AI most weeks. Links open YouTube; nothing from
+// YouTube loads on this page.
+const LEARN_NOTE = {
+  "": "New to AI? Start with the basics. Already using it? Go to the course for your assistant.",
+  never: "Starting from zero is fine. Begin with the basics, then the short course for whichever assistant you try.",
+  dabbled: "You’ve tried it. Pick the assistant you use and work through its course.",
+  weekly: "You use it most weeks, so skip the basics. Go straight to the course for your assistant.",
+};
+function vidCard(c, basic = false) {
+  return `<article class="vc${basic ? " basic" : ""}">
+    <p class="vby"><b>${esc(basic ? c.label : c.assistant)}</b> <span>from ${esc(c.by)}</span></p>
+    <h3>${esc(c.title)}</h3>
+    <p class="vlen">${esc(c.length)}</p>
+    <p class="vwhat">${esc(c.what)}</p>
+    <p class="keep2"><b>Keep in mind:</b> ${esc(c.keepInMind)}</p>
+    ${ext(c.url, `Watch on YouTube<span class="vh">: ${esc(c.title)}, opens in a new tab</span>`, "btn sm")}
+  </article>`;
+}
+function renderVideos(exp = "") {
+  if ($("videos")) {
+    const basics = vidCard(VIDEOS.basics, true), courses = VIDEOS.courses.map(c => vidCard(c)).join("");
+    $("videos").innerHTML = exp === "weekly" ? courses + basics : basics + courses;
+    $("learnNote").textContent = LEARN_NOTE[exp] ?? LEARN_NOTE[""];
+  }
+  renderDVids(exp);
+}
+if ($("vidDate")) $("vidDate").textContent = longDate(VIDEOS.checked);
+renderVideos();
+
+/* ---------- long lists ---------- */
+/* This week's stories, the podcasts and the reading list show their first few items, with a "Show all" button under
+   them, so the page stays short and the story of the page reads on. Everything is in the page all along (only
+   hidden), and the button opens the rest. The button's space is in the HTML from the start, so nothing jumps when
+   the lists arrive. key: the list's id; its button is key + "More". */
+// Phones show fewer stories: each one is a tall card there.
+const CLIP = { stories: matchMedia("(max-width: 640px)").matches ? 3 : 5, pods: 4, feed: 4 };
+const CLIP_LABEL = { stories: n => `Show all ${n} stories`, pods: n => `Show all ${n} episodes`, feed: () => "Show the full list" };
+const clipOpen = new Set();
+function clip(key) {
+  const list = $(key), btn = $(`${key}More`);
+  if (!list) return;
+  const items = [...list.children].filter(el => el.matches("article, a"));
+  const open = clipOpen.has(key);
+  items.forEach((el, i) => { el.hidden = !open && i >= CLIP[key]; });
+  btn.hidden = open || items.length <= CLIP[key];
+  btn.textContent = CLIP_LABEL[key](items.length);
+}
+/* "Show all": open the rest of the list and move focus to the first item it revealed (its heading, or the link
+   itself in the reading list), so keyboard and screen reader users land on the new items. */
+for (const key of Object.keys(CLIP)) {
+  $(`${key}More`)?.addEventListener("click", () => {
+    const first = [...$(key).children].find(el => el.hidden);
+    clipOpen.add(key);
+    clip(key);
+    const target = first?.matches("a") ? first : first?.querySelector("h3");
+    if (!target) return;
+    if (!target.matches("a")) target.tabIndex = -1;
+    target.focus();
+  });
+}
 
 /* ---------- communities ---------- */
 /* Communities (communities.json): groups, meetups and learning networks that already exist. We link to them, we
@@ -88,12 +335,13 @@ function commCard(c, i, lead) {
     + `<div class="commfoot">${ext(c.url, `Visit <span class="on">${esc(c.where)}</span>`, "btn sm")}<span class="chk">Checked ${esc(shortDate(c.checked))}</span></div>`
     + `</div></article>`;
 }
-/* The first few cards show; the rest wait behind "Show all", so a long list doesn't push the page down. Groups marked
-   askFirst (volunteer-run ones we haven't heard back from) show in previews only: the build hides them on the live
-   site (vite.config.js) until the flag is taken off. */
-const COMM_FIRST = 7;
+/* The spotlight and the next few cards show; the rest wait behind "Show all", so a long list doesn't push the page
+   down. Groups marked askFirst (volunteer-run ones we haven't heard back from) show in previews only: the build hides
+   them on the live site (vite.config.js) until the flag is taken off. */
+const COMM_FIRST = 3;
 let commOpen = false;
 function renderComms() {
+  if (!$("commg")) return;
   const items = COMMS.items.filter(c => !c.askFirst || __SHOW_ASK_FIRST__);
   const spotId = COMMS.spotlight[ED?.key || "main"];
   const spot = items.find(c => c.id === spotId);
@@ -114,9 +362,10 @@ let place = ED ? ED.place : DEFAULTS.place;
 let placeTouched = false;
 const placeOptions = Object.entries(PLACES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
 $("loc").innerHTML = placeOptions;
-$("loc2").innerHTML = placeOptions;
+if ($("loc2")) $("loc2").innerHTML = placeOptions;
 
 function renderLocal() {
+  if (!$("localOut")) return;
   const d = localHelp(place);
   let h = d.note ? `<p class="lnote">${esc(d.note)}</p>` : "";
   h += `<div class="lgrid">${d.groups.map(g => `<div class="mcard grp"><div class="body"><h3>${esc(g.heading)}</h3><div class="links">`
@@ -130,12 +379,12 @@ function setPlace(v, byVisitor) {
   if (byVisitor) placeTouched = true;
   place = v;
   $("loc").value = v;
-  $("loc2").value = v;
+  if ($("loc2")) $("loc2").value = v;
   renderLocal();
   renderComms();
 }
 $("loc").addEventListener("change", () => setPlace($("loc").value, true));
-$("loc2").addEventListener("change", () => setPlace($("loc2").value, true));
+$("loc2")?.addEventListener("change", () => setPlace($("loc2").value, true));
 setPlace(place, false);
 
 /* A first guess from the browser's language, used only if the server's guess doesn't arrive. Never "somewhere else". */
@@ -203,7 +452,7 @@ function build() {
   if (p.local.place === "other") {
     h += `<h2 class="ph">Help near you</h2><div class="tile"><p>${esc(p.local.note)}</p></div>`;
   } else {
-    h += `<h2 class="ph">Help near you: ${esc(p.local.label)}</h2><p class="pnote">Official sources first. <a href="#local" data-go="local">See all local links</a>.</p>`
+    h += `<h2 class="ph">Help near you: ${esc(p.local.label)}</h2><p class="pnote">Official sources first. <a ${goAttrs("local")}>See all local links</a>.</p>`
       + `<div class="hg">${localPicks(p.local).map(x => ext(x.url, `<b>${esc(x.title)}</b><span>${esc(x.heading)}: ${esc(x.text)}</span>`)).join("")}</div>`;
   }
   h += `<div class="actions"><button class="btn" id="copy" type="button">Copy my plan</button><button class="btn alt" id="top" type="button">Change my answers</button><span class="ok" id="copied" role="status"></span></div>`;
@@ -353,6 +602,7 @@ document.addEventListener("change", e => {
 
 /* ---------- this week in AI ---------- */
 function renderIssue() {
+  if (!$("issueMeta")) return;
   const i = ISSUE.issue;
   $("issueMeta").textContent = `Issue ${i.number} · ${i.dateLabel}`;
   $("issueTitle").textContent = i.headline;
@@ -361,18 +611,16 @@ function renderIssue() {
   $("tryWeek").innerHTML = i.tryThisWeek.map(x => `<li>${esc(x)}</li>`).join("");
   $("issueDate").textContent = longDate(i.date);
 }
-/* The feature card at the top of the page is the issue's cover: renderIssue fills its headline and intro, and this
-   gives it the lead story's photo. On an edition the nearest story leads, as it does in "This week". */
-function renderCover() {
-  const s = localFirst(ISSUE.stories, ED?.near)[0];
-  if (s) $("featMedia").innerHTML = mediaHtml(s.images, { ratio: "4x3", tone: "sun", sizes: SIZES.feat });
-}
 /* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
    placeholder tints take turns so a page of them still has some rhythm. A story tagged with places says where it's
    from, and on an edition the ones from nearby go first (src/editions.js). */
-const STORY_TONES = ["sun", "blue", "human"];
+// The world the page is tailored to: the "Pick your world" chips where This week is on the page, else this (the
+// dashboard's READ carousel, set by tailor()).
+let world = "all";
 function renderStories() {
-  const w = val("world", "all");
+  const w = $("worldf") ? val("world", "all") : world;
+  renderDNews(w);
+  if (!$("stories")) return;
   const list = localFirst(ISSUE.stories, ED?.near).filter(s => w === "all" || s.worlds.includes(w));
   $("stories").innerHTML = list.map((s, i) => {
     const where = placeLabel(s.places);
@@ -381,22 +629,27 @@ function renderStories() {
     + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
     + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`;
   }).join("") || '<p class="empty">Nothing for this world this week.</p>';
+  clip("stories");
 }
 /* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. Each source line
    already says where it's from; on an edition, nearby items go first. */
 const FEED_TONES = { design: "sun", business: "human", skills: "blue" };
 function renderFeed() {
+  if (!$("feed")) return;
   const f = val("nf", "all");
   $("feed").innerHTML = localFirst(FEED.items, ED?.near).filter(n => f === "all" || n.tags.includes(f)).map(n =>
     ext(n.url, `<span class="txt"><span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span class="gist">${esc(n.summary)}</span><em>${esc(n.source)}</em></span>`
       + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
+  clip("feed");
 }
 /* Podcasts (podcasts.json): free episodes on keeping your skills while you use AI, newest first. No cover art (it
    isn't ours to use): a headphones tile instead. Each card has its "So what for you" and "Keep in mind", like the
    stories, and one link to the episode on the publisher's site or Apple Podcasts. */
 const HEADPHONES = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>';
 function renderPods() {
+  renderDPods();
+  if (!$("pods")) return;
   $("pods").innerHTML = PODS.items.map((p, i) =>
     `<article class="pod"><span class="podic t${i % 2 ? "hi" : "ai"}" aria-hidden="true">${HEADPHONES}</span><div class="podb">`
     + `<p class="podk">Podcast · ${esc(p.minutes)} min · ${esc(p.label)}</p><p class="podshow"><b>${esc(p.show)}</b> · ${esc(p.by)}</p>`
@@ -404,10 +657,44 @@ function renderPods() {
     + `<div class="so"><b>So what for you:</b> ${esc(p.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(p.keepInMind)}</p>`
     + ext(p.url, `Listen free <span class="on">on ${esc(p.where)}</span>`, "btn sm") + `</div></article>`).join("");
   $("podDate").textContent = longDate(PODS.lastUpdated);
+  clip("pods");
 }
 renderPods();
+
+/* ---------- latest tools, reviewed ---------- */
+/* The tools people use most (src/data/tools.json), in alphabetical order with no favourite: what's new, the price,
+   what it's good for and what to watch, what stays yours, our take and one independent review, each linked. Nothing
+   is sponsored and no link is an affiliate link (tests/tools.test.mjs checks the links). The dashboard's TOOLS strip
+   has a small card per tool that jumps to its review. */
+// review-<slug>, not tool-<slug>: the question sheet's tool checkboxes already have those ids.
+const toolId = t => `review-${t.slug}`;
+const siteOf = url => new URL(url).hostname.replace(/^www\./, "");
+const bullets = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+function toolCard(t) {
+  const r = t.review;
+  return `<article class="tc" id="${toolId(t)}">
+    <h3>${toolIconHtml(t.slug, 32)}<span>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></span></h3>
+    <p class="tnew"><b>New:</b> ${esc(t.latest.what)}. ${ext(t.latest.url, `Announced ${esc(shortDate(t.latest.date))}<span class="vh"> by ${esc(t.by)}, opens in a new tab</span>`, "src")}</p>
+    <dl class="tprice"><div><dt>Free</dt><dd>${esc(t.price.free)}</dd></div><div><dt>Paid from</dt><dd>${esc(t.price.paid)}</dd></div></dl>
+    <p class="tps">${ext(t.price.url, `Prices on ${esc(siteOf(t.price.url))}<span class="vh">, opens in a new tab</span>`, "src")}, as shown in ${esc(t.price.shown)}</p>
+    <div class="tcols"><div><p class="th">Good for</p>${bullets(t.goodFor)}</div><div><p class="th">Watch for</p>${bullets(t.watchFor)}</div></div>
+    <p class="keep2"><b>Stays yours:</b> ${esc(t.staysYours)}</p>
+    <div class="so"><b>Our take:</b> ${esc(t.ourTake)}</div>
+    <div class="trev"><p class="th">Independent review</p><p class="trm"><b>${esc(r.outlet)}</b>${r.rating ? ` · ${esc(r.rating)}` : ""} · ${esc(shortDate(r.date))}</p>`
+    + `<p>${esc(r.gist)}</p>${ext(r.url, `Read the review<span class="vh"> of ${esc(t.name)}</span> on ${esc(r.outlet)}<span class="vh">, opens in a new tab</span>`, "src")}</div>
+  </article>`;
+}
+function renderTools() {
+  if ($("toolsList")) {
+    $("toolsList").innerHTML = TOOLS.tools.map(toolCard).join("");
+    $("toolsDate").textContent = longDate(TOOLS.checked);
+  }
+  if (DASH) $("dTools").innerHTML = TOOLS.tools.map(t => `<a class="tm" ${goAttrs(toolId(t))}>`
+    + `<span class="tmh">${toolIconHtml(t.slug, 24)}<b>${esc(t.name)}</b></span><span class="tmby">${esc(t.by)}</span><span class="tmnew">${esc(t.latest.what)}</span><span class="tmp">${esc(t.price.short)}</span></a>`).join("");
+}
+renderTools();
 // "Show all" opens the rest of the list and moves focus to the first group it revealed.
-$("commMore").addEventListener("click", () => {
+$("commMore")?.addEventListener("click", () => {
   const shown = $("commg").children.length - $("commg").querySelectorAll("article[hidden]").length;
   commOpen = true;
   renderComms();
@@ -416,9 +703,8 @@ $("commMore").addEventListener("click", () => {
 });
 chips("worldf", "world", "radio", ISSUE.worlds, ["all"]);
 chips("newsf", "nf", "radio", FEED.filters, ["all"]);
-$("feedDate").textContent = longDate(FEED.lastUpdated);
+if ($("feedDate")) $("feedDate").textContent = longDate(FEED.lastUpdated);
 renderIssue();
-renderCover();
 renderStories();
 renderFeed();
 
@@ -432,11 +718,14 @@ let asking = false, lastWelcome = "", lastLang = "";
 
 /* The character count shows only near the limit; its space is kept, so nothing moves. */
 function updateCount() {
+  if (!sit) return;
   const n = sit.value.length;
   $("sitCount").textContent = n >= MAX_SITUATION - 100 ? `${n} / ${MAX_SITUATION}` : "";
 }
 /* Take the visitor to the box: every "get my plan" button on the page leads here now. */
 function focusAsk() {
+  if (!$("ask")) { location.href = siteHref("ask"); return; }
+  if (STEPS) goStep(1);
   $("ask").scrollIntoView({ behavior: "smooth", block: "center" });
   sit.focus({ preventScroll: true });
 }
@@ -462,10 +751,12 @@ function setAnswers(a, only) {
   for (const k of new Set(only)) set[k]?.();
 }
 
-/* Pick the "This week" world and the reading-list filter that fit this plan. */
+/* Pick the "This week" world and the reading-list filter that fit this plan, wherever they are on this page. */
 function tailor(a) {
-  const w = $(`world-${worldFor(a)}`);
-  if (w) { w.checked = true; renderStories(); }
+  world = worldFor(a);
+  const w = $(`world-${world}`);
+  if (w) w.checked = true;
+  renderStories();
   const f = $(`nf-${feedFor(a)}`);
   if (f) { f.checked = true; renderFeed(); }
 }
@@ -495,7 +786,7 @@ function showReply(a, known, welcome, lang) {
     ["news", f === "all" ? "More to read" : `Reading: ${FEED.filters[f]}`],
     ["local", place === "other" ? "Help near you" : `Help near you: ${PLACES[place]}`],
   ];
-  $("jump").innerHTML = links.map(([id, text]) => `<a href="#${id}" data-go="${id}">${esc(text)}</a>`).join("");
+  $("jump").innerHTML = links.map(([id, text]) => `<a ${goAttrs(id)}>${esc(text)}</a>`).join("");
   $("reply").hidden = false;
 }
 
@@ -503,6 +794,7 @@ function showReply(a, known, welcome, lang) {
    question sheet on it. */
 function fallback(text) {
   const g = readSituation(guessFromText(text), { place, language: $("aiLang").value });
+  if (STEPS) { finishSteps(g.answers, g.known, ""); return; }
   setAnswers(g.answers, [...g.known, ...LISTS]);
   openModal(undefined, g.known.length
     ? "We’ve filled in what we could from what you wrote. Check these and add anything we missed."
@@ -519,6 +811,13 @@ async function askSituation(e) {
     sit.focus();
     return;
   }
+  if (STEPS) { stepText = text; st.textContent = ""; goStep(2); focusStep(2); return; }
+  readText(text);
+}
+/* Read the note: the AI if it's on, else the word list here. Shapes the page and shows the plan, or opens the
+   question sheet when there's too little to go on. On the stepped landing, the step answers win (finishSteps). */
+async function readText(text) {
+  const st = $("askStatus");
   if (aiKnown && !aiLive) { st.textContent = ""; fallback(text); return; }
   asking = true;
   $("send").disabled = true;
@@ -540,6 +839,7 @@ async function askSituation(e) {
   const a = check.answers;
   const known = Array.isArray(r.known) ? r.known.filter(k => FIELDS.includes(k)) : [];
   const welcome = cleanWelcome(r.welcome);
+  if (STEPS) { finishSteps(a, r.understood === true ? known : known.filter(k => k === "place" || k === "language"), welcome, known.includes("language") ? a.language : ""); return; }
   if (r.understood !== true) {
     // Not enough to go on: the role and audience it picked are only guesses, so keep just where and which language.
     setAnswers(a, known.filter(k => k === "place" || k === "language"));
@@ -550,12 +850,14 @@ async function askSituation(e) {
   showReply(answers(), known, welcome, known.includes("language") ? a.language : "");
   showPlan(true);
 }
-$("ask").addEventListener("submit", askSituation);
-sit.addEventListener("input", () => { updateCount(); $("askStatus").textContent = ""; });
-// Enter sends, as in a chat; Shift+Enter starts a new line. Not while an input method is still composing a word.
-sit.addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("ask").requestSubmit(); }
-});
+if (sit) {
+  $("ask").addEventListener("submit", askSituation);
+  sit.addEventListener("input", () => { updateCount(); $("askStatus").textContent = ""; });
+  // Enter sends, as in a chat; Shift+Enter starts a new line. Not while an input method is still composing a word.
+  sit.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("ask").requestSubmit(); }
+  });
+}
 document.querySelectorAll("[data-fill]").forEach(b => b.addEventListener("click", () => {
   sit.value = b.getAttribute("data-fill");
   if (b.lang) sit.lang = b.lang; else sit.removeAttribute("lang");
@@ -563,6 +865,128 @@ document.querySelectorAll("[data-fill]").forEach(b => b.addEventListener("click"
   sit.focus();
 }));
 document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", focusAsk));
+
+/* ---------- three steps (version C) ---------- */
+// The landing as three questions, one at a time: your work in a sentence (the box), where you are in your work, and
+// how much you use AI. The four states share one grid cell, so the card keeps its height as you go; the ones not
+// showing are inert. The last answer reads the sentence, and the step answers win for stage and AI use.
+let stepText = "", stepAt = 0;
+const stepPick = { audience: "", experience: "" };
+// Next and each step's choices sit in the same place, so a quick double-click would also answer the next step.
+// Clicks that land this soon after a step appears are ignored.
+const STEP_SETTLE_MS = 350;
+const settling = () => performance.now() - stepAt < STEP_SETTLE_MS;
+function goStep(n) {
+  if (!STEPS) return;
+  stepAt = performance.now();
+  STEPS.dataset.step = String(n);
+  for (const s of STEPS.querySelectorAll(".step")) {
+    const on = s.dataset.n === String(n);
+    s.classList.toggle("on", on);
+    s.inert = !on;
+  }
+  STEPS.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("on", i < n));
+  $("stepN").textContent = n > 3 ? "Done" : `${n} of 3`;
+}
+/* Move focus to a step's question, so a screen reader reads it out and Tab goes on to its choices. */
+function focusStep(n) {
+  if (n === 1) { sit.focus({ preventScroll: true }); return; }
+  STEPS.querySelector(`.step[data-n="${n}"] .stepq`)?.focus({ preventScroll: true });
+}
+/* Mark the chosen option in a step (aria-pressed), so going back shows what was picked. */
+function pressOnly(b) {
+  for (const x of b.parentNode.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+}
+/* The end of the steps: what was read from the sentence, with the step answers for stage and AI use, and "Something
+   else" as the work when the sentence named none. Shapes the page, shows the reply and the plan. */
+function finishSteps(read, known, welcome, lang = "") {
+  const a = { ...read }, k = known.filter(f => FIELDS.includes(f));
+  for (const f of ["audience", "experience"]) if (stepPick[f]) { a[f] = stepPick[f]; if (!k.includes(f)) k.push(f); }
+  if (!k.includes("role")) { a.role = work || "other"; k.push("role"); }
+  setAnswers(a, [...k, ...LISTS]);
+  showReply(answers(), k, welcome, lang);
+  showPlan(true);
+}
+if (STEPS) {
+  STEPS.querySelectorAll("[data-aud]").forEach(b => b.addEventListener("click", () => {
+    if (settling()) return;
+    stepPick.audience = b.dataset.aud;
+    pressOnly(b);
+    goStep(3);
+    focusStep(3);
+  }));
+  STEPS.querySelectorAll("[data-exp]").forEach(b => b.addEventListener("click", () => {
+    if (settling()) return;
+    stepPick.experience = b.dataset.exp;
+    pressOnly(b);
+    goStep(4);
+    focusStep(4);
+    readText(stepText);
+  }));
+  STEPS.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => {
+    const n = Number(STEPS.dataset.step) - 1;
+    goStep(n);
+    focusStep(n);
+  }));
+  STEPS.querySelector("[data-restart]").addEventListener("click", () => { goStep(1); focusStep(1); });
+}
+
+/* ---------- your kind of work ---------- */
+// Under the headline, the kinds of work (8 Dec 2026, the owner: "have the industries under the headline, instead of
+// the subcopy, when clicked the content is tailored to that profession, broadly for now"). Picking one puts what fits
+// that work first: this week's stories for its world, two prompts for it in TRY, the reading list's filter, and the
+// plan's kind of work. Picking it again goes back to everyone. The choice lasts the visit (sessionStorage), so the
+// section pages follow it too. Nothing is sent anywhere.
+// A pick also opens a quick start under the chips (#kit, src/work.js), the owner the same day: "something that quickly
+// adds value… just need an industry and there is an industry specific page". It opens only on a click, never on
+// arrival with a choice kept from earlier, so nothing under the headline moves while the page loads.
+const WORK_KEY = "hiaiWork";
+const WORK_HINT = "Pick yours for a quick start, and the page puts what fits your work first.";
+let work = "";
+/* Show which kind of work is picked (the pressed chip, the line under them, TRY's prompts) and keep it for the visit.
+   role: a key of roles.json; "other" or anything unknown means none. open: someone just picked it, so open the quick
+   start. */
+function showWork(role, open = false) {
+  work = Object.hasOwn(WORK, role) ? role : "";
+  document.querySelectorAll("[data-work]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.work === work)));
+  turnTo(work); // the headline stops on it: "Your design skills," (src/turn.js)
+  const kit = $("kit");
+  if (kit && work && open) {
+    kit.innerHTML = kitHtml(work, fromHere(workHref(work, ED?.key)));
+    kit.hidden = false;
+  } else if (kit && !work) kit.hidden = true;
+  if ($("workNote")) {
+    $("workNote").textContent = !work ? WORK_HINT : open ? `${WORK[work].chip}: here’s a quick start. The news and prompts below put your work first too.`
+      : `${WORK[work].chip}: stories, prompts and reading for your work come first.`;
+  }
+  renderDTry(work);
+  try {
+    if (work) sessionStorage.setItem(WORK_KEY, work);
+    else sessionStorage.removeItem(WORK_KEY);
+  } catch { /* private mode: the choice lasts this page only */ }
+}
+/* Tailor the page to a kind of work, or to everyone with "". open: as for showWork. */
+function pickWork(role, open = false) {
+  showWork(role, open);
+  setAnswers({ role: work || "other" }, ["role"]);
+  tailor(answers());
+  build();
+}
+document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => pickWork(b.dataset.work === work ? "" : b.dataset.work, true)));
+
+/* A kind of work's page (/for/creative/…): this week's stories with the ones for that work first, four of them. */
+function renderWorkNews(role) {
+  const w = WORK[role].world, all = localFirst(ISSUE.stories, ED?.near);
+  $("wNews").innerHTML = [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))].slice(0, 4).map(dnCard).join("");
+}
+// On one, that work is the visitor's for the rest of the visit, so the home page and the other pages follow it.
+const PAGE_WORK = document.documentElement.dataset.kind;
+if (PAGE_WORK && Object.hasOwn(WORK, PAGE_WORK)) {
+  showWork(PAGE_WORK);
+  renderWorkNews(PAGE_WORK);
+}
+// Each tool's own icon where we have one; the spark stays for the rest (src/work.js).
+document.querySelectorAll(".wti[data-icon]").forEach(s => { const h = toolIconHtml(s.dataset.icon, 28); if (h) s.innerHTML = h; });
 
 /* ---------- the question sheet and the nudge ---------- */
 let lastFocus = null;
@@ -596,13 +1020,14 @@ function showPlan(fromBox = false) {
   syncAI();
   const a = answers();
   tailor(a);
+  syncPicks(a);
   hideNudge(true);
   if (fromBox) {
     $("reply").scrollIntoView({ behavior: "smooth", block: "nearest" });
     return;
   }
   // Answers changed in the sheet after the box: keep the reply's summary in step with them.
-  if (!$("reply").hidden) showReply(a, ["audience", "role", "place"], lastWelcome, lastLang);
+  if ($("reply") && !$("reply").hidden) showReply(a, ["audience", "role", "place"], lastWelcome, lastLang);
   closeModal();
   setTimeout(() => $("plan").scrollIntoView({ behavior: "smooth" }), 60);
 }
@@ -611,6 +1036,11 @@ $("mclose").onclick = closeModal;
 $("ov").addEventListener("click", e => { if (e.target === $("ov")) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("ov").hidden) closeModal(); });
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openModal(b.getAttribute("data-open") || undefined)));
+// "People like you": each card's button starts the plan with that kind of work picked.
+document.querySelectorAll("[data-role]").forEach(b => b.addEventListener("click", () => {
+  if (Object.hasOwn(ROLES, b.dataset.role)) $("role").value = b.dataset.role;
+  openModal();
+}));
 // data-go links scroll smoothly; the plan adds one of its own after this runs, so listen on the document.
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-go]");
@@ -678,7 +1108,10 @@ function fillAds() {
   const seen = slots.filter(s => s.offsetParent !== null);
   const order = [...seen, ...slots.filter(s => !seen.includes(s))];
   // An ad whose image files aren't in src/images/ads is left out rather than shown broken.
-  const ready = ADS.ads.filter(a => Object.values(a.images || {}).every(p => adUrl(p)));
+  // Nor is a house ad for the page you're already on (This week's ad on the This week page).
+  const here = document.documentElement.dataset.page;
+  const ready = ADS.ads.filter(a => Object.values(a.images || {}).every(p => adUrl(p))
+    && !(here && a.link?.startsWith("#") && pageOf(a.link.slice(1)) === here));
   const picks = deal(ready, order.map(s => s.dataset.slot), today(), Math.random, ED ? ED.key : "");
   order.forEach((slot, i) => {
     const ad = picks[i];
@@ -686,6 +1119,7 @@ function fillAds() {
     slot.querySelector(".adbox").innerHTML = adHtml(ad, slot.dataset.slot, adUrl);
     slot.querySelector(".adlab").insertAdjacentHTML("beforeend", `<span class="adby"> · ${esc(ad.sponsor)}</span>`);
   });
+  pointLinks();
 }
 fillAds();
 
@@ -695,12 +1129,25 @@ function notYet() { $("nlStatus").textContent = "Not open yet, so nothing was se
 $("nlGo").addEventListener("click", notYet);
 $("nlEmail").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); notYet(); } });
 
+// A kind of work picked earlier in the visit, on this page or another.
+try { const saved = sessionStorage.getItem(WORK_KEY); if (saved) pickWork(saved); } catch { /* private mode: nothing kept */ }
 build();
 updateCount();
+pointLinks();
 // A link to /#ask goes to the box (the other pages' header button did this; it's removed for now). /#get-plan,
 // the older link, opens the question sheet.
-if (location.hash === "#ask") focusAsk();
+// The browser's own jump to #ask comes after this script and takes focus off the box, so wait for it.
+if (location.hash === "#ask") addEventListener("load", () => setTimeout(focusAsk, 0), { once: true });
 else if (location.hash === "#get-plan") openModal();
+else if (location.hash.length > 1) {
+  // Parts this script fills (a tool's review, say) weren't there when the browser looked for #id, so go there now.
+  const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t) requestAnimationFrame(() => t.scrollIntoView());
+}
 
-/* ---------- the top line: "HI AI" unfolds into "Human Intelligence boosted by AI" ---------- */
+/* ---------- the header's wordmark unfolds into "human intelligence, with ai support" ---------- */
 unfold();
+// and the headline turns through the kinds of work, unless one is picked
+turnKinds();
+// Everything's filled: a section page shows what's under its landing now (src/styles.css, "data-ready").
+document.documentElement.dataset.ready = "";

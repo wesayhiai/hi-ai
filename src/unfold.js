@@ -1,14 +1,21 @@
-// The top line of the home page: "We say HI AI." unfolds into "We say Human Intelligence boosted by AI." and folds
-// back, on a gentle loop.
+// The wordmark in the header: "hiai" unfolds into "human intelligence, with ai support" and folds back (the owner,
+// 8 Dec 2026: "the animated logo should be in the nav, lighter font colour and simpler font"; before that it was the
+// home page's top line, over the headline).
 //
-// The hidden letters are split into one span each and grown from font-size 0, so the words open up in place and wrap
-// like ordinary text. An invisible unfolded copy sits in the same grid cell, so the line always has room for the long
-// version and nothing below it moves. Without JavaScript the line just reads "We say HI AI."; screen readers get the
-// h1's hidden text instead of any of this.
+// The plain "hiai" stays in the page and holds the space; the unfolding line lies over it, so nothing in the header
+// moves. The hidden letters are split into one span each and grown from font-size 0, so the words open up in place,
+// in the wordmark's own face but light and grey (the owner: "actually use the same font just lighter weight and
+// colour"). While it's open the header carries the class "open":
+// an edition's name beside the mark steps aside, and on narrow phones so does "Human made, AI supported."
+//
+// The header stays on screen as you scroll, so it only plays while the page is near its top: it folds away once you
+// scroll down and waits until you're back. It also waits while the tab is hidden or someone is typing in the box.
+// Without JavaScript, and with reduced motion, it's the plain wordmark. Screen readers get the link's label.
 
-const HOLD_SHUT = 3200; // ms "HI AI" stays before unfolding
+const HOLD_SHUT = 4200; // ms the wordmark stays before unfolding
 const HOLD_OPEN = 4200; // ms the full phrase stays before folding back
 const STEP = 22; // ms between letters
+const NEAR_TOP = 160; // px scrolled, beyond which it stays folded
 
 /* Split each .x run into one span per letter, so each can grow on its own. */
 function split(line) {
@@ -32,35 +39,36 @@ function stagger(line, opening) {
   }
 }
 
-/* Start the loop on the home page's unfolding line, if there is one. Pauses while the visitor is typing in the box
-   or the line is off screen; with reduced motion it just shows the full phrase. */
+/* Start the loop on the header's wordmark, if the page has the unfolding one. */
 export function unfold() {
-  const box = document.querySelector(".unfold");
+  const box = document.querySelector(".top .unfold");
   const line = box && box.querySelector(".line");
-  if (!line) return;
+  const top = box && box.closest(".top");
+  if (!line || !top || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   split(line);
-  const ghost = line.cloneNode(true);
-  ghost.classList.add("ghost", "open");
-  box.insertBefore(ghost, line);
   box.classList.add("ready");
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    line.classList.add("open");
-    return;
-  }
-
-  let onScreen = true, typing = false, timer = 0;
-  const paused = () => !onScreen || typing || document.hidden;
+  let typing = false, timer = 0;
+  const near = () => scrollY < NEAR_TOP;
+  const set = open => {
+    stagger(line, open);
+    line.classList.toggle("open", open);
+    top.classList.toggle("open", open);
+  };
   const toggle = () => {
-    if (paused()) { timer = setTimeout(toggle, 600); return; }
     const opening = !line.classList.contains("open");
-    stagger(line, opening);
-    line.classList.toggle("open", opening);
+    if (opening && (!near() || typing || document.hidden)) { timer = setTimeout(toggle, 600); return; }
+    set(opening);
     timer = setTimeout(toggle, opening ? HOLD_OPEN : HOLD_SHUT);
   };
   timer = setTimeout(toggle, 1100);
 
-  new IntersectionObserver(es => { onScreen = es.some(e => e.isIntersecting); }).observe(box);
+  addEventListener("scroll", () => {
+    if (near() || !line.classList.contains("open")) return;
+    clearTimeout(timer);
+    set(false);
+    timer = setTimeout(toggle, HOLD_SHUT);
+  }, { passive: true });
   const sit = document.getElementById("sit");
   if (sit) {
     sit.addEventListener("focus", () => { typing = true; });
