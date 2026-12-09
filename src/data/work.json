@@ -1,10 +1,11 @@
 {
- "_about": "A page for each kind of work (8 Dec 2026, the owner: 'just need an industry and there is an industry specific page, best tools, news, guard rails etc'). Each key is a key of roles.json (not 'other'); the page is /for/<slug>/ and /<edition>/for/<slug>/, made at build time from index.html and roles.json (scripts/pages.mjs, src/work.js), with a stub at each path. chip: the button under the headline, in this order, and the page's title. skills: the word in the page's heading, 'Your <skills> skills, supported by AI.', and in the home page's turning headline unless word gives a shorter one (that line has to fit phones). world: the This week stories that go first (a key of stories.json worlds). guards: three keys of guardrails.json for this work. watch: one guardrail of its own for this work, shown first. disciplines (optional, Creative only so far, 8 Dec 2026, the owner: 'add creative and then specify more on the page, so design, art direction, copywriting etc'): the kinds of work inside it, each split into your skills and AI support, shown first on its page. Every line is short, true for anyone doing that work anywhere, and names no product.",
+ "_about": "A page for each kind of work (8 Dec 2026, the owner: 'just need an industry and there is an industry specific page, best tools, news, guard rails etc'). Each key is a key of roles.json (not 'other'); the page is /for/<slug>/ and /<edition>/for/<slug>/, made at build time from index.html and roles.json (scripts/pages.mjs, src/work.js), with a stub at each path. chip: the button under the headline, in this order, and the page's title. skills: the word in the page's heading, 'Your <skills> skills, supported by AI.', and in the home page's turning headline unless word gives a shorter one (that line has to fit phones). world: the This week stories that go first (a key of stories.json worlds). guards: three keys of guardrails.json for this work. watch: one guardrail of its own for this work, shown first. disciplines (optional, Creative only so far, 8 Dec 2026, the owner: 'add creative and then specify more on the page, so design, art direction, copywriting etc'): the kinds of work inside it, each split into your skills and AI support, shown first on its page. week (9 Dec 2026, the owner: 'much more relatable, much more refined to the roles'): three moments from a real week in that work, in its own words, shown above its tasks. others: real, published examples of people or teams in that work using AI, each with who, what, what stayed theirs, the source, its link and date; never an invented person or quote. Every line is short, true for anyone doing that work anywhere, and names no product.",
  "work": {
   "designer": {
    "slug": "creative", "chip": "Creative", "skills": "creative", "world": "creative",
    "guards": ["ethics", "disclose", "quality"],
    "watch": { "title": "Never ship a raw generation", "text": "Treat AI images and lines as sketches to react to. The idea, the words and the final file are yours to make and check." },
+   "week": [{ "when": "Monday", "text": "A client wants the campaign in six sizes by Thursday." }, { "when": "Wednesday", "text": "Feedback arrives as forty comments in three places." }, { "when": "Friday", "text": "A pitch next week, and the brief is two lines long." }],
    "disciplines": [
     { "name": "Design", "skills": "Layout, type and colour, and the system that holds a brand together.", "ai": "Resizes, extends and versions finished work for every channel." },
     { "name": "Art direction", "skills": "The idea, the look and the call on what’s right.", "ai": "Rough moodboards and references to react to, fast." },
@@ -17,57 +18,68 @@
   "creative": {
    "slug": "media", "chip": "Media", "skills": "media", "world": "creative",
    "guards": ["ethics", "privacy", "disclose"],
-   "watch": { "title": "Real faces and voices need a yes", "text": "Don’t upload, alter or clone a client’s or subject’s face or voice without their clear say-so." }
+   "watch": { "title": "Real faces and voices need a yes", "text": "Don’t upload, alter or clone a client’s or subject’s face or voice without their clear say-so." },
+   "week": [{ "when": "Monday", "text": "1,200 frames from Saturday’s wedding to cull." }, { "when": "Wednesday", "text": "An interview to cut down to sixty seconds, with subtitles." }, { "when": "Friday", "text": "A client asks to use your photos in a paid ad." }]
   },
   "writer": {
    "slug": "writing", "chip": "Writing", "skills": "writing", "world": "creative",
    "guards": ["disclose", "ethics", "privacy"],
-   "watch": { "title": "Check every fact and quote", "text": "AI invents figures, sources and quotes that sound right. Find the original before anything goes out under your name." }
+   "watch": { "title": "Check every fact and quote", "text": "AI invents figures, sources and quotes that sound right. Find the original before anything goes out under your name." },
+   "week": [{ "when": "Monday", "text": "Notes from three interviews, and a draft due Thursday." }, { "when": "Wednesday", "text": "The same story needed as a newsletter, a post and a script." }, { "when": "Friday", "text": "Last month’s campaign figures, and an update to write." }]
   },
   "dev": {
    "slug": "software", "chip": "Software", "skills": "software", "world": "office",
    "guards": ["quality", "privacy", "jobs"],
-   "watch": { "title": "Review it like a stranger wrote it", "text": "Read and test every line before it ships, and keep keys, passwords and customer data out of prompts." }
+   "watch": { "title": "Review it like a stranger wrote it", "text": "Read and test every line before it ships, and keep keys, passwords and customer data out of prompts." },
+   "week": [{ "when": "Monday", "text": "A bug report with no steps to reproduce it." }, { "when": "Wednesday", "text": "A module nobody on the team wrote, and a change it needs." }, { "when": "Friday", "text": "Tests to write before the release goes out." }]
   },
   "finance": {
    "slug": "finance", "chip": "Finance", "skills": "finance", "world": "office",
    "guards": ["privacy", "quality", "jobs"],
-   "watch": { "title": "Every figure gets checked", "text": "Remove names before statements go into a tool, and check each number and tax rule against the source." }
+   "watch": { "title": "Every figure gets checked", "text": "Remove names before statements go into a tool, and check each number and tax rule against the source." },
+   "week": [{ "when": "Monday", "text": "140 bank lines from month end that don’t match yet." }, { "when": "Wednesday", "text": "A client’s bag of receipts, and a VAT return due." }, { "when": "Friday", "text": "A café owner asks what their numbers actually mean." }]
   },
   "teacher": {
    "slug": "teaching", "chip": "Teaching", "skills": "teaching", "world": "office",
    "guards": ["privacy", "quality", "disclose"],
-   "watch": { "title": "Keep learners’ details out", "text": "Never paste names, marks or support needs into an AI tool, and follow your school’s or employer’s AI policy." }
+   "watch": { "title": "Keep learners’ details out", "text": "Never paste names, marks or support needs into an AI tool, and follow your school’s or employer’s AI policy." },
+   "week": [{ "when": "Monday", "text": "A class where some are years ahead and some are behind." }, { "when": "Wednesday", "text": "A quiz to write for tomorrow’s lesson." }, { "when": "Friday", "text": "Thirty report comments due next week." }]
   },
   "trades": {
    "slug": "trades", "chip": "Trades", "skills": "trade", "world": "trades",
    "guards": ["quality", "privacy", "cost"],
-   "watch": { "title": "Sizes and safety stay yours", "text": "Never take a measurement, quantity, price or safety step from AI without checking it against the spec and the regs." }
+   "watch": { "title": "Sizes and safety stay yours", "text": "Never take a measurement, quantity, price or safety step from AI without checking it against the spec and the regs." },
+   "week": [{ "when": "Monday", "text": "Three quotes to write up from the weekend’s site visits." }, { "when": "Wednesday", "text": "Five messages asking “can you come today?”" }, { "when": "Friday", "text": "A new kind of job, and the regs to check first." }]
   },
   "hospitality": {
    "slug": "hospitality", "chip": "Hospitality", "skills": "hospitality", "world": "trades",
    "guards": ["privacy", "quality", "cost"],
-   "watch": { "title": "A person checks allergens", "text": "Never let AI write or change allergen or dietary information. Check every menu line against the recipe." }
+   "watch": { "title": "A person checks allergens", "text": "Never let AI write or change allergen or dietary information. Check every menu line against the recipe." },
+   "week": [{ "when": "Monday", "text": "A two-star review from Saturday night." }, { "when": "Wednesday", "text": "Next week’s rota, with two people off." }, { "when": "Friday", "text": "Guests writing in English, German and Spanish." }]
   },
   "admin": {
    "slug": "admin", "chip": "Admin", "skills": "admin", "world": "office",
    "guards": ["privacy", "quality", "jobs"],
-   "watch": { "title": "Read it before it sends", "text": "Check every AI-drafted email, invite or invoice before it goes out. Wrong names and dates are the usual slips." }
+   "watch": { "title": "Read it before it sends", "text": "Check every AI-drafted email, invite or invoice before it goes out. Wrong names and dates are the usual slips." },
+   "week": [{ "when": "Monday", "text": "Ninety emails since Friday." }, { "when": "Wednesday", "text": "Three quotes for the same job, all laid out differently." }, { "when": "Friday", "text": "A new starter on Monday, and no checklist." }]
   },
   "projects": {
    "slug": "project-management", "chip": "Project management", "skills": "project management", "word": "planning", "world": "office",
    "guards": ["quality", "privacy", "disclose"],
-   "watch": { "title": "Dates and promises stay yours", "text": "AI guesses estimates and deadlines with confidence. Check each one with the people doing the work before you commit to it." }
+   "watch": { "title": "Dates and promises stay yours", "text": "AI guesses estimates and deadlines with confidence. Check each one with the people doing the work before you commit to it." },
+   "week": [{ "when": "Monday", "text": "A status report due to the sponsor by noon." }, { "when": "Wednesday", "text": "Two people booked on three projects at once." }, { "when": "Friday", "text": "The launch is slipping, and the client doesn’t know yet." }]
   },
   "support": {
    "slug": "sales-and-support", "chip": "Sales and support", "skills": "sales and support", "word": "sales", "world": "office",
    "guards": ["privacy", "disclose", "quality"],
-   "watch": { "title": "No promises it can’t keep", "text": "AI can offer refunds, dates or features that don’t exist. Check each reply against your real policy before it goes." }
+   "watch": { "title": "No promises it can’t keep", "text": "AI can offer refunds, dates or features that don’t exist. Check each reply against your real policy before it goes." },
+   "week": [{ "when": "Monday", "text": "A long thread from an unhappy customer." }, { "when": "Wednesday", "text": "A renewal call tomorrow with someone you’ve never spoken to." }, { "when": "Friday", "text": "The same five questions, again." }]
   },
   "manager": {
    "slug": "managing-people", "chip": "Managing people", "skills": "people", "world": "office",
    "guards": ["jobs", "privacy", "disclose"],
-   "watch": { "title": "People decisions stay human", "text": "Don’t let AI decide hiring, pay or performance. Keep staff details out, and tell your team how you use it." }
+   "watch": { "title": "People decisions stay human", "text": "Don’t let AI decide hiring, pay or performance. Keep staff details out, and tell your team how you use it." },
+   "week": [{ "when": "Monday", "text": "A one-to-one with someone who wants to grow." }, { "when": "Wednesday", "text": "A job ad to write for a role you need filled." }, { "when": "Friday", "text": "Feedback you’ve been putting off giving." }]
   }
  }
 }

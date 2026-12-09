@@ -102,7 +102,7 @@ export function buildPlan(a) {
     .sort((x, y) => y.score - x.score || x.i - y.i);
   const tasks = ranked.slice(0, 4).map(({ t }) => {
     const owned = a.tools.find(k => t.tools[k]);
-    return { title: t.title, ai: t.ai, craft: t.craft, own: !!owned, tool: owned ? t.tools[owned] : t.free, links: taskLinks(owned, t.free) };
+    return { title: t.title, ai: t.ai, craft: t.craft, own: !!owned, tool: owned ? t.tools[owned] : t.free, links: taskLinks(owned, t.free), example: t.example ?? "" };
   });
   const budget = Number(a.budget);
   const guardKeys = ["quality", "disclose"];

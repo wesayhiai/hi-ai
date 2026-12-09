@@ -160,3 +160,48 @@ test("the header's wordmark unfolds into human intelligence, with ai support, an
   assert.match(src, /<h1><span class="vh">Your skills, supported by AI\.<\/span><span class="big" aria-hidden="true">Your <span class="kinds"/);
   assert.doesNotMatch(src.slice(src.indexOf('<section class="hero">')), /class="unfold"/);
 });
+
+// 9 Dec 2026, the owner: "the tailoring and plans should be much more relatable, much more refined to the roles".
+const BANNED = /plain English|human intelligence|game.?chang|supercharg|unlock|revolutionar|best.in.class|power.?up/i;
+const unesc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+test("every kind of work has six jobs in its own words, each with a ready prompt", () => {
+  /** The plan picks four of the six by time sink, the page shows all six, and each prompt has [brackets] to fill. */
+  for (const [k] of KINDS) {
+    const tasks = ROLES[k].tasks;
+    assert.equal(tasks.length, 6, `${k}: six jobs`);
+    assert.equal(new Set(tasks.map(t => t.title)).size, 6, `${k}: no job twice`);
+    for (const t of tasks) {
+      assert.match(t.example ?? "", /\[[^\]]+\]/, `${k}: "${t.title}" has a prompt with [brackets]`);
+      assert.ok(t.example.length <= 420, `${k}: "${t.title}" prompt fits a card (${t.example.length})`);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(ROLES), BANNED);
+});
+
+test("a kind of work's page: a week in it, every prompt, and how others do it", () => {
+  /** Three moments from a real week sit above the jobs; the prompts section has one per job; the others section is
+      there even before its stories are. */
+  for (const [k, w] of KINDS) {
+    const h = workFrom(src, k);
+    assert.equal(w.week?.length, 3, `${k}: three moments`);
+    for (const m of w.week) assert.ok(h.includes(unesc(m.text)), `${k}: "${m.text}" on the page`);
+    assert.equal([...h.matchAll(/data-src="wp\d+"/g)].length, ROLES[k].tasks.length, `${k}: a prompt per job`);
+    for (const o of w.others ?? []) {
+      assert.match(o.url, /^https:\/\/[^\s]+$/, `${k}: ${o.who}`);
+      assert.match(o.date, /^\d{4}-\d{2}-\d{2}$/, `${k}: ${o.who}`);
+      assert.ok(o.who && o.what && o.stayedHuman && o.source, `${k}: ${o.who} is complete`);
+      assert.ok(h.includes(unesc(o.who)), `${k}: ${o.who} on the page`);
+    }
+  }
+});
+
+test("the quick start carries the first job's prompt, with a Copy button that copies it", () => {
+  /** The prompt is the thing someone can use in the next minute, so it's in the quick start, not only on the page. */
+  for (const [k] of KINDS) {
+    const h = kitHtml(k, workHref(k));
+    assert.ok(h.includes(unesc(ROLES[k].tasks[0].example)), `${k}: the prompt`);
+    assert.match(h, /data-src="kitPr"/);
+    assert.match(h, /id="kitPr"/);
+  }
+});

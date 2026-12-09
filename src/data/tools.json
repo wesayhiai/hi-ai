@@ -36,7 +36,8 @@
     "url": "https://www.techradar.com/computing/creative-software/adobe-firefly-ai-video-editor-review",
     "rating": null,
     "gist": "Affordable, with a generous free tier and accurate images. The video tools and the assistant were still early. This review came out before the November update."
-   }
+   },
+   "suite": "adobe"
   },
   {
    "name": "Canva",
@@ -72,7 +73,8 @@
     "url": "https://www.techradar.com/ai-platforms-assistants/canva-claims-its-new-ai-image-generator-is-second-only-to-openai-so-i-put-canva-craft-and-chatgpt-head-to-head-in-5-image-tests-using-their-free-versions-to-see-which-one-really-comes-out-on-top",
     "rating": null,
     "gist": "In five image tests on the free plans, the reviewer preferred ChatGPT overall, but Canva came close. Canva’s free AI allowance runs out much sooner."
-   }
+   },
+   "suite": "canva"
   },
   {
    "name": "ChatGPT",
@@ -180,7 +182,8 @@
     "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/copilot-worked-best-when-i-knew-what-i-wanted-chatgpt-was-better-when-i-didnt-i-tested-both-ai-assistants-in-word-and-i-wasnt-expecting-the-difference-to-be-so-obvious",
     "rating": null,
     "gist": "Copilot’s deeper Word integration made it better for quick, exact edits. ChatGPT was more flexible for fuzzier problems. The test covered Word only."
-   }
+   },
+   "suite": "m365"
   },
   {
    "name": "Gemini",
@@ -216,7 +219,8 @@
     "url": "https://www.techradar.com/ai-platforms-assistants/googles-new-gemini-4-hydrogen-promises-to-fix-one-of-the-most-annoying-things-about-ai-having-to-ask-it-the-same-thing-over-and-over-again-i-tried-it-and-im-impressed",
     "rating": null,
     "gist": "Over a weekend project, Hydrogen remembered the writer’s requirements and needed far fewer follow-up prompts. It is one writer’s test, not a full review."
-   }
+   },
+   "suite": "google"
   }
  ]
 }

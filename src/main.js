@@ -62,6 +62,7 @@ const SIZES = {
   half: "(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw",
   thumb: "88px",
   role: "(min-width: 1100px) 240px, 28vw",
+  kit: "(min-width: 1000px) 280px, (min-width: 600px) 45vw, 1px",
   dnews: "(min-width: 1000px) 420px, (min-width: 700px) 45vw, 90vw",
 };
 /* Placeholder tints for story pictures, in turn, while a story has no photo. */
@@ -433,7 +434,9 @@ function build() {
   p.tasks.forEach((t, i) => {
     h += `<article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3><span class="cost${t.own ? " have" : ""}">${t.own ? "Likely in your plan" : "Free tier"}</span></header>`
       + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
-      + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}${linkRow(t.own ? "Official page" : "Free to try", t.links)}</div></article>`;
+      + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}${linkRow(t.own ? "Official page" : "Free to try", t.links)}</div>`
+      + (t.example ? `<div class="tpr"><b>Try this prompt</b><p class="pr" id="pp${i + 1}">${esc(t.example)}</p><p class="row"><button class="btn alt sm cp" type="button" data-src="pp${i + 1}">Copy</button><span class="ok" role="status"></span></p></div>` : "")
+      + `</article>`;
   });
   h += `<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your craft</h3><p>${esc(p.craft)} Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>`;
   h += `<h2 class="ph">Guardrails</h2><div class="grid2">${p.guardrails.map(g => `<div class="tile"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`
@@ -962,7 +965,8 @@ function showWork(role, open = false) {
   turnTo(work); // the headline stops on it: "Your design skills," (src/turn.js)
   const kit = $("kit");
   if (kit && work && open) {
-    kit.innerHTML = kitHtml(work, fromHere(workHref(work, ED?.key)));
+    kit.innerHTML = kitHtml(work, fromHere(workHref(work, ED?.key)), { photo: imgHtml(ROLES[work].images?.[0], SIZES.kit), to: siteHref });
+    fillIcons(kit);
     kit.hidden = false;
   } else if (kit && !work) kit.hidden = true;
   if ($("workNote")) {
@@ -997,8 +1001,11 @@ if (PAGE_WORK && Object.hasOwn(WORK, PAGE_WORK)) {
   showWork(PAGE_WORK);
   renderWorkNews(PAGE_WORK);
 }
-// Each tool's own icon where we have one; the spark stays for the rest (src/work.js).
-document.querySelectorAll(".wti[data-icon]").forEach(s => { const h = toolIconHtml(s.dataset.icon, 28); if (h) s.innerHTML = h; });
+/* Each tool's own icon where we have one; the spark stays for the rest (src/work.js). */
+function fillIcons(root = document) {
+  root.querySelectorAll(".wti[data-icon]").forEach(s => { const h = toolIconHtml(s.dataset.icon, 28); if (h) s.innerHTML = h; });
+}
+fillIcons();
 
 /* ---------- the question sheet and the nudge ---------- */
 let lastFocus = null;
@@ -1101,12 +1108,16 @@ function offerEdition(where) {
 $("edNo").onclick = hideEdition;
 $("edGo").addEventListener("click", hideEdition);
 
-document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", () => {
-  copyText($(b.getAttribute("data-src")).textContent, b.parentNode.querySelector(".ok"));
-}));
+// Every Copy button copies the text of the element it names, including ones put on the page later (the plan's prompts,
+// the quick start's), so one listener on the page serves them all.
+document.addEventListener("click", e => {
+  const b = e.target.closest?.(".cp");
+  if (b && $(b.getAttribute("data-src"))) copyText($(b.getAttribute("data-src")).textContent, b.parentNode.querySelector(".ok"));
+});
 
 /* ---------- images, ads and the weekly email ---------- */
-fillSlots(SECTION_IMAGES);
+// The sections' pictures, and each kind of work's photo on its page (roles.json "images", slot data-img="role-<key>").
+fillSlots({ ...SECTION_IMAGES, ...Object.fromEntries(Object.entries(ROLES).map(([k, r]) => [`role-${k}`, r])) });
 
 /* Today as "YYYY-MM-DD" in the visitor's time zone, for ads' from and until dates. */
 function today() {
