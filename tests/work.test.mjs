@@ -205,3 +205,14 @@ test("the quick start carries the first job's prompt, with a Copy button that co
     assert.match(h, /id="kitPr"/);
   }
 });
+
+test("each kind of work has news of its own and real examples of others doing it", () => {
+  /** The owner: "genuine content". At least three dated stories tagged with each kind of work, and at least one
+      published example of people in it using AI. The weekly refresh keeps the stories coming (docs/refresh.md). */
+  for (const [k, w] of KINDS) {
+    const own = ISSUE.stories.filter(s => s.roles?.includes(k));
+    assert.ok(own.length >= 3, `${k}: ${own.length} stories of its own`);
+    assert.ok(own.filter(s => s.date).length >= 3, `${k}: three of them dated`);
+    assert.ok((w.others ?? []).length >= 1, `${k}: an example of others doing it`);
+  }
+});

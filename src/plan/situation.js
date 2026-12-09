@@ -221,6 +221,10 @@ function firstAt(text, words) {
 const allIn = (text, table) => Object.entries(table)
   .map(([k, words]) => [k, firstAt(text, words)]).filter(([, i]) => i > -1).sort((a, b) => a[1] - b[1]).map(([k]) => k);
 
+/* The kinds of work some text is about (keys of roles.json), in the order they first come up: the weekly refresh
+   (scripts/refresh.mjs) tags news candidates with it, using the same words the situation box reads. */
+export const rolesIn = text => allIn(norm(text), ROLE_WORDS);
+
 /* A best guess from the visitor's words, in the same shape as the AI's reply, for readSituation(). Only what the
    words clearly say; everything else stays null or empty so the page keeps its own choices. */
 export function guessFromText(note) {

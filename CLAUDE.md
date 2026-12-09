@@ -54,7 +54,9 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `this-week/`, `podcasts/`, `videos/`, `try-it/`, `tools/`, `communities/`, `near-you/`, `our-promise/`, `good-to-know/` (and the same under `mallorca/`) | Stubs. The build makes each section page from `index.html` (see "Pages"). Edit `index.html`, not these. |
 | `for/<slug>/` (and the same under `mallorca/`) | Stubs. The build makes each kind of work's page (see "Pages for each kind of work"). Edit `src/work.js` and its data, not these. |
 | `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`), each section page (`pageFrom()`) and each kind of work's page (`workFrom()`), used by `vite.config.js`. |
-| `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its two prompts (`workTries()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
+| `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its prompts (`workTries()`), the tools made for it (`roleTools()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
+| `src/match.js` | Matching content to a kind of work (`forWork()`): what's tagged with it (`roles`) first, then its world, newest first. Used for the stories, the reading list and the work pages. |
+| `src/data/sources.json`, `scripts/refresh.mjs`, `docs/refresh.md` | The weekly refresh: the trusted sources per kind of work, the script that reads their feeds and reports what's stale (`content/inbox/<date>.json`, not committed), and the runbook the Sunday session follows (see "Keeping it current"). |
 | `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, with ai support", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
@@ -505,6 +507,13 @@ needs its role in `roles.json` (the parity test only picks the prototype's roles
 entry in `work.json`, its pill and turning word in `index.html`, its stubs and its words in `ROLE_WORDS`
 (`src/plan/situation.js`).
 
+- Each kind of work has six jobs in `roles.json`, named as people in that work would ("Month-end bank
+  reconciliations", "Quotes from your site notes and photos", "Report comments and feedback"; the owner, 9 Dec 2026:
+  "much more relatable, much more refined to the roles"). Each has `example`, a ready prompt with [brackets] to fill,
+  which the plan shows under the task with a Copy button, the quick start shows for the first job, TRY shows for the
+  first three and the page shows for all six. The plan still picks four by time sink. The parity test swaps
+  `roles.json` into the prototype before comparing, so the prototype stays the reference for ranking, tools,
+  guardrails, weeks and local help, not for the jobs' words.
 - `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
   <skills> skills, supported by AI.", and in the home page's turning headline unless `word` is shorter), the
   stories' world that goes first, three guardrail keys from
@@ -512,13 +521,24 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   `roles.json`'s but "other", in the pills' order; the test checks the pills' words match. Optional `disciplines`
   (Creative only: Design, Art direction, Copywriting, Illustration, Motion, Brand and strategy), each split into
   your skills and AI support, make an "Every creative craft" section first on that page, with its own landing link.
+  `week`: three moments from a real week in that work ("Monday: 140 bank lines from month end that don’t match yet"),
+  shown above its jobs. `others`: real, published examples of people or teams in that work using AI (who, what, what
+  stayed theirs, the source, its link and date), for "How others in … use it"; never an invented person or quote.
+- Its photo is `roles.json`'s `images` (CC0, in `src/images/roles/`): beside the landing's heading (slot
+  `data-img="role-<key>"`, filled by `main.js`, with the split circle on its corner), on top of the quick start's
+  link to the page, and beside the plan's summary.
+- Tools made for a kind of work carry `roles` in `tools.json` (the six assistants anyone can use have none, and
+  `suite` says which kind of tool a task names they stand for: Copilot for `m365`…). The work page's Tools section
+  shows them first, the quick start names them, the dashboard's strip puts them before the assistants, and the
+  tools page groups every tool by the kind of work it's for, the visitor's own first.
 - The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,
   links to the sections; no switcher to the other kinds of work, the owner: "remove this from the landing of the
   individual sector pages"), then Where AI can help (each task's
   your skills / AI support split and its free way in), Tools worth knowing (each paid tool the tasks name, in
   alphabetical order, with what to use it for, its official page and our review where there is one, then the free
-  assistants), This week (four stories, that work's world first, filled by `main.js` with their photos), Guardrails
-  (the watch-out, then the three) and two prompts to copy, with "Tell us your situation" for the full plan. Ads,
+  assistants), This week (that work's own stories first, newest first, at least four and up to six, filled by
+  `main.js` with their photos and dates, and "Updated …" from the data), How others in … use it, Guardrails (the
+  watch-out, then the three) and a prompt for each job, with "Tell us your situation" for the full plan. Ads,
   plan and weekly email as on the other pages. Everything comes from data that's already checked.
 - `<html>` has `data-page="for/<slug>"` (two folders down, which `main.js` uses for relative links) and
   `data-kind="<role>"`. Never `data-work` there: the pills are found by `[data-work]`, and an `<html data-work>`
@@ -650,5 +670,23 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
 ## Not built yet (handoff tasks 3 and 4)
 
 - Newsletter sign-up with double opt-in (the band on the home page is a placeholder that sends nothing).
-- The weekly content pipeline: drafts the next issue from `docs/sources.md`, holds it for approval, stamps
-  "last updated" on approval. `stories.json` and `feed.json` are the formats it should write.
+- Writing the weekly stories automatically: the refresh (see "Keeping it current") finds and tags candidates, and a
+  person or a Claude session writes them up and checks them at the source.
+
+## Keeping it current (9 Dec 2026)
+
+The owner: "a way to keep it current going forward, so this is the hub for human and AI working together". Every
+Sunday at 08:00 a scheduled Claude task on the owner's Mac ("HI AI: weekly refresh") follows `docs/refresh.md`:
+
+- `node scripts/refresh.mjs` reads the trusted sources' feeds (`src/data/sources.json`), keeps the last 10 days'
+  stories about AI, tags them by kind of work (the source's own `roles`, plus `rolesIn()` from
+  `src/plan/situation.js`, the same words the situation box reads), drops links the site already has, and writes
+  `content/inbox/<date>.json`. It prints what's stale: kinds of work with fewer than three stories from the last 21
+  days, old stories, tool checks over 30 days, and the reading list and podcasts. It never edits the site's data.
+- The session writes the stories in the house style from the originals, adds CC0 photos, rechecks tools, runs the
+  tests, build and link check, and publishes the private artifact "HI AI, this week's update" (never a design
+  version's preview). Then it asks the owner one question. **Nothing goes live without the owner's yes for that
+  week**, and the scheduled task's prompt says so too.
+- Every story has `roles` and `date`. The cards show the date, and the work pages say "Updated …" from the newest.
+  `tests/match.test.mjs` checks every `roles` tag is a real kind of work and no date is in the future;
+  `tests/refresh.test.mjs` checks the feed reading, the tagging, the stale report and `sources.json`, offline.

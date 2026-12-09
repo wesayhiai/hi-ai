@@ -1,4 +1,7 @@
-# Sources used so far (for the weekly pipeline)
+# Sources used so far
+
+The trusted sources for each kind of work, with their feeds, are in `src/data/sources.json`: the weekly refresh
+(`scripts/refresh.mjs`, `docs/refresh.md`) reads them. This page lists the other sources the site has used, by type.
 
 Mix of types, always labelled on the page (news, independent research, government, industry, workers and unions, universities).
 

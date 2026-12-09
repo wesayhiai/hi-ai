@@ -154,6 +154,10 @@
   {
    "title": "Tool watch: Adobe’s AI assistant spreads",
    "type": "Industry",
+   "roles": [
+    "designer",
+    "creative"
+   ],
    "worlds": [
     "creative",
     "business"
@@ -236,6 +240,9 @@
   {
    "title": "Trades: AI is creating work for people with tools",
    "type": "Industry data",
+   "roles": [
+    "trades"
+   ],
    "worlds": [
     "trades",
     "early"
@@ -289,6 +296,10 @@
      "alt": "An espresso machine pouring coffee into a cup.",
      "credit": "Photo: Rawpixel Ltd, Flickr (CC0)"
     }
+   ],
+   "roles": [
+    "admin",
+    "manager"
    ]
   },
   {
@@ -323,6 +334,9 @@
   {
    "title": "Students: nearly everyone uses AI, but is it making them sharper?",
    "type": "Universities",
+   "roles": [
+    "teacher"
+   ],
    "worlds": [
     "early"
    ],
@@ -385,6 +399,9 @@
   {
    "title": "Tourism on the island: AI on the routine, people on the rest",
    "type": "Local press, with company statements",
+   "roles": [
+    "hospitality"
+   ],
    "worlds": [
     "business",
     "office",
@@ -441,6 +458,942 @@
      "credit": "Photo: westernhunan, Flickr (CC0)"
     }
    ]
+  },
+  {
+   "title": "Illustrators’ survey: almost half say they’ve lost work to AI images",
+   "type": "Workers and unions",
+   "roles": [
+    "designer"
+   ],
+   "worlds": [
+    "creative"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-10-13",
+   "story": "The Association of Illustrators asked 549 illustrators for its report AI and the Future of Illustration, building on a 2025 survey of 5,000. 46% say they know they’ve lost work to clients choosing generative AI, up from 32% in 2025, and 62% have seen AI images in briefs or moodboards. 36% have been asked to copy, refine or redraw AI images, and 98% want to be asked before their work is used to train AI.",
+   "soWhat": "If a brief arrives with AI images in it, talk early about what you’re being asked to do, and price redrawing or refining as the real work it is. Your own style and judgement are what clients come to you for.",
+   "keepInMind": "The AOI speaks for illustrators, and people who’ve lost work may be keener to answer a survey like this. 549 people is a modest sample.",
+   "links": [
+    {
+     "text": "Read it on the AOI",
+     "url": "https://theaoi.com/2026/10/13/ai-and-the-future-of-illustration/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "D&AD: new creatives feel ready, but junior roles are changing fast",
+   "type": "Research",
+   "roles": [
+    "designer",
+    "writer"
+   ],
+   "worlds": [
+    "creative",
+    "early"
+   ],
+   "date": "2026-12-03",
+   "story": "D&AD’s New Blood Early Careers Report, A Work in Progress, heard from 3,444 emerging creatives, plus judges and educators, between April and September 2026. 43% said the role they’re aiming for only partly exists, 84% of practitioners said entry-level roles have changed in the last three to five years, and about two-thirds of practitioners said AI has significantly changed junior roles. 65% of new creatives found it harder to get in, most often for lack of a network or experience.",
+   "soWhat": "If you’re starting out, look for the things the report recommends: real briefs, mentoring and paid placements. If you hire, being clear about what a junior role involves now helps everyone.",
+   "keepInMind": "D&AD runs New Blood, so it has a stake in how early careers work. Feeling ready isn’t the same as knowing the job: 73% felt prepared, but only 14% were very clear on what an agency role involves.",
+   "links": [
+    {
+     "text": "Read it on D&AD",
+     "url": "https://dandad.org/insights/learning/emerging-creative-report"
+    },
+    {
+     "text": "Read it on Creative Bloq",
+     "url": "https://www.creativebloq.com/news/creative-jobs-are-changing-faster-than-students-can-prepare-for-them-a-new-report-finds"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Norman Foster: AI may make design more uniform, and real creativity more valuable",
+   "type": "Industry",
+   "roles": [
+    "designer"
+   ],
+   "worlds": [
+    "creative"
+   ],
+   "date": "2026-12-07",
+   "story": "In his Dezeen Awards keynote at the Royal Opera House on 24 November, Norman Foster said AI could make design “more and more uniform”. He also said it will make people who are truly creative more valuable, and that value judgements still need people. He compared it with earlier shifts like CAD and BIM: the tools change, creativity stays constant.",
+   "soWhat": "If lots of work starts from the same AI tools, a point of view of your own stands out more. Treat AI like any other tool in the studio and keep the judgement calls yours.",
+   "keepInMind": "This is one architect’s view, given in a speech, not research.",
+   "links": [
+    {
+     "text": "Read it on Dezeen",
+     "url": "https://www.dezeen.com/2026/12/07/norman-foster-ai-artificial-intelligence-dezeen-awards/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "New York Times asks photographers to skip Photoshop 2027 over AI labels",
+   "type": "Industry",
+   "roles": [
+    "creative"
+   ],
+   "worlds": [
+    "creative"
+   ],
+   "date": "2026-12-07",
+   "story": "The New York Times has told contributing photographers not to use Photoshop 2027 (version 28.0.0 and later) on assignments. Some of its functions use generative AI without the user noticing, and the file’s metadata may then mark the photo as AI-generated. Photographers are being advised to roll back to Photoshop 2026 (version 27.0).",
+   "soWhat": "If you deliver to news clients, check your files’ metadata before you send them, and know which edits in your software use generative AI. Clean, honest files are part of the craft now.",
+   "keepInMind": "Videomaker reports the guidance second-hand, and Adobe hadn’t commented when it was published. Creative Bloq notes that Canva and Maxon now let people switch generative AI off.",
+   "links": [
+    {
+     "text": "Read it on Videomaker",
+     "url": "https://www.videomaker.com/news/ai-flags-push-new-york-times-photographers-off-photoshop-2027/"
+    },
+    {
+     "text": "Read it on Creative Bloq",
+     "url": "https://www.creativebloq.com/news/after-the-nyt-photoshop-ban-theres-an-obvious-way-for-adobe-to-recover-trust"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "UK actors back the first film and TV deal with AI protections",
+   "type": "Workers and unions",
+   "roles": [
+    "creative",
+    "projects"
+   ],
+   "worlds": [
+    "creative"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-12-02",
+   "story": "About 8,000 Equity members voted, 98% in favour on a 66% turnout, for new agreements with the producers’ body Pact. From 1 January 2027, for three years, performers get 48 hours’ notice before being scanned, payment when digital replicas are made or used, protections around synthetic performers and limits on sales of their data for AI training. It’s the first UK-wide deal of its kind.",
+   "soWhat": "If you shoot or produce with actors, build the notice and consent steps into your schedule and paperwork. Consent is given production by production, not once for everything.",
+   "keepInMind": "CineD points out that the deal doesn’t explicitly stop performers’ work being used for AI training, and ordinary VFX scans aren’t covered.",
+   "links": [
+    {
+     "text": "Read it on Screen Daily",
+     "url": "https://www.screendaily.com/news/uk-equity-members-vote-overwhelmingly-in-favour-of-pact-film-and-tv-agreements/5223000.article"
+    },
+    {
+     "text": "Read it on CineD",
+     "url": "https://www.cined.com/equity-and-pact-agree-first-uk-wide-ai-protections-for-film-and-tv-performers/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "David Fincher on using AI to put the best takes together",
+   "type": "Industry",
+   "roles": [
+    "creative"
+   ],
+   "worlds": [
+    "creative"
+   ],
+   "date": "2026-11-29",
+   "story": "David Fincher explained that on Cliff Booth, AI was used to re-lip shots so the best audio take could sit with the best picture take, working with editor Kirk Baxter. ADR made up about 5% of the dialogue; an earlier quote that seemed to say most of it was AI actually referred to AI clean-up of one scene’s audio. He also described a possible future where only the master shot is filmed and close-ups come from AI.",
+   "soWhat": "For editors, this is a new way to choose performances, and the choosing is still the craft. Camera and sound crews may want to follow how it changes what gets shot on set.",
+   "keepInMind": "This is one director’s practice on a big-budget film. CineD notes the future he describes could mean less work for camera crews and actors.",
+   "links": [
+    {
+     "text": "Read it on CineD",
+     "url": "https://www.cined.com/david-fincher-explains-ai-use-in-cliff-booth-re-lipped-takes-and-a-future-where-only-the-master-is-shot/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Half of people now use AI tools weekly, but few want news made entirely by AI",
+   "type": "Research",
+   "roles": [
+    "writer"
+   ],
+   "worlds": [
+    "creative",
+    "office"
+   ],
+   "date": "2026-10-29",
+   "story": "The Reuters Institute’s Generative AI and News Report 2026 surveyed about 2,000 people in each of nine countries in August and September 2026. Weekly use of generative AI tools rose from 34% to 51%, but only 9% use them for news. Just 12% are comfortable with news made entirely by AI, rising to 19% with some human oversight, and people are more at ease with AI for translation and spelling than for commentary.",
+   "soWhat": "Readers are happy for AI to help with the basics, but want a person behind the views and the judgement. Be open about where AI helped: people who feel its use is being hidden tend to be more doubtful.",
+   "keepInMind": "It’s an online YouGov survey across nine countries, so it shows broad attitudes rather than any one audience.",
+   "links": [
+    {
+     "text": "Read it on the Reuters Institute",
+     "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "A third of UK businesses now use AI, double last year",
+   "type": "Official",
+   "roles": [
+    "writer",
+    "finance"
+   ],
+   "worlds": [
+    "business",
+    "office"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-10-29",
+   "story": "The government’s AI adoption survey of 3,503 UK businesses, carried out between January and April 2026, found 32% now use AI, up from 16% in 2025. Among those using it, 81% use it for admin and 71% for marketing, and half report modest productivity gains. 81% say a person checks what AI produces, and firms trust it more for drafting and summarising than for high-stakes work.",
+   "soWhat": "Marketing is one of the main places firms use AI, so getting good at briefing it and checking what comes back is worth the effort. Keeping a person on the final call is what most firms already do.",
+   "keepInMind": "Businesses reported their own use, and only 14% said AI is of high or critical importance to them so far.",
+   "links": [
+    {
+     "text": "Read it on GOV.UK",
+     "url": "https://www.gov.uk/government/publications/ai-adoption-survey-2026"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "First payments go out to authors in the Anthropic book settlement",
+   "type": "Workers and unions",
+   "roles": [
+    "writer"
+   ],
+   "worlds": [
+    "creative"
+   ],
+   "places": [
+    "us"
+   ],
+   "date": "2026-11-23",
+   "story": "The Authors Guild says the first payments in the Bartz v. Anthropic settlement were being sent in the week of 23 November. About 70% of each payment, $2,203.56 per work, comes first; the rest follows once Anthropic pays in the remaining funds, due within 30 days of its stock market listing. Disputed claims will be paid later, and the default split between author and publisher for trade books is 50/50.",
+   "soWhat": "If you’ve had books published, it’s worth checking whether your titles are on the claims list. The Guild’s update walks through the steps.",
+   "keepInMind": "This is a US class action, and the details come from the Authors Guild’s own update to writers.",
+   "links": [
+    {
+     "text": "Read it on the Authors Guild",
+     "url": "https://authorsguild.org/news/anthropic-settlement-update-check-your-claim-by-november-20/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Open source survey: AI speeds up coding, and fills maintainers’ inboxes",
+   "type": "Research",
+   "roles": [
+    "dev"
+   ],
+   "worlds": [
+    "office"
+   ],
+   "date": "2026-10-21",
+   "story": "A Linux Foundation survey reported by The Register found maintainers estimate about a quarter of incoming pull requests are AI “slop”, rising to 31% on large projects. Developers said AI cut the time they spend writing code by 52% on average and 71% said it lowers the barrier to contributing, but 21% said it slowed them down on complex tasks. Only 35% of projects have a formal policy on generative AI, and 32% have none and no plans for one.",
+   "soWhat": "Before you send an AI-assisted change to someone else’s project, read it, test it and make sure you can explain it. Check whether the project has an AI policy first.",
+   "keepInMind": "These are survey answers and estimates from people in open source, not measured data.",
+   "links": [
+    {
+     "text": "Read it on The Register",
+     "url": "https://www.theregister.com/ai-and-ml/2026/10/21/ai-cuts-coding-time-but-its-also-filling-open-sources-inbox-with-crap/5304389"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "GitHub: AI agents now start more than 40% of pull requests",
+   "type": "Industry",
+   "roles": [
+    "dev"
+   ],
+   "worlds": [
+    "office"
+   ],
+   "date": "2026-10-28",
+   "story": "GitHub’s Octoverse 2026 says agents started more than 40% of pull requests by September, up from 17% in March. 90% of agent-started pull requests were merged within two weeks, against 86% of others, 55% of Copilot’s monthly users use its agent features, and 61% of developers use more than one model. Use of AI code review and Advanced Security grew by 90%.",
+   "soWhat": "As more code arrives from agents, reviewing it well becomes a core skill. As GitHub puts it, “review is how developers shape what comes back”.",
+   "keepInMind": "GitHub is a vendor that sells Copilot, so these are its own platform figures.",
+   "links": [
+    {
+     "text": "Read it on the GitHub Blog",
+     "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "UK plan aims for 200,000 entry-level tech jobs and wide AI skills training",
+   "type": "Official",
+   "roles": [
+    "dev"
+   ],
+   "worlds": [
+    "early",
+    "office"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-10-21",
+   "story": "The government’s Digital and Technologies Jobs Plan expects around 800,000 tech roles to be needed over the decade and aims for about 200,000 entry-level jobs, including apprenticeships. TechFirst aims to give a million young people AI and tech learning by 2028, and AI Skills Boost aims to reach up to 10 million workers by 2030. The plan notes that entry-level hiring has shrunk.",
+   "soWhat": "If you’re starting out or changing careers, apprenticeships and funded training are worth a look. If you hire, the plan points to apprenticeships as a way to bring new people in.",
+   "keepInMind": "These are government targets, not jobs that exist yet.",
+   "links": [
+    {
+     "text": "Read it on GOV.UK",
+     "url": "https://www.gov.uk/government/publications/digital-and-technologies-jobs-plan/digital-and-technologies-jobs-plan"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "ACCA: give AI agents checkable work, and keep a named person in charge",
+   "type": "Research",
+   "roles": [
+    "finance"
+   ],
+   "worlds": [
+    "business",
+    "office"
+   ],
+   "date": "2026-12-02",
+   "story": "ACCA’s report The agentic shift draws on interviews and roundtables in the UK, Europe, the US and China. It warns that “mostly correct” is still wrong in finance, and finds most value in bounded tasks such as explaining movements, flagging exceptions and finding precedent. It suggests starting with work that’s frequent, cheap to check and easy to reverse, and giving each agent clear limits and a named owner.",
+   "soWhat": "Pick one routine, easy-to-check task to try first, and decide who reviews it. Your time moves towards setting objectives, handling exceptions and making judgement calls.",
+   "keepInMind": "It’s based on interviews and roundtables rather than a large survey.",
+   "links": [
+    {
+     "text": "Read it on ACCA",
+     "url": "https://www.accaglobal.com/gb/en/news/2026/December/human-judgement-must-lead-as-ai-agents-move-into-finance--says-a.html"
+    },
+    {
+     "text": "Read the full report on ACCA",
+     "url": "https://www.accaglobal.com/policy-and-insights/reports/2026/agentic-shift.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "ICAEW launches its own AI research tool for accountancy firms",
+   "type": "Industry",
+   "roles": [
+    "finance"
+   ],
+   "worlds": [
+    "business"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-11-17",
+   "story": "ICAEW has launched ICAEW AI with Tallia, a company it has invested in. It’s in beta with a limited number of firms at an introductory price, and helps with technical research, reviewing sources and standards, summaries and drafting, giving references as it goes. ICAEW says it has safeguards to support ethical review, challenge and professional scepticism, and that it sits alongside tools like ChatGPT and Copilot.",
+   "soWhat": "Tools that show their sources make checking easier, but the scepticism is still yours. Try it on questions you already know the answer to before you lean on it.",
+   "keepInMind": "This is ICAEW’s own product, built with a company it has invested in, so the announcement is promotional.",
+   "links": [
+    {
+     "text": "Read it on ICAEW",
+     "url": "https://www.icaew.com/about-icaew/news/2026-news-releases/icaew-launches-ai-platform-for-accountancy-firms"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Young people say a firm’s use of AI makes it more attractive to join",
+   "type": "Industry",
+   "roles": [
+    "finance"
+   ],
+   "worlds": [
+    "early",
+    "business"
+   ],
+   "date": "2026-11-26",
+   "story": "An Intuit survey of 1,000 people aged 18 to 24, reported by Accountancy Age, found 88% say a firm’s AI adoption makes it more attractive, and half say it affects whether they’d join. 34% were highly engaged with AI and 26% cautious, while 23% were confident but tended to underestimate the risks. King’s College London’s Dr Bouke Klein Teeselink said the best users are young enough to try new things but also have knowledge of the field.",
+   "soWhat": "If you hire juniors, show them how your firm uses AI and how you check it. ACCA’s Alistair Brisbourne said confidence needs to be matched with professional standards.",
+   "keepInMind": "Intuit sells accounting software with AI features, so it has an interest in these findings.",
+   "links": [
+    {
+     "text": "Read it on Accountancy Age",
+     "url": "https://accountancyage.com/2026/11/26/ai-adoption-plays-key-role-in-attracting-new-talent/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Bett survey: 8 in 10 UK teachers use AI, but few work fewer hours",
+   "type": "Industry",
+   "roles": [
+    "teacher"
+   ],
+   "worlds": [
+    "office"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-11-05",
+   "story": "Bett’s report AI in Education 2026: Working it out, based on a YouGov survey of 1,033 UK teachers, found 80% now use AI for teaching tasks and weekly use has doubled in a year. 76% of those using it rely on it for lesson plans, worksheets and resources, and 51% say it has eased their workload, but only 35% work fewer hours. 41% have had no AI training from their school, and 47% expect to use AI more next year, down from 68%.",
+   "soWhat": "If AI speeds up your planning, decide on purpose where the saved time goes. If your school has no training or written staff policy yet, it’s a fair thing to ask for.",
+   "keepInMind": "Bett is an edtech trade show and made the report with Lenovo. The government’s own survey of 10,715 teachers and leaders, published on 26 November, found a similar 79% had used AI in their role.",
+   "links": [
+    {
+     "text": "Read it on Bett",
+     "url": "https://uk.bettshow.com/reports-and-whitepapers/state-of-ai-in-education"
+    },
+    {
+     "text": "Read it on EdTech Innovation Hub",
+     "url": "https://www.edtechinnovationhub.com/news/the-state-of-ai-in-education-2026-rising-teacher-use-is-not-always-translating-into-shorter-working-hours"
+    },
+    {
+     "text": "See the government’s survey on GOV.UK",
+     "url": "https://www.gov.uk/government/publications/working-lives-of-teachers-and-leaders-wave-5"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "England’s new curriculum will teach pupils about AI and misinformation",
+   "type": "Official",
+   "roles": [
+    "teacher"
+   ],
+   "worlds": [
+    "early"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-11-29",
+   "story": "The Department for Education has set out a curriculum overhaul in which pupils learn to spot misinformation and understand how algorithms and AI-generated content shape what they see, from Key Stage 1 to 4. A new, broader Computing GCSE will combine programming foundations with practical skills in data, AI and making digital products, and a new oracy assessment is planned for Year 6. ITPro reports the plans go out to consultation, with teaching from September 2028 and new GCSEs phased in from September 2029.",
+   "soWhat": "Digital and media literacy will run through English, computing and citizenship, so your own hands-on use of AI tools will feed straight into lessons. There’s time to prepare: teaching starts from September 2028.",
+   "keepInMind": "This is a government announcement ahead of consultation, so details can change. NASUWT’s Matt Wrack asked who will teach the new subjects and how they’ll be funded.",
+   "links": [
+    {
+     "text": "Read it on GOV.UK",
+     "url": "https://www.gov.uk/government/news/major-national-curriculum-overhaul-to-equip-young-people-for-their-fast-changing-future-not-some-bygone-past-with-the-knowledge-skills-know-how-and-ap"
+    },
+    {
+     "text": "Read it on ITPro",
+     "url": "https://www.itpro.com/business/careers-training/ai-to-become-gcse-subject-under-national-curriculum-overhaul"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Study: AI can help personalise maths problems, with teachers firmly in the loop",
+   "type": "Research",
+   "roles": [
+    "teacher"
+   ],
+   "worlds": [
+    "office"
+   ],
+   "places": [
+    "us"
+   ],
+   "date": "2026-11-17",
+   "story": "Candace Walkington of Southern Methodist University and colleagues followed seven middle school maths teachers, with 521 students between them, as they used ChatGPT to work students’ interests into maths problems. It helped, but it also slipped: asked to liven up a lesson on circles, it suggested Minecraft, a world made of blocks. Teachers spent extra time adapting what AI produced, and the study, in Educational Technology Research and Development, found their judgement and relationships with students were what made it work.",
+   "soWhat": "Use AI for a first draft of examples, then lean on what you know about your own class. Students responded best to specific references, a particular game or character, rather than broad topics.",
+   "keepInMind": "Seven teachers is a small study, and it was done in the US.",
+   "links": [
+    {
+     "text": "Read it on EdSurge",
+     "url": "https://www.edsurge.com/news/what-happens-when-ai-suggests-minecraft-for-a-lesson-on-circles"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Small builders are using AI more, mostly for the office side of the job",
+   "type": "Research",
+   "roles": [
+    "trades"
+   ],
+   "worlds": [
+    "trades",
+    "business"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-11-10",
+   "story": "The Federation of Master Builders and the Chartered Institute of Building surveyed 416 small and medium-sized building firms about January to June 2026. 57% said they use AI more than a year ago, while 22% don’t use it at all. Among firms that do, 80% use it for office and admin work, 42% for quotes, estimates and tenders, and 33% for health, safety and quality.",
+   "soWhat": "The early wins are in the paperwork around the job, like quotes and tender documents, while the building work stays in your hands. If you price jobs or write up safety paperwork, that’s a good place to try it, checking every figure before it goes out.",
+   "keepInMind": "It’s a survey of 416 firms run by two industry bodies, and the FMB’s own chief executive says technology is “not a silver bullet”.",
+   "links": [
+    {
+     "text": "Read it on the FMB website",
+     "url": "https://www.fmb.org.uk/resource/state-of-trade-h1-2026-skills-rising-costs-and-ai-adoption.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Spanish builders trust AI to prepare the work, less to make the call",
+   "type": "News",
+   "roles": [
+    "trades",
+    "projects"
+   ],
+   "worlds": [
+    "trades"
+   ],
+   "places": [
+    "es"
+   ],
+   "date": "2026-11-30",
+   "story": "A PlanRadar survey of construction professionals finds trust in AI is about twice as high when it prepares information or advises (43 points) as when it decides on its own (20). Spain scores 29 on AI deciding, above the international 20, and 81% of Spanish respondents expect it to make them more efficient. Across all markets, 19% have built AI into their workflows, 53% worry about errors and just 3% fear being replaced.",
+   "soWhat": "The people surveyed want AI to draft, sort and save admin time, with the decision staying with someone who knows the site. That’s a sensible way in: let it prepare, then use your own judgement before anything is signed off.",
+   "keepInMind": "PlanRadar is a construction software platform, so this is a vendor’s survey; Highways Today reports it covered 2,330 people in 20 markets.",
+   "links": [
+    {
+     "text": "Read it on Escudo Digital (in Spanish)",
+     "url": "https://www.escudodigital.com/tecnologia/inteligencia-artificial/la-construccion-confia-en-la-ia-pero-todavia-no-se-atreve-a-dejarla-decidir.html"
+    },
+    {
+     "text": "Survey details on Highways Today",
+     "url": "https://highways.today/2026/12/03/construction-wants-artificial-intelligence-not-artificial-judgement/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "At the US electrical contractors’ show, AI was treated as a tool, not a stand-in for know-how",
+   "type": "Industry",
+   "roles": [
+    "trades"
+   ],
+   "worlds": [
+    "trades"
+   ],
+   "places": [
+    "us"
+   ],
+   "date": "2026-10-13",
+   "story": "EC&M’s editor reports from NECA 2026 in Las Vegas (4–7 October), which had more than 400 exhibitors and over 80 sessions. In a poll reported from the show, estimating and takeoff came out as the top place for AI, ahead of drawing review, RFIs and change management. Speakers stressed clean, consistent data, warned that “AI can scale the wrong process”, and said final decisions stay with the people responsible for them.",
+   "soWhat": "Estimating and takeoff are where your experience counts most, so AI works best there as a quick first pass that you check. The advice from the show was to decide which problem you want to solve first, then pick the tool.",
+   "keepInMind": "This is one editor’s roundup of talks at a US trade show, not a survey, and the poll’s size isn’t given.",
+   "links": [
+    {
+     "text": "Read it on EC&M",
+     "url": "https://www.ecmweb.com/neca-show-coverage/blog/55411647/thoughts-from-las-vegas-key-takeaways-from-neca-2026"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "A union carpenter’s case for keeping trade know-how strong, so someone can spot when AI is wrong",
+   "type": "Workers and unions",
+   "roles": [
+    "trades"
+   ],
+   "worlds": [
+    "trades",
+    "early"
+   ],
+   "places": [
+    "us"
+   ],
+   "date": "2026-10-21",
+   "story": "Lance Mazzariello, a union carpenter and vice president of Specialty Services of New England, argues that software can flag a clash on a drawing, but someone still needs the experience to know how to fix it. He points to Greater Boston’s union apprenticeships, which turn out more than 1,000 workers a year, and says apprenticeship and AI should work together, with productivity gains shared with workers.",
+   "soWhat": "The judgement you build on site, like knowing at a glance that a detail won’t work, is what makes AI output safe to use. If you train apprentices, that hands-on teaching matters even more as the tools change.",
+   "keepInMind": "It’s an opinion piece from one person who works in the trade and also runs a specialty contractor.",
+   "links": [
+    {
+     "text": "Read it on Construction Dive",
+     "url": "https://www.constructiondive.com/news/preserve-trades-knowledge-when-ai-is-wrong/833505/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Staff carried Spanish hotels’ reputations this summer, a review analysis finds",
+   "type": "News",
+   "roles": [
+    "hospitality",
+    "support"
+   ],
+   "worlds": [
+    "business"
+   ],
+   "places": [
+    "es"
+   ],
+   "date": "2026-11-11",
+   "story": "Hotel Speaker analysed 218,303 guest reviews of Spanish hotels from July to September 2026 across 26 platforms. Staff service scored 86.5% positive, while facilities drew 49.9% negative reviews and Wi-Fi and online services were the most criticised. The firm, which manages reputation for more than 2,800 hotels with a team of 100 people supported by AI tools, says people are still needed to read irony and sarcasm so replies don’t sound generic.",
+   "soWhat": "Guests keep singling out the people who look after them, so the care you bring is what holds a hotel’s score up. AI can help sort a big pile of reviews, but a good reply still takes someone who reads between the lines.",
+   "keepInMind": "Hotel Speaker manages hotel reputations as a business, so this is a company’s own analysis rather than an independent study.",
+   "links": [
+    {
+     "text": "Read it on Hosteltur (in Spanish)",
+     "url": "https://www.hosteltur.com/179848_lo-mejor-y-lo-peor-valorado-de-los-hoteles-de-espana-en-verano-el-personal-salva-la-reputacion.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "US hotel report: AI has helped managers far more than frontline teams so far",
+   "type": "Industry",
+   "roles": [
+    "hospitality",
+    "manager"
+   ],
+   "worlds": [
+    "business"
+   ],
+   "places": [
+    "us"
+   ],
+   "date": "2026-11-05",
+   "story": "A report from the American Hotel & Lodging Association and software firm Actabl, released on 4 November, found 90% of hotel workers surveyed say AI helps them get everyday tasks done faster. 84% said AI had improved their workloads, but only 15% said it had improved frontline work, which the report calls one of the industry’s biggest opportunities. Hotels mostly use it for admin, scheduling, forecasting and onboarding.",
+   "soWhat": "If you work the front desk, the floor or housekeeping, the useful parts so far are behind the scenes, like rotas and forecasts, which the report says can help people finish on time. Its view is that time saved on admin should go back into looking after guests.",
+   "keepInMind": "Actabl is a software firm, and the article doesn’t give the survey’s sample size.",
+   "links": [
+    {
+     "text": "Read it on Hotel Dive",
+     "url": "https://www.hoteldive.com/news/artificial-intelligence-hotel-implementation-human-touch/873851/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Half of UK retail workers have tried generative AI at work, and fewer say it saves them time",
+   "type": "Research",
+   "roles": [
+    "hospitality"
+   ],
+   "worlds": [
+    "business"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-11-16",
+   "story": "Deloitte’s GenAI Workforce Survey, fielded by Ipsos with 25,000 UK workers including 1,986 in retail, found 50% of retail workers have used generative AI at work, against 63% of the wider workforce. Only 48% of retail users agree it saves them time, and 23% have had formal training from their employer. Half believe none of their current role will be done by AI in five years.",
+   "soWhat": "On the shop floor, AI is still an extra, and your service skills are what customers notice. If you do use it, the top training request in the survey was how to fact-check what the tools produce, which is a good habit to build anyway.",
+   "keepInMind": "It’s Deloitte’s own survey from May–June 2026, and the release gives two different counts of retail respondents.",
+   "links": [
+    {
+     "text": "Read it on Deloitte UK",
+     "url": "https://www.deloitte.com/uk/en/about/press-room/retail-workers-lag-behind-rest-of-uk-workforce-in-ai-productivity-gains.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Most US restaurant operators are still taking AI slowly",
+   "type": "Industry",
+   "roles": [
+    "hospitality"
+   ],
+   "worlds": [
+    "business"
+   ],
+   "places": [
+    "us"
+   ],
+   "date": "2026-11-10",
+   "story": "The National Restaurant Association surveyed 212 operators in June and July. 42% call their approach to AI cautious and 26% excited; about 39% use it in some form, but only 3% companywide. Those using it mostly do marketing, read customer feedback, recruit and schedule staff, and forecast sales, and 56.5% say more training would help most.",
+   "soWhat": "If your restaurant hasn’t done much with AI yet, you’re in the majority. Starting small, with things like reading reviews or planning rotas, keeps you in charge of how it fits your kitchen and your guests.",
+   "keepInMind": "It’s a modest US sample of 212 operators, surveyed several months before publication.",
+   "links": [
+    {
+     "text": "Read it on Nation’s Restaurant News",
+     "url": "https://www.nrn.com/restaurant-technology/restaurants-are-still-taking-a-cautious-approach-to-ai"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "UK firms say admin and clerical roles are the ones AI is changing most",
+   "type": "Official",
+   "roles": [
+    "admin"
+   ],
+   "worlds": [
+    "office",
+    "business"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-10-08",
+   "story": "The ONS business survey found 30% of UK businesses used at least one AI technology in September 2026, up from 9% in September 2023, and 38% of firms with 10 or more staff did. Among those firms using AI, 38% said administrative and clerical roles were the most affected, up 9 points since December 2025. 6% reported fewer staff because of AI, and fewer than 1% reported more.",
+   "soWhat": "If you work in admin, AI is likely to show up in your tasks first, which makes you the person who knows where it helps and where it trips up. Getting good at checking and shaping its drafts is a useful skill to build now.",
+   "keepInMind": "These are official statistics still in development, so the ONS asks for caution when using them.",
+   "links": [
+    {
+     "text": "Read it on the ONS website",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/bulletins/businessinsightsandimpactontheukeconomy/8october2026"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Balearic firms trail Spain on AI use, and know-how is the main gap",
+   "type": "News",
+   "roles": [
+    "admin",
+    "manager"
+   ],
+   "worlds": [
+    "business",
+    "office"
+   ],
+   "places": [
+    "es"
+   ],
+   "date": "2026-10-26",
+   "story": "Figures from the 2025 report of the Balearic Economic and Social Council (CES) show 14.2% of Balearic firms with 10 or more staff used AI in 2025, up from 10.2% in 2024 but behind 21.1% across Spain. Among firms not using it, 76.8% point to a lack of in-house know-how and 48.3% to data protection worries. Where firms do use it, marketing and sales (32.9%) and accounts (23.7%) are above the Spanish average, while admin and management use is lower (21.1% against 29.8%).",
+   "soWhat": "On the islands most firms are only starting, so someone in the office who learns to use these tools carefully is genuinely useful to the business. Data protection is a real worry, so knowing what not to paste into a tool matters as much as knowing what to ask it.",
+   "keepInMind": "The data covers 2025 and only firms with 10 or more staff, while about 95% of Balearic businesses are micro firms.",
+   "links": [
+    {
+     "text": "Read it on Última Hora (in Spanish)",
+     "url": "https://www.ultimahora.es/noticias/local/2026/10/26/2725785/empresas-baleares-quedan-rezagadas-uso-inteligencia-artificial.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "AI is reshaping construction teams more often than cutting them, a survey of US builders and owners finds",
+   "type": "Research",
+   "roles": [
+    "projects",
+    "trades"
+   ],
+   "worlds": [
+    "office",
+    "business"
+   ],
+   "places": [
+    "us"
+   ],
+   "date": "2026-10-21",
+   "story": "BRG surveyed 109 executives involved in AI rollouts in July 2026. Among North American respondents, 46% had changed team structures, 38% had retrained staff and 11% had cut headcount because of AI, while only 15% said AI was fully built into their projects and operations. The biggest effect so far is on information-heavy work such as cost estimating, procurement, design review, schedule oversight and contract review.",
+   "soWhat": "If your job is estimates, programmes or contract checks, expect your tasks to shift rather than disappear, with retraining alongside. Your sense of whether a schedule or a cost is realistic is what makes AI’s first pass worth using.",
+   "keepInMind": "It’s a small sample of executives, most findings rest on 65 North American respondents, and it doesn’t measure site workers.",
+   "links": [
+    {
+     "text": "Read it on Construction Dive",
+     "url": "https://www.constructiondive.com/news/construction-ai-reshape-teams-replace-jobs/833612/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "A programme director’s view: sort the data first, and keep people deciding",
+   "type": "Industry",
+   "roles": [
+    "projects"
+   ],
+   "worlds": [
+    "office"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-12-09",
+   "story": "Writing in Construction Management, Zoe Madams, global PMO and planning director at Mace Consult, argues that AI built on fragmented, poorly governed data will only speed up poor decisions on major programmes. She cites APM data that 27% of project delivery professionals say AI is fully embedded in their workflows, and says governance should set out how AI outputs are checked and where human judgement stays decisive.",
+   "soWhat": "For project managers, the groundwork, such as clean schedules, clear data ownership and agreed checks, is what makes AI useful at all. That’s work you already know how to do, and it puts you in the lead.",
+   "keepInMind": "It’s an opinion column, not a study.",
+   "links": [
+    {
+     "text": "Read it on Construction Management",
+     "url": "https://constructionmanagement.co.uk/ai-applied-unintelligently-will-fail-to-meet-the-needs-of-major-programmes/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Few customer service teams have seen the AI returns they expected, and some are rehiring",
+   "type": "Research",
+   "roles": [
+    "support",
+    "manager"
+   ],
+   "worlds": [
+    "office",
+    "business"
+   ],
+   "date": "2026-11-10",
+   "story": "A Gartner survey of 275 service and support leaders, run in July and August 2026, found only 4% had achieved the return they expected from AI, and 21% had cut human agent numbers because of it. Where cuts happened, the average was 16.7% over 18 months; 7% have since rehired and 11% plan to. Gartner’s advice is to reshape roles before reducing them and to offer every customer both an AI route and a human one.",
+   "soWhat": "A third of customers still use the phone for service, so skilled agents stay central. Knowing your products and how to settle a tricky call is exactly what companies are finding they still need.",
+   "keepInMind": "The figures come from CMSWire’s write-up of a Gartner conference, and Gartner surveyed leaders, not agents.",
+   "links": [
+    {
+     "text": "Read it on CMSWire",
+     "url": "https://www.cmswire.com/customer-experience/just-4-of-customer-service-leaders-hit-their-expected-automation-returns/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Complaints still need a human touch, says the Institute of Customer Service",
+   "type": "Industry",
+   "roles": [
+    "support"
+   ],
+   "worlds": [
+    "office",
+    "business"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-11-06",
+   "story": "Institute of Customer Service chief executive Jo Causon cites Citizens Advice research that chatbots left over half of users losing time, feeling stressed or waiting longer for a fix. She also notes Financial Ombudsman findings that up to a third of the bank complaints it sampled appeared to be written or heavily helped by AI. The UK Customer Satisfaction Index shows complaint handling improving, but still the lowest-scoring part of service.",
+   "soWhat": "Complaints are where your listening and judgement matter most, and more of them may now arrive polished by AI. Reading past the wording to the real problem, and offering a person to talk to, is a skill worth leaning into.",
+   "keepInMind": "It’s a statement from a membership body that draws on others’ research without giving sample sizes.",
+   "links": [
+    {
+     "text": "Read it on the Institute of Customer Service website",
+     "url": "https://www.instituteofcustomerservice.com/customer-complaints-human-touch/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Spanish travel agencies are using more AI and employing more people",
+   "type": "News",
+   "roles": [
+    "support",
+    "hospitality"
+   ],
+   "worlds": [
+    "business"
+   ],
+   "places": [
+    "es"
+   ],
+   "date": "2026-11-16",
+   "story": "Hosteltur’s analysis of Social Security data shows jobs at Spanish travel agencies and tour operators rose 12% from January to October 2026, to 62,702. ObservaTUR studies cited in the piece show 61% of agencies now use AI tools, up from 40% a year earlier, with regular use rising from 12% to 27%, mostly for content, personalised suggestions and virtual assistants. Some firms, including Lastminute.com and Amex GBT, have still cut staff in Spain.",
+   "soWhat": "In travel sales, AI is arriving alongside hiring, and agents who hand it the legwork have more time for the advice clients value. Your knowledge of places and of what a client really wants is what brings people back.",
+   "keepInMind": "Hosteltur notes a change in how jobs are classified means the year-on-year comparison isn’t exact, and it doesn’t give the AI studies’ sample sizes.",
+   "links": [
+    {
+     "text": "Read it on Hosteltur (in Spanish)",
+     "url": "https://www.hosteltur.com/179963_agencias-mas-ia-y-mas-crecimiento-del-empleo-que-en-los-dos-anos-anteriores.html"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Customers’ own AI assistants are starting to call and chat with support teams",
+   "type": "News",
+   "roles": [
+    "support"
+   ],
+   "worlds": [
+    "office"
+   ],
+   "date": "2026-12-09",
+   "story": "Cresta looked at 5.7 million customer calls and chats over a month and found personal AI agents started at least 0.08% of calls and 0.8% of chats. Only 9% of those calling said they were AI without being asked (30% in chat), and they were used to change bookings, compare prices, cancel services and ask for refunds. Few companies have rules for dealing with them yet.",
+   "soWhat": "It’s still rare, but support staff may increasingly be talking to a customer’s assistant rather than the customer. Being clear on identity checks and on what an assistant is allowed to change protects the customer and you.",
+   "keepInMind": "Cresta used its own detection model, so the numbers are the company’s own estimates.",
+   "links": [
+    {
+     "text": "Read it on Customer Experience Dive",
+     "url": "https://www.customerexperiencedive.com/news/companies-often-do-not-know-customers-using-personal-ai-agents/876733/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Most UK employers use AI, but few have redesigned work around it, CIPD finds",
+   "type": "Research",
+   "roles": [
+    "manager"
+   ],
+   "worlds": [
+    "office",
+    "business"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-12-08",
+   "story": "The CIPD’s AI in action report, based on a YouGov survey of 1,342 people professionals and business leaders, finds 84% of organisations use AI in some form but only 7% have built it into operations and strategy. Among those strategic adopters, 82% are redesigning jobs and 84% have reskilling plans, against about one in five organisations still experimenting. Reported gains in job performance rise from 55% among experimenters to 91% among strategic adopters.",
+   "soWhat": "The gains seem to come from reshaping roles and training people, not from adding a tool on its own. One expert quoted warns that top-down mandates can make work more intense, so involving your team in deciding where AI helps is part of leading well.",
+   "keepInMind": "Organisations reported their own performance gains, and the survey went to HR professionals and leaders rather than staff.",
+   "links": [
+    {
+     "text": "Read it on People Management",
+     "url": "https://www.peoplemanagement.co.uk/article/1977134/uk-employers-use-ai-few-using-strategically-cipd-research-finds"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "A quarter of UK employers using AI expect it to reduce headcount next year",
+   "type": "Research",
+   "roles": [
+    "manager"
+   ],
+   "worlds": [
+    "business",
+    "early"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-11-17",
+   "story": "The CIPD’s autumn Labour Market Outlook, a YouGov survey of 2,051 senior HR professionals and decision-makers from 17 September to 11 October 2026, found 25% of employers aware of AI use in their organisation expect it to reduce headcount within a year. 62% of employers using AI said job performance had improved, and the largest group (40%) are still using it ad hoc. Only 58% of private-sector employers plan to recruit in the next three months.",
+   "soWhat": "If you lead a team, decisions about how AI changes roles will reach your desk, and the CIPD stresses redesigning roles and developing people alongside the tools. Young people and returners feel it first when hiring slows, so keeping entry-level routes open is something managers can shape.",
+   "keepInMind": "These are employers’ expectations, not actual job cuts, and the 25% covers only employers aware of AI use.",
+   "links": [
+    {
+     "text": "Read it on Onrec",
+     "url": "https://www.onrec.com/node/130207"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "The ICO publishes final guidance on automated decisions about people",
+   "type": "Official",
+   "roles": [
+    "manager",
+    "admin"
+   ],
+   "worlds": [
+    "office",
+    "business"
+   ],
+   "places": [
+    "uk"
+   ],
+   "date": "2026-12-09",
+   "story": "The Information Commissioner’s Office has published final guidance on automated decision-making under the Data (Use and Access) Act 2025, after consulting on a draft from March to May 2026. It asks organisations to check whether a system makes significant decisions about people, such as in online recruitment, with no “meaningful human involvement”. Designing the rules in advance doesn’t count as that involvement, efficiency alone doesn’t make it lawful, and extensive use should have a data protection impact assessment.",
+   "soWhat": "If you use tools that screen CVs or score people, it’s worth checking whether a person genuinely looks at the significant decisions, because setting up the rules beforehand isn’t enough. Your judgement as a manager is exactly what the guidance is asking for.",
+   "keepInMind": "This is Personnel Today’s summary, so read the ICO guidance itself before changing a process.",
+   "links": [
+    {
+     "text": "Read it on Personnel Today",
+     "url": "https://www.personneltoday.com/hr/ico-automated-decision-making-guidance/"
+    }
+   ],
+   "images": []
+  },
+  {
+   "title": "Only 11% of workers say their manager can help them use AI",
+   "type": "Research",
+   "roles": [
+    "manager"
+   ],
+   "worlds": [
+    "office",
+    "business"
+   ],
+   "date": "2026-12-08",
+   "story": "An Achievers Workforce Institute survey of more than 3,400 full-time workers found 11% say their manager is equipped to help them understand how to use AI in their role. 16% said they get effective coaching from their manager, down from 21% a year earlier, and fewer than one in five have regular one-to-ones. Workers recognised weekly were seven times as likely to believe their manager can guide their AI use.",
+   "soWhat": "You don’t need to be a technical expert to help your team with AI; regular one-to-ones, coaching and noticing good work seem to make the biggest difference. Learning alongside your team, and saying so, is a good place to start.",
+   "keepInMind": "The Achievers Workforce Institute focuses on recognition at work, and HR Dive doesn’t say which countries the respondents work in.",
+   "links": [
+    {
+     "text": "Read it on HR Dive",
+     "url": "https://www.hrdive.com/news/employees-report-little-support-for-learning-even-amid-ai-pressures/876676/"
+    }
+   ],
+   "images": []
   }
  ]
 }

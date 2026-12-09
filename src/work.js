@@ -17,6 +17,7 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const ext = (url, inner) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
 const NEW_TAB = '<span class="vh">, opens in a new tab</span>';
 const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+const NUMBER = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /* "2026-12-09" as "9 December 2026", for the "Updated" lines. */
 const dayLabel = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
@@ -79,7 +80,7 @@ export function kitHtml(role, pageHref, { photo = "", to = id => `#${id}` } = {}
   const w = WORK[role], t = ROLES[role].tasks[0], tools = roleTools(role);
   const toolLinks = tools.length ? `<p class="kth">Tools for ${esc(lower(w.chip))}</p><p class="ktools">${tools.map(x =>
     `<a href="${esc(to(`review-${x.slug}`))}"><span class="wti" data-icon="${x.slug}">${SPARK}</span>${esc(x.name)}</a>`).join("")}</p>` : "";
-  const prompt = t.example ? `<p class="kpr" id="kitPr">${esc(t.example)}</p><p class="row"><button class="btn alt sm cp" type="button" data-src="kitPr">Copy the prompt</button><span class="ok" role="status"></span></p>` : "";
+  const prompt = t.example ? `<p class="kpr" id="kitPr"><span>${esc(t.example)}</span></p><p class="row"><button class="btn alt sm cp" type="button" data-src="kitPr">Copy<span class="vh"> the prompt</span></button><span class="ok" role="status"></span></p>` : "";
   return `<div class="kcs"><div class="kc kme"><b>Your skills</b><p class="kct">${esc(t.title)}</p><p>${esc(t.craft)}</p></div>`
     + `<div class="kc kai"><b>AI support</b><p>${esc(t.ai)}</p>${prompt}</div>`
     + `<div class="kc kwatch"><b>Watch out</b><p class="kct">${esc(w.watch.title)}</p><p>${esc(w.watch.text)}</p>${toolLinks}</div></div>`
@@ -158,7 +159,7 @@ export function workSections(role, { to, place = "" }) {
 
   return [
     ...(crafts ? [`<section class="wsec" id="w-crafts">\n${head(`Every ${esc(w.skills)} craft`, `${esc(craftNames)} and more. What stays yours in each, and where AI can support it.`)}<div class="wcrafts">\n${crafts}\n</div>\n</section>`] : []),
-    `<section class="wsec" id="w-tasks">\n${head("Where AI can help", `A week in ${esc(lower(w.chip))}, and ${r.tasks.length} jobs in it, each split into what your skills bring and where AI can support you.`)}${week}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
+    `<section class="wsec" id="w-tasks">\n${head("Where AI can help", `A week in ${esc(lower(w.chip))}, and ${NUMBER[r.tasks.length] ?? r.tasks.length} jobs in it, each split into what your skills bring and where AI can support you.`)}${week}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
     `<section class="wsec" id="w-tools">\n${head("Tools worth knowing", `${own.length ? `Made for ${esc(lower(w.chip))} first, then what you may already pay for` : "Start with what you already pay for, or a free assistant"}. In alphabetical order, and nobody pays to be here.`)}`
       + (toolsDate ? `<p class="upd">Prices and news checked ${esc(dayLabel(toolsDate))}</p>\n` : "") + `<div class="wtools">\n${[...own, ...tools].join("\n")}\n</div>\n</section>`,
     `<section class="wsec" id="w-news">\n${head("This week, for your work", "What changed in AI, and what it means for you. Stories for your work come first.", `<a class="more" href="${to("weekly")}">All this week’s stories</a>`)}`

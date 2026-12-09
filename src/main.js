@@ -17,7 +17,7 @@ import { deal, adHtml } from "./ads.js";
 import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import { hrefFor, pageOf, relativeHref } from "./pages.js";
-import { WORK, workHref, workTries, kitHtml } from "./work.js";
+import { WORK, workHref, workTries, kitHtml, roleTools } from "./work.js";
 import { forWork } from "./match.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
@@ -621,9 +621,15 @@ function renderIssue() {
    from, and on an edition the ones from nearby go first (src/editions.js). */
 // The world the page is tailored to: the "Pick your world" chips where This week is on the page, else this (the
 // dashboard's READ carousel, set by tailor()).
-let world = "all";
-// The kind of work the page is tailored to (a key of work.json, "" for none): its own stories come first everywhere.
-let tRole = "";
+// The kind of work the page is tailored to (a key of work.json, "" for none): its own stories, reading and tools come
+// first everywhere. One kept from earlier in the visit (or this page's own) counts from the first render, so lists
+// don't reorder once the page has drawn them.
+let tRole = (() => {
+  const k = document.documentElement.dataset.kind;
+  if (k && Object.hasOwn(WORK, k)) return k;
+  try { const s = sessionStorage.getItem("hiaiWork"); return s && Object.hasOwn(WORK, s) ? s : ""; } catch { return ""; }
+})();
+let world = tRole ? WORK[tRole].world : "all";
 function renderStories() {
   const w = $("worldf") ? val("world", "all") : world;
   renderDNews(w);
@@ -677,10 +683,10 @@ renderPods();
 const toolId = t => `review-${t.slug}`;
 const siteOf = url => new URL(url).hostname.replace(/^www\./, "");
 const bullets = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-function toolCard(t) {
+function toolCard(t, withId = true) {
   const r = t.review;
-  return `<article class="tc" id="${toolId(t)}">
-    <h3>${toolIconHtml(t.slug, 32)}<span>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></span></h3>
+  return `<article class="tc"${withId ? ` id="${toolId(t)}"` : ""}>
+    <h4>${toolIconHtml(t.slug, 32)}<span>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></span></h4>
     <p class="tnew"><b>New:</b> ${esc(t.latest.what)}. ${ext(t.latest.url, `Announced ${esc(shortDate(t.latest.date))}<span class="vh"> by ${esc(t.by)}, opens in a new tab</span>`, "src")}</p>
     <dl class="tprice"><div><dt>Free</dt><dd>${esc(t.price.free)}</dd></div><div><dt>Paid from</dt><dd>${esc(t.price.paid)}</dd></div></dl>
     <p class="tps">${ext(t.price.url, `Prices on ${esc(siteOf(t.price.url))}<span class="vh">, opens in a new tab</span>`, "src")}, as shown in ${esc(t.price.shown)}</p>
@@ -691,12 +697,27 @@ function toolCard(t) {
     + `<p>${esc(r.gist)}</p>${ext(r.url, `Read the review<span class="vh"> of ${esc(t.name)}</span> on ${esc(r.outlet)}<span class="vh">, opens in a new tab</span>`, "src")}</div>
   </article>`;
 }
+// The assistants anyone can use (tools.json entries with no "roles"), and the groups of tools made for each kind of
+// work, in the chips' order: a tool made for two kinds of work shows in both, with its id (the review's address) on
+// the first. The picked kind of work's group comes first, before the assistants.
+const GENERAL = TOOLS.tools.filter(t => !t.roles?.length);
+function toolGroups(role) {
+  const kinds = Object.keys(WORK).filter(k => roleTools(k).length);
+  const groups = kinds.map(k => ({ key: k, title: `For ${WORK[k].chip.toLowerCase()}`, tools: roleTools(k) }));
+  const all = { key: "", title: "The assistants anyone can use", tools: GENERAL };
+  const mine = groups.find(g => g.key === role);
+  return mine ? [mine, all, ...groups.filter(g => g !== mine)] : [all, ...groups];
+}
 function renderTools() {
   if ($("toolsList")) {
-    $("toolsList").innerHTML = TOOLS.tools.map(toolCard).join("");
+    const seen = new Set();
+    $("toolsList").innerHTML = toolGroups(tRole).map(g => `<div class="tgroup"><div class="tgh"><h3>${esc(g.title)}</h3>`
+      + (g.key ? `<a href="${esc(fromHere(workHref(g.key, ED?.key)))}">Everything for ${esc(WORK[g.key].chip.toLowerCase())}</a>` : "") + `</div>`
+      + `<div class="tgrid">${g.tools.map(t => toolCard(t, !seen.has(t.slug) && seen.add(t.slug))).join("")}</div></div>`).join("");
     $("toolsDate").textContent = longDate(TOOLS.checked);
   }
-  if (DASH) $("dTools").innerHTML = TOOLS.tools.map(t => `<a class="tm" ${goAttrs(toolId(t))}>`
+  // The dashboard's strip: six, the picked kind of work's own first, then the assistants.
+  if (DASH) $("dTools").innerHTML = [...(tRole ? roleTools(tRole) : []), ...GENERAL].slice(0, 6).map(t => `<a class="tm" ${goAttrs(toolId(t))}>`
     + `<span class="tmh">${toolIconHtml(t.slug, 24)}<b>${esc(t.name)}</b></span><span class="tmby">${esc(t.by)}</span><span class="tmnew">${esc(t.latest.what)}</span><span class="tmp">${esc(t.price.short)}</span></a>`).join("");
 }
 renderTools();
@@ -765,8 +786,10 @@ const worldOf = a => (a.audience === "early" || a.audience === "owner" || !Objec
 
 /* Pick the "This week" world and the reading-list filter that fit this plan, wherever they are on this page. */
 function tailor(a) {
+  const was = tRole;
   tRole = Object.hasOwn(WORK, a.role) ? a.role : "";
   world = worldOf(a);
+  if (tRole !== was) renderTools();
   const w = $(`world-${world}`);
   if (w) w.checked = true;
   renderStories();
