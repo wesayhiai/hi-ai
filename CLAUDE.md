@@ -409,7 +409,10 @@ in a first step, with reference material at the end. Two versions were built for
   "Nothing here is sponsored" sits in the section and in every page's footer (`.indep`): no tool maker pays to be
   reviewed or listed, no affiliate links, ads marked and kept apart. Keep that true: `tests/tools.test.mjs` rejects
   tracking or affiliate codes in links and a review on the maker's own site. Recheck prices and versions before each
-  refresh, and change `checked`.
+  refresh, and change `checked`. A date may be a month alone ("2026-11") when the source gives no day; it shows as
+  "Nov 2026". 28 tools (9 Dec 2026): the six assistants anyone can use, and two or three for each kind of work
+  (`tests/work.test.mjs` checks the count). Each needs an independent review: tools with none found (Zapier, 15Five)
+  were left out rather than listed without one. Shopify was left out too: it's for shops, not hospitality.
 - The local editions' example chips are optional now (`applyEdition()` skips them when the page has none), so
   `examples` in `editions.json` only fills the chips on a page that has them.
 - On the branch the versions are stacked: A, then B's order, then C's landing, then D's dashboard (the tip). Revert
@@ -526,7 +529,10 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   stayed theirs, the source, its link and date), for "How others in … use it"; never an invented person or quote.
 - Its photo is `roles.json`'s `images` (CC0, in `src/images/roles/`): beside the landing's heading (slot
   `data-img="role-<key>"`, filled by `main.js`, with the split circle on its corner), on top of the quick start's
-  link to the page, and beside the plan's summary.
+  link to the page (no credit there: the strip is too short; the work page credits it), and beside the plan's summary.
+  The 12 (9 Dec 2026) are StockSnap CC0 or Wikimedia Commons public domain, each with a row in `src/images/README.md`.
+  Weak spots to replace when better CC0 photos turn up: teaching (adult workshops, not a classroom) and sales and
+  support (a government contact centre; the other two support photos are 2003 and 2008 FEMA shots).
 - Tools made for a kind of work carry `roles` in `tools.json` (the six assistants anyone can use have none, and
   `suite` says which kind of tool a task names they stand for: Copilot for `m365`…). The work page's Tools section
   shows them first, the quick start names them, the dashboard's strip puts them before the assistants, and the

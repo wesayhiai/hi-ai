@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { workFrom } from "../scripts/pages.mjs";
 import { applyEdition } from "../scripts/editions.mjs";
-import { WORK, WORK_SECTIONS, workHref, workTools, kitHtml } from "../src/work.js";
+import { WORK, WORK_SECTIONS, workHref, workTools, kitHtml, roleTools } from "../src/work.js";
 import ROLES from "../src/data/roles.json" with { type: "json" };
 import GUARD from "../src/data/guardrails.json" with { type: "json" };
 import ISSUE from "../src/data/stories.json" with { type: "json" };
@@ -214,5 +214,16 @@ test("each kind of work has news of its own and real examples of others doing it
     assert.ok(own.length >= 3, `${k}: ${own.length} stories of its own`);
     assert.ok(own.filter(s => s.date).length >= 3, `${k}: three of them dated`);
     assert.ok((w.others ?? []).length >= 1, `${k}: an example of others doing it`);
+  }
+});
+
+test("each kind of work has two or three tools of its own and a photo of the work", () => {
+  /** The owner chose two or three tools per kind of work, so its page and kit lead with tools made for it; and every
+      kind of work has a real photo (CC0 or public domain, credited in src/images/README.md). */
+  for (const [k] of KINDS) {
+    const own = roleTools(k);
+    assert.ok(own.length >= 2 && own.length <= 3, `${k}: ${own.length} tools of its own`);
+    const img = ROLES[k].images?.[0];
+    assert.ok(img?.src?.startsWith("roles/") && img.alt && img.credit, `${k}: a credited photo`);
   }
 });

@@ -3,7 +3,13 @@
   "label": "Designer or creative",
   "name": "creative",
   "craft": "The idea, the eye and the craft, from a layout to a headline. Knowing why the work works.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/designer-studio-desk.jpg",
+    "alt": "A designer works at a studio desk with brushes and colour strips.",
+    "credit": "Photo: Bruce Mars, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "format",
@@ -86,7 +92,13 @@
   "label": "Photographer or video maker",
   "name": "photographer or video maker",
   "craft": "Seeing, framing, directing people and telling a story. The decision about which frame matters.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/street-filming.jpg",
+    "alt": "A woman films on a city street with a camera and shotgun mic.",
+    "credit": "Photo: Leeroy, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "format",
@@ -165,7 +177,13 @@
   "label": "Writer or marketer",
   "name": "writer or marketer",
   "craft": "Knowing the audience, finding the angle and writing in a voice people trust.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/notebook-and-laptop.jpg",
+    "alt": "A man writes in a notebook beside his laptop.",
+    "credit": "Photo: Startup Stock Photos, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "drafts",
@@ -244,7 +262,13 @@
   "label": "Developer",
   "name": "developer",
   "craft": "Understanding the problem, designing systems and reading code critically.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/developer-screens.jpg",
+    "alt": "A developer in headphones writes code across several screens.",
+    "credit": "Photo: Christina Morillo, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "drafts",
@@ -318,7 +342,13 @@
   "label": "Bookkeeper or accountant",
   "name": "bookkeeper or accountant",
   "craft": "Professional judgement, interpreting rules for a client and sign-off responsibility.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/calculator-and-notes.jpg",
+    "alt": "Hands work a calculator and take notes beside papers and a laptop.",
+    "credit": "Photo: Tevarak, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "numbers",
@@ -397,7 +427,13 @@
   "label": "Teacher or trainer",
   "name": "teacher or trainer",
   "craft": "Reading a room, knowing each learner and deciding what they need next.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/workshop-trainer.jpg",
+    "alt": "A trainer leads an adult workshop at a sticky-note flip chart.",
+    "credit": "Photo: Direct Media, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "drafts",
@@ -475,7 +511,13 @@
   "label": "Tradesperson or field worker",
   "name": "tradesperson or field worker",
   "craft": "Hands-on skill, on-site judgement and safety. Experience that no tool has.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/electrician-ladder-lights.jpg",
+    "alt": "An electrician on a ladder fits new ceiling lights.",
+    "credit": "Photo: NPS / Jacob W. Frank (Yellowstone National Park), Wikimedia Commons (public domain)"
+   }
+  ],
   "tasks": [
    {
     "sink": "admin",
@@ -549,7 +591,13 @@
   "label": "Hospitality or retail",
   "name": "hospitality or retail worker",
   "craft": "Reading people, the warmth of the welcome and keeping a busy floor calm.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/barista-counter.jpg",
+    "alt": "A barista works behind a café counter.",
+    "credit": "Photo: Zachary Staines, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "customers",
@@ -627,7 +675,13 @@
   "label": "Admin or operations",
   "name": "admin or operations professional",
   "craft": "Keeping a team running, knowing how things really get done and building trust.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/desk-paperwork.jpg",
+    "alt": "A man works through papers at a desk next to his laptop.",
+    "credit": "Photo: Matt Moloney, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "comms",
@@ -707,7 +761,13 @@
   "label": "Project manager or producer",
   "name": "project manager",
   "craft": "Keeping people, time and money pointed the same way, and saying the hard thing early.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/whiteboard-plan.jpg",
+    "alt": "A man maps out a plan on a whiteboard wall.",
+    "credit": "Photo: Startup Stock Photos, StockSnap (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "comms",
@@ -787,7 +847,14 @@
   "label": "Sales or customer support",
   "name": "sales or customer support professional",
   "craft": "Listening, empathy, trust and solving the real problem behind the question.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/contact-centre.jpg",
+    "alt": "Agents in headsets take calls in a contact centre.",
+    "credit": "Photo: U.S. Embassy Kyiv, Wikimedia Commons (public domain)",
+    "focus": "bottom"
+   }
+  ],
   "tasks": [
    {
     "sink": "customers",
@@ -863,7 +930,13 @@
   "label": "Manager or people lead",
   "name": "manager or people lead",
   "craft": "Hard conversations, hiring decisions, coaching and building a team that trusts you.",
-  "images": [],
+  "images": [
+   {
+    "src": "roles/one-to-one-window.jpg",
+    "alt": "Two colleagues talk one-to-one at a table by a window.",
+    "credit": "Photo: Christina Morillo, Wikimedia Commons (CC0)"
+   }
+  ],
   "tasks": [
    {
     "sink": "admin",

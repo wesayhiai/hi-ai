@@ -173,6 +173,8 @@ a.kgo:hover{transform:translateY(-2px)}
 .ktools a:hover{border-color:var(--ink)}
 .ktools .wti,.ktools .wti img,.ktools .wti svg{width:20px;height:20px}
 .kph{align-self:stretch;margin:-14px -16px 4px;border-radius:var(--r) var(--r) 0 0}
+/* The kit's photo strip is too short for a credit; the same photo shows large, credited, on the work's own page. */
+.kph .credit{display:none}
 @media (max-width:999.98px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599.98px){
   .kit{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -183,7 +185,7 @@ a.kgo:hover{transform:translateY(-2px)}
   a.kgo>b{font-size:17px}
   a.kgo>p{display:none}
   .kgoa{margin:0;flex:none}
-  .kph{display:none}
+  a.kgo .kph{display:none} /* a.kgo: .media's own display would win over a lone .kph */
 }
 
 /* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
@@ -289,8 +291,9 @@ a.kgo:hover{transform:translateY(-2px)}
 .wpic{position:relative;width:min(400px,36vw);margin:4px 18px 18px 0}
 .wpic .media{border-radius:var(--r)}
 .wpic .landmk{position:absolute;left:-30px;bottom:-22px}
+.wpic .credit{max-width:calc(100% - 96px)} /* clear of the hi×ai mark on the photo's corner */
 .wpic .landmk svg{width:104px;height:104px}
-@media (max-width:679.98px){.wpic{position:static;width:auto;margin:4px 0 0}}
+@media (max-width:679.98px){.wpic{position:static;width:auto;margin:4px 0 0}.wpic .landmk{left:auto;bottom:auto;top:18px;right:16px}.wpic .landmk svg{width:60px;height:60px}.wpic .credit{max-width:calc(100% - 16px)}}
 /* Creative's crafts (design, art direction, copywriting…): small cards, three across on wide screens, each with its two
    halves stacked. */
 .wcrafts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}

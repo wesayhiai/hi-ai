@@ -63,7 +63,8 @@ test("the dates are real and not in the future", () => {
   assert.match(T.checked, DAY);
   assert.ok(T.checked <= TODAY);
   for (const t of T.tools) for (const d of [t.latest.date, t.review.date]) {
-    assert.match(d, DAY, `${t.name}: ${d}`);
+    // A month alone ("2026-11") is allowed when the source gives no day: inventing one would be worse.
+    assert.match(d, /^\d{4}-\d{2}(-\d{2})?$/, `${t.name}: ${d}`);
     assert.ok(!Number.isNaN(Date.parse(d)) && d <= T.checked, `${t.name}: ${d}`);
   }
 });

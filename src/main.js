@@ -324,7 +324,8 @@ const COMM_ICON = {
   trade: '<path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>',
 };
 const commIcon = k => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${COMM_ICON[k] || COMM_ICON.online}</g></svg>`;
-const shortDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`; };
+/** "2026-11-27" → "27 Nov 2026"; a month-only date ("2026-11", when the source gives no day) → "Nov 2026". */
+const shortDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d ? `${d} ` : ""}${MONTHS[m - 1].slice(0, 3)} ${y}`; };
 function commCard(c, i, lead) {
   const where = placeLabel(c.places) || "Online";
   const name = c.lang ? `<span lang="${esc(c.lang)}">${esc(c.name)}</span>` : esc(c.name);
