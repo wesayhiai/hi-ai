@@ -18,6 +18,7 @@ import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js"
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import { hrefFor, pageOf, relativeHref } from "./pages.js";
 import { WORK, workHref, workTries, kitHtml } from "./work.js";
+import { forWork } from "./match.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
 import VIDEOS from "./data/videos.json" with { type: "json" };
@@ -166,12 +167,12 @@ function renderDPods() {
   if (!DASH) return;
   $("dPods").innerHTML = PODS.items.slice(0, 3).map(p => dRow(p.url, HEADPHONES, esc(p.title), `${esc(p.minutes)} min · ${esc(p.show)}`)).join("");
 }
-/* READ: every story this week, nearby ones first on an edition, then the ones for your world (nothing hidden). Each
-   card says what it means for you and links its source; "All this week's stories" goes to the full ones. */
+/* READ: every story this week, nearby ones first on an edition, then the ones for your work and your world, newest
+   first (src/match.js; nothing hidden). Each card says what it means for you and links its source; "All this week's
+   stories" goes to the full ones. */
 function renderDNews(w = "all") {
   if (!DASH) return;
-  const all = localFirst(ISSUE.stories, ED?.near);
-  const list = w === "all" ? all : [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))];
+  const list = localFirst(forWork(ISSUE.stories, tRole, w), ED?.near);
   const track = $("dNews");
   track.innerHTML = list.map(dnCard).join("");
   track.scrollLeft = 0;
@@ -179,7 +180,7 @@ function renderDNews(w = "all") {
 /* One story as a small card: its photo, what kind of story, where from, what it means for you and its source. */
 function dnCard(s, i) {
   const where = placeLabel(s.places), l = s.links[0];
-  return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
+  return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}${s.date ? `<span class="when">${esc(shortDate(s.date))}</span>` : ""}</p>`
     + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
     + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
 }
@@ -618,15 +619,17 @@ function renderIssue() {
 // The world the page is tailored to: the "Pick your world" chips where This week is on the page, else this (the
 // dashboard's READ carousel, set by tailor()).
 let world = "all";
+// The kind of work the page is tailored to (a key of work.json, "" for none): its own stories come first everywhere.
+let tRole = "";
 function renderStories() {
   const w = $("worldf") ? val("world", "all") : world;
   renderDNews(w);
   if (!$("stories")) return;
-  const list = localFirst(ISSUE.stories, ED?.near).filter(s => w === "all" || s.worlds.includes(w));
+  const list = localFirst(forWork(ISSUE.stories, tRole, w), ED?.near).filter(s => w === "all" || s.worlds.includes(w) || s.roles?.includes(tRole));
   $("stories").innerHTML = list.map((s, i) => {
     const where = placeLabel(s.places);
     return `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
-    + `<div class="body"><span class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
+    + `<div class="body"><span class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}${s.date ? `<span class="when">${esc(shortDate(s.date))}</span>` : ""}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
     + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
     + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`;
   }).join("") || '<p class="empty">Nothing for this world this week.</p>';
@@ -638,7 +641,7 @@ const FEED_TONES = { design: "sun", business: "human", skills: "blue" };
 function renderFeed() {
   if (!$("feed")) return;
   const f = val("nf", "all");
-  $("feed").innerHTML = localFirst(FEED.items, ED?.near).filter(n => f === "all" || n.tags.includes(f)).map(n =>
+  $("feed").innerHTML = localFirst(forWork(FEED.items, tRole), ED?.near).filter(n => f === "all" || n.tags.includes(f) || n.roles?.includes(tRole)).map(n =>
     ext(n.url, `<span class="txt"><span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span class="gist">${esc(n.summary)}</span><em>${esc(n.source)}</em></span>`
       + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
@@ -752,9 +755,15 @@ function setAnswers(a, only) {
   for (const k of new Set(only)) set[k]?.();
 }
 
+/* The broad world for some answers: the kind of work's own (work.json "world"), unless they're starting out or run
+   the business, which have worlds of their own; no kind of work falls back to worldFor(). One answer for the home
+   page and the work pages. */
+const worldOf = a => (a.audience === "early" || a.audience === "owner" || !Object.hasOwn(WORK, a.role) ? worldFor(a) : WORK[a.role].world);
+
 /* Pick the "This week" world and the reading-list filter that fit this plan, wherever they are on this page. */
 function tailor(a) {
-  world = worldFor(a);
+  tRole = Object.hasOwn(WORK, a.role) ? a.role : "";
+  world = worldOf(a);
   const w = $(`world-${world}`);
   if (w) w.checked = true;
   renderStories();
@@ -780,10 +789,10 @@ function showReply(a, known, welcome, lang) {
   for (const k of a.timeSinks) bits.push(OPTIONS.timeSinks[k]);
   $("picked").innerHTML = bits.map(b => `<span>${esc(b)}</span>`).join("");
   $("picked").parentNode.hidden = !bits.length;
-  const w = worldFor(a), f = feedFor(a);
+  const w = worldOf(a), f = feedFor(a), r = Object.hasOwn(WORK, a.role) ? WORK[a.role].chip : "";
   const links = [
     ["plan", "Your plan"],
-    ["weekly", w === "all" ? "This week in AI" : `This week: ${ISSUE.worlds[w]}`],
+    ["weekly", r ? `This week: ${r}` : w === "all" ? "This week in AI" : `This week: ${ISSUE.worlds[w]}`],
     ["news", f === "all" ? "More to read" : `Reading: ${FEED.filters[f]}`],
     ["local", place === "other" ? "Help near you" : `Help near you: ${PLACES[place]}`],
   ];
@@ -975,10 +984,12 @@ function pickWork(role, open = false) {
 }
 document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => pickWork(b.dataset.work === work ? "" : b.dataset.work, true)));
 
-/* A kind of work's page (/for/creative/…): this week's stories with the ones for that work first, four of them. */
+/* A kind of work's page (/for/creative/…): the stories for that work first, newest first, then its world's; all of
+   its own (up to six), and never fewer than four. */
 function renderWorkNews(role) {
-  const w = WORK[role].world, all = localFirst(ISSUE.stories, ED?.near);
-  $("wNews").innerHTML = [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))].slice(0, 4).map(dnCard).join("");
+  const list = localFirst(forWork(ISSUE.stories, role, WORK[role].world), ED?.near);
+  const own = list.filter(s => s.roles?.includes(role)).length;
+  $("wNews").innerHTML = list.slice(0, Math.min(6, Math.max(4, own))).map(dnCard).join("");
 }
 // On one, that work is the visitor's for the rest of the visit, so the home page and the other pages follow it.
 const PAGE_WORK = document.documentElement.dataset.kind;

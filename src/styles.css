@@ -1184,6 +1184,8 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 @media (max-width:359px){.mark .edn{font-size:10px;padding:3px 7px 2px;letter-spacing:.03em}.mark{gap:9px}}
 .tys{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .where{display:inline-block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:3px 9px 2px;box-shadow:0 0 0 1.5px #121218 inset}
+/* A story's date beside its type: quiet, so the type and place lead. */
+.when{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.2}
 .foot .eds{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
 .foot .eds span{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted);padding-top:1px}
 .foot .eds a{color:var(--on-band);text-decoration:none}
