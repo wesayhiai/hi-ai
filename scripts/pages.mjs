@@ -80,7 +80,7 @@ export function homeFrom(html, ed = "") {
 }
 
 /* The split circle from the footer, beside each page's heading. */
-const MARK = '<span class="landmk" aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="tx" x="110" y="110" text-anchor="middle" dominant-baseline="central" fill="#121218">x</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span>';
+const MARK = '<span class="landmk" aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span>';
 
 /* One page. key: its key in pages.json; ed: { key, name } for an edition, or null. The landing's heading and line
    come from the first section's own head (which then leaves the section, so it isn't said twice), from the page's
