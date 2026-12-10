@@ -6,6 +6,7 @@
 // shape, which stops the build rather than ship a page that's quietly missing a part.
 import { PAGES, pageOf, hrefFor } from "../src/pages.js";
 import { WORK, workLanding, workSections } from "../src/work.js";
+import { proSection } from "../src/pro.js";
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ID = /^[a-z][\w-]*$/;
@@ -135,7 +136,8 @@ function dress(html, { attrs, path, title, description }, ed) {
 
 /* The page for a kind of work (src/data/work.json, src/work.js): a landing with its heading, its craft and links to
    its sections, then where AI helps, the tools, this week's stories for it (filled by the page
-   script, with their photos), its guardrails and two prompts. role: a key of work.json; ed as for pageFrom. */
+   script, with their photos), its guardrails and two prompts, and last "Keep me in the know" for pros (src/pro.js).
+   role: a key of work.json; ed as for pageFrom. */
 export function workFrom(html, role, ed = null) {
   const w = WORK[role];
   if (!w) throw new Error(`pages: no kind of work "${role}"`);
@@ -146,7 +148,8 @@ export function workFrom(html, role, ed = null) {
     if (!href) throw new Error(`pages: the ${w.slug} page links to #${id}, which isn't on any page`);
     return href;
   };
-  const main = laidOut(p, workLanding(role, MARK), workSections(role, { to, place: ed?.place ?? "" }));
+  const sections = [workSections(role, { to, place: ed?.place ?? "" }), proSection(role, { to })].filter(Boolean).join("\n\n");
+  const main = laidOut(p, workLanding(role, MARK), sections);
   const title = `${w.chip}, supported by AI`;
   const description = `${w.chip}, with AI in support: where it helps, the tools worth knowing, this week’s news, guardrails and prompts to copy.`;
   const h = dress(p.pre + main + p.post, { attrs: ` data-page="for/${w.slug}" data-kind="${role}"`, path: `for/${w.slug}`, title, description }, ed);

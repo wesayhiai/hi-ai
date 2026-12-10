@@ -46,10 +46,11 @@ test("pages.json: every page is complete, its sections exist, and it has its stu
 });
 
 test("the section bar is the pages, in the same order and words", () => {
-  /** The owner: "the dashboard links should lead to pages not linked down the page". Every bar stop is a page. */
+  /** The owner: "the dashboard links should lead to pages not linked down the page". Every bar stop is a page, and
+      every page is a bar stop unless pages.json says "bar": false (the pro page: the bar is three by three on phones). */
   const bar = src.match(/<nav class="cats"[\s\S]*?<\/nav>/)[0];
   const stops = [...bar.matchAll(/data-go="([\w-]+)">([^<]*)</g)].map(m => [pageOf(m[1]), m[2]]);
-  assert.deepEqual(stops, KEYS.map(k => [k, PAGES.pages[k].nav]));
+  assert.deepEqual(stops, KEYS.filter(k => PAGES.pages[k].bar !== false).map(k => [k, PAGES.pages[k].nav]));
 });
 
 test("hrefFor gives each part's page, and relativeHref the same from a folder down", () => {
@@ -91,7 +92,7 @@ test("every page: one h1, a landing on section pages, its sections, its title, a
       assert.match(h, new RegExp(`<html lang="en"[^>]* data-page="${key}">`), `${label}: data-page`);
       assert.ok(h.includes(`<title>${p.title} | HI AI`), `${label}: title`);
       for (const id of p.sections) assert.ok(h.includes(` id="${id}"`), `${label}: #${id}`);
-      assert.match(h, new RegExp(`<a href="${hrefFor(p.sections[0], ek).replace(/[/]/g, "\\/")}" aria-current="page">`), `${label}: bar marks the page`);
+      if (p.bar !== false) assert.match(h, new RegExp(`<a href="${hrefFor(p.sections[0], ek).replace(/[/]/g, "\\/")}" aria-current="page">`), `${label}: bar marks the page`);
     }
     for (const [, id] of h.matchAll(/<a [^>]*?href="#([\w-]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${label}: #${id} isn't on the page`);
     for (const [, path] of h.matchAll(/<a [^>]*?href="(\/[^"#]*)(?:#[^"]*)?"/g)) assert.ok(PATHS.has(path), `${label}: ${path} isn't a page`);

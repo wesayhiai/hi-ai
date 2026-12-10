@@ -151,6 +151,15 @@
       <a class="dmore" href="#latest-tools" data-go="latest-tools">Our reviews, with prices <span aria-hidden="true">›</span></a>
     </div>
 
+    <!-- I'm a pro (10 Dec 2026, the owner: "add an 'im a pro' Keep me in the know. section or flash"): the newest
+         "Did you know" items from src/data/pro.json, the picked kind of work's first (src/main.js, src/pro.js), each
+         going to it in full on the pro page. Six to swipe on phones, three in a row from 700px, each a fixed size. -->
+    <div class="dt dpro" role="group" aria-labelledby="dProH">
+      <div class="dth"><p class="dk">I’m a pro</p><h2 id="dProH">Keep me in the know</h2><p class="dpfor" id="dProFor">What’s new inside the apps you work in, from the makers’ own notes.</p></div>
+      <div class="pml" id="dPro"></div>
+      <a class="dmore" href="#pro" data-go="pro">Everything new, for every kind of work <span aria-hidden="true">›</span></a>
+    </div>
+
   </div>
 
 </section>
@@ -250,6 +259,26 @@
   <p class="indep"><b>Nothing here is sponsored.</b> No tool maker pays to be reviewed or listed, and there are no affiliate links. Our take comes from each maker’s own pages and an independent review, both linked. Ads sit in boxes marked “Advertisement” and never shape what we write.</p>
   <div class="tgrid" id="toolsList"></div>
   <p class="tfoot">Prices and free plans change often, so check the maker’s page before you pay.</p>
+</section>
+
+<!-- I'm a pro: keep me in the know (10 Dec 2026, the owner: "add an 'im a pro' Keep me in the know. section or flash.
+     this starts to become a more geeky tech section for people wanting to push their skills, smart connections,
+     specific tools, agents in [their] industry apps. Did you know sharing the latest release for figma, xero or
+     whatever"). One "Did you know" per release in the apps each kind of work uses (src/data/pro.json, src/pro.js),
+     newest first, each from the maker's own note, filled by src/main.js. Its page is /pro/; each kind of work's page
+     ends with its own, and the dashboard has a tile. The three sorts below match pro.json's "kinds". -->
+<section class="pro" id="pro" aria-labelledby="proH">
+  <div class="sechead"><h2 id="proH">Keep me in the know</h2><p class="dek">For when you use AI most weeks and want to go further: what’s new inside the apps each kind of work runs on. Checked on <span id="proDate"></span>.</p></div>
+  <div class="pro3">
+    <div class="k-release"><p class="pro3h"><span class="prok k-release"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 3l2 5.6L19.6 11 14 13l-2 5.6-2-5.6L4.4 11 10 8.6z" fill="currentColor"/></svg>New in the app</span></p><p>A new AI feature inside an app you already use.</p></div>
+    <div class="k-connection"><p class="pro3h"><span class="prok k-connection"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 14.5l5-5M8 11l-2 2a3.5 3.5 0 0 0 5 5l2-2M16 13l2-2a3.5 3.5 0 0 0-5-5l-2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Smart connection</span></p><p>A link between apps, so an AI assistant can read from one or act in another.</p></div>
+    <div class="k-agent"><p class="pro3h"><span class="prok k-agent"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17.5 3.5v4h-4M6.5 20.5v-4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent</span></p><p>AI that works through a job in several steps inside the app, for you to check.</p></div>
+  </div>
+  <p class="wl" id="pfl">Your work</p>
+  <div class="chips" id="prof" role="group" aria-labelledby="pfl"></div>
+  <div class="progrid" id="proList"></div>
+  <p class="showall"><button class="btn alt sm" type="button" id="proListMore">Show all</button></p>
+  <p class="indep"><b>Nothing here is sponsored.</b> No app maker pays to be listed, and there are no affiliate links. Every item links the maker’s own note, opened and checked on the day shown at the top.</p>
 </section>
 
 <div class="ad box inline" data-slot="box"><p class="adlab">Advertisement</p><div class="adbox"></div></div>

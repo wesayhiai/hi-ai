@@ -13,6 +13,7 @@ import {
 import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
 import { unfold } from "./unfold.js";
 import { turnTo, turnKinds } from "./turn.js";
+import { PRO, proList, proCard, proMini, proId } from "./pro.js";
 import { deal, adHtml } from "./ads.js";
 import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
@@ -279,8 +280,8 @@ renderVideos();
    hidden), and the button opens the rest. The button's space is in the HTML from the start, so nothing jumps when
    the lists arrive. key: the list's id; its button is key + "More". */
 // Phones show fewer stories: each one is a tall card there.
-const CLIP = { stories: matchMedia("(max-width: 640px)").matches ? 3 : 5, pods: 4, feed: 4 };
-const CLIP_LABEL = { stories: n => `Show all ${n} stories`, pods: n => `Show all ${n} episodes`, feed: () => "Show the full list" };
+const CLIP = { stories: matchMedia("(max-width: 640px)").matches ? 3 : 5, pods: 4, feed: 4, proList: 8 };
+const CLIP_LABEL = { stories: n => `Show all ${n} stories`, pods: n => `Show all ${n} episodes`, feed: () => "Show the full list", proList: n => `Show all ${n}` };
 const clipOpen = new Set();
 function clip(key) {
   const list = $(key), btn = $(`${key}More`);
@@ -304,6 +305,34 @@ for (const key of Object.keys(CLIP)) {
     target.focus();
   });
 }
+
+/* ---------- I'm a pro: keep me in the know ---------- */
+/* One "Did you know" per AI release in the apps each kind of work uses (src/data/pro.json, src/pro.js), newest first.
+   On the pro page, chips pick a kind of work (the one kept for this visit to start, else every kind) and the list
+   shows eight, then "Show all". A link to one item (#pro-<id>, from the dashboard) shows every kind and the whole
+   list, so it's always there to land on. On the dashboard, the tile shows six, the picked kind of work's first, each
+   going to its card on the pro page. A kind of work's page has its own items, made at build time (scripts/pages.mjs). */
+const keptWork = () => { try { const k = sessionStorage.getItem("hiaiWork"); return k && Object.hasOwn(WORK, k) ? k : ""; } catch { return ""; } };
+function renderProList() {
+  const f = val("pf", "all");
+  $("proList").innerHTML = proList().filter(i => f === "all" || i.roles.includes(f)).map(i => proCard(i)).join("");
+  clip("proList");
+}
+if ($("proList")) {
+  const aimed = PRO.items.some(i => `#${proId(i)}` === location.hash);
+  if (aimed) clipOpen.add("proList");
+  chips("prof", "pf", "radio", { all: "Every kind of work", ...Object.fromEntries(Object.entries(WORK).map(([k, w]) => [k, w.chip])) }, [aimed ? "all" : keptWork() || "all"]);
+  $("prof").addEventListener("change", () => { clipOpen.delete("proList"); renderProList(); });
+  $("proDate").textContent = longDate(PRO.checked);
+  renderProList();
+}
+/* The dashboard's tile, for role ("" for none): its items first, then the rest, newest first within each. */
+function renderDPro(role = "") {
+  if (!$("dPro")) return;
+  $("dPro").innerHTML = proList(role).slice(0, 6).map(i => proMini(i, $(proId(i)) ? `#${proId(i)}` : siteHref(proId(i)))).join("");
+  $("dProFor").textContent = role ? `${WORK[role].chip} first, then every other kind of work.` : "What’s new inside the apps you work in, from the makers’ own notes.";
+}
+renderDPro(keptWork());
 
 /* ---------- communities ---------- */
 /* Communities (communities.json): groups, meetups and learning networks that already exist. We link to them, we
@@ -961,6 +990,7 @@ function showWork(role, open = false) {
       : `${WORK[work].chip}: stories, prompts and reading for your work come first.`;
   }
   renderDTry(work);
+  renderDPro(work);
   try {
     if (work) sessionStorage.setItem(WORK_KEY, work);
     else sessionStorage.removeItem(WORK_KEY);
