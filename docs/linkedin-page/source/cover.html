@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cover</title><link rel="stylesheet" href="kit.css">
+<style>
+/* 1128 x 191, LinkedIn's size for a Page cover, saved at twice that for sharp screens (see ../README.md). On a computer
+   the Page's logo covers the bottom-left corner, so the left quarter stays empty and the words and mark sit to the
+   right of it. body.guides shows the logo's corner. */
+.frame{width:1128px;height:191px;background:var(--paper)}
+.band2{position:absolute;inset:0 auto 0 0;width:858px;background:var(--sec-hi)}
+.band{position:absolute;inset:0 0 0 858px;background:var(--sec-ai)}
+.copy{position:absolute;left:300px;top:40px;width:560px}
+.copy .kick{font-size:12.5px;color:var(--ai-ink);margin-bottom:9px}
+.copy h1{font-weight:850;font-size:43px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.copy p{margin-top:12px;font-size:16.5px;line-height:1.3;color:var(--muted);font-weight:600}
+.mk{position:absolute;left:880px;top:26px;width:140px;height:140px}
+.mk svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(-6deg)}
+.slogan{left:985px;top:108px;font-size:13px;padding:8px 12px 9px;border-radius:12px;box-shadow:0 0 0 3.5px #fff,0 5px 0 3.5px rgba(18,18,24,.3)}
+body.guides .frame::after{content:"";position:absolute;left:0;bottom:0;width:260px;height:120px;outline:2px dashed red}
+</style></head>
+<body><div class="frame">
+<div class="band2"></div><div class="band"></div>
+<div class="copy"><p class="kick">Free · for any kind of work</p><h1>Your skills, supported by AI.</h1><p>Free plans, AI news in everyday words, and groups to learn with.</p></div>
+<div class="mk"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M78 200a122 122 0 0 1 244 0z" fill="#C6FF3D"/><path d="M78 200a122 122 0 0 0 244 0z" fill="#7C5CFF"/><circle cx="200" cy="200" r="122" fill="none" stroke="#121218" stroke-width="6"/><text class="t" x="200" y="151" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="tx" x="200" y="200" text-anchor="middle" dominant-baseline="central" fill="#121218">x</text><text class="t" x="200" y="249" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></div>
+<span class="stk slogan">No slop.<br>Just skills.</span>
+</div></body></html>
