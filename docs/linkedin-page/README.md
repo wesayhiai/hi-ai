@@ -13,7 +13,7 @@ Page is posted as HI AI.
 
 | File | What it is |
 |---|---|
-| `logo-400.png` | Logo at LinkedIn's recommended 400 × 400: the split hi/ai circle, with the small "x" the site's circles have had since 8 Dec 2026. |
+| `logo-400.png` | Logo at LinkedIn's recommended 400 × 400: the split hi/ai circle, without the small "x" for now (the owner, 10 Dec 2026). |
 | `logo-1200.png` | The same logo, big, as a master copy. |
 | `cover-1512x256.png` | Cover at LinkedIn's size for a Page cover. |
 | `post-1-hello.png`, `post-2-pledge.png`, `post-3-find-your-people.png` | Pictures for the first three posts, 1080 × 1350 (4:5). |
@@ -128,7 +128,7 @@ Page is posted as HI AI.
 >
 > No sign-up, and we don't keep what you type. Try it: https://www.wesayhi.ai/
 
-Alt text: "The HI AI mark: a circle split into a lime 'hi' and a violet 'ai' with a small x between, the words HUMAN
+Alt text: "The HI AI mark: a circle split into a lime 'hi' and a violet 'ai', the words HUMAN
 INTELLIGENCE and ARTIFICIAL INTELLIGENCE around it, a 'No slop. Just skills.' sticker, and the line 'Your skills,
 supported by AI.'"
 

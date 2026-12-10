@@ -10,9 +10,9 @@ html,body{background:var(--paper);color:var(--ink);font-family:"Figtree",sans-se
 .frame{position:relative;overflow:hidden}
 /* Small label above a heading: bold Figtree, as the site's kickers. */
 .kick{font-weight:800;text-transform:uppercase;letter-spacing:.08em}
-/* The split circle: "hi" in ink on lime over "ai" in white on violet, a small ink "x" on the line, an ink rim. */
+/* The split circle: "hi" in ink on lime over "ai" in white on violet, an ink rim. No "x" between them for now
+   (the owner, 10 Dec 2026). */
 svg text.t{font-family:"Unbounded",sans-serif;font-weight:900;font-size:76px;letter-spacing:-3.4px}
-svg text.tx{font-family:"Unbounded",sans-serif;font-weight:700;font-size:32px}
 svg text.w{font-family:"Unbounded",sans-serif;font-weight:900;font-size:24px}
 .wm{display:flex;flex-direction:column;line-height:1}
 .wm small{font-family:"Figtree",sans-serif;font-weight:700;color:var(--muted)}
