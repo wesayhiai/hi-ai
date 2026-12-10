@@ -148,14 +148,14 @@ function tilted(a, deg, pad = 6) {
 
 /* ---- The drawings ---- */
 
-/* The split circle, as in the site's footer: "hi" in ink on lime over "ai" in white on violet, a small "x" between,
-   and a rim (ink on light backgrounds, white on dark). 220 units across. */
+/* The split circle, as in the site's footer: "hi" in ink on lime over "ai" in white on violet (no "x" between for now:
+   the owner, 10 Dec 2026, "remove the x on the logo for now"), and a rim (ink on light backgrounds, white on
+   dark). 220 units across. */
 function mark(dark = false) {
   return art(220, 220,
     `<circle cx="110" cy="110" r="109" fill="${dark ? C.white : C.ink}"/>`
     + `<path d="M10 110a100 100 0 0 1 200 0z" fill="${C.hi}"/><path d="M10 110a100 100 0 0 0 200 0z" fill="${C.ai}"/>`
     + text("hi", { f: UNB(900), size: 62, x: 110, y: 70, anchor: "middle", track: -0.045, baseline: "central", fill: C.ink })
-    + text("x", { f: UNB(700), size: 26, x: 110, y: 110, anchor: "middle", baseline: "central", fill: C.ink })
     + text("ai", { f: UNB(900), size: 62, x: 110, y: 150, anchor: "middle", track: -0.045, baseline: "central", fill: C.white }));
 }
 

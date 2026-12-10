@@ -3,90 +3,90 @@
  "pledge": "e8bfa4ac3359fd1c",
  "files": {
   "hi-ai-kit.zip": {
-   "bytes": 1718958
+   "bytes": 1705410
   },
   "hiai-mark-dark.png": {
-   "bytes": 49102,
+   "bytes": 46604,
    "width": 1024,
    "height": 1024
   },
   "hiai-mark-dark.svg": {
-   "bytes": 2406,
+   "bytes": 2158,
    "width": 220,
    "height": 220
   },
   "hiai-mark-light.png": {
-   "bytes": 59157,
+   "bytes": 56774,
    "width": 1024,
    "height": 1024
   },
   "hiai-mark-light.svg": {
-   "bytes": 2406,
+   "bytes": 2158,
    "width": 220,
    "height": 220
   },
   "human-made-badge-dark.png": {
-   "bytes": 53992,
+   "bytes": 53324,
    "width": 1200,
    "height": 355
   },
   "human-made-badge-dark.svg": {
-   "bytes": 12496,
+   "bytes": 12248,
    "width": 432,
    "height": 128
   },
   "human-made-badge-light.png": {
-   "bytes": 56997,
+   "bytes": 56374,
    "width": 1200,
    "height": 355
   },
   "human-made-badge-light.svg": {
-   "bytes": 12496,
+   "bytes": 12248,
    "width": 432,
    "height": 128
   },
   "human-made-line-dark.png": {
-   "bytes": 22221,
+   "bytes": 21979,
    "width": 880,
    "height": 134
   },
   "human-made-line-dark.svg": {
-   "bytes": 12637,
+   "bytes": 12389,
    "width": 471,
    "height": 72
   },
   "human-made-line-light.png": {
-   "bytes": 23495,
+   "bytes": 23242,
    "width": 880,
    "height": 134
   },
   "human-made-line-light.svg": {
-   "bytes": 12637,
+   "bytes": 12389,
    "width": 471,
    "height": 72
   },
   "join-share.png": {
-   "bytes": 96042,
+   "bytes": 95606,
    "width": 1200,
    "height": 627
   },
   "linkedin-banner-company-lime.png": {
-   "bytes": 39002,
+   "bytes": 38535,
    "width": 1512,
    "height": 256
   },
   "linkedin-banner-company-violet.png": {
-   "bytes": 35313,
+   "bytes": 34803,
    "width": 1512,
    "height": 256
   },
   "linkedin-banner-person-lime.png": {
-   "bytes": 51872,
+   "bytes": 51161,
    "width": 1584,
    "height": 396
   },
   "linkedin-banner-person-violet.png": {
-   "bytes": 47321,
+   "bytes": 46606,
    "width": 1584,
    "height": 396
   },
@@ -106,22 +106,22 @@
    "height": 1200
   },
   "pledge-seal-dark.png": {
-   "bytes": 183379,
+   "bytes": 181564,
    "width": 1200,
    "height": 1200
   },
   "pledge-seal-dark.svg": {
-   "bytes": 13741,
+   "bytes": 13493,
    "width": 400,
    "height": 400
   },
   "pledge-seal-light.png": {
-   "bytes": 195580,
+   "bytes": 193902,
    "width": 1200,
    "height": 1200
   },
   "pledge-seal-light.svg": {
-   "bytes": 13741,
+   "bytes": 13493,
    "width": 400,
    "height": 400
   },
