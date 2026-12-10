@@ -2,9 +2,10 @@
 
 Everything needed to set up HI AI's own LinkedIn Page: the name, the words, a logo, a cover and the first three posts.
 You create the Page and sign in yourself; nobody else can do that for you. Facts about LinkedIn below were checked on
-LinkedIn's own help pages on 10 December 2026, with the links.
+LinkedIn's own help pages on 10 December 2026, with the links. Two limits (tagline and About) come from LinkedIn's own
+Learning course, as no help page gives them; both are marked.
 
-The HI AI Page is its own thing: separate from your personal profile (which sells your freelance work) and from Not
+The HI AI Page is its own thing, separate from your personal profile (which sells your freelance work) and from Not
 Bad Studio's Page. LinkedIn needs a person behind every Page, so your account will be its admin, but everything on the
 Page is posted as HI AI.
 
@@ -12,51 +13,70 @@ Page is posted as HI AI.
 
 | File | What it is |
 |---|---|
-| `logo-300.png` | Logo, 300 × 300: the split hi/ai circle, with the small "x" the site's circles have had since 8 Dec 2026. |
-| `logo-1200.png` | The same logo, bigger. ⟦check⟧ |
-| `cover-1128x191.png` | Cover at LinkedIn's size. |
-| `cover-2256x382.png` | The same cover at twice the size, sharper on big screens. ⟦check⟧ |
-| `post-1-hello.png`, `post-2-pledge.png`, `post-3-find-your-people.png` | Pictures for the first three posts, 1080 × 1350 (4:5). ⟦check⟧ |
+| `logo-400.png` | Logo at LinkedIn's recommended 400 × 400: the split hi/ai circle, with the small "x" the site's circles have had since 8 Dec 2026. |
+| `logo-1200.png` | The same logo, big, as a master copy. |
+| `cover-1512x256.png` | Cover at LinkedIn's size for a Page cover. |
+| `post-1-hello.png`, `post-2-pledge.png`, `post-3-find-your-people.png` | Pictures for the first three posts, 1080 × 1350 (4:5). |
 | `source/` | The HTML the pictures are drawn from, in the site's own fonts and colours. |
 
 ## Before you start
 
-- Use a computer, or the LinkedIn app on an iPhone. LinkedIn: "Creating a LinkedIn Page is not supported on Android
-  mobile devices." On a computer you get every option ([Create a LinkedIn Page](https://www.linkedin.com/help/linkedin/answer/a543852)).
-- Sign in to your own LinkedIn account. You'll tick a box saying you have the right to act for HI AI, and you become
-  the Page's super admin (same page).
-- Leave HI AI off the jobs on your own profile if you want the two kept apart.
+- **Your account:** LinkedIn asks for a personal profile at least a day old, more than one connection, and possibly a
+  verified workplace. It also limits making many Pages quickly
+  ([can't create a Page](https://www.linkedin.com/help/linkedin/answer/a726850)).
+- **Your device:** use a computer, or the LinkedIn app on an iPhone. LinkedIn: "Creating a LinkedIn Page is not
+  supported on Android mobile devices"
+  ([create a LinkedIn Page](https://www.linkedin.com/help/linkedin/answer/a543852)).
+- **Becoming admin:** you'll tick a box saying you have the right to act for HI AI, and you become the Page's super
+  admin (same page).
+- **Keeping it apart:** leave HI AI off the jobs on your own profile if you want the two kept apart.
 
 ## Step by step
 
-1. **Start the Page.** On a computer: the **For Business** menu (top right) → **Create a Company Page**, then choose
-   **Company** (not Showcase page or Educational institution) ([Create a LinkedIn Page](https://www.linkedin.com/help/linkedin/answer/a543852)).
-2. **Name: `HI AI`**, the same as the Facebook Page. ⟦name rules⟧
+1. **Start the Page.** On a computer, click **For Business** (top right of your LinkedIn home page), scroll down and
+   click **Create a Company Page**. Choose **Company**, not Showcase page or Educational institution
+   ([create a LinkedIn Page](https://www.linkedin.com/help/linkedin/answer/a543852)).
+2. **Name: `HI AI`**, the same as the Facebook Page.
+   - LinkedIn asks that a Page's name matches the organisation, with nothing false, misleading or infringing, and no
+     form of "LinkedIn" ([Page names](https://www.linkedin.com/help/linkedin/answer/a1400469)). HI AI is the
+     organisation's name, so it fits.
+   - If you'd rather spell it out, or anything comes back about the name, use `We Say Hi AI`, the Facebook kit's
+     fallback.
 3. **LinkedIn public URL: `wesayhiai`**, so the address is linkedin.com/company/wesayhiai, matching @wesayhiai on
-   Facebook. If it's taken, try `wesayhi-ai`.
+   Facebook. If it's taken, use `wesayhi-ai`.
+   - LinkedIn's rules: lower case, at least one character that isn't a number, no double hyphens, and no hyphen at
+     the start or end ([public URL](https://www.linkedin.com/help/linkedin/answer/100826)). Both choices pass.
 4. **Website: `https://www.wesayhi.ai/`**
 5. **Industry: E-Learning Providers.** Second choice: Professional Training and Coaching. Both sit under Education in
-   LinkedIn's industry list, which is the list LinkedIn's help sends you to
+   the industry list LinkedIn's help sends you to
    ([industry options](https://www.linkedin.com/help/linkedin/answer/a720019),
-   [the list](https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes-v2),
-   checked 10 Dec 2026).
-6. **Organization size and type:** pick what's true. LinkedIn's help doesn't list the choices, so they weren't
-   checked; you'll see them in the form. A likely fit: the smallest size band that covers the people who run HI AI,
-   and "Privately held", since Not Bad Studio runs it. Don't choose "Nonprofit" unless HI AI becomes a registered
-   charity.
-7. **Logo:** `logo-300.png`. ⟦logo⟧
-8. **Tagline** ⟦tagline limit⟧:
+   [the list](https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes-v2)).
+6. **Company size and company type:** pick what's true. The form asks for both, but no help page lists the choices, so
+   they weren't checked. A likely fit is the smallest size that covers the people who run HI AI, and "Privately held",
+   since Not Bad Studio runs it. Don't choose a nonprofit type unless HI AI becomes a registered charity.
+7. **Logo:** `logo-400.png`. LinkedIn wants at least 268 × 268, recommends 400 × 400, and takes PNG or JPEG up to
+   3 MB ([Page images](https://www.linkedin.com/help/linkedin/answer/a563309)).
+8. **Tagline** (optional on the form; 120 characters at most, per LinkedIn's own course
+   [Creating your tagline](https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/creating-your-tagline)).
+   This one is 116:
 
    > Your skills, supported by AI. Free plans, AI news in everyday words, and groups to learn with, for any kind of work.
 
-   Shorter, if you'd rather (81 characters):
+   A shorter option (81 characters):
 
    > Your skills, supported by AI. Free plans for any kind of work, in everyday words.
 
-9. Tick the verification box and press **Create page**.
-10. **Cover:** on the Page, **Edit page** → header, upload `cover-2256x382.png` (or the 1128 × 191 one). ⟦cover⟧ Then
-    look at the Page on a phone and on a computer.
-11. **About (Overview)** ⟦about limit⟧, under **Edit page** → **Details**:
+9. Tick the verification box, click **Create page**, then **Start building your page!**
+10. **Cover:** `cover-1512x256.png`. 1512 × 256 is both LinkedIn's minimum and its recommended size, PNG or JPEG up to
+    3 MB, and LinkedIn says the edges may be trimmed on some screens
+    ([Page images](https://www.linkedin.com/help/linkedin/answer/a563309)).
+    - The words and the mark sit well inside both ends.
+    - The left quarter stays empty, because the logo covers it on a computer.
+    - After uploading, look at the Page on a phone and on a computer.
+11. **About (overview)**, under **Edit page** → **Details**. It takes up to 2,000 characters, and you can add the same
+    description in another language, per LinkedIn's course
+    ([About, overview and company description](https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/about-overview-and-company-description)).
+    This one is 938:
 
     > HI AI is a free guide, and a movement, for anyone working alongside AI: use AI, and keep getting better at what
     > you do.
@@ -76,17 +96,24 @@ Page is posted as HI AI.
     >
     > Human made, AI supported.
 
-    (938 characters.) The pledge paragraph waits for the pledge to go live at /join/; until then leave it out.
-12. **Button** ⟦button⟧
+    Leave out the pledge paragraph until the pledge is live at wesayhi.ai/join/, and add it then. A Spanish
+    version for the second language isn't written yet.
+12. **Button: Visit website**, linking to `https://www.wesayhi.ai/`.
+    - The choices are Visit website, Contact us, Learn more, Sign up, Register, Give, Volunteer, Request demo, Buy now
+      and Request services.
+    - Without the paid Premium Company Page the button sits under "More"
+      ([custom button](https://www.linkedin.com/help/linkedin/answer/a5970273)).
 13. **Location:** none. HI AI is online.
 14. **Send the Page's link** to whoever updates the site. It goes in `site.config.json` → `social.linkedin`, and the
     footer's "Follow HI AI" line then shows it on every page, as a plain link.
 
 ## The first three posts
 
-Post each one as HI AI: before you press Post, check the name at the top of the box says HI AI, not you. Add the alt
-text with **Alt.text** under the picture on a computer, or **ALT** in the app
-([alternative text](https://www.linkedin.com/help/linkedin/answer/a519856)).
+- **Post as HI AI:** before you press Post, check the name at the top of the box says HI AI, not you.
+- **Alt text:** add it with **Alt.text** under the picture on a computer, or **ALT** in the app
+  ([alternative text](https://www.linkedin.com/help/linkedin/answer/a519856)).
+- **Picture size:** the pictures are 1080 pixels wide, as LinkedIn recommends for posts. They're well under its 5 MB
+  limit ([sharing photos](https://www.linkedin.com/help/linkedin/answer/100983)).
 
 **1. Hello** (`post-1-hello.png`). Post it once the Page is set up.
 
@@ -129,7 +156,7 @@ skills lead, AI supports them; I check what AI makes, and I own the result; I sa
 craft. Next, what we're building together: skills that grow, not fade; young people learning the craft, with AI as a
 coach; AI used where it helps, not out of habit. Take the pledge at wesayhi.ai/join."
 
-**3. Find your people** (`post-3-find-your-people.png`)
+**3. Find your people** (`post-3-find-your-people.png`). A few days after the pledge.
 
 > Learning AI goes better with others.
 >
@@ -144,16 +171,29 @@ courses and Online groups, and the headline 'Find your people.'"
 
 ## Posting rhythm
 
-- **First fortnight:** the three posts, three or four days apart, on weekday mornings (UK and Spain both at work).
+- **First fortnight:** the three posts, three or four days apart, on weekday mornings (the UK and Spain both at work).
   Hello first; the pledge once /join/ is live; Find your people after.
 - **Then about two a week:**
   - one from the week's issue: one story, what it means for your work, and its source link;
   - one that takes turns: a group in the spotlight, a prompt to try, a tool review, a podcast or a video course.
 - **Once a month:** one line of the pledge and a question about it.
-- Reply to comments within a working day. Every fact carries its source. Say when AI helped with a post, as the pledge
-  asks. Pictures are graphics, never AI-made photos passed off as real.
-- No paid boosts or follower ads for now, and no LinkedIn code on the site (Insight Tag, embeds, share buttons): they
-  track visitors and break the site's no-cookies promise. Link to the Page with a plain link only.
+- **Every post:**
+  - Reply to comments within a working day.
+  - Every fact carries its source.
+  - Say when AI helped with a post, as the pledge asks.
+
+## Good to know
+
+- **AI labels:** LinkedIn shows a Content Credentials icon on pictures and videos that carry signed C2PA credentials;
+  members can't add a label themselves, and nothing says one is needed
+  ([AI-generated content](https://www.linkedin.com/help/linkedin/answer/a6282984)). These pictures are graphics drawn
+  in HTML, so there's nothing to label. Never post AI-made photos as if they were real.
+- **No LinkedIn code on the site:** no Insight Tag, embedded posts, follow or share buttons. They track visitors and
+  break the site's no-cookies promise and security rules. Link to the Page with a plain link only.
+- **No paid boosts or LinkedIn ads** for now: they rely on the tracking we've promised not to use.
+- **A link post's own picture** would be 1200 × 627
+  ([link posts](https://www.linkedin.com/help/linkedin/answer/46687)). These three are picture posts with the link in
+  the text, so they don't need one.
 
 ## Redrawing the pictures
 
@@ -162,8 +202,7 @@ The pictures are HTML in `source/`, using the site's fonts from `node_modules` (
 ```bash
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; F="--headless=new --hide-scrollbars --allow-file-access-from-files"
 "$C" $F --force-device-scale-factor=1 --window-size=1200,1200 --screenshot="$PWD/logo-1200.png" "file://$PWD/source/logo.html"
-sips -z 300 300 logo-1200.png --out logo-300.png
-"$C" $F --force-device-scale-factor=2 --window-size=1128,191 --screenshot="$PWD/cover-2256x382.png" "file://$PWD/source/cover.html"
-"$C" $F --force-device-scale-factor=1 --window-size=1128,191 --screenshot="$PWD/cover-1128x191.png" "file://$PWD/source/cover.html"
+sips -z 400 400 logo-1200.png --out logo-400.png
+"$C" $F --force-device-scale-factor=1 --window-size=1512,256 --screenshot="$PWD/cover-1512x256.png" "file://$PWD/source/cover.html"
 for p in post-1-hello post-2-pledge post-3-find-your-people; do "$C" $F --force-device-scale-factor=1 --window-size=1080,1350 --screenshot="$PWD/$p.png" "file://$PWD/source/$p.html"; done
 ```
