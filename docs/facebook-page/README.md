@@ -96,12 +96,14 @@ courses and Online groups, and the headline 'Find your people.'"
 
 **3. The pledge** (`post-3-pledge.png`)
 
-> Five promises for anyone using AI at work. Your skills first. Real reps for people starting out. Start with the
-> tools you have. Say when AI helped. Put the time saved back into training and quality.
+> AI takes on more of the work every month. That helps, and it’s also how skills slip: what you stop doing, you
+> slowly stop knowing. So we wrote a pledge, in two parts. Now: my skills lead and AI supports them; I check what AI
+> makes and own the result; I say when AI helped; I keep learning the craft. Next: skills that grow, not fade, and
+> young people learning the craft with AI as a coach.
 >
-> Which one matters most where you work? Tell us below. The full pledge: [link]#pledge
+> There are versions for businesses, people at work and students, with badges and posts to share: [link]/join/
 
-Alt text: "The HI AI pledge on lime green, its five promises numbered one to five."
+Alt text: "The HI AI pledge on lime green: four numbered lines under Now, three under Next."
 
 ## Good to know
 

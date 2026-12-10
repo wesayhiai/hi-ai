@@ -420,7 +420,7 @@ What changed, in both:
   and the audiences are now one line and two links in People like you's closing card, which also links
   /how-it-works/.
 - "What is HI AI?" is part of the pledge: pill "The HI AI pledge", the heading "Use AI, and keep getting better at
-  what you do.", the goal in a line, the five promises (unchanged), then what you get. `#about` is the pledge's text,
+  what you do.", the goal in a line, the promises (since 10 Dec 2026 the Now and Next pledge, see "The pledge and the supporter kit"), then what you get. `#about` is the pledge's text,
   so old links land there. "Why this matters now" (`#signals`) is the end of the reading list (`#news`).
 - The issue's number, headline and intro sit in a small editor's note at the top of This week (`.wnote`), since the
   feature card has gone.
@@ -602,6 +602,39 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   posts). The owner creates the Page and signs in; we never create accounts or accept terms for them. The Page is
   called "HI AI" (the owner, 7 Dec 2026), with the username @wesayhiai; "We Say Hi AI" only if Facebook refuses
   the name.
+
+## The pledge and the supporter kit (10 Dec 2026)
+
+The owner: "refine and tighten the pledge to reflect, and explain our responsible, progressive and sustainable use of
+AI… There are levels to this: the now and the next", plus a page of posts, badges and stickers that businesses,
+employees and students can use to say they're part of it. The owner picked the "Skills first" wording (option A).
+
+- `src/data/pledge.json` is the one source: the heading, a "why" line, **Now** ("What I do today", four lines) and
+  **Next** ("What we're building together", three lines), and three versions (business, at work, student) that keep
+  the core lines and add one or two of their own. `src/pledge.js` writes the HTML; the build fills `<!--pledge-->` in
+  `index.html` (the pledge section, so the home page, editions and /our-promise/) and `<!--pledge-versions-->` in
+  `join/index.html`. Change the words in the JSON only. `tests/pledge.test.mjs` checks the shape and the tone (no
+  "human intelligence", no hype words, curly apostrophes, short lines).
+- **/join/** ("Join HI AI", in every footer and behind "Take the pledge" in the pledge section): a standalone page with
+  its own `src/join.js` and `src/join.css` (classes start `k`; `.joinkit` because `.kit` is the home quick start).
+  Sections: the three versions (radio pills; CSS `:has()` shows the one picked, so it works without JavaScript), a
+  pledge card the visitor makes with their name and place (drawn on a canvas on their device, saved as a PNG, nothing
+  sent), badges and stickers, LinkedIn posts (words to copy, a picture, alt text), profile and Page banners, an email
+  line and website code, fair use. Sharing is a plain link to LinkedIn's share page, never a LinkedIn script or embed.
+- **The kit files** are in `public/kit/`, made by `node scripts/kit.mjs` (it empties the folder first). It draws every
+  badge, sticker, post and banner as SVG with the text turned into outlines (Figtree and Unbounded from
+  `node_modules`, unpacked with fontkit and wawoff2), so the files need no fonts, then saves PNGs with sharp, a zip
+  of everything, `join-share.png` (the page's share picture, not in the zip) and `manifest.json`. **Run it after any
+  change to `pledge.json`**: the manifest carries the pledge's hash and `tests/kit.test.mjs` fails until the kit is
+  remade. The test also checks every file is offered on /join/, each has light and dark SVG and PNG, the sizes match,
+  and the SVGs carry no scripts, links or text elements.
+- Sizes (LinkedIn's help pages, checked 10 Dec 2026): posts 1200 × 1200, profile banner 1584 × 396, Page cover
+  1512 × 256 (the older 1128 × 191 is the same shape). Rendering the kit needs no browser.
+- Fair use on /join/: use the badges only if you've taken the pledge; it's a promise, not our approval or a
+  certificate; keep the marks as they are; beside your brand, never in it; we may ask for a badge to come down.
+- The Facebook kit's third post (`docs/facebook-page/post-3-pledge.png`) was redrawn with Now and Next.
+- The HI AI LinkedIn Page itself (name, About, logo, cover, first posts) is a separate session's work (branch
+  `linkedin-page`); its link goes in `site.config.json` `social.linkedin` once the owner has made the Page.
 
 ## Content changes
 

@@ -1,0 +1,229 @@
+{
+ "_about": "Made by scripts/kit.mjs. pledge is a hash of src/data/pledge.json when the pictures were drawn; tests/kit.test.mjs checks it.",
+ "pledge": "e8bfa4ac3359fd1c",
+ "files": {
+  "hi-ai-kit.zip": {
+   "bytes": 1718958
+  },
+  "hiai-mark-dark.png": {
+   "bytes": 49102,
+   "width": 1024,
+   "height": 1024
+  },
+  "hiai-mark-dark.svg": {
+   "bytes": 2406,
+   "width": 220,
+   "height": 220
+  },
+  "hiai-mark-light.png": {
+   "bytes": 59157,
+   "width": 1024,
+   "height": 1024
+  },
+  "hiai-mark-light.svg": {
+   "bytes": 2406,
+   "width": 220,
+   "height": 220
+  },
+  "human-made-badge-dark.png": {
+   "bytes": 53992,
+   "width": 1200,
+   "height": 355
+  },
+  "human-made-badge-dark.svg": {
+   "bytes": 12496,
+   "width": 432,
+   "height": 128
+  },
+  "human-made-badge-light.png": {
+   "bytes": 56997,
+   "width": 1200,
+   "height": 355
+  },
+  "human-made-badge-light.svg": {
+   "bytes": 12496,
+   "width": 432,
+   "height": 128
+  },
+  "human-made-line-dark.png": {
+   "bytes": 22221,
+   "width": 880,
+   "height": 134
+  },
+  "human-made-line-dark.svg": {
+   "bytes": 12637,
+   "width": 471,
+   "height": 72
+  },
+  "human-made-line-light.png": {
+   "bytes": 23495,
+   "width": 880,
+   "height": 134
+  },
+  "human-made-line-light.svg": {
+   "bytes": 12637,
+   "width": 471,
+   "height": 72
+  },
+  "join-share.png": {
+   "bytes": 96042,
+   "width": 1200,
+   "height": 627
+  },
+  "linkedin-banner-company-lime.png": {
+   "bytes": 39002,
+   "width": 1512,
+   "height": 256
+  },
+  "linkedin-banner-company-violet.png": {
+   "bytes": 35313,
+   "width": 1512,
+   "height": 256
+  },
+  "linkedin-banner-person-lime.png": {
+   "bytes": 51872,
+   "width": 1584,
+   "height": 396
+  },
+  "linkedin-banner-person-violet.png": {
+   "bytes": 47321,
+   "width": 1584,
+   "height": 396
+  },
+  "linkedin-post-business.png": {
+   "bytes": 136005,
+   "width": 1200,
+   "height": 1200
+  },
+  "linkedin-post-student.png": {
+   "bytes": 108253,
+   "width": 1200,
+   "height": 1200
+  },
+  "linkedin-post-work.png": {
+   "bytes": 118482,
+   "width": 1200,
+   "height": 1200
+  },
+  "pledge-seal-dark.png": {
+   "bytes": 183379,
+   "width": 1200,
+   "height": 1200
+  },
+  "pledge-seal-dark.svg": {
+   "bytes": 13741,
+   "width": 400,
+   "height": 400
+  },
+  "pledge-seal-light.png": {
+   "bytes": 195580,
+   "width": 1200,
+   "height": 1200
+  },
+  "pledge-seal-light.svg": {
+   "bytes": 13741,
+   "width": 400,
+   "height": 400
+  },
+  "sticker-ai-helped-i-dark.png": {
+   "bytes": 46635,
+   "width": 1200,
+   "height": 406
+  },
+  "sticker-ai-helped-i-dark.svg": {
+   "bytes": 7593,
+   "width": 553,
+   "height": 187
+  },
+  "sticker-ai-helped-i-light.png": {
+   "bytes": 53166,
+   "width": 1200,
+   "height": 406
+  },
+  "sticker-ai-helped-i-light.svg": {
+   "bytes": 7682,
+   "width": 553,
+   "height": 187
+  },
+  "sticker-ai-helped-we-dark.png": {
+   "bytes": 47426,
+   "width": 1200,
+   "height": 380
+  },
+  "sticker-ai-helped-we-dark.svg": {
+   "bytes": 8302,
+   "width": 601,
+   "height": 190
+  },
+  "sticker-ai-helped-we-light.png": {
+   "bytes": 53861,
+   "width": 1200,
+   "height": 380
+  },
+  "sticker-ai-helped-we-light.svg": {
+   "bytes": 8391,
+   "width": 601,
+   "height": 190
+  },
+  "sticker-hi-ai-keys-dark.png": {
+   "bytes": 45648,
+   "width": 1000,
+   "height": 763
+  },
+  "sticker-hi-ai-keys-dark.svg": {
+   "bytes": 2794,
+   "width": 380,
+   "height": 290
+  },
+  "sticker-hi-ai-keys-light.png": {
+   "bytes": 46461,
+   "width": 1000,
+   "height": 763
+  },
+  "sticker-hi-ai-keys-light.svg": {
+   "bytes": 2656,
+   "width": 380,
+   "height": 290
+  },
+  "sticker-name-tag-dark.png": {
+   "bytes": 63681,
+   "width": 900,
+   "height": 793
+  },
+  "sticker-name-tag-dark.svg": {
+   "bytes": 14492,
+   "width": 395,
+   "height": 348
+  },
+  "sticker-name-tag-light.png": {
+   "bytes": 67299,
+   "width": 900,
+   "height": 816
+  },
+  "sticker-name-tag-light.svg": {
+   "bytes": 14407,
+   "width": 375,
+   "height": 340
+  },
+  "sticker-no-slop-dark.png": {
+   "bytes": 47566,
+   "width": 1000,
+   "height": 577
+  },
+  "sticker-no-slop-dark.svg": {
+   "bytes": 8768,
+   "width": 483,
+   "height": 279
+  },
+  "sticker-no-slop-light.png": {
+   "bytes": 56019,
+   "width": 1000,
+   "height": 577
+  },
+  "sticker-no-slop-light.svg": {
+   "bytes": 8857,
+   "width": 483,
+   "height": 279
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "_about": "The HI AI pledge (the owner's choice, option A, 10 Dec 2026), one source for every page and picture that shows it. The build fills <!--pledge--> in index.html (the pledge on /our-promise/ and the editions) and <!--pledge-versions--> on /join/ from here (src/pledge.js), and scripts/kit.mjs draws the kit's pictures from it. Two levels: now (what a person or organisation does today) and next (what we're building together). Three versions share one core: at work and student repeat the core lines word for word and add one of their own to each list; business says the same lines as 'we'. tests/pledge.test.mjs checks that. Keep every line short and spoken: say 'your skills', never 'human intelligence', no hype.",
+ "heading": "Use AI, and keep getting better at what you do.",
+ "why": "AI takes on more of the work every month. That helps, and it’s also how skills slip: what you stop doing, you slowly stop knowing. This pledge is how we keep both, AI’s help and skills that keep growing, for us now and for whoever learns the work next.",
+ "now": {
+  "label": "Now",
+  "title": "What I do today",
+  "lines": [
+   "My skills lead. AI supports them.",
+   "I check what AI makes, and I own the result.",
+   "I say when AI helped.",
+   "I keep learning the craft."
+  ]
+ },
+ "next": {
+  "label": "Next",
+  "title": "What we’re building together",
+  "lines": [
+   "Skills that grow, not fade.",
+   "Young people learning the craft, with AI as a coach.",
+   "AI used where it helps, not out of habit."
+  ]
+ },
+ "versions": {
+  "business": {
+   "tab": "A business",
+   "title": "For a business",
+   "who": "Owners, managers and teams",
+   "nowTitle": "What we do today",
+   "now": [
+    "Our people’s skills lead. AI supports them.",
+    "We check what AI makes, and we own the result.",
+    "We say when AI helped.",
+    "We keep our people learning the craft.",
+    "Time AI saves goes back into training and quality."
+   ],
+   "next": [
+    "Skills that grow, not fade.",
+    "Young people learning the craft, with AI as a coach.",
+    "AI used where it helps, not out of habit.",
+    "People starting out get real work to learn on."
+   ]
+  },
+  "work": {
+   "tab": "At work",
+   "title": "For you at work",
+   "who": "Employees and freelancers",
+   "nowTitle": "What I do today",
+   "now": [
+    "My skills lead. AI supports them.",
+    "I check what AI makes, and I own the result.",
+    "I say when AI helped.",
+    "I keep learning the craft.",
+    "I keep other people’s data and work safe."
+   ],
+   "next": [
+    "Skills that grow, not fade.",
+    "Young people learning the craft, with AI as a coach.",
+    "AI used where it helps, not out of habit.",
+    "I pass on what I know to people newer than me."
+   ]
+  },
+  "student": {
+   "tab": "A student",
+   "title": "For students",
+   "who": "At school, college, university or in training",
+   "nowTitle": "What I do today",
+   "now": [
+    "My skills lead. AI supports them.",
+    "I check what AI makes, and I own the result.",
+    "I say when AI helped.",
+    "I keep learning the craft.",
+    "I only hand in work I can explain."
+   ],
+   "next": [
+    "Skills that grow, not fade.",
+    "Young people learning the craft, with AI as a coach.",
+    "AI used where it helps, not out of habit.",
+    "I build the skills that last: judgement, care and working with people."
+   ]
+  }
+ }
+}

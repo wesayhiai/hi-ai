@@ -10,7 +10,7 @@ import SECTIONS from "../src/data/section-images.json" with { type: "json" };
 
 const IMAGES = new URL("../src/images/", import.meta.url);
 const read = p => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
-const PAGES = ["index.html", "how-it-works/index.html", "privacy/index.html", "404.html"];
+const PAGES = ["index.html", "how-it-works/index.html", "privacy/index.html", "404.html", "join/index.html"];
 
 /* Check one "images" list: each entry names a file that's there, with alt text and an optional credit. */
 function checkImages(where, images) {

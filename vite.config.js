@@ -16,6 +16,7 @@ import { homeFrom, pageFrom, workFrom } from "./scripts/pages.mjs";
 import { WORK } from "./src/work.js";
 import { PAGES, relativeHref } from "./src/pages.js";
 import { followHtml } from "./scripts/follow.mjs";
+import { pledgeHtml, versionsHtml } from "./src/pledge.js";
 
 const root = import.meta.dirname;
 const EDS = Object.keys(EDITIONS.editions);
@@ -52,6 +53,16 @@ function followLine() {
   return {
     name: "follow-line",
     transformIndexHtml: html => html.replace("<!--follow-->", followHtml(site.social, { preview: !production })),
+  };
+}
+
+/* The pledge from src/data/pledge.json (src/pledge.js): <!--pledge--> in index.html's #pledge, which the pages made from
+   it carry to /our-promise/ and the editions, and <!--pledge-versions--> on /join/. One source, so the site, the kit
+   page and the kit's pictures (scripts/kit.mjs) never say different things. */
+function pledgeText() {
+  return {
+    name: "pledge-text",
+    transformIndexHtml: html => html.replace("<!--pledge-->", pledgeHtml()).replace("<!--pledge-versions-->", versionsHtml()),
   };
 }
 
@@ -121,7 +132,7 @@ function preloadFont() {
 }
 
 export default defineConfig({
-  plugins: [madePages(), siteValues(), followLine(), preloadFont(), imagetools(), previewLinks()],
+  plugins: [madePages(), siteValues(), followLine(), pledgeText(), preloadFont(), imagetools(), previewLinks()],
   // Communities marked askFirst (src/data/communities.json) show in previews and local builds, never on the live site.
   define: { __SHOW_ASK_FIRST__: JSON.stringify(!production), __RELATIVE_LINKS__: JSON.stringify(relativeLinks) },
   build: {
@@ -132,6 +143,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, "index.html"),
         how: resolve(import.meta.dirname, "how-it-works/index.html"),
+        join: resolve(import.meta.dirname, "join/index.html"),
         privacy: resolve(import.meta.dirname, "privacy/index.html"),
         notFound: resolve(import.meta.dirname, "404.html"),
         ...Object.fromEntries(MADE.filter(([path]) => path).map(([path]) => [path.replaceAll("/", "-"), madeFile(path)])),
