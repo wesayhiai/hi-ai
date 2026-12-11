@@ -64,6 +64,8 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/images.js` | Image slots: builds the `<img>` with a srcset from `src/images/`, or a placeholder; fills the HTML's `data-img` slots. |
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
+| `src/plan/stack.js`, `src/data/stack.json` | Your apps: the stack for someone's work, place, apps (and which they pay for), budget and level (`checkStackAnswers()`, `buildStack()`), and the plan's card (`fromPlan()`, `planNote()`). Rules only, pure. Every feature and price with its maker's page, a date and a Keep in mind. |
+| `src/yourapps.js` | The Your apps page (`appsLanding()`, `appsSections()`, `stackHtml()`, `offerHtml()`, `appsHref()`), the "Your apps" card at the end of every plan (`planCardHtml()`), and `mountYourApps()`, which `main.js` calls to fill the stack as people answer. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
@@ -564,6 +566,61 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   widths still wrap differently in the stand-ins; of the common phone and desktop widths only Hospitality at 360px and
   Managing people at 390/393px, as before.
 
+## Your apps (11 Dec 2026)
+
+The owner: "a service that explains and builds tech stacks for people around their situation, apps used and
+budget, for new, novice and pro", then "it should highlight AI support in existing apps too". Designed on the private
+preview "HI AI stacks" (claude.ai artifact 8Y5xMSfdtDwsFVQuwLcGfj); the owner then said "use its picks" on all the
+open decisions. Built on version E (`claude/home-flow-4c2e71`), on branch `claude/your-apps-3d0714`.
+
+- `/your-apps/` (and `/mallorca/your-apps/`): its own page, made by `appsFrom()` in `scripts/pages.mjs` like a work
+  page, not a `pages.json` page, so the bar keeps its nine stops (it's a 3×3 grid on phones). Four questions, in the
+  page from the build so nothing moves as it loads: your work and where you do it; the apps you use, each with "I pay
+  for it" (apps with no free plan say "Paid plans only"); what you'd spend on top (the plan's budgets, said as
+  "Nothing extra / Up to 20 a month / 20 to 100 a month / 100 or more"); and where you've got to with AI, in the
+  plan's plain answers only ("Not tried it yet / Dabbled a bit / Use it most weeks"). New, novice and pro are internal
+  words: never on the page. The stack fills under them as people answer (`mountYourApps()`); the place starts from
+  the edition or the visit's guess and the work from the visit's pick. No `<form>`, so answers can't end up in an
+  address; nothing is sent, logged or kept (a test checks the two files for fetch, storage, cookies and console).
+- The stack, always in this order: **Already in your apps** (the AI inside the apps they use, then the AI apps they
+  use, each "You use it, free" or "You pay for it"), **Couldn't confirm**, **Free to add**, **One paid step** (at most
+  one), how they fit together, set up first (three steps), leave out for now, what it costs on top, checkpoints
+  (weekly users only), new words and a moment of time back. Then, apart from the stack, the set-up offer.
+- The rules (`buildStack()`, tested over every kind of work, place, budget and level):
+  - A feature shows when its source puts it in an app they use and doesn't rule out their plan or country. `plan:
+    "paid"` features need "I pay for it". `places` are the only countries a source names; elsewhere the feature is
+    under Couldn't confirm, or under Leave out for now when the source says it's only there (`onlyThere`, US-only:
+    the owner's pick 7). Sources that disagree about a plan (the Figma agent on Starter) go under Couldn't confirm.
+  - Rolling out and beta carry that label, and their "Who gets it" names the plans (pick 8). No plans named in the
+    source (`plansNamed: false`): the card says to check yours.
+  - Someone new sees two features at most and no paid step ("give it four weeks on real work first"); novice four;
+    weekly five, newest to them first. Free to add: a free assistant if they use none (Gemini with a Google account,
+    Copilot with Microsoft 365, else any of three), then what's free and made for their work (`stack.json` "free").
+  - The paid step: never over budget, never for someone new or with "Nothing extra", never a second paid assistant;
+    it upgrades an app they use free or something just added free, their kind of work's first. Prices as each maker's
+    page showed them (the budget compares the number, whatever the currency).
+  - Rules only, no AI-written version (pick 10). Novice copy takes the "new to AI" tone one step further (pick 3).
+- `src/data/stack.json`: `features` (each with its app, where it is, who gets it, one Keep in mind, a use per kind of
+  work, a first step, a checkpoint, and its maker's pages with the day we checked; or `tool` to take the price page
+  from `tools.json`), `extras` (connections such as Xero in Gemini), `free`, `paid`, `out`, the words, the moments and
+  the offer. Facts checked 10–11 Dec 2026 on the makers' own pages; the reviewed apps' prices come from `tools.json`
+  (checked 8 Dec). Re-check a feature before you change its date, and `checked` with them.
+- Money (the owner, 11 Dec 2026): stacks free at every level, **no affiliate links** (the test rejects tracking
+  parameters), nothing sponsored. The set-up offer is Not Bad Studio's, a fixed price per level ("Switch on what you
+  have", "Set up and connect", "Workflows and agents"), separate from the stack and the same stack whether someone
+  books or not. `offer.price` and `offer.length` are null: previews and local builds show "€[set]" and a button that
+  says booking isn't open (`__SHOW_UNSET__`); a live build leaves the offer out until they're set. A labelled
+  sponsor on the page: not yet.
+- Every plan ends with a "Your apps" card (`planCardHtml()` in `main.js` `build()`): the AI already in the apps the
+  plan's sheet says they pay for (Adobe, Microsoft 365, Google, Canva; "Xero or QuickBooks" and "a paid AI
+  assistant" don't say which, so the card asks on the page), and a link to the page. The copied plan adds a
+  YOUR APPS line.
+- Nothing links to the page yet but the plan's card. Where else it goes (the dashboard, the Tools page, the bar) is
+  the owner's call.
+- When version E and "In the know" (`claude/happy-bhabha-59c923`) merge, this branch's changes to `main.js`,
+  `styles.css`, `vite.config.js`, `scripts/pages.mjs` and this file are small additions at the end or beside the
+  work pages; "In the know" adds a `pro` page in the same files, so expect conflicts only where both add a line.
+
 ## Local editions (7 Dec 2026)
 
 A local edition is the home page at its own path with local things first: `/mallorca/` is the first. Where AI use is
@@ -679,6 +736,8 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
 - Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
   to write to the three `askFirst` groups (needs the contact email first).
+- Your apps: the set-up prices and session lengths for each level, and the stack check's price; whether people book
+  on HI AI or on Not Bad Studio's site; where else the page is linked from; the labelled sponsor (not yet).
 
 ## Not built yet (handoff tasks 3 and 4)
 

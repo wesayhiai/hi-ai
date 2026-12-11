@@ -1,0 +1,357 @@
+{
+ "_about": "Your apps (11 Dec 2026, the owner: 'a service that explains and builds tech stacks for people around their situation, apps used and budget, for new, novice and pro', and 'it should highlight AI support in existing apps too'). src/plan/stack.js builds a stack from these with rules only, nothing written by AI: the AI already in the apps someone uses, then what's free to add, then one paid step at most, within their budget. Every feature and price has its maker's own page, the day we checked it, and one Keep in mind. A feature shows when its source puts it in the visitor's app and doesn't rule out their plan or country. 'places': the only countries its source names; anywhere else it goes under Couldn't confirm, or under Leave out for now when 'onlyThere' (US-only, the owner's pick 7). 'plan': 'any' (free plans too) or 'paid'. 'plansNamed': false when the source names no plans, so the card says to check yours. 'status': rolling out or beta shows as a label, with the plans named (pick 8). 'level': the first of new, nov, pro that sees it. 'tool': the app's entry in tools.json, which gives its price, Keep in mind and source where this file doesn't. No affiliate links, nothing sponsored, nobody pays to be here. Re-check every feature before you change 'checked'.",
+ "checked": "2026-12-11",
+ "levels": { "never": "new", "dabbled": "nov", "weekly": "pro" },
+ "budgets": {
+  "0": { "label": "Nothing extra", "cap": 0 },
+  "20": { "label": "Up to 20 a month", "cap": 20 },
+  "100": { "label": "20 to 100 a month", "cap": 100 },
+  "500": { "label": "100 or more", "cap": 100000 }
+ },
+ "groups": [
+  { "name": "Everyday", "apps": ["google", "m365", "canva", "notion", "asana"] },
+  { "name": "Design and web", "apps": ["adobe", "figma", "framer"] },
+  { "name": "Money, tills and jobs", "apps": ["xero", "quickbooks", "dext", "square", "lightspeed", "jobber", "servicem8", "zendesk"] },
+  { "name": "Assistants", "apps": ["chatgpt", "claude", "gemini", "copilot"] }
+ ],
+ "apps": {
+  "google": { "name": "Gmail or Google Workspace", "short": "Google", "free": "a free Google account", "paid": "Google Workspace" },
+  "m365": { "name": "Microsoft 365", "short": "Microsoft 365", "free": "free Office on the web", "paid": "a Microsoft 365 business plan" },
+  "canva": { "name": "Canva", "short": "Canva", "tool": "canva" },
+  "notion": { "name": "Notion", "short": "Notion", "tool": "notion" },
+  "asana": { "name": "Asana", "short": "Asana", "tool": "asana" },
+  "adobe": { "name": "Photoshop or Creative Cloud", "short": "Adobe", "payOnly": true },
+  "figma": { "name": "Figma", "short": "Figma", "tool": "figma" },
+  "framer": { "name": "Framer", "short": "Framer" },
+  "xero": { "name": "Xero", "short": "Xero", "payOnly": true, "tool": "xero" },
+  "quickbooks": { "name": "QuickBooks", "short": "QuickBooks", "payOnly": true },
+  "dext": { "name": "Dext", "short": "Dext", "payOnly": true, "tool": "dext", "isAI": true, "use": "Receipts and invoices in through the app or WhatsApp, with categories for you to approve." },
+  "square": { "name": "Square", "short": "Square", "tool": "square" },
+  "lightspeed": { "name": "Lightspeed", "short": "Lightspeed", "payOnly": true, "tool": "lightspeed" },
+  "jobber": { "name": "Jobber", "short": "Jobber", "payOnly": true, "tool": "jobber" },
+  "servicem8": { "name": "ServiceM8", "short": "ServiceM8", "tool": "servicem8" },
+  "zendesk": { "name": "Zendesk", "short": "Zendesk", "payOnly": true, "tool": "zendesk" },
+  "chatgpt": { "name": "ChatGPT", "short": "ChatGPT", "tool": "chatgpt", "isAI": true, "assistant": true },
+  "claude": { "name": "Claude", "short": "Claude", "tool": "claude", "isAI": true, "assistant": true },
+  "gemini": { "name": "Gemini", "short": "Gemini", "tool": "gemini", "isAI": true, "assistant": true },
+  "copilot": { "name": "Copilot", "short": "Copilot", "tool": "copilot", "isAI": true, "assistant": true }
+ },
+ "features": {
+  "psFill": {
+   "app": "adobe", "name": "Generative Fill and Generative Expand", "short": "Generative Fill", "in": "Photoshop", "plan": "paid", "level": "new",
+   "who": "Uses your plan’s generative credits: unlimited standard generations on Creative Cloud Pro, 25 a month on Creative Cloud Standard, and 25 a month on Photoshop alone if you joined on or after 17 June 2025 (500 if before). Not available in China.",
+   "keep": "Generative Fill uses one credit a go. Credits reset each month and don’t roll over.",
+   "use": { "default": "Take a stray sign or cable out of a photo, or extend an image to fit a new size.", "designer": "Resize work for every channel, and take a stray sign or cable out of a photo.", "creative": "Extend a frame for a new format, or clean up a shot before the edit." },
+   "first": "Try Generative Expand on an old social post. Check every edge and every line of text.",
+   "check": "Check which model made an image before a client sees it.",
+   "src": [
+    { "name": "Adobe’s credits FAQ, updated 27 Nov 2026", "url": "https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html" },
+    { "name": "Generative Expand help, updated 23 Feb 2026", "url": "https://helpx.adobe.com/photoshop/desktop/create-open-import-images/create-images/explore-beyond-the-canvas-with-generative-expand.html" },
+    { "name": "Generative Fill page", "url": "https://www.adobe.com/products/photoshop/generative-fill.html" }
+   ],
+   "date": "2026-12-11"
+  },
+  "relight": {
+   "app": "adobe", "name": "Relight", "short": "Relight", "in": "Photoshop", "plan": "paid", "level": "pro", "plansNamed": false,
+   "who": "New on 10 Nov 2026. Adobe’s post doesn’t say which plans get it, so check yours.",
+   "keep": "It adds light that wasn’t there. Check the picture still looks true, and say so if it shows a real place or product.",
+   "use": { "default": "Try lighting ideas on a shot before a reshoot." },
+   "first": "Try Relight on one product shot, and compare it with the original side by side.",
+   "check": "Say so when a picture of a real place or product has had light added.",
+   "src": [ { "name": "Adobe’s blog, 10 Nov 2026", "url": "https://blog.adobe.com/en/publish/2026/11/10/explore-new-ways-create-across-creative-cloud-adobe-firefly-while-advancing-craft-precision-choice-control" } ],
+   "date": "2026-12-10"
+  },
+  "figmaImg": {
+   "app": "figma", "name": "AI image editing", "short": "AI image editing", "in": "Figma Design", "plan": "any", "level": "new",
+   "who": "On the free Starter plan too, within its AI credits: 150 a day, up to 500 a month. Professional has 3,000 a month.",
+   "keep": "AI work can look polished and still need checking. Zoom in on every edge.",
+   "use": { "default": "Remove a background or expand an image without leaving Figma." },
+   "first": "Expand one image in Figma, and zoom in on every edge.",
+   "src": [
+    { "name": "Figma Help Center: Get started with Figma AI", "url": "https://help.figma.com/hc/en-us/articles/23870272542231-Get-started-with-Figma-AI" },
+    { "name": "Figma pricing, checked 8 Dec 2026", "url": "https://www.figma.com/pricing/" }
+   ],
+   "date": "2026-12-11"
+  },
+  "figmaAgent": {
+   "app": "figma", "name": "The Figma agent", "short": "Figma agent", "in": "Figma Design", "plan": "paid", "level": "nov",
+   "who": "Professional, Organization, Enterprise and Education plans, on a Full seat with edit access. Other seats can ask it questions but not edit.",
+   "keep": "It changes the real file. Try it on a copy first, and check what it changed.",
+   "use": { "default": "Changes that take several steps across a file, using your own components and variables." },
+   "first": "Give the Figma agent one real job on a copy of a file, and check what it changed.",
+   "check": "Look over every change the Figma agent makes before a client sees the file.",
+   "freeNc": { "title": "The Figma agent on the free plan", "text": "Figma’s Help Center lists the Starter plan, but its agent page says paid plans only. Try it before you count on it.", "url": "https://www.figma.com/solutions/ai-design-agent/" },
+   "src": [
+    { "name": "Figma Help Center: Get started with Figma AI", "url": "https://help.figma.com/hc/en-us/articles/23870272542231-Get-started-with-Figma-AI" },
+    { "name": "Figma’s agent page", "url": "https://www.figma.com/solutions/ai-design-agent/" }
+   ],
+   "date": "2026-12-11"
+  },
+  "figmaJam": {
+   "app": "figma", "name": "The Figma agent in FigJam and Figma Slides", "short": "Figma agent in FigJam", "in": "FigJam and Figma Slides", "plan": "paid", "level": "pro",
+   "who": "Paid plans: Professional, Organization, Enterprise and Education (not K-12). New on 23 Nov 2026.",
+   "keep": "Check every theme and action against the notes it came from.",
+   "use": { "default": "A workshop board sorted into themes and an action table, or a deck tightened and timed." },
+   "first": "Sort one workshop board into themes, then read the themes against the sticky notes.",
+   "check": "Read the board’s themes against the sticky notes before you share them.",
+   "src": [
+    { "name": "Figma’s blog, 23 Nov 2026", "url": "https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/" },
+    { "name": "Figma Help Center", "url": "https://help.figma.com/hc/en-us/articles/23870272542231-Get-started-with-Figma-AI" }
+   ],
+   "date": "2026-12-11"
+  },
+  "gmail": {
+   "app": "google", "name": "Gemini in Gmail", "short": "Gemini in Gmail", "in": "Gmail", "plan": "paid", "level": "new",
+   "who": "Google Workspace users aged 18 and over, widened on 10 Nov 2026. On a free Google account it comes with Google AI Plus.",
+   "keep": "It’s on by default. You can turn it off, and so can your admin.",
+   "use": { "default": "A short summary at the top of long threads, and first drafts of routine replies.", "finance": "Summaries of long client threads, and first drafts of routine replies." },
+   "first": "For a week, check Gmail’s thread summaries against the emails that matter.",
+   "link": "Gemini works inside the Gmail you already pay for. Nothing to set up, and you can turn it off.",
+   "src": [
+    { "name": "Google Workspace Updates, 10 Nov 2026", "url": "https://workspaceupdates.googleblog.com/2026/11/expanding-gemini-in-gmail-to-more-Google-Workspace-users.html" },
+    { "name": "Google AI plans", "url": "https://gemini.google/subscriptions/" }
+   ],
+   "date": "2026-12-10"
+  },
+  "slides": {
+   "app": "google", "name": "Gemini in Google Slides", "short": "Gemini in Slides", "in": "Google Slides", "plan": "paid", "level": "nov",
+   "who": "An eligible Google Workspace or Google AI plan. Google’s help doesn’t say which, so check yours.",
+   "keep": "Google says images made here are for use only in Slides and Vids, so they stay in your slides, not your posts.",
+   "use": { "default": "A first draft of a deck from a file in your Drive.", "hospitality": "A catering or event offer in a few slides, drafted from your menu file in Drive." },
+   "first": "Draft one deck from a file in your Drive, then rewrite the headlines yourself.",
+   "link": "Gemini in Slides can work from a file in your Drive.",
+   "src": [
+    { "name": "Google’s help: Gemini in Slides", "url": "https://support.google.com/docs/answer/14207419?hl=en" },
+    { "name": "Google’s help: images in Slides and Vids", "url": "https://support.google.com/docs/answer/16443280?hl=en" }
+   ],
+   "date": "2026-12-11"
+  },
+  "wsAgent": {
+   "app": "google", "name": "The Gemini agent", "short": "Gemini agent", "in": "Gmail, Docs, Sheets and Slides", "plan": "paid", "level": "pro", "status": "Rolling out",
+   "who": "Rolling out bit by bit, Business Standard and Business Plus first. Announced 9 Dec 2026.",
+   "keep": "It stops for your OK before sending anything out.",
+   "use": { "default": "When it reaches your plan: a long thread turned into a first draft and a tracker." },
+   "check": "The Gemini agent stops for your OK before sending. Read what it drafted first.",
+   "src": [ { "name": "Google Workspace blog, 9 Dec 2026", "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" } ],
+   "date": "2026-12-10"
+  },
+  "copilotChat": {
+   "app": "m365", "name": "Copilot Chat", "short": "Copilot Chat", "in": "Microsoft 365", "plan": "paid", "level": "new", "assistant": true,
+   "who": "Included with eligible Microsoft 365 business licences, with limits. Copilot that works from your own mail and files, and the fuller features inside Word, Excel and PowerPoint, need the Microsoft 365 Copilot add-on.",
+   "keep": "What shows up inside Word and Excel depends on your licence and how your account is set up.",
+   "use": { "default": "A first read of a long document, or a first draft, with names taken out.", "finance": "A first read of new guidance, or an unusual entry explained, with figures anonymised." },
+   "first": "Check which Microsoft 365 licence you have, and whether Copilot Chat shows up when you sign in.",
+   "src": [ { "name": "Microsoft Support: Copilot Chat and Microsoft 365 Copilot", "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365" } ],
+   "date": "2026-12-11"
+  },
+  "jax": {
+   "app": "xero", "name": "JAX", "short": "JAX", "in": "Xero", "plan": "paid", "level": "new", "places": ["uk"],
+   "who": "Included on every UK plan Xero shows, Ignite to Ultimate. Xero says there’s currently no extra charge.",
+   "keep": "Check its answers against the ledger. Xero says it doesn’t train AI models on your data.",
+   "use": { "default": "Ask who owes you or how this month compares with last, then check the answer against the ledger." },
+   "first": "On your own books, ask JAX who owes you, and check its answer against the ledger.",
+   "check": "Nothing changes the books without a named person’s OK.",
+   "elsewhere": "Xero’s JAX page lists it on every UK plan. We couldn’t confirm it where you work, so check your plan.",
+   "src": [ { "name": "Xero’s JAX page, UK", "url": "https://www.xero.com/uk/ai-in-accounting/jax/" } ],
+   "date": "2026-12-11"
+  },
+  "canvaAI": {
+   "app": "canva", "name": "AI in Canva", "short": "AI in Canva", "in": "Canva", "plan": "any", "level": "new",
+   "who": "The free plan has a limited AI allowance to try it; Pro’s is high. Magic Write and Translate don’t count towards it, within fair use.",
+   "keep": "Canva says its AI can make mistakes, so read every word before it posts.",
+   "use": { "default": "Posts, flyers and slides from your own templates.", "hospitality": "Posts and the specials board. The free allowance is small, so start with one post a week." },
+   "first": "Make one Canva template you’ll reuse, and read every word before it posts.",
+   "src": [ { "name": "Canva help: Understanding your AI usage", "url": "https://www.canva.com/en_gb/help/ai-access/" } ],
+   "date": "2026-12-11"
+  },
+  "qbAgent": {
+   "app": "quickbooks", "name": "Invoice drafts and reminders", "short": "QuickBooks invoices", "in": "QuickBooks", "plan": "paid", "level": "nov", "places": ["us"], "status": "Beta",
+   "who": "A beta on Essentials to Advanced, with a monthly limit by plan.",
+   "keep": "Intuit says it can make mistakes, so check each draft.",
+   "use": { "default": "Invoice drafts and payment reminders, for you to check and send." },
+   "first": "Turn on invoice drafts for one client, and check each draft before it goes.",
+   "check": "Every invoice is read by a person before it goes out.",
+   "elsewhere": "Intuit announced them as a beta on its US site. We couldn’t confirm them where you work, so they aren’t in your stack.",
+   "src": [ { "name": "Intuit’s fall 2026 update", "url": "https://quickbooks.intuit.com/r/product-update/whats-new-quickbooks-fall-2026/" } ],
+   "date": "2026-12-10"
+  },
+  "framerAgent": {
+   "app": "framer", "name": "Framer’s Agent, on automations", "short": "Framer’s Agent", "in": "Framer", "plan": "any", "level": "pro", "plansNamed": false,
+   "who": "New on 24 Nov 2026. Framer’s post doesn’t say which plans get it, so check yours.",
+   "keep": "It runs while you’re not watching and can act in the apps you connect. Choose what it may use, and look over its past runs.",
+   "use": { "default": "An SEO check after each publish, posted to your Slack." },
+   "check": "Read the Framer Agent’s past runs each week.",
+   "link": "Framer’s Agent to Slack and Notion: reports land where you already work.",
+   "src": [ { "name": "Framer’s updates, 24 Nov 2026", "url": "https://www.framer.com/updates/automations-connectors-slack" } ],
+   "date": "2026-12-10"
+  },
+  "squareAI": {
+   "app": "square", "name": "Square AI", "short": "Square AI", "in": "Square", "plan": "any", "level": "new", "places": ["uk"],
+   "who": "Free for UK sellers since February 2026.",
+   "keep": "Card fees are where most of Square’s cost sits, so check them before you add anything.",
+   "use": { "default": "Ask how today’s sales compare, in everyday words." },
+   "first": "Ask Square AI how this week compares with last, and check one answer against your own till report.",
+   "elsewhere": "Square’s free assistant is confirmed for UK sellers since February 2026. We couldn’t confirm it where you work, so it isn’t in your stack.",
+   "src": [ { "name": "Square’s UK press page, 10 Feb 2026", "url": "https://squareup.com/gb/en/press/square-ai" } ],
+   "date": "2026-12-10"
+  },
+  "squaremates": {
+   "app": "square", "name": "Squaremates", "short": "Squaremates", "in": "Square", "plan": "any", "level": "pro", "places": ["us"], "onlyThere": true, "plansNamed": false,
+   "who": "Square’s new agent, announced 12 Nov 2026, for US sellers so far. The page doesn’t say which plans get it, so check yours.",
+   "keep": "It takes on jobs in several steps, like supplier orders, for you to check before anything goes.",
+   "use": { "default": "Supplier orders prepared for you to check." },
+   "check": "Every order Squaremates prepares is checked by a person before it goes.",
+   "elsewhere": "Square’s new agent is for US sellers so far.",
+   "src": [ { "name": "Square’s US press page, 12 Nov 2026", "url": "https://squareup.com/us/en/press/introducing-squaremates" } ],
+   "date": "2026-12-10"
+  },
+  "lightspeedAI": {
+   "app": "lightspeed", "tool": "lightspeed", "name": "Lightspeed AI", "short": "Lightspeed AI", "in": "Lightspeed", "plan": "paid", "level": "new",
+   "who": "Included from Basic, €89 a month for your first till, on Lightspeed’s page for Spain.",
+   "keep": "Its answers are only as good as your till data, so keep recipes and costs up to date.",
+   "use": { "default": "Ask which dishes earn the best margin, and watch sales through service." },
+   "first": "Ask Lightspeed AI which dishes earn the best margin, and check one answer against your own costs."
+  },
+  "jobberAI": {
+   "app": "jobber", "tool": "jobber", "name": "Jobber AI", "short": "Jobber AI", "in": "Jobber", "plan": "paid", "level": "new",
+   "who": "Jobber AI Chat and Voice are on every plan, from Core at $29 a month billed yearly. The Receptionist is an add-on below Plus.",
+   "keep": "Check what it tells you about jobs and money against your own records before you act on it.",
+   "use": { "default": "Ask about your jobs and money, and keep job notes hands-free from site." },
+   "first": "Ask Jobber AI one question about this month’s jobs, and check the answer against your own list."
+  },
+  "servicem8AI": {
+   "app": "servicem8", "tool": "servicem8", "name": "AI in ServiceM8", "short": "AI in ServiceM8", "in": "ServiceM8", "plan": "any", "level": "new",
+   "who": "10 AI uses a day on the free plan for solo operators. Starter, £25 a month, has unlimited AI uses and Office Agent Standard.",
+   "keep": "Check every price on a quote before it goes.",
+   "use": { "default": "Quotes and invoices drafted from the job card." },
+   "first": "Draft one quote from a job card, and check every price before it goes."
+  },
+  "zendeskAI": {
+   "app": "zendesk", "tool": "zendesk", "name": "AI agents in Zendesk", "short": "Zendesk AI agents", "in": "Zendesk", "plan": "paid", "level": "new",
+   "who": "Suite Team, €55 per agent a month billed yearly, includes AI agents and 5 automated resolutions per agent a month (extra ones €1.50 each).",
+   "keep": "Only 5 automated resolutions per agent a month on Suite Team, then you pay per resolution.",
+   "use": { "default": "Answers to routine questions, so people get the tricky ones." },
+   "first": "Turn on an AI agent for one routine question, and read its answers for a week.",
+   "check": "Read a sample of the AI agent’s answers every week."
+  },
+  "asanaAI": {
+   "app": "asana", "tool": "asana", "name": "AI in Asana", "short": "AI in Asana", "in": "Asana", "plan": "paid", "level": "nov",
+   "who": "From Starter, $10.99 per user a month billed yearly: AI Teammates, Asana Dash and AI Studio, with 5 AI requests per user a month (up to 50 per account). Not on the free Personal plan.",
+   "keep": "Starter allows only 5 AI requests per person a month; extra requests cost $0.50 to $0.60 each.",
+   "use": { "default": "See what needs your attention across projects, and hand routine steps to ready-made AI Teammates." },
+   "first": "Open Asana Dash on Monday, and check what it flags against your own list."
+  },
+  "notionAI": {
+   "app": "notion", "tool": "notion", "name": "Notion AI", "short": "Notion AI", "in": "Notion", "plan": "any", "level": "nov",
+   "who": "Full Notion AI comes with Business, €19.50 a seat a month. Plus and the free plan include a trial.",
+   "keep": "Recording calls needs everyone’s consent. Set the notetaker’s defaults before you start.",
+   "use": { "default": "Meeting notes and action points, and finding what your team wrote down months ago." },
+   "first": "Ask Notion AI to find one thing your team decided months ago, and check the page it points to."
+  }
+ },
+ "extras": {
+  "figmaChat": { "name": "Figma in ChatGPT", "who": "New on 3 Dec 2026. Check your plans include it.", "keep": "Edits made in the chat land on the live, shared file, so check each one.", "src": [ { "name": "Figma’s release notes", "url": "https://www.figma.com/release-notes/" } ], "date": "2026-12-10" },
+  "xeroGemini": { "name": "Xero in Gemini", "who": "Xero’s connected app, 14 Oct 2026. Check what it needs on your plan.", "keep": "Anything that changes the books waits for your OK. Xero says the data isn’t used to train Gemini.", "src": [ { "name": "Xero’s news page, 14 Oct 2026", "url": "https://www.xero.com/media-releases/xero-brings-real-time-financial-intelligence-to-google-gemini/" } ], "date": "2026-12-10" },
+  "zapier": { "name": "Zapier MCP", "who": "Open to free and paid Zapier accounts.", "keep": "Zapier fixes broken Zaps itself and asks first only for risky changes. Turn on review to see every fix.", "src": [ { "name": "Zapier’s blog, 1 Dec 2026", "url": "https://zapier.com/blog/agent-built-zaps/" } ], "date": "2026-12-10" },
+  "qbClaude": { "name": "QuickBooks in Claude", "who": "New on 8 Dec 2026, for Claude users in the US so far.", "keep": "Check every figure it gives you against the books.", "src": [ { "name": "Intuit’s news page, 8 Dec 2026", "url": "https://quickbooks.intuit.com/r/news/intuit-and-anthropic-announce-quickbooks-in-claude/" } ], "date": "2026-12-10" }
+ },
+ "free": [
+  { "key": "zapier", "extra": "zapier", "name": "Zapier MCP", "level": "pro", "assistants": ["chatgpt", "claude"], "use": "Ask {assistant} to build a Zap that logs every new enquiry in a sheet.", "first": "Connect Zapier to {assistant}, and build one Zap for enquiries with review on.", "check": "Turn on review in Zapier to see every fix it makes.", "word": "mcp" },
+  { "key": "figma", "tool": "figma", "name": "Figma, on the free Starter plan", "roles": ["designer"], "unless": ["figma"], "use": "Layouts and prototypes, with AI image editing on 150 AI credits a day.", "first": "Rebuild one old layout in Figma, and try AI image editing on it." },
+  { "key": "adobe-firefly", "tool": "adobe-firefly", "name": "Adobe Firefly, free", "roles": ["creative", "designer"], "unless": ["adobe"], "use": "Images for social posts and marketing, on free daily generations.", "first": "Make one image in Firefly, then check which model made it before you use it." },
+  { "key": "deepl", "tool": "deepl", "name": "DeepL, free", "roles": ["writer", "hospitality"], "use": "Menus, emails and posts in another language, for a fluent speaker to check.", "uses": { "hospitality": "The menu and posts in English and German, for a fluent speaker to check." }, "first": "Put one page through DeepL, then ask someone who speaks the language to read it.", "word": "translation" },
+  { "key": "canva", "tool": "canva", "name": "Canva, free", "roles": ["hospitality", "admin", "support", "teacher", "trades", "other"], "unless": ["canva", "adobe", "figma"], "use": "Posts, flyers and slides from templates, with a small AI allowance.", "first": "Make one Canva template you’ll reuse, and read every word before it posts." },
+  { "key": "grammarly", "tool": "grammarly", "name": "Grammarly, free", "roles": ["writer", "admin", "support"], "use": "Spelling, grammar and tone in emails and docs.", "first": "Run one important email through Grammarly, and turn down any change that isn’t you." },
+  { "key": "otter", "tool": "otter", "name": "Otter.ai, free", "roles": ["admin", "manager", "finance"], "level": "nov", "use": "Notes from calls and meetings.", "first": "Ask before you record a call, then check the notes for names and numbers." },
+  { "key": "descript", "tool": "descript", "name": "Descript, free", "roles": ["creative"], "use": "Editing an interview or podcast by editing its transcript.", "first": "Edit one short interview in Descript, and check every name in the transcript." },
+  { "key": "magicschool", "tool": "magicschool", "name": "MagicSchool, free for teachers", "roles": ["teacher"], "use": "First drafts of quizzes and lesson materials to adapt.", "first": "Draft one quiz in MagicSchool, and fix anything that isn’t how you teach it." },
+  { "key": "brisk-teaching", "tool": "brisk-teaching", "name": "Brisk Teaching, free for teachers", "roles": ["teacher"], "use": "Draft comments on a batch of essays, against your rubric.", "first": "Draft comments on three essays, and rewrite each one before it goes back." },
+  { "key": "github-copilot", "tool": "github-copilot", "name": "GitHub Copilot, free", "roles": ["dev"], "use": "Code suggestions in your editor, with limited chat and agent use.", "first": "Use it on one small change, and review every line before it merges." },
+  { "key": "servicem8", "tool": "servicem8", "name": "ServiceM8, free for solo operators", "roles": ["trades"], "unless": ["servicem8", "jobber"], "use": "Quotes and invoices drafted from the job card, with 10 AI uses a day.", "first": "Draft one quote from a job card, and check every price before it goes." }
+ ],
+ "assistantFree": {
+  "google": "gemini", "m365": "copilot"
+ },
+ "anyAssistant": {
+  "name": "A free assistant", "tools": ["chatgpt", "claude", "gemini"],
+  "who": "ChatGPT, Claude and Gemini each have a free plan.",
+  "keep": "Keep names and private details out of every chat, and check what it says before you use it.",
+  "first": "Pick one free assistant and give it one task you do every week. Check what it gives you."
+ },
+ "paid": [
+  { "key": "figmaPro", "tool": "figma", "name": "Figma Professional", "upgrade": "figma", "roles": ["designer"], "monthly": 16, "price": "€16 a month per Full seat paid yearly, or €20 month to month, with 3,000 AI credits.", "cost": "€16 a month, paid yearly", "only": "When you share files with a team or run out of AI credits. It also brings the Figma agent.", "out": "Wait until you share files with a team or run out of AI credits." },
+  { "key": "canvaPro", "tool": "canva", "name": "Canva Pro", "upgrade": "canva", "roles": ["hospitality", "designer", "creative", "admin", "support", "teacher", "trades"], "monthly": 12, "price": "€12 a month, or €110 a year, for one person.", "cost": "€12 a month", "only": "Only if you post every week and keep running out of the free AI allowance." },
+  { "key": "deeplPro", "tool": "deepl", "name": "DeepL Pro", "after": "deepl", "roles": ["hospitality", "writer"], "monthly": 7.49, "price": "€7.49 a month paid yearly, with a 30-day free trial.", "cost": "€7.49 a month, paid yearly", "only": "When menus and replies in other languages go past the free limits." },
+  { "key": "otterPro", "tool": "otter", "name": "Otter.ai Pro", "after": "otter", "roles": ["admin", "manager", "finance"], "monthly": 8.33, "price": "$8.33 a month paid yearly, or $16.99 month to month.", "cost": "$8.33 a month, paid yearly", "only": "If your calls run past 300 minutes a month." },
+  { "key": "grammarlyPro", "tool": "grammarly", "name": "Grammarly Pro", "after": "grammarly", "roles": ["writer", "admin", "support"], "monthly": 12, "price": "$12 a month on a yearly plan, or $30 month to month, says Grammarly’s help centre.", "cost": "$12 a month, paid yearly", "only": "If you use up the 100 free prompts every month." },
+  { "key": "descriptPaid", "tool": "descript", "name": "Descript Hobbyist", "after": "descript", "roles": ["creative"], "monthly": 16, "price": "$16 a month billed yearly, or $24 month to month.", "cost": "$16 a month, paid yearly", "only": "When you need exports without a watermark, or more than an hour of media a month." },
+  { "key": "magicschoolPlus", "tool": "magicschool", "name": "MagicSchool Plus", "after": "magicschool", "roles": ["teacher"], "monthly": 8.33, "price": "$8.33 a month billed yearly, or $12.99 month to month.", "cost": "$8.33 a month, paid yearly", "only": "If you hit the free limits every week." },
+  { "key": "githubCopilotPro", "tool": "github-copilot", "name": "GitHub Copilot Pro", "after": "github-copilot", "roles": ["dev"], "monthly": 10, "price": "$10 a month: unlimited completions, code review and $15 of AI credits a month.", "cost": "$10 a month", "only": "When the free completions run out before the month does." },
+  { "key": "servicem8Starter", "tool": "servicem8", "name": "ServiceM8 Starter", "upgrade": "servicem8", "roles": ["trades"], "monthly": 25, "price": "£25 a month for 50 jobs, with unlimited AI uses and Office Agent Standard.", "cost": "£25 a month", "only": "When you pass 30 jobs a month." },
+  { "key": "asanaStarter", "tool": "asana", "name": "Asana Starter", "upgrade": "asana", "roles": ["projects"], "monthly": 10.99, "price": "$10.99 per user a month billed yearly, or $13.49 billed monthly.", "cost": "$10.99 a month per user, paid yearly", "only": "When the team wants AI on shared projects. The free plan has none.", "out": "Its AI is on paid plans only. The free plan covers you for now." },
+  { "key": "notionBusiness", "tool": "notion", "name": "Notion Business", "upgrade": "notion", "roles": ["admin", "projects"], "monthly": 19.5, "price": "€19.50 per seat a month, billed monthly, with monthly AI credits for each seat.", "cost": "€19.50 a month per seat", "only": "Only once the trial shows Notion AI earns its place in your week." },
+  { "key": "aiPlus", "tool": "gemini", "name": "Google AI Plus", "upgrade": "google", "alsoUpgrade": "gemini", "roles": [], "monthly": 4.99, "price": "€4.99 a month: twice the free use, Gemini in Gmail and 400 GB of storage.", "cost": "€4.99 a month", "only": "If you’d use Gemini in Gmail every day." },
+  { "key": "chatgptGo", "tool": "chatgpt", "name": "ChatGPT Go", "upgrade": "chatgpt", "assistant": true, "roles": [], "monthly": 8, "price": "€8 a month. It may show ads.", "cost": "€8 a month", "only": "Only if you hit ChatGPT’s free limits on real work two weeks running." },
+  { "key": "claudePro", "tool": "claude", "name": "Claude Pro", "upgrade": "claude", "assistant": true, "roles": [], "monthly": 19, "price": "€19 a month paid yearly, or €21.78 month to month, with VAT.", "cost": "€19 a month, paid yearly", "only": "Only if you hit Claude’s free limits on real work two weeks running." }
+ ],
+ "out": {
+  "midjourney": { "tool": "midjourney", "roles": ["designer", "creative"] },
+  "lightspeed": { "tool": "lightspeed", "roles": ["hospitality"], "text": "Only worth a look if you’re changing till anyway." },
+  "dext": { "tool": "dext", "roles": ["finance"], "levels": ["new", "nov"], "text": "Wait until collecting receipts is what holds you up." }
+ },
+ "assistantUse": {
+  "default": "First drafts and first reads, with names and private details taken out.",
+  "designer": "Proposals, scopes and chasers, with client names taken out.",
+  "creative": "Briefs, scripts and shot lists as first drafts, with client names taken out.",
+  "writer": "Outlines and second opinions on your drafts. The words that go out stay yours.",
+  "dev": "Explaining unfamiliar code and drafting tests, for you to review.",
+  "finance": "Client explainers and first reads of guidance, with names and figures taken out.",
+  "teacher": "Lesson ideas and differentiated versions, with no pupil names.",
+  "trades": "Quotes and follow-up messages as first drafts, with every price checked.",
+  "hospitality": "Replies to reviews and enquiries, with one personal detail added by you.",
+  "admin": "Emails, minutes and checklists as first drafts.",
+  "projects": "Status updates and risk lists as first drafts, from your own notes.",
+  "support": "Replies to tricky messages as first drafts, in your own tone.",
+  "manager": "One-to-one prep and first drafts of feedback, with names taken out."
+ },
+ "open": {
+  "new": "New to AI? It may already be in the apps you pay for. Start there, with one task you do every week.",
+  "nov": "You’ve tried it. Here’s one step further: the AI already in your apps, a template you can reuse, and one app that works inside another.",
+  "pro": "Using AI most weeks? Here’s what’s new inside the apps you pay for, what to connect, and what to drop."
+ },
+ "words": {
+  "assistant": ["Assistant", "an app you write to in a chat, and it writes back: drafts, summaries, explanations."],
+  "credits": ["Generative credits", "the AI allowance in your Adobe plan. Each go at Generative Fill uses one."],
+  "anonymise": ["Anonymise", "take out names and anything that points to a person or business before you paste."],
+  "translation": ["Translation app", "it turns your words into another language. A person who speaks it still reads it first."],
+  "template": ["Template", "instructions or a design that worked once, saved to use again."],
+  "connection": ["Connection", "one app working inside another. You switch it on and choose what it may see."],
+  "agent": ["Agent", "AI that works through a job in several steps. You set the job and check the result."],
+  "mcp": ["MCP", "a shared way for AI assistants to connect to other apps, to read from them or act in them."]
+ },
+ "moments": {
+  "designer": "Home for the school run. The resized set still goes out on time, every crop checked.",
+  "creative": "A swim before the edit. The cut still goes out on time, every name and number checked.",
+  "writer": "A long lunch with a friend. The draft still lands on time, every line in your voice.",
+  "dev": "Dinner with the laptop shut. The release still ships, every change reviewed.",
+  "finance": "A January without the all-nighters. Every figure still checked.",
+  "teacher": "An evening that’s yours again. Feedback still back on time, every comment read.",
+  "trades": "Home before bedtime stories. Quotes still out the same day, every price checked.",
+  "hospitality": "A night off that stays off. Tomorrow’s menu still right, every allergen checked.",
+  "admin": "A proper lunch break. The inbox still in hand, every reply read before it goes.",
+  "projects": "A weekend without the laptop. Monday’s update still out, every date checked.",
+  "support": "A real break between the busy hours. Every customer still gets a proper answer.",
+  "manager": "Time for a proper one-to-one. Reviews still fair, every word yours.",
+  "other": "Time back for what matters to you. The work still yours, every detail checked."
+ },
+ "offer": {
+  "price": null,
+  "length": null,
+  "book": null,
+  "levels": {
+   "new": ["Switch on what you have", "One session to switch on the AI already in your apps, and try it on a task you do every week."],
+   "nov": ["Set up and connect", "Your apps set up, then connected to each other, with a note of what each connection can see."],
+   "pro": ["Workflows and agents", "Your workflows and agents built with you, each with a checkpoint, and the first runs checked together."]
+  }
+ }
+}

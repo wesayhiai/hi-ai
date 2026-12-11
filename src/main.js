@@ -19,6 +19,8 @@ import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.
 import { hrefFor, pageOf, relativeHref } from "./pages.js";
 import { WORK, workHref, workTries, kitHtml, roleTools } from "./work.js";
 import { forWork, cardImages } from "./match.js";
+import { mountYourApps, planCardHtml, appsHref } from "./yourapps.js";
+import { planNote } from "./plan/stack.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
 import VIDEOS from "./data/videos.json" with { type: "json" };
@@ -376,6 +378,8 @@ function renderLocal() {
   if (d.euNote) h += `<p class="lnote">${esc(d.euNote)}</p>`;
   $("localOut").innerHTML = h;
 }
+/* The Your apps page's place follows the same guess until the visitor picks one there (src/yourapps.js). */
+let appsPlace = () => {};
 /* Change the place everywhere it shows. byVisitor: they picked it, so a later guess never overrides it. */
 function setPlace(v, byVisitor) {
   if (!Object.hasOwn(PLACES, v)) return;
@@ -385,6 +389,7 @@ function setPlace(v, byVisitor) {
   if ($("loc2")) $("loc2").value = v;
   renderLocal();
   renderComms();
+  appsPlace(v);
 }
 $("loc").addEventListener("change", () => setPlace($("loc").value, true));
 $("loc2")?.addEventListener("change", () => setPlace($("loc2").value, true));
@@ -460,9 +465,12 @@ function build() {
     h += `<h2 class="ph">Help near you: ${esc(p.local.label)}</h2><p class="pnote">Official sources first. <a ${goAttrs("local")}>See all local links</a>.</p>`
       + `<div class="hg">${localPicks(p.local).map(x => ext(x.url, `<b>${esc(x.title)}</b><span>${esc(x.heading)}: ${esc(x.text)}</span>`)).join("")}</div>`;
   }
+  // The AI already in the apps they pay for, and the way to their full stack (src/yourapps.js).
+  const apps = planNote(a);
+  h += planCardHtml(apps, fromHere(appsHref(ED?.key)));
   h += `<div class="actions"><button class="btn" id="copy" type="button">Copy my plan</button><button class="btn alt" id="top" type="button">Change my answers</button><span class="ok" id="copied" role="status"></span></div>`;
   $("planbody").innerHTML = h;
-  planTxt = planText(p);
+  planTxt = planText(p) + (apps.text ? `\nYOUR APPS\n${apps.text}\n` : "");
   $("biz").className = `biz${a.audience === "owner" ? " on" : ""}`;
   $("copy").onclick = () => copyText(planTxt, $("copied"));
   $("top").onclick = () => openModal();
@@ -1179,6 +1187,8 @@ $("nlEmail").addEventListener("keydown", e => { if (e.key === "Enter") { e.preve
 
 // A kind of work picked earlier in the visit, on this page or another.
 try { const saved = sessionStorage.getItem(WORK_KEY); if (saved) pickWork(saved); } catch { /* private mode: nothing kept */ }
+// The Your apps page, if this is it: its stack starts from the kind of work picked earlier and the place we have.
+appsPlace = mountYourApps({ work: tRole, place, showUnset: __SHOW_UNSET__ });
 build();
 updateCount();
 pointLinks();

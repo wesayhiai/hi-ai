@@ -6,6 +6,7 @@
 // shape, which stops the build rather than ship a page that's quietly missing a part.
 import { PAGES, pageOf, hrefFor } from "../src/pages.js";
 import { WORK, workLanding, workSections } from "../src/work.js";
+import { APPS_PATH, appsLanding, appsSections } from "../src/yourapps.js";
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ID = /^[a-z][\w-]*$/;
@@ -151,4 +152,14 @@ export function workFrom(html, role, ed = null) {
   const description = `${w.chip}, with AI in support: where it helps, the tools worth knowing, this week’s news, guardrails and prompts to copy.`;
   const h = dress(p.pre + main + p.post, { attrs: ` data-page="for/${w.slug}" data-kind="${role}"`, path: `for/${w.slug}`, title, description }, ed);
   return linkUp(h, "for", edKey);
+}
+
+/* The Your apps page (src/yourapps.js): a landing, the four questions, the stack the page script fills as people
+   answer, and how it's built. ed as for pageFrom; an edition's place is picked to start with. */
+export function appsFrom(html, ed = null) {
+  const p = parts(html);
+  const main = laidOut(p, appsLanding(MARK), appsSections({ place: ed?.place ?? "" }));
+  const description = "The AI already in the apps you use, what's free to add, and one paid step at most, within your budget. Every feature checked on its maker's page.";
+  const h = dress(p.pre + main + p.post, { attrs: ` data-page="${APPS_PATH}"`, path: APPS_PATH, title: "Your apps", description }, ed);
+  return linkUp(h, APPS_PATH, ed ? ed.key : "");
 }
