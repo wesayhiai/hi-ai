@@ -16,7 +16,7 @@ Page is posted as HI AI.
 | `logo-400.png` | Logo at LinkedIn's recommended 400 × 400: the split hi/ai circle, without the small "x" for now (the owner, 10 Dec 2026). |
 | `logo-1200.png` | The same logo, big, as a master copy. |
 | `cover-1512x256.png` | Cover at LinkedIn's size for a Page cover. |
-| `post-1-hello.png`, `post-2-pledge.png`, `post-3-find-your-people.png` | Pictures for the first three posts, 1080 × 1350 (4:5). |
+| `post-1-hello.png`, `post-2-we-say-hi-ai.png`, `post-3-find-your-people.png` | Pictures for the first three posts, 1080 × 1350 (4:5). |
 | `source/` | The HTML the pictures are drawn from, in the site's own fonts and colours. |
 
 ## Before you start
@@ -60,11 +60,14 @@ Page is posted as HI AI.
    [Creating your tagline](https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/creating-your-tagline)).
    This one is 116:
 
-   > Your skills, supported by AI. Free plans, AI news in everyday words, and groups to learn with, for any kind of work.
+   > Your know-how, taken further with AI. Free plans, AI news in everyday words, and groups to learn with, for any work.
 
-   A shorter option (81 characters):
+   A shorter option (89 characters):
 
-   > Your skills, supported by AI. Free plans for any kind of work, in everyday words.
+   > Your know-how, taken further with AI. Free plans for any kind of work, in everyday words.
+
+   "Your know-how, taken further with AI." is the owner's wording for now (11 Dec 2026), not final. If it changes,
+   change the tagline, the cover and post 1 with it.
 
 9. Tick the verification box, click **Create page**, then **Start building your page!**
 10. **Cover:** `cover-1512x256.png`. 1512 × 256 is both LinkedIn's minimum and its recommended size, PNG or JPEG up to
@@ -76,28 +79,29 @@ Page is posted as HI AI.
 11. **About (overview)**, under **Edit page** → **Details**. It takes up to 2,000 characters, and you can add the same
     description in another language, per LinkedIn's course
     ([About, overview and company description](https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/about-overview-and-company-description)).
-    This one is 938:
+    This one is 1,134:
 
-    > HI AI is a free guide, and a movement, for anyone working alongside AI: use AI, and keep getting better at what
-    > you do.
+    > HI AI is a free guide, and a community, for skilled people who use AI well in the work they're good at: your
+    > know-how, taken further with AI.
     >
     > Tell us about your work in a sentence or two, in any language, and get a plan: what your skills bring, where AI
     > can take some of the load, and how to start with tools you already have. No sign-up, and we don't keep what you
     > type.
     >
     > Every week we share the AI news that matters for work, in everyday words, each story with its source and a "keep
-    > in mind". You'll also find free courses, podcasts, tool reviews and groups near you to learn with.
+    > in mind". You'll also find free courses, podcasts, reviews of AI apps and groups near you to learn with.
     >
-    > The HI AI pledge is for anyone using AI at work: my skills lead and AI supports them; I check what AI makes and
-    > own the result; I say when AI helped; I keep learning the craft. There are versions for businesses, employees
-    > and students.
+    > We say HI AI: hi to AI, on our terms. Our know-how leads, and using AI well takes it further. We build it in a
+    > progressive, responsible and informed way: we know what an app does, what it costs and where our data goes; we
+    > check every result and own it; we say when we used AI; and we keep private things out of AI apps, at work and
+    > at home. There are versions for businesses, people at work and students.
     >
-    > Nothing on HI AI is sponsored. No tool maker pays to be listed or reviewed, and there are no affiliate links.
+    > Nothing on HI AI is sponsored. No app maker pays to be listed or reviewed, and there are no affiliate links.
     >
     > Human made, AI supported.
 
-    Leave out the pledge paragraph until the pledge is live at wesayhi.ai/join/, and add it then. A Spanish
-    version for the second language isn't written yet.
+    Leave out the "We say HI AI" paragraph until wesayhi.ai/join/ is live, and add it then. A Spanish version for
+    the second language isn't written yet.
 12. **Button: Visit website**, linking to `https://www.wesayhi.ai/`.
     - The choices are Visit website, Contact us, Learn more, Sign up, Register, Give, Volunteer, Request demo, Buy now
       and Request services.
@@ -129,34 +133,38 @@ Page is posted as HI AI.
 > No sign-up, and we don't keep what you type. Try it: https://www.wesayhi.ai/
 
 Alt text: "The HI AI mark: a circle split into a lime 'hi' and a violet 'ai', the words HUMAN
-INTELLIGENCE and ARTIFICIAL INTELLIGENCE around it, a 'No slop. Just skills.' sticker, and the line 'Your skills,
-supported by AI.'"
+INTELLIGENCE and ARTIFICIAL INTELLIGENCE around it, a 'No slop. Just skills.' sticker, and the line 'Your know-how,
+taken further with AI.'"
 
-**2. The pledge** (`post-2-pledge.png`). Post it only once https://www.wesayhi.ai/join/ is live.
+**2. We say HI AI** (`post-2-we-say-hi-ai.png`). Post it only once https://www.wesayhi.ai/join/ is live.
 
-> Use AI, and keep getting better at what you do.
+> We say HI AI.
 >
-> AI takes on more of the work every month. That helps, and it's also how skills slip: what you stop doing, you
-> slowly stop knowing.
+> Clients come to you for what you know. Using AI well is part of that now: work back sooner, research that goes
+> wider, a better result, and some time back for you.
 >
-> So we wrote a pledge. What I do today:
-> • My skills lead. AI supports them.
-> • I check what AI makes, and I own the result.
-> • I say when AI helped.
-> • I keep learning the craft.
+> So this is how we work:
+> • Our know-how leads. Using AI well takes it further.
+> • We know what an app does, what it costs and where our data goes.
+> • We check every result, and own it.
+> • We say when we used AI.
+> • We keep private things out of AI apps, at work and at home.
 >
-> And what we're building together: skills that grow, not fade. Young people learning the craft, with AI as a coach.
-> AI used where it helps, not out of habit.
+> And what we're building: know-how that gets sharper every year, AI skills included. Young people learning the
+> craft, with AI's support. Better work for clients. And time back for family and the things we love.
 >
-> There are versions for businesses, employees and students. Which line matters most where you work? Take the
-> pledge: https://www.wesayhi.ai/join/
+> There are versions for businesses, people at work and students. Which line matters most where you work? Say it
+> with us: https://www.wesayhi.ai/join/
+>
+> #WeSayHIAI
 
-Alt text: "The HI AI pledge on lime green. Use AI, and keep getting better at what you do. Now, what I do today: my
-skills lead, AI supports them; I check what AI makes, and I own the result; I say when AI helped; I keep learning the
-craft. Next, what we're building together: skills that grow, not fade; young people learning the craft, with AI as a
-coach; AI used where it helps, not out of habit. Take the pledge at wesayhi.ai/join."
+Alt text: "We say HI AI, on lime green. Your know-how, taken further with AI. Now, how we work: our know-how leads,
+and using AI well takes it further; we know what an app does, what it costs and where our data goes; we check every
+result, and own it; we say when we used AI; we keep private things out of AI apps, at work and at home. Next, what
+we're building: know-how that gets sharper every year, AI skills included; young people learning the craft, with AI's
+support; better work for clients; time back for family and the things we love. Say it with us at wesayhi.ai/join."
 
-**3. Find your people** (`post-3-find-your-people.png`). A few days after the pledge.
+**3. Find your people** (`post-3-find-your-people.png`). A few days after post 2.
 
 > Learning AI goes better with others.
 >
@@ -172,15 +180,28 @@ courses and Online groups, and the headline 'Find your people.'"
 ## Posting rhythm
 
 - **First fortnight:** the three posts, three or four days apart, on weekday mornings (the UK and Spain both at work).
-  Hello first; the pledge once /join/ is live; Find your people after.
+  Hello first; We say HI AI once /join/ is live; Find your people after.
 - **Then about two a week:**
   - one from the week's issue: one story, what it means for your work, and its source link;
-  - one that takes turns: a group in the spotlight, a prompt to try, a tool review, a podcast or a video course.
-- **Once a month:** one line of the pledge and a question about it.
+  - one that takes turns: a group in the spotlight, a prompt to try, an AI app review, a podcast or a video course.
+- **Once a month:** one line of how we work and a question about it.
+- **Now and then, in the moments style:** a moment that using AI well made room for, always beside the quality of the
+  work, and said as a choice, never a number of hours saved. For example: "Home for the school run, and the work still
+  went out on time, every page checked." People write their own; ours never promise time back.
 - **Every post:**
   - Reply to comments within a working day.
   - Every fact carries its source.
-  - Say when AI helped with a post, as the pledge asks.
+  - Say when we used AI for a post, as we say we do.
+
+## Words
+
+The same voice as the site (the voice guide in the site's CLAUDE.md):
+
+- **Say:** your know-how, your skills, using AI well, "use AI to…", ChatGPT, Claude, Gemini or Copilot by name, an AI
+  app, an assistant, with AI's support, say it, join.
+- **Don't say:** a tool or a new tool for AI itself, AI tools, put AI to work, harness AI, make AI work for you, grunt
+  work, teammate or sidekick, coach or tutor, pledge or vow, upskill, supercharge, game-changer, don't get left behind.
+- "Tools" is fine for software in general: the tools you already pay for, a booking system, Excel.
 
 ## Good to know
 
@@ -204,5 +225,5 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; F="--headless=
 "$C" $F --force-device-scale-factor=1 --window-size=1200,1200 --screenshot="$PWD/logo-1200.png" "file://$PWD/source/logo.html"
 sips -z 400 400 logo-1200.png --out logo-400.png
 "$C" $F --force-device-scale-factor=1 --window-size=1512,256 --screenshot="$PWD/cover-1512x256.png" "file://$PWD/source/cover.html"
-for p in post-1-hello post-2-pledge post-3-find-your-people; do "$C" $F --force-device-scale-factor=1 --window-size=1080,1350 --screenshot="$PWD/$p.png" "file://$PWD/source/$p.html"; done
+for p in post-1-hello post-2-we-say-hi-ai post-3-find-your-people; do "$C" $F --force-device-scale-factor=1 --window-size=1080,1350 --screenshot="$PWD/$p.png" "file://$PWD/source/$p.html"; done
 ```
