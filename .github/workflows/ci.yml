@@ -44,4 +44,4 @@ jobs:
           node-version: 24
       - name: Check links
         if: steps.changed.outputs.run == 'yes'
-        run: node scripts/check-links.mjs
+        run: node --max-http-header-size=65536 scripts/check-links.mjs

@@ -5,8 +5,15 @@
 // Company, OECD, CareerOneStop, OpenLearn, the DOL state offices page and mites.gob.es all open in a browser; the
 // TUC shows a Cloudflare check.
 //
-//   node scripts/check-links.mjs            all links
-//   node scripts/check-links.mjs --json     the same, as JSON (for CI logs)
+// Two more kinds are warnings, not failures (11 Dec 2026, after CI flagged links that open fine in a browser):
+// - A site that never answers the connection, even on a second try. CI runs in the US, and some local sites only
+//   answer visitors from their own country: palma.es (PalmaActiva) opens from Spain but times out from GitHub.
+//   A site that has really gone usually fails to resolve (ENOTFOUND) or refuses the connection, and those still fail.
+// - Response headers too big for Node: gemini.google.com sends about 26 KB, over Node's 16 KB default. Run with
+//   --max-http-header-size=65536 (npm run links and CI do), and anything bigger still is listed, not failed.
+//
+//   npm run links                            all links
+//   npm run links -- --json                  the same, as JSON (for CI logs)
 import fs from "node:fs";
 import path from "node:path";
 
@@ -27,17 +34,30 @@ for (const f of files) for (const u of urlsIn(f)) if (!found.has(u)) found.set(u
 const HOMEISH = /^\/?([a-z]{2}([-_][a-z]{2})?\/?)?(index\.html?)?$/i;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15 HI-AI-link-check";
 
+/* One request, tried a second time if the connection itself timed out, so a slow moment doesn't count as dead. */
+async function get(href) {
+  const once = () => fetch(href, { redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "user-agent": UA, accept: "text/html,*/*" } });
+  try {
+    return await once();
+  } catch (err) {
+    if ((err.cause?.code || err.name) !== "UND_ERR_CONNECT_TIMEOUT") throw err;
+    return await once();
+  }
+}
+
 /* Follow redirects by hand (up to 6) so we can see where a link really ends up. */
 async function check(url) {
   let current = url;
   for (let hop = 0; hop < 6; hop++) {
     let res;
     try {
-      res = await fetch(current, { redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "user-agent": UA, accept: "text/html,*/*" } });
+      res = await get(current);
     } catch (err) {
       const code = err.cause?.code || err.name;
       // Some government sites send an incomplete certificate chain: browsers fill the gap, Node doesn't.
       if (/CERT|SIGNATURE|SELF_SIGNED/.test(code)) return { url, status: "blocked", detail: `certificate: ${code}` };
+      if (code === "UND_ERR_CONNECT_TIMEOUT") return { url, status: "blocked", detail: "no answer to the connection, twice (some sites only answer visitors from their own country)" };
+      if (code === "UND_ERR_HEADERS_OVERFLOW") return { url, status: "blocked", detail: "response headers too big for the checker" };
       return { url, status: "dead", detail: code };
     }
     res.body?.cancel().catch(() => {});
