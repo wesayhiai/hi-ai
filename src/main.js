@@ -18,7 +18,7 @@ import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js"
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import { hrefFor, pageOf, relativeHref } from "./pages.js";
 import { WORK, workHref, workTries, kitHtml, roleTools } from "./work.js";
-import { forWork } from "./match.js";
+import { forWork, cardImages } from "./match.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
 import VIDEOS from "./data/videos.json" with { type: "json" };
@@ -181,7 +181,7 @@ function renderDNews(w = "all") {
 /* One story as a small card: its photo, what kind of story, where from, what it means for you and its source. */
 function dnCard(s, i) {
   const where = placeLabel(s.places), l = s.links[0];
-  return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}${s.date ? `<span class="when">${esc(shortDate(s.date))}</span>` : ""}</p>`
+  return `<article class="dn">${mediaHtml(cardImages(s, ROLES), { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}${s.date ? `<span class="when">${esc(shortDate(s.date))}</span>` : ""}</p>`
     + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
     + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
 }
@@ -617,9 +617,10 @@ function renderIssue() {
   $("tryWeek").innerHTML = i.tryThisWeek.map(x => `<li>${esc(x)}</li>`).join("");
   $("issueDate").textContent = longDate(i.date);
 }
-/* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
-   placeholder tints take turns so a page of them still has some rhythm. A story tagged with places says where it's
-   from, and on an edition the ones from nearby go first (src/editions.js). */
+/* The stories as cards, each with an image slot (stories.json "images", else its kind of work's photo: cardImages()
+   in src/match.js). The first one leads, across the column; placeholder tints take turns for a card that still has
+   no photo. A story tagged with places says where it's from, and on an edition the ones from nearby go first
+   (src/editions.js). */
 // The world the page is tailored to: the "Pick your world" chips where This week is on the page, else this (the
 // dashboard's READ carousel, set by tailor()).
 // The kind of work the page is tailored to (a key of work.json, "" for none): its own stories, reading and tools come
@@ -638,22 +639,22 @@ function renderStories() {
   const list = localFirst(forWork(ISSUE.stories, tRole, w), ED?.near).filter(s => w === "all" || s.worlds.includes(w) || s.roles?.includes(tRole));
   $("stories").innerHTML = list.map((s, i) => {
     const where = placeLabel(s.places);
-    return `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
+    return `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(cardImages(s, ROLES), { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
     + `<div class="body"><span class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}${s.date ? `<span class="when">${esc(shortDate(s.date))}</span>` : ""}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
     + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
     + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`;
   }).join("") || '<p class="empty">Nothing for this world this week.</p>';
   clip("stories");
 }
-/* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. Each source line
-   already says where it's from; on an edition, nearby items go first. */
+/* The reading list as compact cards with a square thumbnail (feed.json "images", else its kind of work's photo), tinted
+   by topic. Each source line already says where it's from; on an edition, nearby items go first. */
 const FEED_TONES = { design: "sun", business: "human", skills: "blue" };
 function renderFeed() {
   if (!$("feed")) return;
   const f = val("nf", "all");
   $("feed").innerHTML = localFirst(forWork(FEED.items, tRole), ED?.near).filter(n => f === "all" || n.tags.includes(f) || n.roles?.includes(tRole)).map(n =>
     ext(n.url, `<span class="txt"><span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span class="gist">${esc(n.summary)}</span><em>${esc(n.source)}</em></span>`
-      + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
+      + mediaHtml(cardImages(n, ROLES), { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
   clip("feed");
 }

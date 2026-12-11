@@ -30,6 +30,16 @@ export function forWork(items, role = "", world = "all") {
 /* Only the items tagged with this kind of work, newest first. */
 export const taggedFor = (items, role) => forWork(items.filter(x => x.roles?.includes(role)), role);
 
+/* The photo a story or reading card shows: its own `images`, else the photo of the first of its kinds of work that has
+   one (roles.json "images", the CC0 work photos), with that photo's alt text and credit, so a card never goes without
+   one. The Sunday refresh still looks for a fitting CC0 photo first; this is the safety net (the owner, 11 Dec 2026).
+   roles is roles.json. An empty list (no photo and no kind of work with one) leaves the tinted placeholder. */
+export function cardImages(item, roles) {
+  if (item.images?.length) return item.images;
+  for (const r of item.roles ?? []) if (roles[r]?.images?.length) return roles[r].images;
+  return [];
+}
+
 /* The newest date among some items, "" if none: for "Updated …" lines. */
 export function newest(items) {
   const dates = items.map(x => x.date).filter(Boolean).sort();

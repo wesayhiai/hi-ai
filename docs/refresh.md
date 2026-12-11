@@ -78,7 +78,10 @@ licence, and not CC BY or CC BY-SA.
   `Photo: Name, Wikimedia Commons (CC0)`.
 - Add a row to the table in `src/images/README.md`.
 
-A story with no fitting photo keeps the tinted placeholder. Never use a picture that only looks related.
+A photo must not suggest something untrue: for a story about a named person, show their work (an editing suite, a
+film set), never someone else's face. If nothing honest fits, leave `images` out. The card then shows the photo of
+the story's first kind of work (`roles` → `roles.json` `images`), so check it has `roles`; `npm test` fails if a
+story or reading item ends up with no photo at all. Never use a picture that only looks related.
 
 ## 5. Tools
 

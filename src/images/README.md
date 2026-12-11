@@ -80,3 +80,18 @@ Keep a line here for every image that isn't ours, so its rights can be checked l
 | `stories/team-briefing.jpg` | [StockSnap, "Business Team" by Direct Media](https://stocksnap.io/photo/business-team-W6PNBNYHM6) (960 px copy; the full size needs StockSnap's download button) | CC0 | 9 Dec 2026 |
 | `stories/team-table-meeting.jpg` | [StockSnap, "Team Meeting" by Startup Stock Photos](https://stocksnap.io/photo/team-meeting-VQXYE2ZEHC) (960 px copy; the full size needs StockSnap's download button) | CC0 | 9 Dec 2026 |
 
+| `stories/creative-studio-loft.jpg` | [StockSnap, "Decor Design" by Bench Accounting](https://stocksnap.io/photo/decor-design-60RZGXHD06) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/film-clapperboard.jpg` | [StockSnap, "Film Production" by Jakob Owens](https://stocksnap.io/photo/film-production-1AZJAEK56X) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/laptops-side-by-side.jpg` | [StockSnap, "Coworker Working" by Burst](https://stocksnap.io/photo/coworker-working-QEUHCFGQNP) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/graduate-smiling.jpg` | [StockSnap, "Education Graduation" by Candace McDaniel](https://stocksnap.io/photo/education-graduation-XAL3MIM3OC) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/chalkboard-abc.jpg` | [StockSnap, "School Books" by Krzysztof Puszczyński](https://stocksnap.io/photo/school-books-S059QDGBOG) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/maths-workbook.jpg` | [StockSnap, "Math Equation" by Snufkin](https://stocksnap.io/photo/math-equation-GQ1ZPF01BL) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/builder-new-house.jpg` | [StockSnap, "Construction Builder" by Michal Jarmoluk](https://stocksnap.io/photo/construction-builder-A5Q1BUP3OF) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/calipers-wood.jpg` | [StockSnap, "Calipers Carpenter" by James Frid](https://stocksnap.io/photo/calipers-carpenter-GWIDWSKJJJ) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/housekeeping-trolley.jpg` | [Flickr, "Housekeeping" by Daquella manera](https://www.flickr.com/photos/62518311@N00/17814447566) (2048 px copy) | CC0 | 11 Dec 2026 |
+| `stories/hotel-sign.jpg` | [StockSnap, "Hotel Sign" by Ryan McGuire](https://stocksnap.io/photo/hotel-sign-1FDAA51CC0) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/palma-cathedral.jpg` | [Flickr, "Palma Cathedral" by puffin11uk](https://www.flickr.com/photos/48125931@N00/38117151092) (2048 px copy) | CC0 | 11 Dec 2026 |
+| `stories/site-plans-hi-vis.jpg` | [StockSnap, "Construction Blueprint" by Burst](https://stocksnap.io/photo/construction-blueprint-BZ4FJO6KZE) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/phone-call-waiting.jpg` | [StockSnap, "Phone Call" by Direct Media](https://stocksnap.io/photo/phone-call-6WFSVFZQ9F) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/trip-planning-map.jpg` | [StockSnap, "Background Travel" by Chatree Petjan](https://stocksnap.io/photo/background-travel-HJGIY622S1) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+| `stories/desk-handshake.jpg` | [StockSnap, "Work Business" by Kristin Hardwick](https://stocksnap.io/photo/work-business-J5LXKNDREC) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |

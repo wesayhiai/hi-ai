@@ -51,9 +51,10 @@ test("People like you is gone, and the weekly email takes its place", () => {
 });
 
 test("each news card has a photo in a box of fixed size", () => {
-  /** The owner: "the news should have the images". The photo's box is fixed, so the carousel doesn't grow as they load. */
+  /** The owner: "the news should have the images". The photo's box is fixed, so the carousel doesn't grow as they load.
+      A story with no photo of its own shows its kind of work's (cardImages, tests/images.test.mjs). */
   const main = fs.readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
-  assert.match(main, /<article class="dn">\$\{mediaHtml\(s\.images/);
+  assert.match(main, /<article class="dn">\$\{mediaHtml\(cardImages\(s, ROLES\)/);
   assert.match(css, /\.dn>\.media\{[^}]*\bheight:\d+px/);
   assert.match(css, /\.dtrack\{[^}]*\bmin-height:371px/, "the floor fits a card at its tallest: photo, three title lines, three so-what lines");
 });

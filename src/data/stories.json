@@ -514,7 +514,14 @@
      "url": "https://www.creativebloq.com/news/creative-jobs-are-changing-faster-than-students-can-prepare-for-them-a-new-report-finds"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/creative-studio-loft.jpg",
+     "alt": "A woman works at a desk in a bright studio full of plants and shelves.",
+     "credit": "Photo: Bench Accounting, StockSnap (CC0)",
+     "focus": "right"
+    }
+   ]
   },
   {
    "title": "Norman Foster: AI may make design more uniform, and real creativity more valuable",
@@ -628,7 +635,13 @@
      "url": "https://www.cined.com/david-fincher-explains-ai-use-in-cliff-booth-re-lipped-takes-and-a-future-where-only-the-master-is-shot/"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/film-clapperboard.jpg",
+     "alt": "A clapperboard marks a take on a film shoot in the desert.",
+     "credit": "Photo: Jakob Owens, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Half of people now use AI tools weekly, but few want news made entirely by AI",
@@ -682,7 +695,13 @@
      "url": "https://www.gov.uk/government/publications/ai-adoption-survey-2026"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/laptops-side-by-side.jpg",
+     "alt": "Two people work on laptops side by side at a wooden table.",
+     "credit": "Photo: Burst, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "First payments go out to authors in the Anthropic book settlement",
@@ -881,7 +900,13 @@
      "url": "https://accountancyage.com/2026/11/26/ai-adoption-plays-key-role-in-attracting-new-talent/"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/graduate-smiling.jpg",
+     "alt": "A smiling graduate holds her cap on at a graduation.",
+     "credit": "Photo: Candace McDaniel, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Bett survey: 8 in 10 UK teachers use AI, but few work fewer hours",
@@ -947,7 +972,13 @@
      "url": "https://www.itpro.com/business/careers-training/ai-to-become-gcse-subject-under-national-curriculum-overhaul"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/chalkboard-abc.jpg",
+     "alt": "ABC chalked on a blackboard behind a stack of school books.",
+     "credit": "Photo: Krzysztof Puszczyński, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Study: AI can help personalise maths problems, with teachers firmly in the loop",
@@ -971,7 +1002,13 @@
      "url": "https://www.edsurge.com/news/what-happens-when-ai-suggests-minecraft-for-a-lesson-on-circles"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/maths-workbook.jpg",
+     "alt": "An open maths book of equations beside a squared notebook and a pen.",
+     "credit": "Photo: Snufkin, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Small builders are using AI more, mostly for the office side of the job",
@@ -996,7 +1033,13 @@
      "url": "https://www.fmb.org.uk/resource/state-of-trade-h1-2026-skills-rising-costs-and-ai-adoption.html"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/builder-new-house.jpg",
+     "alt": "A builder in a hard hat walks up to a new house with plans under his arm.",
+     "credit": "Photo: Michal Jarmoluk, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Spanish builders trust AI to prepare the work, less to make the call",
@@ -1086,7 +1129,13 @@
      "url": "https://www.constructiondive.com/news/preserve-trades-knowledge-when-ai-is-wrong/833505/"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/calipers-wood.jpg",
+     "alt": "Weathered hands measure a turned wooden knob with calipers.",
+     "credit": "Photo: James Frid, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Staff carried Spanish hotels’ reputations this summer, a review analysis finds",
@@ -1111,7 +1160,13 @@
      "url": "https://www.hosteltur.com/179848_lo-mejor-y-lo-peor-valorado-de-los-hoteles-de-espana-en-verano-el-personal-salva-la-reputacion.html"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/housekeeping-trolley.jpg",
+     "alt": "A housekeeping trolley loaded with towels and linen.",
+     "credit": "Photo: Daquella manera, Flickr (CC0)"
+    }
+   ]
   },
   {
    "title": "US hotel report: AI has helped managers far more than frontline teams so far",
@@ -1136,7 +1191,13 @@
      "url": "https://www.hoteldive.com/news/artificial-intelligence-hotel-implementation-human-touch/873851/"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/hotel-sign.jpg",
+     "alt": "Big red letters spell HOTEL against a blue sky.",
+     "credit": "Photo: Ryan McGuire, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Half of UK retail workers have tried generative AI at work, and fewer say it saves them time",
@@ -1253,7 +1314,13 @@
      "url": "https://www.ultimahora.es/noticias/local/2026/10/26/2725785/empresas-baleares-quedan-rezagadas-uso-inteligencia-artificial.html"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/palma-cathedral.jpg",
+     "alt": "Palma’s cathedral above the seafront and its palm trees.",
+     "credit": "Photo: puffin11uk, Flickr (CC0)"
+    }
+   ]
   },
   {
    "title": "AI is reshaping construction teams more often than cutting them, a survey of US builders and owners finds",
@@ -1279,7 +1346,13 @@
      "url": "https://www.constructiondive.com/news/construction-ai-reshape-teams-replace-jobs/833612/"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/site-plans-hi-vis.jpg",
+     "alt": "Two builders in hi-vis vests point at plans spread on a table.",
+     "credit": "Photo: Burst, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "A programme director’s view: sort the data first, and keep people deciding",
@@ -1363,7 +1436,14 @@
      "url": "https://www.instituteofcustomerservice.com/customer-complaints-human-touch/"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/phone-call-waiting.jpg",
+     "alt": "A woman makes a phone call in a waiting area.",
+     "credit": "Photo: Direct Media, StockSnap (CC0)",
+     "focus": "right"
+    }
+   ]
   },
   {
    "title": "Spanish travel agencies are using more AI and employing more people",
@@ -1388,7 +1468,13 @@
      "url": "https://www.hosteltur.com/179963_agencias-mas-ia-y-mas-crecimiento-del-empleo-que-en-los-dos-anos-anteriores.html"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/trip-planning-map.jpg",
+     "alt": "Hands plan a trip over a world map, with a compass, camera and sunglasses.",
+     "credit": "Photo: Chatree Petjan, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "Customers’ own AI assistants are starting to call and chat with support teams",
@@ -1471,7 +1557,13 @@
      "url": "https://www.onrec.com/node/130207"
     }
    ],
-   "images": []
+   "images": [
+    {
+     "src": "stories/desk-handshake.jpg",
+     "alt": "Two people shake hands across an office desk.",
+     "credit": "Photo: Kristin Hardwick, StockSnap (CC0)"
+    }
+   ]
   },
   {
    "title": "The ICO publishes final guidance on automated decisions about people",

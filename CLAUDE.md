@@ -291,6 +291,13 @@ everything under them moved down. Now it's 0.0000 to 0.0003 on `/` and `/mallorc
 - Every slot has a fixed shape (`.media.r16x9`, `r4x3`, `r3x2`, `r1x1`), so nothing moves when an image arrives. With
   no image, it shows a placeholder in the site's colours (dot grid and the split circle), hidden from
   screen readers. `tone-blue|sun|human|ink` tints it.
+- No story or reading card goes without a photo (the owner, 11 Dec 2026). A card with no `images` of its own shows the
+  photo of the first of its `roles` that has one (`roles.json` `images`, the CC0 work photos), with that photo's alt
+  text and credit, in the same slot shape: `cardImages()` in `src/match.js`, used by the home page's stories, the
+  dashboard's READ carousel, the work pages' This week, the reading list and every edition. `npm test` checks every
+  story and reading item resolves to a real file with alt text, so a new one needs its own photo or `roles`. The
+  Sunday refresh still looks for a fitting CC0 photo first; the fallback is the safety net. Since 11 Dec 2026 every
+  story has its own (the last 15 are StockSnap and Flickr CC0, logged in `src/images/README.md`).
 - Only real photos we have rights to, or illustrations that are clearly illustrations. No stock or AI-made pictures
   passed off as real photos. `npm test` checks every image has a file and alt text, and that the slots in the HTML
   match `section-images.json`.
