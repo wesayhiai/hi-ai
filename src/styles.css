@@ -1022,7 +1022,7 @@ section[id]{scroll-margin-top:84px}
 @container (min-width:560px){.pl>.body{padding:34px 36px 36px}}
 .pl .pill{background:#121218;color:var(--hi)}
 .pl .stk.slogan{left:16px;top:16px;bottom:auto}
-.pl .plspine{font-size:17px;font-weight:700;max-width:34em}
+.pl .plspine{font-size:17px;font-weight:700;max-width:34em;text-wrap:balance}
 .pl .pldek{font-size:17px;max-width:34em}
 .pl .plget{font-size:15px;max-width:38em;border-top:1.5px solid rgba(18,18,24,.2);padding-top:12px;margin-top:4px}
 .pl .media.noimg{--base:var(--hi);--tint:#121218;--k:.7;background-color:var(--hi)}
