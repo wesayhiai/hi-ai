@@ -46,7 +46,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - Everything factual has a source link, a date and a "Keep in mind" caveat. No invented stats, prices or features.
 - Simple everyday words, no jargon, in every language. The site is multilingual, so never write "plain English". Start
   free or with tools people already pay for.
-- The voice, the name "We say HI AI" and the know-how wording: see "Brand voice" below.
+- The voice, the name "We say HI AI" and the wording: see "Brand voice" below.
 
 ## Brand voice (picked 11 Dec 2026)
 
@@ -61,17 +61,19 @@ changes" below).
 - **The name is "We say HI AI"** (option A). It isn't a pledge: nothing to take, sign or vow. You say it, and you work
   that way. Join: button "Say it with us", card "Sam Lee says HI AI.", badge "I say HI AI." / "We say HI AI.", hashtag
   #WeSayHIAI. Hook: "Say hi to AI, on your terms: your best work, and time for the long lunch."
-- **Wording, current, not final** (the owner: "Your know-how, taken further with AI for now"):
-  - Tagline: "Your know-how, taken further with AI."
-  - Turning headline: "Your <hospitality> know-how, / taken further with AI."
-  - Belief: "Your know-how leads. Using AI well takes it further."
-  - Plan card labels: "Your know-how" then "Taken further with AI".
-  - Supporter card / badge: "12 years of know-how, taken further with AI." / "My know-how, taken further with AI."
-  - Logo unfold: "human intelligence, taken further with ai". The motto "Human made, AI supported." stays.
+- **Wording: the skills wording** (11 Dec 2026, evening, the owner: "go back to your skills, with AI support", then
+  "Yes, all of it"). Earlier that day they had picked "Your know-how, taken further with AI." "for now"; it was live on
+  the site for about an hour, then everything went back. Don't bring the know-how wording back unless the owner asks.
+  - Tagline: "Your skills, supported by AI."
+  - Turning headline: "Your <hospitality> skills, / supported by AI."
+  - Belief: "Our skills lead. We use AI to support them."
+  - Plan card labels: "Your skills" then "AI support".
+  - Supporter card / badge: "Sam Lee says HI AI." with "My skills, supported by AI." / "Our skills, supported by AI."
+  - Logo unfold: "human intelligence, with ai support". The motto "Human made, AI supported." stays.
   - Keep each string in one place (a constant or the JSON), so the wording can change again.
 - **The spine:** progressive (step by step, on top of what you know), responsible (check it, own it, say when you used
   it, keep private things private), informed (know what an app does, what it costs and where your data goes).
-- **Now** (how we work): Our know-how leads. Using AI well takes it further. / We learn an app before we rely on it:
+- **Now** (how we work): Our skills lead. We use AI to support them. / We learn an app before we rely on it:
   what it does, what it costs, where our data goes. / We check every result, and own it. / We say when we used AI. /
   We keep private things out of AI apps, at work and at home.
 - **Next** (what we're building): skills that get sharper every year, AI skills included; young people learning the
@@ -123,9 +125,10 @@ what's worth adding next, templates and spot-checks. Never assume anyone is anxi
   support", cards "Your skills" / "AI support". Don't move the site to the know-how wording again without the owner
   asking. The switch, if it's wanted later, is commit df3acaf (it adds `src/voice.js`, which holds the words in one
   place, and sizes the headline to its box so the longer line fits); its preview is
-  https://claude.ai/artifact/H6aWnEyWYnEMC32QRzDwYX. Still in the know-how wording, from the pledge kit: /join/,
-  `src/data/pledge.json` (the We say HI AI section) and the supporter and social kits; whether they go back too is
-  the owner's call.
+  https://claude.ai/artifact/H6aWnEyWYnEMC32QRzDwYX. /join/, `src/data/pledge.json` (the We say HI AI
+  section), the supporter kit and the social kits went back too (the owner: "Yes, all of it"): heading "Your skills,
+  supported by AI.", Now "Our skills lead. We use AI to support them.", Next "Skills that get sharper every year, AI
+  skills included.", banners "My / Our skills, supported by AI."
 
 ## Layout
 
@@ -548,7 +551,7 @@ What changed, in both:
   and the audiences are now one line and two links in People like you's closing card, which also links
   /how-it-works/.
 - "What is HI AI?" is part of the We say HI AI section (once the pledge): pill "We say HI AI", the heading "Your
-  know-how, taken further with AI.", the spine, the why, Now and Next (see "We say HI AI and the supporter kit"),
+  skills, supported by AI.", the spine, the why, Now and Next (see "We say HI AI and the supporter kit"),
   then what you get. `#about` is that section's text, so old links land there. "Why this matters now" (`#signals`) is the end of the reading list (`#news`).
 - The issue's number, headline and intro sit in a small editor's note at the top of This week (`.wnote`), since the
   feature card has gone.
@@ -875,11 +878,13 @@ The owner, 10 Dec 2026: "refine and tighten the pledge to reflect, and explain o
 sustainable use of AI… There are levels to this: the now and the next", plus a page of posts, badges and stickers that
 businesses, employees and students can use to say they're part of it. Then: "i dont think it should be called a
 pledge, more of an inspirational community". The brand tone session wrote three names and three skills wordings; the
-owner picked (11 Dec 2026) name A, **We say HI AI**, and **"Your know-how, taken further with AI."** ("for now").
+owner picked (11 Dec 2026) name A, **We say HI AI**, and **"Your know-how, taken further with AI."** ("for now"). That
+evening they went back to **"Your skills, supported by AI."** everywhere ("go back to your skills, with AI support",
+then "Yes, all of it").
 
 - `src/data/pledge.json` is the one source (the file and code keep the pledge name, so nothing breaks): the name, the
-  heading (the know-how line), the spine ("We build it in a progressive, responsible and informed way."), a "why",
-  `know` (the know-how line as I and as we, for the card and banners), **Now** ("How we work", five lines, as we) and
+  heading (the skills line), the spine ("We build our skills in a progressive, responsible and informed way."), a "why",
+  `know` (the skills line as I and as we, for the card and banners), **Now** ("How we work", five lines, as we) and
   **Next** ("What we're building", four lines), and three versions (business as we; at work and student as I), each
   with five Now lines (the core said in its voice, one or two lines its own) and four Next lines (the core's first
   three word for word, then its own). `src/pledge.js` writes the HTML; the build fills `<!--pledge-->` in
@@ -892,10 +897,10 @@ owner picked (11 Dec 2026) name A, **We say HI AI**, and **"Your know-how, taken
 - **/join/** ("Join HI AI", in every footer and behind "Say it with us"): "Say HI AI. Show how you work.", saying it
   is joining. A standalone page with its own `src/join.js` and `src/join.css` (classes start `k`; `.joinkit` because
   `.kit` is the home quick start). Sections: three ways to say it (radio pills; CSS `:has()` shows the one picked, so
-  it works without JavaScript), a card the visitor makes ("Sam Lee says HI AI.", the know-how line, where, the Now
+  it works without JavaScript), a card the visitor makes ("Sam Lee says HI AI.", the skills line, where, the Now
   lines; drawn on a canvas on their device, saved as hi-ai-card.png, nothing sent), badges and stickers, LinkedIn
   posts (words to copy with one human moment each and #WeSayHIAI, a picture, alt text), profile and Page banners
-  (the know-how line), an email line and website code, fair use. Sharing is a plain link to LinkedIn's share page,
+  (the skills line), an email line and website code, fair use. Sharing is a plain link to LinkedIn's share page,
   never a LinkedIn script or embed.
 - **The kit files** are in `public/kit/`, made by `node scripts/kit.mjs` (it empties the folder first). It draws every
   badge, sticker, post and banner as SVG with the text turned into outlines (Figtree and Unbounded from
@@ -911,11 +916,10 @@ owner picked (11 Dec 2026) name A, **We say HI AI**, and **"Your know-how, taken
   a certificate; keep the marks as they are; beside your brand, never in it; we may ask for a badge to come down.
 - The social kits say it too: `docs/facebook-page/` (post 3, `post-3-we-say-hi-ai.png`) and `docs/linkedin-page/`
   (merged in from its own session on 11 Dec 2026; post 2, `post-2-we-say-hi-ai.png`, plus a short Words list). Their
-  covers, post 1s, tagline and Intro use the know-how line. Redraw them with headless Chrome (each README says how).
+  covers, post 1s, tagline and Intro use the skills line. Redraw them with headless Chrome (each README says how).
   The LinkedIn Page's link goes in `site.config.json` `social.linkedin` once the owner has made the Page.
-- The site's own headline, unfolding logo line, plan card labels and work page headings say "Your skills, supported by
-  AI." / "with ai support" / "Your skills" + "AI support": the owner went back to it on 11 Dec 2026 after an hour of
-  the know-how wording (see "Where it changes" under "Brand voice").
+- Everything here says the skills wording since 11 Dec 2026, evening, as the site does (see "Where it changes" under
+  "Brand voice").
 
 ## Content changes
 

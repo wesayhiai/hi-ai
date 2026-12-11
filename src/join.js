@@ -110,7 +110,7 @@ function card() {
     if (mark.complete && mark.naturalWidth) {
       ctx.save(); ctx.translate(S - X - 92, 140); ctx.rotate((-7 * Math.PI) / 180); ctx.drawImage(mark, -92, -92, 184, 184); ctx.restore();
     }
-    // The middle: who says HI AI (the name if there is one), the know-how line, where, then the version's Now lines.
+    // The middle: who says HI AI (the name if there is one), the skills line, where, then the version's Now lines.
     // Measured first, so the block sits in the middle of the space between the top row and the footer, dropping Now
     // lines that don't fit.
     const foot = S - 118, top = 250, bottom = foot - 44;

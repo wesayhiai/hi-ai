@@ -58,16 +58,16 @@ Page is posted as HI AI.
    3 MB ([Page images](https://www.linkedin.com/help/linkedin/answer/a563309)).
 8. **Tagline** (optional on the form; 120 characters at most, per LinkedIn's own course
    [Creating your tagline](https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/creating-your-tagline)).
-   This one is 116:
+   This one is 108:
 
-   > Your know-how, taken further with AI. Free plans, AI news in everyday words, and groups to learn with, for any work.
+   > Your skills, supported by AI. Free plans, AI news in everyday words, and groups to learn with, for any work.
 
-   A shorter option (89 characters):
+   A shorter option (81 characters):
 
-   > Your know-how, taken further with AI. Free plans for any kind of work, in everyday words.
+   > Your skills, supported by AI. Free plans for any kind of work, in everyday words.
 
-   "Your know-how, taken further with AI." is the owner's wording for now (11 Dec 2026), not final. If it changes,
-   change the tagline, the cover and post 1 with it.
+   "Your skills, supported by AI." is the site's wording (the owner went back to it on 11 Dec 2026, after trying "Your
+   know-how, taken further with AI."). If it changes, change the tagline, the cover and post 1 with it.
 
 9. Tick the verification box, click **Create page**, then **Start building your page!**
 10. **Cover:** `cover-1512x256.png`. 1512 × 256 is both LinkedIn's minimum and its recommended size, PNG or JPEG up to
@@ -79,10 +79,10 @@ Page is posted as HI AI.
 11. **About (overview)**, under **Edit page** → **Details**. It takes up to 2,000 characters, and you can add the same
     description in another language, per LinkedIn's course
     ([About, overview and company description](https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/about-overview-and-company-description)).
-    This one is 1,134:
+    This one is 1,120:
 
     > HI AI is a free guide, and a community, for skilled people who use AI well in the work they're good at: your
-    > know-how, taken further with AI.
+    > skills, supported by AI.
     >
     > Tell us about your work in a sentence or two, in any language, and get a plan: what your skills bring, where AI
     > can take some of the load, and how to start with tools you already have. No sign-up, and we don't keep what you
@@ -91,7 +91,7 @@ Page is posted as HI AI.
     > Every week we share the AI news that matters for work, in everyday words, each story with its source and a "keep
     > in mind". You'll also find free courses, podcasts, reviews of AI apps and groups near you to learn with.
     >
-    > We say HI AI: hi to AI, on our terms. Our know-how leads, and using AI well takes it further. We build it in a
+    > We say HI AI: hi to AI, on our terms. Our skills lead, and we use AI to support them. We build them in a
     > progressive, responsible and informed way: we know what an app does, what it costs and where our data goes; we
     > check every result and own it; we say when we used AI; and we keep private things out of AI apps, at work and
     > at home. There are versions for businesses, people at work and students.
@@ -133,8 +133,8 @@ Page is posted as HI AI.
 > No sign-up, and we don't keep what you type. Try it: https://www.wesayhi.ai/
 
 Alt text: "The HI AI mark: a circle split into a lime 'hi' and a violet 'ai', the words HUMAN
-INTELLIGENCE and ARTIFICIAL INTELLIGENCE around it, a 'No slop. Just skills.' sticker, and the line 'Your know-how,
-taken further with AI.'"
+INTELLIGENCE and ARTIFICIAL INTELLIGENCE around it, a 'No slop. Just skills.' sticker, and the line 'Your skills,
+supported by AI.'"
 
 **2. We say HI AI** (`post-2-we-say-hi-ai.png`). Post it only once https://www.wesayhi.ai/join/ is live.
 
@@ -144,13 +144,13 @@ taken further with AI.'"
 > wider, a better result, and some time back for you.
 >
 > So this is how we work:
-> • Our know-how leads. Using AI well takes it further.
+> • Our skills lead. We use AI to support them.
 > • We know what an app does, what it costs and where our data goes.
 > • We check every result, and own it.
 > • We say when we used AI.
 > • We keep private things out of AI apps, at work and at home.
 >
-> And what we're building: know-how that gets sharper every year, AI skills included. Young people learning the
+> And what we're building: skills that get sharper every year, AI skills included. Young people learning the
 > craft, with AI's support. Better work for clients. And time back for family and the things we love.
 >
 > There are versions for businesses, people at work and students. Which line matters most where you work? Say it
@@ -158,10 +158,10 @@ taken further with AI.'"
 >
 > #WeSayHIAI
 
-Alt text: "We say HI AI, on lime green. Your know-how, taken further with AI. Now, how we work: our know-how leads,
-and using AI well takes it further; we know what an app does, what it costs and where our data goes; we check every
+Alt text: "We say HI AI, on lime green. Your skills, supported by AI. Now, how we work: our skills lead,
+and we use AI to support them; we know what an app does, what it costs and where our data goes; we check every
 result, and own it; we say when we used AI; we keep private things out of AI apps, at work and at home. Next, what
-we're building: know-how that gets sharper every year, AI skills included; young people learning the craft, with AI's
+we're building: skills that get sharper every year, AI skills included; young people learning the craft, with AI's
 support; better work for clients; time back for family and the things we love. Say it with us at wesayhi.ai/join."
 
 **3. Find your people** (`post-3-find-your-people.png`). A few days after post 2.
@@ -197,7 +197,7 @@ courses and Online groups, and the headline 'Find your people.'"
 
 The same voice as the site (the voice guide in the site's CLAUDE.md):
 
-- **Say:** your know-how, your skills, using AI well, "use AI to…", ChatGPT, Claude, Gemini or Copilot by name, an AI
+- **Say:** your skills, using AI well, "use AI to…", ChatGPT, Claude, Gemini or Copilot by name, an AI
   app, an assistant, with AI's support, say it, join.
 - **Don't say:** a tool or a new tool for AI itself, AI tools, put AI to work, harness AI, make AI work for you, grunt
   work, teammate or sidekick, coach or tutor, pledge or vow, upskill, supercharge, game-changer, don't get left behind.

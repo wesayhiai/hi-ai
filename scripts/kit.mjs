@@ -175,7 +175,7 @@ function badge(dark = false, oneLine = false) {
 }
 
 /* The HI AI seal: the mark in a ring that reads WE SAY HI AI over PROGRESSIVE · RESPONSIBLE · INFORMED, the way we
-   build our know-how. A way of working, not a certificate: the fair-use rules on /join/ say so. The bottom words are
+   build our skills. A way of working, not a certificate: the fair-use rules on /join/ say so. The bottom words are
    longer, so they're set smaller, to fit between the two dots. */
 const SEAL_TOP = "WE SAY HI AI", SEAL_BOTTOM = "PROGRESSIVE · RESPONSIBLE · INFORMED";
 function seal(dark = false) {
@@ -355,8 +355,8 @@ const POSTS = {
 };
 for (const [k, p] of Object.entries(POSTS)) await png(`linkedin-post-${k}.png`, svgFile(post(p), `We say HI AI: ${V[k].title}`), 1, C.white);
 
-/* Banners: a person's in two colours, a company's in two. The heading is the know-how line (the owner's wording,
-   11 Dec 2026), shorter than a Now line, so it sits big beside the photo. */
+/* Banners: a person's in two colours, a company's in two. The heading is the skills line (pledge.json know: the
+   owner went back to it on 11 Dec 2026), shorter than a Now line, so it sits big beside the photo. */
 const KNOW = PLEDGE.know;
 const BANNERS = {
   "linkedin-banner-person-lime": { w: 1584, h: 396, bg: C.hi, ink: C.ink, accent: C.aiInk, head: KNOW.i, sign: `I say HI AI · ${DOMAIN}`, size: 70 },
@@ -374,7 +374,7 @@ function shareCard() {
   for (let gx = 24; gx < w; gx += 28) for (let gy = 24; gy < h; gy += 28) body += `<circle cx="${gx}" cy="${gy}" r="2.4" fill="${C.ink}" fill-opacity=".1"/>`;
   body += place(wordmark(64), 80, 64, width("hiai", UNB(900), 64, -0.045));
   ["Say HI AI.", "Show how you work."].forEach((l, i) => { body += text(l, { f, size, x: 80, y: 392 + i * 90, track: -0.03, fill: C.ink }); });
-  body += text("Your know-how, taken further with AI. Badges, posts and banners, free.", { f: FIG(600), size: 32, x: 80, y: 560, fill: C.ink });
+  body += text("Your skills, supported by AI. Badges, posts and banners, free.", { f: FIG(600), size: 32, x: 80, y: 560, fill: C.ink });
   body += place(seal(false), 876, 40, 262, 8);
   return art(w, h, body);
 }

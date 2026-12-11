@@ -1,5 +1,5 @@
-// We say HI AI (src/data/pledge.json; the owner's picks, 11 Dec 2026: name A and "Your know-how, taken further with
-// AI."): what we believe, two levels (Now and Next) and three versions on one shared core. These check the versions
+// We say HI AI (src/data/pledge.json; the owner's picks, 11 Dec 2026: name A, and "Your skills, supported by AI.", which
+// they went back to that evening after a few hours of "Your know-how, taken further with AI."): what we believe, two levels (Now and Next) and three versions on one shared core. These check the versions
 // keep the core, the wording keeps the voice, and the pages get the words from the one file.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -20,10 +20,10 @@ const words = html => html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<script[\s\
 
 test("we say HI AI: a name, a heading, a spine, a why, five lines for now and four for next", () => {
   assert.equal(PLEDGE.name, "We say HI AI");
-  assert.equal(PLEDGE.heading, "Your know-how, taken further with AI.");
+  assert.equal(PLEDGE.heading, "Your skills, supported by AI.");
   assert.ok(PLEDGE.spine && PLEDGE.why);
-  assert.match(PLEDGE.know.i, /^My know-how/);
-  assert.match(PLEDGE.know.we, /^Our know-how/);
+  assert.match(PLEDGE.know.i, /^My skills/);
+  assert.match(PLEDGE.know.we, /^Our skills/);
   assert.equal(PLEDGE.now.lines.length, 5);
   assert.equal(PLEDGE.next.lines.length, 4);
   assert.deepEqual(VERSION_KEYS, ["business", "work", "student"]);
@@ -49,11 +49,11 @@ test("every version keeps the shared core in its own voice", () => {
     assert.equal(w.now[i], asI(core[i]), `at work now ${i}`);
   }
   for (const i of [1, 3]) assert.equal(s.now[i], asI(core[i]), `student now ${i}`);
-  assert.equal(b.now[0], "Our people’s know-how leads. Using AI well takes it further.");
+  assert.equal(b.now[0], "Our people’s skills lead. We use AI to support them.");
   assert.equal(w.now[0], asI(core[0]));
 });
 
-test("the wording keeps the voice: know-how first, AI isn't a tool or a servant, no hype, not a pledge", () => {
+test("the wording keeps the voice: skills first, AI isn't a tool or a servant, no hype, not a pledge", () => {
   for (const t of allText()) {
     assert.doesNotMatch(t, /human intelligence/i, t);
     assert.doesNotMatch(t, /plain english/i, t);

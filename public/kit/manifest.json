@@ -1,9 +1,9 @@
 {
  "_about": "Made by scripts/kit.mjs. pledge is a hash of src/data/pledge.json when the pictures were drawn; tests/kit.test.mjs checks it.",
- "pledge": "7a106b3fa3f6c9c8",
+ "pledge": "869fb4aff86f83f2",
  "files": {
   "hi-ai-kit.zip": {
-   "bytes": 1711771
+   "bytes": 1695960
   },
   "hi-ai-seal-dark.png": {
    "bytes": 174103,
@@ -86,42 +86,42 @@
    "height": 72
   },
   "join-share.png": {
-   "bytes": 87915,
+   "bytes": 86771,
    "width": 1200,
    "height": 627
   },
   "linkedin-banner-company-lime.png": {
-   "bytes": 32369,
+   "bytes": 30067,
    "width": 1512,
    "height": 256
   },
   "linkedin-banner-company-violet.png": {
-   "bytes": 28983,
+   "bytes": 27239,
    "width": 1512,
    "height": 256
   },
   "linkedin-banner-person-lime.png": {
-   "bytes": 47019,
+   "bytes": 44274,
    "width": 1584,
    "height": 396
   },
   "linkedin-banner-person-violet.png": {
-   "bytes": 42493,
+   "bytes": 40058,
    "width": 1584,
    "height": 396
   },
   "linkedin-post-business.png": {
-   "bytes": 145090,
+   "bytes": 143989,
    "width": 1200,
    "height": 1200
   },
   "linkedin-post-student.png": {
-   "bytes": 122355,
+   "bytes": 125686,
    "width": 1200,
    "height": 1200
   },
   "linkedin-post-work.png": {
-   "bytes": 133421,
+   "bytes": 124565,
    "width": 1200,
    "height": 1200
   },

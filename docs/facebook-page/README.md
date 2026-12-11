@@ -31,19 +31,19 @@ Facebook below were checked on Meta's own help pages on 7 December 2026, with th
      ([Page name rules](https://www.facebook.com/help/519912414718764?locale=en_GB)). HI and AI read as acronyms
      (human intelligence, artificial intelligence). A reviewer could still read "HI" as the word "hi", hence the
      fallback.
-   - Keep "Your know-how, taken further with AI." for the Intro, not the name.
+   - Keep "Your skills, supported by AI." for the Intro, not the name.
 2. **Category: "Community"**, plus the closest education category the picker offers (type "education" and choose).
    - Meta says pick the most specific fit, and you can change it any time
      ([categories](https://www.facebook.com/help/222732947737668?locale=en_GB)).
    - Don't pick "Nonprofit organisation" unless HI AI is a registered charity: charity details there need
      verification and can't be changed yourself
      ([Page info](https://www.facebook.com/help/160672070698623?locale=en_GB)).
-3. **Intro** (101 characters at most; this is 93):
+3. **Intro** (101 characters at most; this is 85):
 
-   > Your know-how, taken further with AI. Free plans in everyday words. Human made, AI supported.
+   > Your skills, supported by AI. Free plans in everyday words. Human made, AI supported.
 
-   "Your know-how, taken further with AI." is the owner's wording for now (11 Dec 2026), not final. If it changes,
-   change the Intro, the cover and post 1 with it.
+   "Your skills, supported by AI." is the site's wording (the owner went back to it on 11 Dec 2026, after trying "Your
+   know-how, taken further with AI."). If it changes, change the Intro, the cover and post 1 with it.
 
 4. **Longer description**, if the Page offers one under About or Details:
 
@@ -83,7 +83,7 @@ spotlight (see the community plan). `[link]` is the site's address once it's liv
 > No sign-up. We don't keep what you type. Try it: [link]
 
 Alt text: "The HI AI mark, a circle split into lime 'hi' and violet 'ai', with HUMAN INTELLIGENCE and ARTIFICIAL
-INTELLIGENCE around it, a 'No slop. Just skills.' sticker and the words 'Your know-how, taken further with AI.'"
+INTELLIGENCE around it, a 'No slop. Just skills.' sticker and the words 'Your skills, supported by AI.'"
 
 **2. Find your people** (`post-2-find-your-people.png`)
 
@@ -99,16 +99,16 @@ courses and Online groups, and the headline 'Find your people.'"
 
 **3. We say HI AI** (`post-3-we-say-hi-ai.png`)
 
-> We say HI AI: hi to AI, on our terms. Our know-how leads, and using AI well takes it further. How we work now: we
+> We say HI AI: hi to AI, on our terms. Our skills lead, and we use AI to support them. How we work now: we
 > know what an app does, what it costs and where our data goes; we check every result, and own it; we say when we
-> used AI; and we keep private things out of AI apps, at work and at home. Next: know-how that gets sharper every
+> used AI; and we keep private things out of AI apps, at work and at home. Next: skills that get sharper every
 > year, young people learning the craft with AI's support, and time back for family and the things we love.
 >
 > There are versions for businesses, people at work and students, with badges and posts to share: [link]/join/
 >
 > #WeSayHIAI
 
-Alt text: "We say HI AI, on lime green: your know-how, taken further with AI. Five numbered lines under Now and four
+Alt text: "We say HI AI, on lime green: your skills, supported by AI. Five numbered lines under Now and four
 under Next."
 
 ## Good to know
