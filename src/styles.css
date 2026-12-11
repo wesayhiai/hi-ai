@@ -629,6 +629,61 @@ a.kgo:hover{transform:translateY(-2px)}
 .foot .indep{max-width:60em}
 .foot .indep b{color:var(--on-band)}
 
+/* ---------- I'm a pro: keep me in the know (10 Dec 2026) ----------
+   One "Did you know" per AI release in the apps each kind of work uses (src/data/pro.json, src/pro.js). Every sort is
+   AI's, so all three are violet, never lime: a soft violet pill for a new feature, an outlined one for a smart
+   connection, a solid one for an agent. The dashboard tile (.dpro) runs across like TOOLS: a row to swipe on phones,
+   three in a row from 700px, each card a fixed size with clamped lines, so nothing moves as it fills. The pro page and
+   each kind of work's page show the cards in full, two across where there's room. */
+.prok{display:inline-flex;align-items:center;gap:5px;flex:none;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:16px;border-radius:99px;padding:3px 9px 3px 7px;white-space:nowrap}
+.prok svg{flex:none;width:14px;height:14px}
+.prok.k-release{background:var(--ai-soft);color:var(--ai-ink)}
+.prok.k-connection{background:var(--card);color:var(--ai-ink);box-shadow:0 0 0 1.5px var(--ai-ink) inset}
+.prok.k-agent{background:var(--ai-ink);color:#fff}
+@media (min-width:700px){.dpro{grid-column:1/-1}}
+.dpfor{font-size:14px;line-height:20px;height:20px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pml{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:min(78%,280px);grid-template-rows:140px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px}
+.pml::-webkit-scrollbar{display:none}
+@media (min-width:700px){
+  .pml{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
+  .pml>.pm:nth-child(n+4){display:none}
+}
+.pm{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;color:var(--ink);text-decoration:none}
+.pm:hover{border-color:var(--ink)}
+.pm:hover .pmt{color:var(--ai-ink)}
+.pmh{display:flex;align-items:center;justify-content:space-between;gap:8px;height:22px;min-width:0}
+.pmd{font-size:13px;line-height:17px;color:var(--muted);white-space:nowrap}
+.pmt{font-weight:700;font-size:15.5px;line-height:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+/* The pro page: the three sorts, the chips for each kind of work, then the cards. */
+.pro3{display:grid;gap:10px;margin-bottom:18px}
+@container (min-width:600px){.pro3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pro3>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.pro3 p{font-size:14.5px;line-height:1.45}
+#prof{margin-bottom:18px}
+.progrid{display:grid;gap:14px;align-items:start}
+@container (min-width:640px){.progrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proc{container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:84px}
+.proc:target{box-shadow:0 0 0 3px var(--ai)}
+.prom{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--muted)}
+.prod{font-weight:600;color:var(--ink)}
+.proc h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.proc p,.proc dd{font-size:15px}
+.prodl{display:grid;gap:8px;margin:0}
+@container (min-width:420px){.prodl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prodl>div{background:var(--paper);border-radius:var(--r-sm);padding:9px 12px}
+.prodl dt{font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prodl dd{margin:2px 0 0;line-height:1.45}
+.proc .keep2{color:var(--ink)}
+.proterm{font-size:14px!important;color:var(--muted);border-left:3px solid var(--ai-soft);padding-left:10px}
+.proterm b{color:var(--ink)}
+.prosrc{margin-top:auto}
+.prosrc .src{font-weight:600;font-size:14.5px}
+.pro .indep{margin:18px 0 0}
+/* On a kind of work's page: "I'm a pro" and the key to the three sorts, over its own cards. */
+.prolab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 14px}
+.prot{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px;box-shadow:0 0 0 1.5px #121218 inset}
+.prokinds{display:flex;flex-wrap:wrap;gap:6px}
+
 /* ---------- From zero to confident, on video (8 Dec 2026) ----------
    A wide card for the basics, then one card per assistant (src/data/videos.json). The note under the heading
    follows the "AI so far" pick; its space is kept. */

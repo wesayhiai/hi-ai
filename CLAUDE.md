@@ -61,6 +61,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
+| `src/pro.js`, `src/data/pro.json`, `pro/` (and `mallorca/pro/`) | "I’m a pro: keep me in the know": one "Did you know" per AI release in the apps each kind of work uses (`proList()`, `proFor()`, `proCard()`, `proMini()`, `proSection()`). Its page is a stub like the others. See "Keep me in the know". |
 | `src/images.js` | Image slots: builds the `<img>` with a srcset from `src/images/`, or a placeholder; fills the HTML's `data-img` slots. |
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
@@ -702,6 +703,45 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
 - Not reachable from anywhere on 6 Dec 2026: aiweekly.co (slopaganda story) and hepi.ac.uk (students story).
   Recheck before launch.
 - The TUC link shows a Cloudflare check to scripts; check it by hand.
+
+## Keep me in the know, for pros (10 Dec 2026)
+
+The owner: "add an 'im a pro' Keep me in the know. section or flash. this starts to become a more geeky tech section
+for people wanting to push their skills, smart connections, specific tools, agents in [their] industry apps. Did you
+know sharing the latest release for figma, xero or whatever the industry apps or tools are".
+
+- One short "Did you know" per AI release inside the apps each kind of work already uses, in `src/data/pro.json`, in
+  three sorts (`kinds`, all violet, since all three are AI's): a new feature in the app (`release`), a smart connection
+  between apps, such as a connector, plugin or MCP server (`connection`), and an agent in the app (`agent`). Each item: the
+  app and its maker, the kinds of work it's for (`roles`, keys of `work.json`), the "Did you know" line (`title`, it
+  names the app), what's new, the date the maker gives (or the month alone), the maker's own page (`url` on `site`),
+  good for, keep in mind, what stays yours, the technical words it needs (`terms`), and the day it was checked.
+- Three places, all from `src/pro.js`: its own page, `/pro/` ("I’m a pro" over "Keep me in the know": the three sorts
+  explained, chips for each kind of work starting on the visit's own, eight cards then "Show all"; filled by
+  `src/main.js`); a tile at the foot of the home dashboard (`.dpro`, six to swipe on phones, three in a row from 700px,
+  the picked kind of work's first, each going to its card at `/pro/#pro-<id>`); and a section at the end of each kind of
+  work's page (`#w-pro`, after the prompts, with "In the know" in the landing's links), made at build time by
+  `workFrom()`.
+- `/pro/` is off the section bar (`"bar": false` in `pages.json`): the bar is a fixed three by three grid on phones. Ask
+  the owner before adding a tenth stop.
+- Every item comes from the maker's own release note, changelog, blog or newsroom, opened and read on the day in
+  `checked`. No press wires or news sites, no affiliate or tracking codes, nothing invented; never work round a bot
+  check. Nobody pays to be listed, and the section says so. Newest first, nothing older than six months: drop old ones
+  at each refresh and recheck the rest before changing `checked`.
+- It can be more technical than the rest of the site, but each technical word gets a line on the card (`terms`:
+  MCP, connector, plugin, agent, CRM, API, beta). `tests/pro.test.mjs` fails if an item uses one of those words
+  without its line.
+- Words: the pro tone from the voice session (direct, specific, what's new, tested on real work), still simple and
+  warm. No hype, no "supercharge", never "put AI to work"; AI isn't called a tool. What stays yours is always the
+  person's own skill.
+- `tests/pro.test.mjs` checks the fields, the maker's own site, plain links, dates (real, not after `checked`, within
+  six months, newest first), at least two items for every kind of work and four of each sort, the technical words, the
+  tone, and that the page, the tile and every work page have them.
+- First set, checked 10 Dec 2026: 36 items from September to 9 December 2026, every kind of work with two to four.
+  Swapped on purpose: Toast (its help page gives only a "last updated" date) for Square's Squaremates; Housecall Pro
+  (US "coming soon") for ServiceM8's MCP link. Some items are US only so far (Squaremates, QuickBooks in Claude): the
+  card says so. Cursor was left out (it's being renamed). Not live yet: preview
+  https://claude.ai/artifact/WhVohZcYGAT3C9oCXJCUKC, waiting for the owner's yes.
 
 ## Hosting and publishing (live since 7 Dec 2026)
 

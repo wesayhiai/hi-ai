@@ -10,10 +10,11 @@ for (const [slug, p] of Object.entries(PAGES.pages)) {
 }
 
 /* The page a part of the site is on: its page's key, "" for the home page (the box, #ask), or null when nothing has
-   that id. A tool's review (review-<slug>) is on the tools page. */
+   that id. A tool's review (review-<slug>) is on the tools page, and a pro item (pro-<id>) on the pro page. */
 export function pageOf(id) {
   if (OWNER.has(id)) return OWNER.get(id);
   if (/^review-[a-z0-9-]+$/.test(id)) return "tools";
+  if (/^pro-[a-z0-9-]+$/.test(id)) return "pro";
   if (id === "ask") return "";
   return null;
 }

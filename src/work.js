@@ -4,6 +4,7 @@
 // roles.json, the tool links from platforms.json, the reviews from tools.json and the guardrails from guardrails.json.
 // work.json adds the page's address, its heading, the stories that go first and one guardrail of its own.
 // Pure (data in, HTML text out), so the build (scripts/pages.mjs), the page script (src/main.js) and the tests share it.
+import PRO from "./data/pro.json" with { type: "json" };
 import W from "./data/work.json" with { type: "json" };
 import ROLES from "./data/roles.json" with { type: "json" };
 import GUARD from "./data/guardrails.json" with { type: "json" };
@@ -92,9 +93,10 @@ export function kitHtml(role, pageHref, { photo = "", to = id => `#${id}` } = {}
 export const WORK_SECTIONS = [["w-tasks", "Where AI helps"], ["w-tools", "Tools"], ["w-news", "This week"], ["w-others", "How others do it"], ["w-guards", "Guardrails"], ["w-prompts", "Prompts"]];
 
 /* The sections of one kind of work's page: a kind of work with disciplines in work.json (Creative: design, art
-   direction, copywriting…) shows them first. */
+   direction, copywriting…) shows them first, and one with pro items (src/data/pro.json) ends with them. */
 export function workSectionsFor(role) {
-  return WORK[role]?.disciplines ? [["w-crafts", "Every craft"], ...WORK_SECTIONS] : WORK_SECTIONS;
+  const pro = PRO.items.some(i => i.roles.includes(role)) ? [["w-pro", "In the know"]] : [];
+  return [...(WORK[role]?.disciplines ? [["w-crafts", "Every craft"]] : []), ...WORK_SECTIONS, ...pro];
 }
 
 /* The landing of a page for a kind of work: its heading, its craft and links to the sections below. No switcher to
