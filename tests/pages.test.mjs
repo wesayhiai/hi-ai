@@ -141,3 +141,12 @@ test("a section page waits for its lists, but never for long", () => {
   assert.match(css, /@keyframes shownow\{to\{visibility:visible\}\}/);
   assert.match(read("src/main.js"), /document\.documentElement\.dataset\.ready = "";\s*$/);
 });
+
+test("Help near you's \"I work in\" is buttons, one per place in local.json, and no dropdown is left on the site", async () => {
+  const { default: LOCAL } = await import("../src/data/local.json", { with: { type: "json" } });
+  const local = pageFrom(src, "near-you");
+  const chips = [...local.matchAll(/<input type="radio" name="loc2" value="([^"]+)"><span>([^<]+)<\/span>/g)].map(m => [m[1], m[2]]);
+  assert.deepEqual(chips, Object.entries(LOCAL.places), "the buttons match local.json, in its order");
+  assert.ok(!/ checked/.test(local.match(/<div class="chips" id="loc2">[\s\S]*?<\/div>/)[0]), "the page script picks the place, not the HTML");
+  for (const [label, html] of BUILT) assert.ok(!/<select\b/.test(html), `${label} has no dropdown`);
+});

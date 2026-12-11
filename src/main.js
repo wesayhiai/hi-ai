@@ -326,7 +326,6 @@ function renderComms() {
 // Mallorca edition from London still wants Mallorca's help. They can change it themselves.
 let place = ED ? ED.place : DEFAULTS.place;
 let placeTouched = false;
-if ($("loc2")) $("loc2").innerHTML = Object.entries(PLACES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
 
 function renderLocal() {
   if (!$("localOut")) return;
@@ -346,13 +345,15 @@ function setPlace(v, byVisitor) {
   if (!Object.hasOwn(PLACES, v)) return;
   if (byVisitor) placeTouched = true;
   place = v;
-  if ($("loc2")) $("loc2").value = v;
+  // "I work in" under Help near you: buttons written into the page (index.html), one per place in local.json.
+  const chip = document.querySelector(`#loc2 input[value="${v}"]`);
+  if (chip) chip.checked = true;
   renderLocal();
   renderComms();
   appsPlace(v);
   planPage?.setPlace(v);
 }
-$("loc2")?.addEventListener("change", () => setPlace($("loc2").value, true));
+$("loc2")?.addEventListener("change", e => { if (e.target.name === "loc2") setPlace(e.target.value, true); });
 setPlace(place, false);
 
 /* A first guess from the browser's language, used only if the server's guess doesn't arrive. Never "somewhere else". */

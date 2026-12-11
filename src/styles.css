@@ -992,8 +992,8 @@ section[id]{scroll-margin-top:84px}
 .lfeat{display:grid;gap:14px}
 @container (min-width:560px){.lfeat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .lfeat>.media{border-radius:var(--r)}
-.local .pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%}
-.local .pick label{font-weight:600}
+.local .pick{width:100%}
+.local .pick legend{font-weight:600;padding:0;margin-bottom:10px}
 .local .lfine{color:var(--muted);font-size:14px}
 .local .lnote{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--hi-line);border-radius:var(--r-sm);padding:13px 16px;font-size:15.5px;margin-top:14px}
 .lgrid{display:grid;gap:14px;margin-top:14px}
