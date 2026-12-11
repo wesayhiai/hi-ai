@@ -140,7 +140,7 @@ test("with the assistant off, the plan from the answers alone, and no call", asy
   await settle();
   assert.equal($("pl-out").hidden, false);
   assert.equal($("plChat").hidden, true);
-  assert.match($("plOut").textContent, /Your jobs, taken further with AI/);
+  assert.match($("plOut").textContent, /Your jobs, with AI in support/);
   assert.match($("plOut").innerHTML, /href="\/your-apps\/"/, "it ends with the Your apps card");
   assert.equal(calls.length, 0);
 });
@@ -161,7 +161,7 @@ test("the conversation: a question with tap answers, then the plan in place of t
   assert.ok(first.goal.length > 0, "the idea filled the goal");
   assert.deepEqual(first.answers.apps, [{ key: "google", paid: true }]);
   assert.equal(checkAssistRequest(first).ok, true, "the page sends what the server accepts");
-  assert.match($("plOut").textContent, /Your jobs, taken further with AI/, "the plan from the answers alone shows while it asks");
+  assert.match($("plOut").textContent, /Your jobs, with AI in support/, "the plan from the answers alone shows while it asks");
   assert.equal($("plQ").hidden, false);
   assert.deepEqual([...$("plChoices").querySelectorAll("button")].map(b => b.textContent), ["Writing", "Photos"]);
 
@@ -170,7 +170,7 @@ test("the conversation: a question with tap answers, then the plan in place of t
   assert.deepEqual(calls[1].body.turns, [{ q: ASK.question, a: "Writing" }]);
   assert.equal($("plOut").querySelector(".pltitle").textContent, "Weekly posts that sound like your café.");
   assert.equal($("plRulesWrap").hidden, false, "the plan from the answers alone, behind a fold");
-  assert.match($("plRules").textContent, /Your jobs, taken further with AI/);
+  assert.match($("plRules").textContent, /Your jobs, with AI in support/);
   assert.equal($("plChange").hidden, false);
   assert.ok($("plOut").querySelectorAll(".plsteps li").length === 2);
 
@@ -190,7 +190,7 @@ test("when the assistant can't help, the page says so and keeps the plan from th
   submit($("plForm"));
   await settle();
   assert.match($("plChatSaid").textContent, /all the written plans we can do today/);
-  assert.match($("plOut").textContent, /Your jobs, taken further with AI/);
+  assert.match($("plOut").textContent, /Your jobs, with AI in support/);
 });
 
 test("the assistant's words are only ever text, in the language it wrote", () => {

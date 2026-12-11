@@ -7,7 +7,6 @@
 // shape, which stops the build rather than ship a page that's quietly missing a part.
 import { PAGES, pageOf, hrefFor } from "../src/pages.js";
 import { WORK, workLanding, workSections } from "../src/work.js";
-import { VOICE } from "../src/voice.js";
 import { APPS_PATH, appsLanding, appsSections } from "../src/yourapps.js";
 import { proSection } from "../src/pro.js";
 import { PLAN_PATH, planLanding, planSections } from "../src/planpage.js";
@@ -156,8 +155,8 @@ export function workFrom(html, role, ed = null) {
   const sections = [workSections(role, { to, place: ed?.place ?? "" }), proSection(role, { to })].filter(Boolean).join("\n\n");
   // The ads stay on the right, beside the page, never across it (the owner, 11 Dec 2026: "keep the ads to the right").
   const main = laidOut(p, workLanding(role, MARK), sections, { top: false });
-  const title = `${w.chip} ${VOICE.noun}, ${VOICE.further.replace(/\.$/, "")}`;
-  const description = `${w.chip} ${VOICE.noun}, ${VOICE.further.replace(/\.$/, "")}: where it helps, the tools worth knowing, this week’s news, guardrails and prompts to copy.`;
+  const title = `${w.chip}, supported by AI`;
+  const description = `${w.chip}, with AI in support: where it helps, the tools worth knowing, this week’s news, guardrails and prompts to copy.`;
   const h = dress(p.pre + main + p.post, { attrs: ` data-page="for/${w.slug}" data-kind="${role}"`, path: `for/${w.slug}`, title, description }, ed);
   return linkUp(h, "for", edKey);
 }

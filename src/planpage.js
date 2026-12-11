@@ -11,7 +11,6 @@
 //
 // Everything above mountPlanPage is pure (data in, HTML text out), so the build (scripts/pages.mjs planFrom) and the
 // tests share it. The assistant's words are only ever set with textContent (renderWritten).
-import { VOICE } from "./voice.js";
 import ROLES from "./data/roles.json" with { type: "json" };
 import OPTIONS from "./data/options.json" with { type: "json" };
 import LOCAL from "./data/local.json" with { type: "json" };
@@ -163,14 +162,14 @@ function linkRow(label, links) {
    the link to all local help; apps: the Your apps card, as HTML; pre: a prefix for its ids. */
 export function rulesHtml(a, { img = "", local = 'href="#local"', apps = "", pre = "pr" } = {}) {
   const p = buildPlan(a);
-  let h = `<div class="sum${img ? " withimg" : ""}"><div><span class="tag on-ink">From your answers</span><h2>Hi, ${esc(p.roleName)}. Your know-how leads.</h2>`
-    + `<p>${p.experience === "never" ? "Starting from zero is fine. " : ""}Four jobs for ${p.who}, each split into what your know-how brings and where <mark>AI can take it further</mark>. ${p.haveCount} of them can start with something you already pay for.</p>`
+  let h = `<div class="sum${img ? " withimg" : ""}"><div><span class="tag on-ink">From your answers</span><h2>Hi, ${esc(p.roleName)}. You lead, and AI supports.</h2>`
+    + `<p>${p.experience === "never" ? "Starting from zero is fine. " : ""}Four jobs for ${p.who}, each split into what your skills bring and where <mark>AI can support you</mark>. ${p.haveCount} of them can start with something you already pay for.</p>`
     + `<div class="row"><span>${esc(p.spend)}</span><span>Start with 20 minutes a day</span></div></div>`
     + (img ? `<div class="media r1x1">${img}</div>` : "") + "</div>";
-  h += `<h2 class="ph">Your jobs, taken further with AI</h2>`;
+  h += `<h2 class="ph">Your jobs, with AI in support</h2>`;
   p.tasks.forEach((t, i) => {
     h += `<article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3><span class="cost${t.own ? " have" : ""}">${t.own ? "Likely in your plan" : "Free tier"}</span></header>`
-      + `<div class="split"><div class="me"><b>${VOICE.own}</b>${esc(t.craft)}</div><div class="ai"><b>${VOICE.ai}</b>${esc(t.ai)}</div></div>`
+      + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
       + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}${linkRow(t.own ? "Official page" : "Free to try", t.links)}</div>`
       + (t.example ? `<div class="tpr"><b>Try this prompt</b><p class="pr" id="${pre}${i + 1}">${esc(t.example)}</p><p class="row"><button class="btn alt sm cp" type="button" data-src="${pre}${i + 1}">Copy</button><span class="ok" role="status"></span></p></div>` : "")
       + `</article>`;
@@ -219,7 +218,7 @@ export function planFacts(req) {
 
 /* The written plan as plain text, for "Copy my plan": the assistant's words and our facts, with their sources. */
 export function writtenText(plan, f) {
-  const lines = [`HI AI: YOUR PLAN`, plan.title, "", plan.intro, "", `${VOICE.own}: ${plan.skills}`];
+  const lines = [`HI AI: YOUR PLAN`, plan.title, "", plan.intro, "", `Your skills: ${plan.skills}`];
   if (plan.start.length) {
     lines.push("", "START WITH");
     for (const s of plan.start) {
@@ -256,7 +255,7 @@ export function renderWritten(root, reply, f, links = {}) {
   const spend = f.stack.paid ? `${esc(f.stack.paid.name)}. ${esc(f.stack.paid.who)}` : esc(f.stack.paidNone);
   const lvl = f.level === "pro";
   root.innerHTML = `<article class="plcard"><p class="tag on-ink">Your plan</p><h3 class="pltitle" data-ai="title"></h3><p class="plintro" data-ai="intro"></p>`
-    + `<p class="plskills"><b>${VOICE.own}</b> <span data-ai="skills"></span></p>`
+    + `<p class="plskills"><b>Your skills</b> <span data-ai="skills"></span></p>`
     + (jobs.length ? `<p class="pljobs">Built on ${jobs.map(t => `<b>${esc(t)}</b>`).join(" and ")}, from the jobs for your work.</p>` : "")
     + (tiles ? `<h4>Start with what you have</h4><div class="yatiles">${tiles}</div>` : "")
     + `<h4>${lvl ? "Your workflow" : "Your first four weeks"}</h4><ol class="plsteps" data-ai="steps"></ol>`

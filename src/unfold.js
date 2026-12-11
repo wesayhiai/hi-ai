@@ -1,4 +1,4 @@
-// The wordmark in the header: "hiai" unfolds into "human intelligence, taken further with ai" and folds back (the owner,
+// The wordmark in the header: "hiai" unfolds into "human intelligence, with ai support" and folds back (the owner,
 // 8 Dec 2026: "the animated logo should be in the nav, lighter font colour and simpler font"; before that it was the
 // home page's top line, over the headline).
 //
