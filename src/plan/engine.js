@@ -5,6 +5,7 @@
 // the same lists. Answers are only ever keys from the option lists below, which is what lets the server reject anything
 // it doesn't recognise. Free text never reaches this file: src/plan/situation.js turns a sentence into these keys first.
 
+import { VOICE } from "../voice.js";
 import OPTIONS from "../data/options.json" with { type: "json" };
 import ROLES from "../data/roles.json" with { type: "json" };
 import GUARD from "../data/guardrails.json" with { type: "json" };
@@ -146,7 +147,7 @@ export function localPicks(local) {
 export function planText(p) {
   let t = `${BRAND.toUpperCase()}: PLAN FOR A ${p.roleName.toUpperCase()}\n${p.spend}\n\nTASKS\n`;
   p.tasks.forEach((k, i) => {
-    t += `${i + 1}. ${k.title}\n   Your skills: ${k.craft}\n   AI support: ${k.ai}\n   ${k.own ? "You already have: " : "Free way in: "}${k.tool}\n`;
+    t += `${i + 1}. ${k.title}\n   ${VOICE.own}: ${k.craft}\n   ${VOICE.ai}: ${k.ai}\n   ${k.own ? "You already have: " : "Free way in: "}${k.tool}\n`;
   });
   t += `\nSKILL TO KEEP GROWING\n${p.craft}\n`;
   t += `\nGUARDRAILS\n${p.guardrails.map(g => `- ${g.title}: ${g.text}`).join("\n")}\n`;

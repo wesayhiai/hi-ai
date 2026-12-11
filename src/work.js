@@ -4,6 +4,7 @@
 // roles.json, the tool links from platforms.json, the reviews from tools.json and the guardrails from guardrails.json.
 // work.json adds the page's address, its heading, the stories that go first and one guardrail of its own.
 // Pure (data in, HTML text out), so the build (scripts/pages.mjs), the page script (src/main.js) and the tests share it.
+import { VOICE } from "./voice.js";
 import PRO from "./data/pro.json" with { type: "json" };
 import W from "./data/work.json" with { type: "json" };
 import ROLES from "./data/roles.json" with { type: "json" };
@@ -82,8 +83,8 @@ export function kitHtml(role, pageHref, { photo = "", to = id => `#${id}` } = {}
   const toolLinks = tools.length ? `<p class="kth">Tools for ${esc(lower(w.chip))}</p><p class="ktools">${tools.map(x =>
     `<a href="${esc(to(`review-${x.slug}`))}"><span class="wti" data-icon="${x.slug}">${SPARK}</span>${esc(x.name)}</a>`).join("")}</p>` : "";
   const prompt = t.example ? `<p class="kpr" id="kitPr"><span>${esc(t.example)}</span></p><p class="row"><button class="btn alt sm cp" type="button" data-src="kitPr">Copy<span class="vh"> the prompt</span></button><span class="ok" role="status"></span></p>` : "";
-  return `<div class="kcs"><div class="kc kme"><b>Your skills</b><p class="kct">${esc(t.title)}</p><p>${esc(t.craft)}</p></div>`
-    + `<div class="kc kai"><b>AI support</b><p>${esc(t.ai)}</p>${prompt}</div>`
+  return `<div class="kcs"><div class="kc kme"><b>${VOICE.own}</b><p class="kct">${esc(t.title)}</p><p>${esc(t.craft)}</p></div>`
+    + `<div class="kc kai"><b>${VOICE.ai}</b><p>${esc(t.ai)}</p>${prompt}</div>`
     + `<div class="kc kwatch"><b>Watch out</b><p class="kct">${esc(w.watch.title)}</p><p>${esc(w.watch.text)}</p>${toolLinks}</div></div>`
     + `<a class="kc kgo" href="${esc(pageHref)}">${photo ? `<span class="media r16x9 kph">${photo}</span>` : ""}<b>Everything for ${esc(lower(w.chip))}</b><p>The tools, this week’s news, how others do it, guardrails and prompts.</p>`
     + `<span class="kgoa">Open it<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
@@ -110,8 +111,8 @@ export function workLanding(role, mark) {
     ? `<div class="wpic"><div class="media r4x3 noimg tone-sun" data-img="role-${role}" data-sizes="(min-width: 1000px) 400px, (min-width: 680px) 38vw, 100vw" aria-hidden="true"></div>${mark}</div>`
     : mark;
   return `<div class="wrap wide">\n<section class="land wland" aria-labelledby="pageH">\n  <div class="landt">\n`
-    + `    <p class="dk">Your work</p>\n    <h1 id="pageH">Your ${esc(w.skills)} skills, <mark>supported by AI.</mark></h1>\n`
-    + `    <p class="lede">${esc(r.craft)} That stays yours. Here’s where AI can support it.</p>\n`
+    + `    <p class="dk">Your work</p>\n    <h1 id="pageH">Your ${esc(w.skills)} ${VOICE.noun}, <mark>${VOICE.further}</mark></h1>\n`
+    + `    <p class="lede">${esc(r.craft)} That stays yours. Here’s where AI can take it further.</p>\n`
     + `    <p class="wplan"><a class="btn blue sm" href="#plan" data-go="plan">Get a plan for this work</a></p>\n`
     + `    <nav class="landl" aria-label="On this page">${workSectionsFor(role).map(([id, t]) => `<a href="#${id}" data-go="${id}">${t}</a>`).join("")}</nav>\n`
     + `  </div>\n  ${side}\n</section>\n</div>\n`;
@@ -126,7 +127,7 @@ export function workSections(role, { to, place = "" }) {
   // A real week in this work (work.json "week"): three moments the tasks below help with.
   const week = w.week?.length ? `  <ol class="wweek" aria-label="A week in ${esc(lower(w.chip))}">${w.week.map(m => `<li><b>${esc(m.when)}</b><span>${esc(m.text)}</span></li>`).join("")}</ol>\n` : "";
   const tasks = r.tasks.map((t, i) => `  <article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3></header>`
-    + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
+    + `<div class="split"><div class="me"><b>${VOICE.own}</b>${esc(t.craft)}</div><div class="ai"><b>${VOICE.ai}</b>${esc(t.ai)}</div></div>`
     + `<div class="tool"><b>Free way in: </b>${esc(t.free)}</div></article>`).join("\n");
 
   // The tools made for this work first (tools.json "roles"), each with our short take, its price and its review.
@@ -152,7 +153,7 @@ export function workSections(role, { to, place = "" }) {
 
   // The kinds of work inside this one (Creative: design, art direction, copywriting…), each split the same way.
   const crafts = (w.disciplines ?? []).map(d => `  <article class="task wcraft"><header><h3>${esc(d.name)}</h3></header>`
-    + `<div class="split"><div class="me"><b>Your skills</b>${esc(d.skills)}</div><div class="ai"><b>AI support</b>${esc(d.ai)}</div></div></article>`).join("\n");
+    + `<div class="split"><div class="me"><b>${VOICE.own}</b>${esc(d.skills)}</div><div class="ai"><b>${VOICE.ai}</b>${esc(d.ai)}</div></div></article>`).join("\n");
   const craftNames = (w.disciplines ?? []).slice(0, 3).map((d, i) => i ? lower(d.name) : d.name).join(", ");
 
   // Real, published examples of people in this work using AI (work.json "others"), each with its source.
@@ -162,8 +163,8 @@ export function workSections(role, { to, place = "" }) {
   const toolsDate = newest([{ date: TOOLS.checked }]);
 
   return [
-    ...(crafts ? [`<section class="wsec" id="w-crafts">\n${head(`Every ${esc(w.skills)} craft`, `${esc(craftNames)} and more. What stays yours in each, and where AI can support it.`)}<div class="wcrafts">\n${crafts}\n</div>\n</section>`] : []),
-    `<section class="wsec" id="w-tasks">\n${head("Where AI can help", `A week in ${esc(lower(w.chip))}, and ${NUMBER[r.tasks.length] ?? r.tasks.length} jobs in it, each split into what your skills bring and where AI can support you.`)}${week}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
+    ...(crafts ? [`<section class="wsec" id="w-crafts">\n${head(`Every ${esc(w.skills)} craft`, `${esc(craftNames)} and more. What stays yours in each, and where AI can take it further.`)}<div class="wcrafts">\n${crafts}\n</div>\n</section>`] : []),
+    `<section class="wsec" id="w-tasks">\n${head("Where AI can help", `A week in ${esc(lower(w.chip))}, and ${NUMBER[r.tasks.length] ?? r.tasks.length} jobs in it, each split into what your know-how brings and where AI can take it further.`)}${week}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
     `<section class="wsec" id="w-tools">\n${head("Apps worth knowing", `${own.length ? `Made for ${esc(lower(w.chip))} first, then what you may already pay for` : "Start with what you already pay for, or a free assistant"}. In alphabetical order, and nobody pays to be here.`)}`
       + (toolsDate ? `<p class="upd">Prices and news checked ${esc(dayLabel(toolsDate))}</p>\n` : "") + `<div class="wtools">\n${[...own, ...tools].join("\n")}\n</div>\n</section>`,
     `<section class="wsec" id="w-news">\n${head("This week, for your work", "What changed in AI, and what it means for you. Stories for your work come first.", `<a class="more" href="${to("weekly")}">All this week’s stories</a>`)}`

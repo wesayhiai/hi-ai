@@ -1,11 +1,11 @@
-// The home page's headline turns through the kinds of work: "Your skills,", then "Your design skills,", "Your media
-// skills,"… and round again, over "supported by AI." (the owner, 8 Dec 2026: "have the sectors rotate between your
+// The home page's headline turns through the kinds of work: "Your know-how,", then "Your creative know-how,", "Your
+// media know-how,"… and round again, over "taken further with AI." (the owner, 8 Dec 2026: "have the sectors rotate between your
 // skills"). Every version is in index.html, in one grid cell at the end of the first line, so the line is always as
 // long as the longest and nothing moves when the words change: they only fade and slide.
 //
 // Picking a kind of work under the headline stops it on that work, and picking it again sets it turning from "Your
 // skills," again. It waits while it's off screen, the tab is hidden or someone is typing in the box. With reduced
-// motion it doesn't turn at all and only shows the picked work. Without JavaScript it reads "Your skills,".
+// motion it doesn't turn at all and only shows the picked work. Without JavaScript it reads "Your know-how,".
 
 const EVERY = 2400; // ms each version stays
 
