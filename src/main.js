@@ -535,7 +535,7 @@ renderStories();
 renderFeed();
 
 /* ---------- the sentence box ---------- */
-// The home page's card: "Get a free plan to support your skills with AI", a sentence about your work. Next carries the
+// The home page's card: "Get a free plan to take your know-how further with AI", a sentence about your work. Next carries the
 // sentence to the plan page (src/planpage.js, CARRY_KEY in sessionStorage, never the address), which reads it with the
 // word list there, asks the rest with buttons and makes the plan.
 const sit = $("sit");
@@ -819,7 +819,7 @@ else if (location.hash.length > 1) {
   if (t) requestAnimationFrame(() => t.scrollIntoView());
 }
 
-/* ---------- the header's wordmark unfolds into "human intelligence, with ai support" ---------- */
+/* ---------- the header's wordmark unfolds into "human intelligence, taken further with ai" ---------- */
 unfold();
 // and the headline turns through the kinds of work, unless one is picked
 turnKinds();

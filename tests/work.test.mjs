@@ -8,6 +8,7 @@ import fs from "node:fs";
 import { workFrom } from "../scripts/pages.mjs";
 import { applyEdition } from "../scripts/editions.mjs";
 import { WORK, WORK_SECTIONS, workHref, workTools, kitHtml, roleTools } from "../src/work.js";
+import { VOICE } from "../src/voice.js";
 import ROLES from "../src/data/roles.json" with { type: "json" };
 import GUARD from "../src/data/guardrails.json" with { type: "json" };
 import ISSUE from "../src/data/stories.json" with { type: "json" };
@@ -47,14 +48,14 @@ test("each kind of work's page has its stub on the main site and in every editio
 });
 
 test("a kind of work's page: its heading, its sections, the prompts and its title, and no switcher", () => {
-  /** Says "your skills" in the heading, has every section the landing links to, and its Copy buttons copy a prompt
+  /** Says "your … know-how" in the heading (src/voice.js), has every section the landing links to, and its Copy buttons copy a prompt
       that's there. The owner took the switcher to the other kinds of work off the landing ("remove this from the
       landing of the individual sector pages"). */
   for (const [k, w] of KINDS) {
     const h = workFrom(src, k);
-    assert.ok(h.includes(`<h1 id="pageH">Your ${w.skills} skills, <mark>supported by AI.</mark></h1>`), `${k}: heading`);
+    assert.ok(h.includes(`<h1 id="pageH">Your ${w.skills} know-how, <mark>taken further with AI.</mark></h1>`), `${k}: heading`);
     assert.match(h, new RegExp(`<html lang="en"[^>]* data-page="for/${w.slug}" data-kind="${k}">`), `${k}: data-page`);
-    assert.ok(h.includes(`<title>${w.chip}, supported by AI | HI AI</title>`), `${k}: title`);
+    assert.ok(h.includes(`<title>${w.chip} know-how, taken further with AI | HI AI</title>`), `${k}: title`);
     for (const [id] of WORK_SECTIONS) assert.ok(h.includes(`<section class="wsec" id="${id}">`), `${k}: #${id}`);
     const land = h.match(/<section class="land wland"[\s\S]*?<\/section>/)[0];
     assert.ok(!land.includes("/for/") && !land.includes("Not your work"), `${k}: no switcher on the landing`);
@@ -90,8 +91,8 @@ test("the quick start under the headline: the first task, what stays yours, the 
   for (const [k, w] of KINDS) {
     const t = ROLES[k].tasks[0], h = kitHtml(k, workHref(k));
     for (const part of [t.title, w.watch.title, `href="${workHref(k)}"`]) assert.ok(h.includes(part.replace(/&/g, "&amp;")), `${k}: ${part}`);
-    // Your skills first, as everywhere on the site (the owner, 8 Dec 2026: "you skills should be first").
-    assert.ok(h.indexOf("<b>Your skills</b>") >= 0 && h.indexOf("<b>Your skills</b>") < h.indexOf("<b>AI support</b>"), `${k}: your skills first`);
+    // Your know-how first, as everywhere on the site (the owner, 8 Dec 2026: "you skills should be first").
+    assert.ok(h.indexOf("<b>Your know-how</b>") >= 0 && h.indexOf("<b>Your know-how</b>") < h.indexOf("<b>Taken further with AI</b>"), `${k}: your know-how first`);
   }
   assert.match(src, /<div class="kit" id="kit" hidden><\/div>/, "an empty, hidden quick start under the chips");
 });
@@ -113,7 +114,7 @@ test("a kind of work's page names its work on <html> as data-kind, never data-wo
 
 test("Creative's page spells out the crafts inside it, first; other pages have none", () => {
   /** The owner, 8 Dec 2026: "add creative and then specify more on the page, so design, art direction, copy writing
-      etc". Each craft is split into your skills and AI support like a task, and the landing links to them. */
+      etc". Each craft is split into your know-how and what AI takes further, like a task, and the landing links to them. */
   const crafts = WORK.designer.disciplines;
   assert.deepEqual(crafts.slice(0, 3).map(d => d.name), ["Design", "Art direction", "Copywriting"]);
   const h = workFrom(src, "designer");
@@ -124,8 +125,8 @@ test("Creative's page spells out the crafts inside it, first; other pages have n
   for (const d of crafts) {
     for (const t of [d.name, d.skills, d.ai]) assert.ok(t.trim() && sec.includes(t.replaceAll("&", "&amp;")), `${d.name}: ${t}`);
   }
-  assert.equal((sec.match(/<b>Your skills<\/b>/g) ?? []).length, crafts.length);
-  assert.equal((sec.match(/<b>AI support<\/b>/g) ?? []).length, crafts.length);
+  assert.equal((sec.match(/<b>Your know-how<\/b>/g) ?? []).length, crafts.length);
+  assert.equal((sec.match(/<b>Taken further with AI<\/b>/g) ?? []).length, crafts.length);
   for (const [k, w] of KINDS) if (!w.disciplines) assert.ok(!workFrom(src, k).includes('id="w-crafts"'), `${k}: no crafts`);
 });
 
@@ -136,19 +137,19 @@ test("the words for each kind of work follow the tone rules", () => {
 });
 
 test("the headline turns through every kind of work, in the chips' order and with their words", () => {
-  /** "Your skills," first, which is all it reads without JavaScript, then each kind of work, so the headline and the
+  /** "Your know-how," first, which is all it reads without JavaScript, then each kind of work, so the headline and the
       chips under it never disagree. They're marked data-turn, never data-work, which would make each one a chip. The
-      longest has to fit "Your … skills," on one line of a 360px phone (src/styles.css, .kinds): "hospitality" does. */
-  const box = src.match(/<span class="kinds" id="kinds">(.*?)<\/span> <mark>supported by AI\.<\/mark>/);
-  assert.ok(box, "the turning words sit just before supported by AI.");
+      longest has to fit "Your … know-how," on one line of a 360px phone (src/styles.css, .kinds): "hospitality" does. */
+  const box = src.match(/<span class="kinds" id="kinds">(.*?)<\/span> <mark>taken further with AI\.<\/mark>/);
+  assert.ok(box, "the turning words sit just before taken further with AI.");
   const items = [...box[1].matchAll(/<span(?: class="on"| data-turn="([\w-]+)")>(.*?)<\/span>/g)].map(m => [m[1] ?? "", m[2]]);
-  assert.deepEqual(items, [["", "skills,"], ...KINDS.map(([k, w]) => [k, `<i>${w.word ?? w.skills}</i> skills,`])]);
+  assert.deepEqual(items, [["", "know-how,"], ...KINDS.map(([k, w]) => [k, `<i>${w.word ?? w.skills}</i> know-how,`])]);
   assert.equal((box[1].match(/class="on"/g) ?? []).length, 1, "one shows at a time");
   assert.doesNotMatch(box[1], /data-work/);
   for (const [k, w] of KINDS) assert.ok((w.word ?? w.skills).length <= "hospitality".length, `${k}: short enough to turn`);
 });
 
-test("the header's wordmark unfolds into human intelligence, with ai support, and nothing sits above the headline", () => {
+test("the header's wordmark unfolds into human intelligence, taken further with ai, and nothing sits above the headline", () => {
   /** The owner, 8 Dec 2026: "the animated logo should be in the nav, lighter font colour and simpler font", then
       "remove above the headline". Folded, the line reads hiai, the same as the plain wordmark under it that holds
       the space. The link's label is what screen readers get, and the headline's hidden text is the headline. */
@@ -156,8 +157,8 @@ test("the header's wordmark unfolds into human intelligence, with ai support, an
   const line = mark.match(/<span class="line">(.*)<\/span><\/span><\/span>$/)[1];
   assert.equal(mark.slice(0, mark.indexOf('<span class="line">')).replace(/<[^>]+>/g, ""), "hiai");
   assert.equal(line.replace(/<span class="x">.*?<\/span>/g, "").replace(/<[^>]+>/g, ""), "hiai");
-  assert.equal(line.replace(/<[^>]+>/g, ""), "human intelligence, with ai support");
-  assert.match(src, /<h1><span class="vh">Your skills, supported by AI\.<\/span><span class="big" aria-hidden="true">Your <span class="kinds"/);
+  assert.equal(line.replace(/<[^>]+>/g, ""), "human intelligence, taken further with ai");
+  assert.match(src, /<h1><span class="vh">Your know-how, taken further with AI\.<\/span><span class="big" aria-hidden="true">Your <span class="kinds"/);
   assert.doesNotMatch(src.slice(src.indexOf('<section class="hero">')), /class="unfold"/);
 });
 

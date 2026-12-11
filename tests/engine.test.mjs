@@ -98,10 +98,10 @@ test("the Balearic Islands get local links, Spain's and Europe's", () => {
 });
 
 test("the plan puts your skills first, and only known languages pass", () => {
-  /** Each task names what your skills bring before the AI support. (Until 11 Dec 2026 this also pinned the rules
+  /** Each task names what your know-how brings before what AI takes further. (Until 11 Dec 2026 this also pinned the rules
       for /api/plan's written plan; the plan page's assistant has its own, in assist.test.mjs.) */
   const es = checkAnswers(answers({ language: "es" })).answers;
-  assert.match(planText(buildPlan(es)), /Your skills: .+\n {3}AI support: /);
+  assert.match(planText(buildPlan(es)), /Your know-how: .+\n {3}Taken further with AI: /);
   assert.equal(checkAnswers(answers({ language: "xx" })).ok, false);
   assert.equal(checkAnswers(answers({ language: undefined })).ok, false);
 });

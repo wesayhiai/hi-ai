@@ -186,5 +186,5 @@ function card() {
   fonts.then(() => { ready = true; save.disabled = false; draw(); });
 }
 
-/* ---- The header's wordmark unfolds into "human intelligence, with ai support", as on every other page. */
+/* ---- The header's wordmark unfolds into "human intelligence, taken further with ai", as on every other page. */
 unfold();

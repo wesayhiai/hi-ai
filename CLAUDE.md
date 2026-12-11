@@ -6,20 +6,22 @@ an optional AI-written starter plan. HI AI means human intelligence plus AI, but
 the header's logo (the owner, 8 Dec 2026: "try with the animated subhead being the logo, with AI support", then
 "the animated logo should be in the nav, lighter font colour and simpler font", "remove above the headline" and
 "actually use the same font just lighter weight and colour"): "hiai" unfolds letter by letter into "human
-intelligence, with ai support" and folds back (`src/unfold.js`). The wordmark's own letters stay as they are; the
+intelligence, taken further with ai" and folds back (`src/unfold.js`; "with ai support" until wording 2, see "Brand voice"). The wordmark's own letters stay as they are; the
 ones that grow are Unbounded too, light (300, against the wordmark's 900; the owner, 9 Dec 2026: "lighter font on
 the logo animation"; every weight in styles.css needs a Figtree stand-in measured, so 300 was added to WEIGHTS in
 `scripts/font-fallbacks.mjs`) and grey (#8A8A97), at 0.85 of their size where there's room (the owner, 8 Dec
 2026: "make the lighter text bigger"; `.unfold .x` sizes them to fit: from 641px up to the motto, on phones to the
 screen's edge). The plain "hiai" holds the space and the unfolding line lies over it, so the header never moves.
-Open, the line is about 455px wide (360px at 641px, 275px on a 320px phone): an edition's name beside the mark
+Open, the line is about 505px wide (340px at 641px, 265px on a 320px phone; 37 letters grow since wording 2, so the size divisors in `.unfold .x` went from 18 and 18.5 to 21.5 and 22): an edition's name beside the mark
 steps aside while it's open, and up to 640px so does "Human made, AI supported.". The header stays on screen, so it only plays while the page is near its top (it folds away
 once you scroll down); without JavaScript and with reduced motion it's the plain wordmark. Every page made from
 index.html has it; the 404, privacy and how-it-works pages keep the plain one. Before D it was the home page's top
 line, over the headline: "We say HI AI." into "We say Human Intelligence boosted by AI.", with H, I and AI in violet
 (7 Dec 2026). D has nothing above the headline. D's headline turns through the kinds of work (the owner, 8 Dec 2026:
-"have the sectors rotate between your skills"): "Your skills,", "Your creative skills,", "Your media skills,"… over
-"supported by AI." (`src/turn.js`). Every version sits in one grid cell at the end of the first line, so nothing
+"have the sectors rotate between your skills"): "Your know-how,", "Your creative know-how,", "Your media know-how,"… over
+"taken further with AI." (`src/turn.js`; "skills" and "supported by AI." until wording 2). Since wording 2 the headline is sized
+to its own box (`100cqi/12.3`, at most 42px on phones and 66px from 680px), so the longest first line, "Your hospitality
+know-how,", stays on one line at every width. Every version sits in one grid cell at the end of the first line, so nothing
 moves; the kind of work has a lime underline. Picking a pill stops it on that work, picking it again sets it turning;
 reduced motion doesn't turn. The words are `work.json`'s `skills` (or its shorter `word`: "sales"), in index.html,
 kept in step by `tests/work.test.mjs`. The brand is HI AI everywhere (it was "Say Hi
@@ -41,8 +43,9 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 ## Tone rules (from the handoff, do not break)
 
 - Broad, warm, informal but trustworthy. Never assume the reader is anxious, behind or an expert.
-- Your skills first, with AI in support. Each task card reads "Your skills" then "AI support", in that order. Say
-  "your skills", not "human intelligence". Never humans versus AI, and no "power up" wording.
+- Your know-how first, with AI taking it further. Each task card reads "Your know-how" then "Taken further with AI", in
+  that order (the words live in `src/voice.js`). Never "human intelligence" outside the logo. Never humans versus AI, and
+  no "power up" wording.
 - Everything factual has a source link, a date and a "Keep in mind" caveat. No invented stats, prices or features.
 - Simple everyday words, no jargon, in every language. The site is multilingual, so never write "plain English". Start
   free or with tools people already pay for.
@@ -116,11 +119,16 @@ what's worth adding next, templates and spot-checks. Never assume anyone is anxi
 
 - The name and wording are already on /join/, `src/data/pledge.json`, the kit and the social kits (see "We say HI AI and
   the supporter kit"); `tests/pledge.test.mjs` checks the banned words in pledge.json.
-- On the live site, wording 2 is a separate change with its own preview and the owner's yes: the headline and turning
-  words (index.html, src/turn.js, work.json and tests/work.test.mjs), the logo unfold (src/unfold.js, check 320px),
-  the plan card labels (src/main.js, src/work.js, scripts/pages.mjs, src/plan/engine.js with parity CHANGES),
-  editions.json, the How it works lede, and the tone rule above ("Each task card reads 'Your skills' then 'AI
-  support'"). The voice page's "Where it changes" lists every line.
+- On the live site, wording 2 is built and waiting for the owner's yes (11 Dec 2026, the owner: "Yes, build a
+  preview"): branch `claude/amazing-margulis-fe5d0d`, private preview https://claude.ai/artifact/H6aWnEyWYnEMC32QRzDwYX.
+  The words live in `src/voice.js` (`VOICE`); the work pages, plan cards and copied plan take them from there, and
+  `tests/voice.test.mjs` keeps index.html's headline and the unfolding wordmarks (index.html, join/) in step with it and
+  checks the old line has gone from what visitors read. Changed: the headline and turning words, the logo unfold, the
+  step card ("Get a free plan to take your know-how further with AI."), the pop-up line ("Let’s see how far your
+  know-how can go with AI."), the plan cards ("Your know-how" / "Taken further with AI", "Hi, Sam. Your know-how
+  leads.", "Your jobs, taken further with AI"), work page headings and titles ("Hospitality know-how, taken further
+  with AI | HI AI"), page titles and descriptions, editions.json, the How it works lede and package.json. Kept: the motto
+  "Human made, AI supported.", and the owner's earlier words quoted in comments.
 
 ## Layout
 
@@ -135,7 +143,8 @@ what's worth adding next, templates and spot-checks. Never assume anyone is anxi
 | `src/match.js` | Matching content to a kind of work (`forWork()`): what's tagged with it (`roles`) first, then its world, newest first. Used for the stories, the reading list and the work pages. |
 | `src/data/sources.json`, `scripts/refresh.mjs`, `docs/refresh.md` | The weekly refresh: the trusted sources per kind of work, the script that reads their feeds and reports what's stale (`content/inbox/<date>.json`, not committed), and the runbook the Sunday session follows (see "Keeping it current"). |
 | `src/askwork.js` | "What's your work?": the pop-up the home page opens on a first visit (`mountWorkAsk()`), and the one value the visitor's device keeps (`keptWork()`, `keepWork()`, localStorage "hiaiWork"). The only file that touches localStorage. See "Your work, asked once and kept on this device". |
-| `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, with ai support", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
+| `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, taken further with ai", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
+| `src/voice.js` | The skills wording in one place (`VOICE`: the noun, the second line, the tagline, the two card labels, the logo line). `tests/voice.test.mjs` keeps the HTML in step with it. |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Every page's behaviour: the home card (its sentence goes to the plan page), the weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder; it mounts Your apps and the plan page. |
 | `src/planpage.js` | The plan page (`/plan/`): its sections (`planLanding()`, `planSections()`), the plan from the answers alone (`rulesHtml()`), the assistant's plan (`renderWritten()`, text only), and `mountPlanPage()`. |
@@ -908,10 +917,8 @@ owner picked (11 Dec 2026) name A, **We say HI AI**, and **"Your know-how, taken
   (merged in from its own session on 11 Dec 2026; post 2, `post-2-we-say-hi-ai.png`, plus a short Words list). Their
   covers, post 1s, tagline and Intro use the know-how line. Redraw them with headless Chrome (each README says how).
   The LinkedIn Page's link goes in `site.config.json` `social.linkedin` once the owner has made the Page.
-- Not done yet: the site's own headline, unfolding logo line, plan card labels and work page headings still say "Your
-  skills, supported by AI." / "with ai support" / "Your skills" + "AI support". Moving them to the know-how wording is
-  the voice notes' round 8 list (`index.html`, `src/unfold.js`, `src/turn.js`, `work.json`, `src/main.js`,
-  `src/work.js`, `scripts/pages.mjs`, `src/plan/engine.js` with parity CHANGES), with its own preview first.
+- The site's own headline, unfolding logo line, plan card labels and work page headings move to the know-how wording
+  on branch `claude/amazing-margulis-fe5d0d` (not live; see "Where it changes" under "Brand voice").
 
 ## Content changes
 

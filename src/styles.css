@@ -110,14 +110,18 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
    lede, no promises beside the bar. */
 .hero{padding:34px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
 .hero>*{grid-column:1/-1}
-.hero h1{grid-column:1;grid-row:1;margin:0}
-.hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:clamp(36px,6vw,66px);line-height:1.02;letter-spacing:-.03em}
+/* Sized to its own box, not the screen (11 Dec 2026, wording 2: "Your hospitality know-how," is a quarter wider than
+   "Your hospitality skills," was): the longest first line is 11.94em of Figtree 850, so 100cqi/12.3 keeps it on one line
+   with a little to spare, stand-ins included, from a 320px phone up. At most 42px on phones and 66px from 680px, as
+   before. The column it sits in never takes its width from the headline, so the container is safe. */
+.hero h1{grid-column:1;grid-row:1;margin:0;container-type:inline-size}
+.hero h1 .big{display:block;font-family:var(--display);font-weight:850;font-size:min(66px,100cqi/12.3);line-height:1.02;letter-spacing:-.03em}
 .hero h1 mark{background:none;color:var(--ai);padding:0}
 .hero h1 .big mark{display:block}
 /* The headline turns through the kinds of work (src/turn.js): every version shares one grid cell at the end of the
-   first line, so the line is always as long as the longest ("Your hospitality skills,") and only the words move, by
-   fading and sliding, never the text around them. The sizes here keep that longest line on one line from 360px:
-   phones a touch smaller than before (9vw), 6vw from 680px. The kind of work has a lime underline, like the human
+   first line, so the line is always as long as the longest ("Your hospitality know-how,") and only the words move, by
+   fading and sliding, never the text around them. The size above keeps that longest line on one line at every
+   width. The kind of work has a lime underline, like the human
    half of the mark. */
 .kinds{display:inline-grid}
 .kinds>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(.32em);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -268,10 +272,10 @@ a.kgo:hover{transform:translateY(-2px)}
   0%,100%{transform:none}
   14%{transform:rotate(-16deg)} 34%{transform:rotate(12deg)} 54%{transform:rotate(-11deg)} 74%{transform:rotate(7deg)} 90%{transform:none}
 }
-/* Phones: the headline runs full width, so "Your hospitality skills," fits its first line, and the round mark isn't
+/* Phones: the headline runs full width, so "Your hospitality know-how," fits its first line, and the round mark isn't
    shown (8 Dec 2026, the owner: "remove above the headline"). It sat in the headline's top corner beside the top
    line; with that line gone it would sit on the headline, and the header's wordmark now unfolds into the same words. */
-@media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .big{font-size:clamp(28px,9vw,42px)}.hero .hlogo{display:none}}
+@media (max-width:679.98px){.hero h1{grid-column:1/-1}.hero h1 .big{font-size:min(42px,100cqi/12.3)}.hero .hlogo{display:none}}
 
 @media (min-width:680px) and (max-width:999.98px){
   .hero .lede,.hero .works{grid-column:1;grid-row:2}
@@ -1343,7 +1347,7 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* hidden always hides, even on cards that set their own display (a hidden .comm or .pod stayed visible before). */
 [hidden]{display:none!important}
-/* The header's wordmark unfolds (src/unfold.js): "hiai" into "human intelligence, with ai support" (the owner, 8 Dec
+/* The header's wordmark unfolds (src/unfold.js): "hiai" into "human intelligence, taken further with ai" (the owner, 8 Dec
    2026: "the animated logo should be in the nav, lighter font colour and simpler font"). The plain "hiai" holds the
    space and the line lies over it, so the header never moves; the line is only shown once the script has split it,
    so without JavaScript or with reduced motion it's the plain wordmark. The wordmark's own letters stay as they are;
@@ -1359,8 +1363,8 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 /* The light words nearly as big as the letters (the owner, 8 Dec 2026: "make the lighter text bigger"), as far as the
    room allows: from 641px up to the motto beside it, on phones to the screen's edge (the motto steps aside while
    the line is open). Measured with Figtree's wider letters, so the stand-ins fit too. */
-.unfold .x{font-weight:300;font-size:min(.85em,calc((100vw - 340px)/18));letter-spacing:-.02em;color:#8A8A97}
-@media (max-width:640px){.unfold .x{font-size:min(.85em,calc((100vw - 95px)/18.5))}}
+.unfold .x{font-weight:300;font-size:min(.85em,calc((100vw - 340px)/21.5));letter-spacing:-.02em;color:#8A8A97}
+@media (max-width:640px){.unfold .x{font-size:min(.85em,calc((100vw - 95px)/22))}}
 .unfold .c{font-size:0;opacity:0;line-height:0;transition:font-size .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
 /* line-height 0: a letter mid-grow never stretches its line, so the line's height comes from the wordmark's letters. */
 .unfold .open .c{font-size:1em;opacity:1}
