@@ -134,6 +134,7 @@ what's worth adding next, templates and spot-checks. Never assume anyone is anxi
 | `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its prompts (`workTries()`), the tools made for it (`roleTools()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
 | `src/match.js` | Matching content to a kind of work (`forWork()`): what's tagged with it (`roles`) first, then its world, newest first. Used for the stories, the reading list and the work pages. |
 | `src/data/sources.json`, `scripts/refresh.mjs`, `docs/refresh.md` | The weekly refresh: the trusted sources per kind of work, the script that reads their feeds and reports what's stale (`content/inbox/<date>.json`, not committed), and the runbook the Sunday session follows (see "Keeping it current"). |
+| `src/askwork.js` | "What's your work?": the pop-up the home page opens on a first visit (`mountWorkAsk()`), and the one value the visitor's device keeps (`keptWork()`, `keepWork()`, localStorage "hiaiWork"). The only file that touches localStorage. See "Your work, asked once and kept on this device". |
 | `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, with ai support", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Every page's behaviour: the home card (its sentence goes to the plan page), the weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder; it mounts Your apps and the plan page. |
@@ -157,7 +158,7 @@ what's worth adding next, templates and spot-checks. Never assume anyone is anxi
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans, 4,000 situations and 3,000 assistant calls a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
-| `tests/` | Engine and situation tests, `/api/status` (`status.test.mjs`), the assistant (`assist.test.mjs`, and `assist-api.test.mjs` against the fake API), the daily counts (`counts.test.mjs`), a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/status` (`status.test.mjs`), the assistant (`assist.test.mjs`, and `assist-api.test.mjs` against the fake API), the daily counts (`counts.test.mjs`), a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), the "What's your work?" pop-up and what the device keeps (`askwork.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
 
 ## Commands
 
@@ -167,7 +168,8 @@ what's worth adding next, templates and spot-checks. Never assume anyone is anxi
 - `npm run counts`: the daily counts on the live site, last 30 days (see "Counting (no cookies)").
 - `node scripts/layout-shift.mjs` (after a build): how much `/` and `/mallorca/` move as they load, at 390 and 1440px, in
   headless Chrome with the live CSP. Exit 1 at 0.01 or more. `--font-delay=800` holds the fonts back like a slow
-  connection; `--reduced-motion`; or name the paths (`/privacy/`). Needs playwright-core (`PLAYWRIGHT_CORE`, by
+  connection; `--reduced-motion`; `--kept=hospitality` loads as a return visitor whose device kept that kind of work
+  (without it, a first visit, with the pop-up open); or name the paths (`/privacy/`). Needs playwright-core (`PLAYWRIGHT_CORE`, by
   default the copy in launch-service's install UI) and Playwright's Chrome.
 - In a git worktree, `netlify dev` builds the functions from the main checkout, not the worktree (seen 11 Dec 2026: a
   new function didn't load). Pass `--functions "$PWD/netlify/functions"` when previewing a worktree.
@@ -502,7 +504,8 @@ in a first step, with reference material at the end. Two versions were built for
   week's "Pick your world"), its reading-list filter, two prompts from its first two tasks at the front of TRY, and
   sets the question sheet's kind of work; the line under the pills says so. Picking it again goes back to everyone.
   The choice lasts the visit (`sessionStorage` "hiaiWork"), so the section pages follow it; a plan from the box or
-  sheet presses its role's pill. Small pills (the owner, 8 Dec 2026: "make the pills smaller": 32px, 13.5px type).
+  sheet presses its role's pill. Since 11 Dec 2026 a pick on the pills (or in the pop-up) also stays on the device, so
+  the next visit starts tailored (see "Your work, asked once and kept on this device"). Small pills (the owner, 8 Dec 2026: "make the pills smaller": 32px, 13.5px type).
   They wrap at every width (the owner, 9 Dec 2026: "these elements are cropped on mobile"; they were one row to swipe
   under 1000px): four rows on a phone, at 30px and 13px type under 600px. A wrap can change rows when Figtree
   arrives, only in a few narrow bands (335–339, 441–443, 596–599, 637–641, 706–707 and 875–879px), none of them a
@@ -515,7 +518,8 @@ in a first step, with reference material at the end. Two versions were built for
   work's own watch-out, and "Everything for design · Open it" to its page. The pick also stops the headline on that
   work ("Your design skills,"). Four across from 1000px, two by two from
   600px, and on phones the three cards swipe with the page link as a bar under them. It opens only on a click, never
-  for a choice kept from earlier, so nothing moves while the page loads. Not a pop-up: it stays in the page.
+  for a choice kept from earlier, so nothing moves while the page loads: then the line under the pills offers
+  "Quick start" and "Change". Not a pop-up: it stays in the page.
 - Latest AI tools, reviewed (`#latest-tools`; `#tools` is the question sheet's chips): `src/data/tools.json`, in
   alphabetical order, each with what's new (linked to the maker's announcement), the price as the maker's page showed
   it (and where), good for, watch for, what stays yours, our take and one independent review (outlet, date, rating if
@@ -971,6 +975,73 @@ know sharing the latest release for figma, xero or whatever the industry apps or
   wesayhiai.netlify.app. GoDaddy's `_dmarc` TXT and `_domainconnect` CNAME left as they were. No MX yet.
 - `site.config.json`: operator Not Bad Studio, contact hello@wesayhi.ai, domain wesayhi.ai.
 
+## Your work, asked once and kept on this device (11 Dec 2026)
+
+The owner: "quick one on the homepage, should be a pop up industry choice or remebered if logged in (in future) or
+remebered by google", then "then everything is relevant". Built on branch `claude/work-popup` (private preview
+https://claude.ai/artifact/WbHG2QgbxonFa4ZFoiUT51) and live since 11 Dec 2026 (the owner: "Yes, put it live, keep
+Skip remembered").
+
+- **The pop-up** (`#workAsk` in index.html's hero, `src/askwork.js`): on the home page and each edition's, a first
+  visit with no choice (none kept on the device, none from earlier in the visit, no `#…` in the address) opens a modal
+  `<dialog>` 600 ms after load: "What's your work?", a line on what changes, the twelve kinds of work as big buttons (the
+  pills' own words and order, three across, two on phones; no dropdown) and Skip, with "Kept on this device. Never sent
+  to us." It sits in the top layer, so nothing on the page moves (`node scripts/layout-shift.mjs` 0.0000–0.0003 on `/`
+  and `/mallorca/`, first visit and `--kept`, with the fonts held back and with reduced motion). A sheet from the
+  bottom on phones, all twelve and Skip on a 320 × 568 screen without scrolling.
+- **A pick** is the same as a pill: the headline stops on that work, the quick start opens, and READ, TRY, the TOOLS
+  strip, In the know, This week, the reading list and the plan page all put that work first. Skip, Escape or a click
+  outside it mean every kind of work. Whatever they choose, Skip included, is kept, so it never asks again on that
+  device (the owner, 11 Dec 2026: "keep Skip remembered").
+- **Kept on the device:** one value in localStorage, "hiaiWork": a key of `work.json` or "none". No time, count or id;
+  never sent, logged or put in an address; no cookie. `src/askwork.js` is the only file that touches localStorage
+  (`tests/askwork.test.mjs` checks every file in `src/`). The visit's choice (`sessionStorage` "hiaiWork", as before)
+  comes first, so a work page opened this visit leads for the visit; the device keeps only what they picked
+  themselves (the pop-up and the pills), never a page they looked at.
+- **A return visit:** no pop-up. The page loads tailored (the headline, pills and lists, all in boxes of fixed size)
+  but the quick start stays shut, so nothing moves as it loads; the line under the pills says "Hospitality first, as
+  you picked." with "Quick start" (opens it) and "Change" (opens the pop-up with their work pressed and "Every kind of
+  work" in place of Skip; Escape keeps what they had). After a work page this visit: "Finance first for this visit."
+  After a pick: "Hospitality first. Here's your quick start." All fit the line's two-line box down to 320px.
+- **Never stacking:** the Mallorca edition's note and the plan nudge are fixed at the foot of the page. While the
+  pop-up is waiting or open (`askWaiting` in `src/main.js`), the note is held (`edWaiting`) and the nudge doesn't show;
+  once it closes the note shows, and the nudge's 15 seconds start again.
+- **Privacy page:** "Cookies and storage" says the one choice stays on the device, that it's never sent, how to change
+  it (the buttons under the headline) and how to forget it (clear this site's data), and that some browsers clear it
+  themselves after a while. "What we count" now says nothing is stored on the device *for it*.
+- **Browsers forget:** Safari deletes a site's script-written storage (localStorage included) after seven days of
+  Safari use without a visit (WebKit's tracking prevention, since 2020; a home-screen web app has its own count), so
+  some iPhone visitors get asked again. Private windows keep nothing past the window. A browser that keeps nothing
+  asks each visit, and one without `<dialog>` (Safari before 15.4) never asks: the pills are there either way.
+
+### Signing in, later (not built)
+
+There's no account. If one comes:
+- `keptWork()` in `src/askwork.js` stays the one place a choice is read. An account adds a source: the visit's
+  choice, then the signed-in account's, then the device's. `keepWork()` writes to the account too while signed in.
+- The value stays a key of `work.json` (or "none"), so moving it is a copy, not a mapping.
+- On first sign-in, ask before copying: "Keep Hospitality on your account?" Nothing goes to a server before someone
+  signs in and says yes. Signing out leaves the device's copy alone; deleting the account deletes the server's.
+- Accounts bring what the site doesn't have today: a store of personal data, a sign-in cookie or token, a privacy page
+  rewrite (lawful basis, retention, deletion, a processor list) and, for Spain and the EU, GDPR duties as the
+  controller. The "no accounts, no cookies" lede would change.
+
+### "Remembered by Google": the options (for the owner to choose; none built)
+
+- **Chrome sync does nothing here.** Chrome syncs bookmarks, passwords, history, open tabs, payment and address
+  details, extensions and settings across a person's devices; data that websites keep in the browser isn't on
+  Google's list (help pages 165139 and 13616205, read 11 Dec 2026). So today the choice is per browser, per device,
+  and it costs nothing.
+- **Sign in with Google** (Google Identity Services): their work follows them to every device where they sign in.
+  Cost: everything under "Signing in, later", plus Google's script and frames on the page (the CSP opens to
+  accounts.google.com), Google knowing they signed in to HI AI, and with One Tap Google's script loading on every
+  page. Google says sign-in data isn't used for ads.
+- **Found by Google** (the privacy-free reading): someone who searches "AI for hospitality" lands on
+  `/for/hospitality/`, which is already tailored and makes it their visit's choice. Better page titles, descriptions
+  and a sitemap; no tracking, nothing stored.
+- **Google's own personalisation** (Search, Discover, ads): a site can't set or read it; feeding it means Google
+  Analytics or ad tags, which the hard rules forbid. Ruled out.
+
 ## Open questions for the owner
 
 - Brand assets came with the design handover (7 Dec 2026); `public/favicon.svg` is its split circle, drawn without
@@ -989,6 +1060,8 @@ know sharing the latest release for figma, xero or whatever the industry apps or
 - The plan page: going live (the owner's yes); page
   descriptions that still say "Tell us your situation" (the owner: "will check when live"); where else to link
   Your apps (the same).
+- "What's your work?": which "remembered by Google" option, if any (see "Your work, asked once…"; suggested: better
+  titles and descriptions for the /for/ pages). Live, and Skip stays remembered (the owner, 11 Dec 2026).
 - Your apps: the set-up prices and session lengths for each level, and the stack check's price; whether people book
   on HI AI or on Not Bad Studio's site; where else the page is linked from; the labelled sponsor (not yet).
 

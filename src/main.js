@@ -20,6 +20,7 @@ import { WORK, workHref, workTries, kitHtml, roleTools } from "./work.js";
 import { forWork, cardImages } from "./match.js";
 import { mountYourApps, appsHref } from "./yourapps.js";
 import { mountPlanPage, planHref, CARRY_KEY, PLAN_PATH } from "./planpage.js";
+import { keptWork as deviceWork, keepWork, mountWorkAsk } from "./askwork.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
 import VIDEOS from "./data/videos.json" with { type: "json" };
@@ -248,7 +249,13 @@ for (const key of Object.keys(CLIP)) {
    shows eight, then "Show all". A link to one item (#pro-<id>, from the dashboard) shows every kind and the whole
    list, so it's always there to land on. On the dashboard, the tile shows six, the picked kind of work's first, each
    going to its card on the pro page. A kind of work's page has its own items, made at build time (scripts/pages.mjs). */
-const keptWork = () => { try { const k = sessionStorage.getItem("hiaiWork"); return k && Object.hasOwn(WORK, k) ? k : ""; } catch { return ""; } };
+/* The kind of work for this visit ("" for none): one picked earlier in the visit or a work page opened (sessionStorage),
+   else the one this device keeps from an earlier visit (src/askwork.js). */
+const keptWork = () => {
+  try { const k = sessionStorage.getItem("hiaiWork"); if (k && Object.hasOwn(WORK, k)) return k; } catch { /* private mode: try the device's */ }
+  const d = deviceWork();
+  return d && Object.hasOwn(WORK, d) ? d : "";
+};
 function renderProList() {
   const f = val("pf", "all");
   $("proList").innerHTML = proList().filter(i => f === "all" || i.roles.includes(f)).map(i => proCard(i)).join("");
@@ -418,8 +425,7 @@ function renderIssue() {
 // don't reorder once the page has drawn them.
 let tRole = (() => {
   const k = document.documentElement.dataset.kind;
-  if (k && Object.hasOwn(WORK, k)) return k;
-  try { const s = sessionStorage.getItem("hiaiWork"); return s && Object.hasOwn(WORK, s) ? s : ""; } catch { return ""; }
+  return k && Object.hasOwn(WORK, k) ? k : keptWork();
 })();
 let world = tRole ? WORK[tRole].world : "all";
 function renderStories() {
@@ -590,10 +596,12 @@ function tailor(a) {
 // the subcopy, when clicked the content is tailored to that profession, broadly for now"). Picking one puts what fits
 // that work first: this week's stories for its world, two prompts for it in TRY, the reading list's filter, and the
 // plan's kind of work. Picking it again goes back to everyone. The choice lasts the visit (sessionStorage), so the
-// section pages follow it too. Nothing is sent anywhere.
+// section pages follow it too, and since 11 Dec 2026 a pick here or in the "What's your work?" pop-up also stays on
+// this device (src/askwork.js), so the next visit starts tailored. Nothing is sent anywhere.
 // A pick also opens a quick start under the chips (#kit, src/work.js), the owner the same day: "something that quickly
 // adds value… just need an industry and there is an industry specific page". It opens only on a click, never on
-// arrival with a choice kept from earlier, so nothing under the headline moves while the page loads.
+// arrival with a choice kept from earlier, so nothing under the headline moves while the page loads: then the line under
+// the pills offers "Quick start" (and "Change", which opens the pop-up again).
 const WORK_KEY = "hiaiWork";
 const WORK_HINT = "Pick yours for a quick start, and the page puts what fits your work first.";
 let work = "";
@@ -611,8 +619,11 @@ function showWork(role, open = false) {
     kit.hidden = false;
   } else if (kit && !work) kit.hidden = true;
   if ($("workNote")) {
-    $("workNote").textContent = !work ? WORK_HINT : open ? `${WORK[work].chip}: here’s a quick start. The news and prompts below put your work first too.`
-      : `${WORK[work].chip}: stories, prompts and reading for your work come first.`;
+    const chip = work && WORK[work].chip;
+    $("workNote").textContent = !work ? WORK_HINT : open ? `${chip} first. Here’s your quick start.`
+      : deviceWork() === work ? `${chip} first, as you picked.` : `${chip} first for this visit.`;
+    $("workBtns").hidden = !work;
+    $("workStart").hidden = !work || !kit || !kit.hidden;
   }
   renderDTry(work);
   renderDPro(work);
@@ -626,7 +637,38 @@ function pickWork(role, open = false) {
   showWork(role, open);
   tailor({ ...DEFAULTS, role: work || "other" });
 }
-document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => pickWork(b.dataset.work === work ? "" : b.dataset.work, true)));
+/* A pick on the pills is the visitor's own choice, so this device keeps it too (or that they went back to everyone). */
+document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => {
+  const role = b.dataset.work === work ? "" : b.dataset.work;
+  keepWork(role);
+  pickWork(role, true);
+}));
+// "Quick start" opens it for a choice kept from earlier (it doesn't open on its own, so the page doesn't move as it
+// loads); focus stays on the line, on "Change".
+$("workStart")?.addEventListener("click", () => { pickWork(work, true); $("workChange").focus(); });
+
+/* ---------- "What's your work?" ---------- */
+// On a first visit to the home page with no choice made, a pop-up asks, with the kinds of work as buttons and Skip
+// (src/askwork.js). A pick tailors the whole page at once, as a pill does, and opens the quick start. Whatever they
+// choose, Skip included, stays on this device, so it never asks again there; "Change" under the pills opens it again.
+// It never stacks with the two notes at the foot of the page: the Mallorca edition's note and the plan nudge wait until
+// it's closed (askWaiting).
+let askWaiting = false, edWaiting = "";
+const askWork = mountWorkAsk({
+  onPick: role => {
+    keepWork(role);
+    pickWork(role, !!role);
+    (document.querySelector('[data-work][aria-pressed="true"]') ?? document.querySelector("[data-work]"))?.focus({ preventScroll: true });
+  },
+  onClose: asked,
+});
+/* The pop-up has closed (or this browser can't show one): what waited for it may show now. */
+function asked() {
+  askWaiting = false;
+  if (edWaiting) offerEdition(edWaiting);
+  setTimeout(maybeNudge, 15000);
+}
+$("workChange")?.addEventListener("click", () => askWork.open(work));
 
 /* A kind of work's page (/for/creative/…): the stories for that work first, newest first, then its world's; all of
    its own (up to six), and never fewer than four. */
@@ -666,7 +708,7 @@ function hideNudge(remember) {
   if (remember) try { sessionStorage.setItem("shaiNudge", "1"); } catch { /* private mode: the nudge may show again */ }
 }
 function maybeNudge() {
-  if (nudgeSeen() || ON_PLAN || !$("edHint").hidden) return;
+  if (nudgeSeen() || ON_PLAN || askWaiting || !$("edHint").hidden) return;
   $("nudge").hidden = false;
 }
 $("nudgeGo").addEventListener("click", () => hideNudge(true));
@@ -687,6 +729,8 @@ function hideEdition() {
   try { sessionStorage.setItem("shaiEd", "1"); } catch { /* private mode: the note may show again */ }
 }
 function offerEdition(where) {
+  if (askWaiting) { edWaiting = where; return; } // after "What's your work?" closes
+  edWaiting = "";
   const ed = ED ? null : editionForPlace(where);
   if (!ed || hintSeen() || !$("nudge").hidden) return;
   $("edAsk").textContent = ed.ask;
@@ -742,8 +786,15 @@ function notYet() { $("nlStatus").textContent = "Not open yet, so nothing was se
 $("nlGo").addEventListener("click", notYet);
 $("nlEmail").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); notYet(); } });
 
-// A kind of work picked earlier in the visit, on this page or another.
-try { const saved = sessionStorage.getItem(WORK_KEY); if (saved) pickWork(saved); } catch { /* private mode: nothing kept */ }
+// A kind of work picked earlier in the visit, on this page or another, or kept on this device from an earlier visit.
+const saved = keptWork();
+if (saved) pickWork(saved);
+// None, and never asked on this device: the home page asks, a moment after it's drawn. Not when the address points
+// somewhere on the page (/#ask, a story): they came for that.
+if ($("workAsk") && !saved && deviceWork() === null && location.hash.length <= 1) {
+  askWaiting = true;
+  setTimeout(() => { if (!askWork.open()) asked(); }, 600);
+}
 // The Your apps page, if this is it: its stack starts from the kind of work picked earlier and the place we have.
 appsPlace = mountYourApps({ work: tRole, place, showUnset: __SHOW_UNSET__ });
 // The plan page, if this is it: it starts from the kind of work picked earlier, the place we have and the sentence

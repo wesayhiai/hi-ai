@@ -100,7 +100,8 @@ test("the quick start opens on a pick, never on arrival", () => {
   /** A choice kept from earlier in the visit tailors the page quietly. Opening the quick start then would push the
       dashboard down while the page loads. */
   const main = read("src/main.js");
-  assert.ok(main.includes('pickWork(b.dataset.work === work ? "" : b.dataset.work, true)'), "a click opens it");
+  assert.match(main, /const role = b\.dataset\.work === work \? "" : b\.dataset\.work;\s*keepWork\(role\);\s*pickWork\(role, true\);/, "a click opens it");
+  assert.ok(main.includes("pickWork(role, !!role);"), "so does a pick in the pop-up, a user's action too");
   assert.match(main, /if \(saved\) pickWork\(saved\);/, "a kept choice doesn't");
   assert.ok(main.includes("if (kit && work && open)"), "only open shows it");
 });
