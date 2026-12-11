@@ -46,10 +46,11 @@ async function read(store, key) {
 const KINDS = {
   plan: { count: "plans", cap: "dailyPlanCap", outcomes: "outcomes" },
   situation: { count: "situations", cap: "dailySituationCap", outcomes: "situationOutcomes" },
+  assist: { count: "assists", cap: "dailyAssistCap", outcomes: "assistOutcomes" },
 };
 
-/* May we make another call of this kind ("plan" or "situation")?
-   {ok: true} or {ok: false, why: "meter" | "month" | "day" | "plans" | "situations"}. */
+/* May we make another call of this kind ("plan", "situation" or "assist")?
+   {ok: true} or {ok: false, why: "meter" | "month" | "day" | "plans" | "situations" | "assists"}. */
 export async function allowed(store, cfg, kind = "plan") {
   const k = KINDS[kind] || KINDS.plan;
   const [m, d] = await Promise.all([read(store, `month/${month()}`), read(store, `day/${day()}`)]);
@@ -71,7 +72,7 @@ async function bump(store, key, fn) {
   return false;
 }
 
-/* Add one call's spend. kind: "plan" | "situation". outcome: "ok" | "refused" | "cut" | "failed" (counted per month
+/* Add one call's spend. kind: "plan" | "situation" | "assist". outcome: "ok" | "refused" | "cut" | "failed" (counted per month
    and kind, for a quick health check). */
 export async function record(store, { usd = 0, outcome = "ok", kind = "plan" }) {
   const k = KINDS[kind] || KINDS.plan;

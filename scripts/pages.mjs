@@ -1,13 +1,15 @@
 // The home page and the section pages (src/data/pages.json), made from index.html at build time (vite.config.js), so
 // every page shares one source: change a section in index.html and its page follows. index.html holds everything;
-// homeFrom keeps the headline, the dashboard, the plan and the weekly email, and pageFrom makes one page: a landing
-// section, its sections with the ads beside them, the plan and the weekly email. Both then point every link at the
+// homeFrom keeps the headline, the dashboard and the weekly email, and pageFrom makes one page: a landing section, its
+// sections with the ads beside them and the weekly email. The plan has a page of its own (planFrom, src/planpage.js),
+// as do Your apps and each kind of work. Each then points every link at the
 // page its target is on. Pure (text in, text out), so the tests run it, and it throws when index.html has changed
 // shape, which stops the build rather than ship a page that's quietly missing a part.
 import { PAGES, pageOf, hrefFor } from "../src/pages.js";
 import { WORK, workLanding, workSections } from "../src/work.js";
 import { APPS_PATH, appsLanding, appsSections } from "../src/yourapps.js";
 import { proSection } from "../src/pro.js";
+import { PLAN_PATH, planLanding, planSections } from "../src/planpage.js";
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ID = /^[a-z][\w-]*$/;
@@ -40,7 +42,6 @@ function parts(html) {
   return {
     pre, main, post,
     hero: one(main, /<div class="wrap wide">\n<section class="hero">[\s\S]*?\n<\/section>\n<\/div>\n/, "hero")[0],
-    plan: one(main, /<div class="wrap wide planwrap">[\s\S]*?\n<\/section>\n<\/div>\n/, "plan")[0],
     email: block(main, "newsletter"),
     leaderboard: one(main, /<div class="ad leaderboard"[^\n]*\n/, "leaderboard ad")[0],
     inline: main.match(/<div class="ad box inline"[^\n]*\n/)?.[0] ?? "",
@@ -70,13 +71,13 @@ function linkUp(html, here, ed) {
   return h;
 }
 
-/* The home page: the headline, the dashboard, the plan, the weekly email and one ad. The try prompts stay as a
-   template, so the dashboard's TRY tile can read them without the section. */
+/* The home page: the headline, the dashboard, the weekly email and one ad. The try prompts stay as a template, so the
+   dashboard's TRY tile can read them without the section. */
 export function homeFrom(html, ed = "") {
   const p = parts(html);
   const prompts = [...block(p.main, "try").matchAll(/<article class="mcard tp">[\s\S]*?<\/article>/g)].map(m => m[0]);
   if (!prompts.length) throw new Error("pages: no try prompts in #try");
-  const main = `\n${p.hero}\n${p.plan}\n${p.email}\n\n<div class="wrap wide homead">\n${p.leaderboard}</div>\n\n`
+  const main = `\n${p.hero}\n${p.email}\n\n<div class="wrap wide homead">\n${p.leaderboard}</div>\n\n`
     + `<template id="tryTpl">\n${prompts.join("\n")}\n</template>\n`;
   return linkUp(p.pre + main + p.post, "", ed);
 }
@@ -117,9 +118,9 @@ export function pageFrom(html, key, ed = null) {
   return linkUp(dress(h, { attrs: ` data-page="${key}"`, path: key, title: page.title, description: page.description }, ed), key, edKey);
 }
 
-/* A page's <main>: its landing, the plan, its sections with the ads beside them, and the weekly email. */
+/* A page's <main>: its landing, its sections with the ads beside them, and the weekly email. */
 function laidOut(p, land, sections) {
-  return `\n${land}\n${p.plan}\n<div class="page wrap wide">\n<div class="col">\n\n${p.leaderboard}\n`
+  return `\n${land}\n<div class="page wrap wide">\n<div class="col">\n\n${p.leaderboard}\n`
     + `${sections}\n\n${p.inline}\n</div>\n${p.rail}</div>\n\n${p.email}\n`;
 }
 
@@ -165,4 +166,15 @@ export function appsFrom(html, ed = null) {
   const description = "The AI already in the apps you use, what's free to add, and one paid step at most, within your budget. Every feature checked on its maker's page.";
   const h = dress(p.pre + main + p.post, { attrs: ` data-page="${APPS_PATH}"`, path: APPS_PATH, title: "Your apps", description }, ed);
   return linkUp(h, APPS_PATH, ed ? ed.key : "");
+}
+
+/* The plan page (src/planpage.js): a landing, the four questions, the plan the page script fills (from the answers
+   alone at once, then the assistant's), and how we make it. ed as for pageFrom; an edition's place is picked to start
+   with. */
+export function planFrom(html, ed = null) {
+  const p = parts(html);
+  const main = laidOut(p, planLanding(MARK), planSections({ place: ed?.place ?? "" }));
+  const description = "Four quick answers, then a plan for your work: the AI already in your apps, what to try first and a prompt to copy. Free, whatever your level.";
+  const h = dress(p.pre + main + p.post, { attrs: ` data-page="${PLAN_PATH}"`, path: PLAN_PATH, title: "Your free plan", description }, ed);
+  return linkUp(h, PLAN_PATH, ed ? ed.key : "");
 }

@@ -59,11 +59,11 @@
        below. The lists are filled by src/main.js ("the dashboard") into boxes of fixed size, so nothing moves when
        they arrive. The step card is violet and says what you get (the owner, the same day: "simplify this, should be
        get a free ai plan to support my skills, maybe a colour", then "get a free plan to support your skills with
-       AI"); its "1 of 3" is for screen readers, the dots show it. -->
+       AI"). Since the plan page (11 Dec 2026, src/planpage.js) the card is only the sentence: Next carries it to /plan/,
+       which asks the rest with buttons and makes the plan there. -->
   <div class="dash" id="dash">
     <div class="dask">
       <div class="steps" id="steps" data-step="1">
-        <div class="stepbar"><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="vh" id="stepN" aria-live="polite">1 of 3</span></div>
         <div class="stepcells">
           <div class="step on" data-n="1">
             <form class="ask" id="ask" novalidate>
@@ -77,37 +77,8 @@
             </form>
             <p class="asknote" id="askNote">Leave out names and private details. We don’t keep what you type. <a href="/how-it-works/#your-words">How this works</a></p>
           </div>
-          <div class="step" data-n="2" role="group" aria-labelledby="s2q" inert>
-            <p class="stepq" id="s2q" tabindex="-1">Where are you in your work?</p>
-            <div class="opts">
-              <button type="button" data-aud="early" aria-pressed="false">Starting out or a student</button>
-              <button type="button" data-aud="person" aria-pressed="false">Working, in a job or freelance</button>
-              <button type="button" data-aud="owner" aria-pressed="false">Running a business or a team</button>
-            </div>
-            <button class="linkish back" type="button" data-back="">Back</button>
-          </div>
-          <div class="step" data-n="3" role="group" aria-labelledby="s3q" inert>
-            <p class="stepq" id="s3q" tabindex="-1">How much do you use AI?</p>
-            <div class="opts">
-              <button type="button" data-exp="never" aria-pressed="false">Not tried it yet</button>
-              <button type="button" data-exp="dabbled" aria-pressed="false">Dabbled a bit</button>
-              <button type="button" data-exp="weekly" aria-pressed="false">Use it most weeks</button>
-            </div>
-            <button class="linkish back" type="button" data-back="">Back</button>
-          </div>
-          <div class="step" data-n="4" inert>
-            <p class="stepq" id="s4q" tabindex="-1">All set.</p>
-            <p class="stepsub">The page below now fits your work, where you are and how much you use AI.</p>
-            <p class="stepgo"><a class="btn sm" href="#plan" data-go="plan">See my plan</a> <button class="linkish" type="button" data-restart="">Start again</button></p>
-          </div>
         </div>
         <p class="askstatus" id="askStatus" role="status"></p>
-      </div>
-      <div class="reply" id="reply" hidden>
-        <p class="hello" id="hello"></p>
-        <p class="picked"><span>We’ve shaped the page around:</span> <span id="picked"></span></p>
-        <nav class="jump" id="jump" aria-label="Made for you"></nav>
-        <button class="btn alt sm" type="button" data-open="">Change my answers</button>
       </div>
       <nav class="dgo" aria-label="More on this page">
         <a href="#newsletter" data-go="newsletter"><b>Weekly email</b><span>One short email a week, free</span></a>
@@ -162,19 +133,6 @@
 
   </div>
 
-</section>
-</div>
-
-<div class="wrap wide planwrap">
-<section class="plansec" id="plan" aria-live="polite" hidden><div id="planbody"></div></section>
-<section class="aisec" id="aisec" hidden>
-<div class="card">
-  <h2>Want it written for you?</h2>
-  <p class="sub">A short starter plan, written from your answers in your language and built on the plan above.</p>
-  <div class="go"><label class="lang" for="aiLang">Write it in</label><select id="aiLang"></select><button class="btn" id="aiMake" type="button">Write my starter plan</button><button class="btn alt" id="aiCopy" type="button" hidden>Copy</button><span class="ok" id="aiStatus" role="status"></span></div>
-  <div class="aiout" id="aiOut" hidden></div>
-  <p class="ainote">Written by AI (Claude, by Anthropic) from your answers, not what you typed in the box. We don’t keep them. Check anything important. <a href="/how-it-works/">How this works</a>.</p>
-</div>
 </section>
 </div>
 
@@ -356,7 +314,7 @@
     <div><span class="q2">What will it cost?</span><p>Start free, or with tools you already pay for. Pay for more only once it saves you real time.</p></div>
     <div><span class="q2">How do I keep up?</span><p>Learn one tool well and skim our weekly update. You don’t need every launch.</p></div>
   </div>
-  <div class="wcta"><button class="btn blue" type="button" data-ask="">Tell us your situation</button></div>
+  <div class="wcta"><a class="btn blue" href="#plan" data-go="plan">Get my free plan</a></div>
 </section>
 
 <section class="plain" id="plain">
@@ -438,43 +396,10 @@
 </footer>
 
 
-<div class="ov" id="ov" hidden>
-<div class="sheet formsec" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <button class="mx" id="mclose" type="button" aria-label="Close">&times;</button>
-  <div class="card">
-  <h2 id="mt">Get my free first step</h2>
-  <p class="sub">A few quick questions. Nothing is stored. Your plan builds right here in your browser.</p>
-  <p class="sheetnote" id="sheetNote" hidden></p>
-<fieldset class="q"><legend><span class="n">1</span>I’m here as</legend><div class="chips" id="aud"></div></fieldset>
-  <div class="q"><label class="lab" for="role"><span class="n">2</span>My role or skill</label><select id="role"></select></div>
-  <div class="q"><label class="lab" for="loc"><span class="n">3</span>Where I work <span class="hint">for local advice and links</span></label><select id="loc"></select></div>
-  <fieldset class="q"><legend><span class="n">4</span>Tools I already pay for <span class="hint">pick any</span></legend><div class="chips" id="tools"></div></fieldset>
-  <fieldset class="q"><legend><span class="n">5</span>Monthly budget for new AI tools</legend><div class="chips" id="budget"></div></fieldset>
-  <fieldset class="q"><legend><span class="n">6</span>Where I’ve got to with AI</legend><div class="chips" id="exp"></div></fieldset>
-  <fieldset class="q"><legend><span class="n">7</span>What eats my time <span class="hint">pick up to four</span></legend><div class="chips" id="sinks"></div></fieldset>
-  <fieldset class="q"><legend><span class="n">8</span>What worries me <span class="hint">pick any</span></legend><div class="chips" id="concerns"></div></fieldset>
-
-  <div class="biz" id="biz">
-    <fieldset class="q"><legend><span class="n">9</span>My team</legend>
-      <div class="chips" id="size"></div>
-    </fieldset>
-    <fieldset class="q"><legend><span class="n">10</span>Who’s on it <span class="hint">pick any</span></legend><div class="chips" id="mix"></div></fieldset>
-    <fieldset class="q"><legend><span class="n">11</span>Learning time I can protect each week</legend><div class="chips" id="hours"></div></fieldset>
-  </div>
-
-  
-  <div class="go">
-    <button class="btn blue" id="make" type="button">Show my plan</button>
-    <small>You can change answers later.</small>
-  </div>
-  </div>
-</div>
-</div>
-
 <aside class="nudge" id="nudge" hidden aria-label="Free plan">
   <b>Want a plan that fits your work?</b>
-  <p>Tell us about your work in a sentence and get a free plan.</p>
-  <div class="row"><button class="btn go2" id="nudgeGo" type="button">Start</button><button class="btn no" id="nudgeNo" type="button">Not now</button></div>
+  <p>Four quick answers, and a free plan built around them.</p>
+  <div class="row"><a class="btn go2" id="nudgeGo" href="#plan" data-go="plan">Start</a><button class="btn no" id="nudgeNo" type="button">Not now</button></div>
 </aside>
 
 <!-- On the main site, for visitors the server places where there's a local edition (src/data/editions.json). Filled

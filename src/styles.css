@@ -1370,3 +1370,70 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 .yachips li{background:var(--ai-soft);border-radius:99px;padding:6px 12px;font-size:14.5px}
 .yachips span{color:var(--muted);font-size:13px}
 .yaplan .yanote{margin-top:10px}
+
+/* ---------- The plan page (/plan/, src/planpage.js, 11 Dec 2026) ----------
+   Four questions, all buttons, then the plan: from the answers alone at once, then the assistant's in its place. The
+   ideas under the goal are one row that scrolls sideways, and the line under the work chips keeps two lines' room, so
+   nothing under them moves when the page script fills them. */
+.plform{padding:6px 24px 24px}
+.plsub{margin-top:14px}
+.plsub legend{font-size:14.5px;font-weight:600;color:var(--muted);margin-bottom:8px;padding:0}
+.plfrom{margin-top:10px;font-size:14.5px;color:var(--muted);height:3em;line-height:1.5;overflow:hidden}
+/* A question's hint goes under it, in line with its words, rather than squeezed beside it. */
+.plform .q legend{flex-wrap:wrap;row-gap:2px}
+.plform .q legend .hint{flex-basis:100%;padding-left:34px}
+.plexp span{display:flex;flex-direction:column;gap:2px;border-radius:var(--r-sm);padding:10px 15px}
+.plexp small{font-size:13.5px;font-weight:400;color:var(--muted)}
+.plexp input:checked+span small{color:inherit;opacity:.85}
+.plform textarea{display:block;width:100%;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:var(--paper);font:inherit;font-size:16px;line-height:1.45;resize:vertical;min-height:92px;color:var(--ink)}
+.plform textarea:focus{outline:none;border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.plideas{display:flex;align-items:center;gap:10px;margin-top:10px;height:48px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.plil{flex:none;font-size:14px;font-weight:600;color:var(--muted)}
+.plir{display:flex;gap:8px;flex:none}
+.plidea{appearance:none;flex:none;white-space:nowrap;border:1.5px dashed var(--edge-line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.plidea:hover{border-color:var(--ink)}
+.plidea[aria-pressed="true"]{background:var(--hi);border-style:solid;border-color:var(--ink);font-weight:600}
+.plnone{color:var(--muted);font-size:14px;white-space:nowrap}
+.plwhere{margin-top:20px;font-size:15px}
+.plwhere>span{font-weight:600}
+.plchat{margin-bottom:18px;padding:18px 22px;border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.plhi{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted)}
+.plav{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ai-ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px}
+.plturns{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.plturns:empty{display:none}
+.plaq{justify-self:start;max-width:85%;background:var(--ai-soft);border-radius:12px 12px 12px 4px;padding:10px 14px;font-weight:600}
+.plaa{justify-self:end;max-width:85%;background:var(--hi-soft);border:1px solid var(--hi-line);border-radius:12px 12px 4px 12px;padding:10px 14px}
+.plq{margin-top:12px}
+.plchoices{display:flex;flex-wrap:wrap;gap:8px}
+.plchoice{appearance:none;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 15px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.plchoice:hover{background:var(--hi)}
+.plans,.plcrow{display:flex;gap:8px;margin-top:10px}
+.plans input,.plcrow input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.plans input:focus,.plcrow input:focus{outline:none;border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-soft)}
+.plchat .askstatus{margin-top:8px;min-height:1.5em;font-size:14.5px}
+.plcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px}
+.pltitle{font-family:var(--display);font-weight:800;font-size:clamp(23px,4vw,30px);line-height:1.1;letter-spacing:-.015em}
+.plintro{margin-top:10px;font-size:17px}
+.plskills{margin-top:14px;background:var(--hi-soft);border:1px solid var(--hi-line);border-radius:var(--r);padding:12px 16px;font-size:15.5px}
+.plskills b{display:inline-block;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px 2px;margin-right:6px;background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
+.pljobs{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.plcard h4{margin:28px 0 10px;font-size:19px}
+.plsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plsteps li{display:grid;grid-template-columns:minmax(90px,180px) minmax(0,1fr);gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;font-size:15.5px}
+.plsteps b{color:var(--ai-ink)}
+@media (max-width:560px){.plsteps li{grid-template-columns:minmax(0,1fr);gap:4px}.plcard{padding:20px 16px}.plform{padding:4px 16px 18px}}
+.plcard .pr{white-space:pre-wrap;font-size:14px;line-height:1.55;background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:12px 14px}
+.plcard .row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.plchecks{margin:0;padding-left:20px}
+.plchecks li{margin:4px 0;font-size:15.5px}
+.plcard .yawords{margin-top:20px}
+.plspend,.plnear{margin-top:16px;font-size:15.5px}
+.plchange{margin-top:18px;padding:16px 20px}
+.plchange label{font-weight:600}
+.plsmall{margin-top:8px;font-size:14px;color:var(--muted)}
+.plrules{margin-top:22px;border-top:1px dashed var(--line);padding-top:8px}
+.plrules summary{cursor:pointer;font-weight:600;font-size:16px;padding:10px 0}
+.plout>.actions{margin-top:22px}
+
+/* A kind of work's page leads into the plan page with that work picked (src/work.js workLanding). */
+.wplan{margin:16px 0 4px}

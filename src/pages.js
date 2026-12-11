@@ -10,12 +10,14 @@ for (const [slug, p] of Object.entries(PAGES.pages)) {
 }
 
 /* The page a part of the site is on: its page's key, "" for the home page (the box, #ask), or null when nothing has
-   that id. A tool's review (review-<slug>) is on the tools page, and a pro item (pro-<id>) on the pro page. */
+   that id. A tool's review (review-<slug>) is on the tools page, a pro item (pro-<id>) on the pro page, and the plan
+   (#plan, and its parts, pl-…) on the plan page (src/planpage.js). */
 export function pageOf(id) {
   if (OWNER.has(id)) return OWNER.get(id);
   if (/^review-[a-z0-9-]+$/.test(id)) return "tools";
   if (/^pro-[a-z0-9-]+$/.test(id)) return "pro";
   if (id === "ask") return "";
+  if (id === "plan" || /^pl-[a-z0-9-]+$/.test(id)) return "plan";
   return null;
 }
 
@@ -26,7 +28,7 @@ export function hrefFor(id, ed = "") {
   if (slug === null) return null;
   const base = `/${ed ? `${ed}/` : ""}${slug ? `${slug}/` : ""}`;
   const p = slug ? PAGES.pages[slug] : null;
-  return p && (id === p.head || id === p.sections[0]) ? base : `${base}#${id}`;
+  return (p && (id === p.head || id === p.sections[0])) || id === slug ? base : `${base}#${id}`;
 }
 
 /* An address from the site's root as a link from a page `depth` folders down, naming index.html: for previews that

@@ -4,8 +4,8 @@
 // vite-imagetools (see src/images.js), which also strips their EXIF and location data. Each local edition in
 // src/data/editions.json (/mallorca/) is index.html with that edition's changes (scripts/editions.mjs). The home page
 // and each section page in src/data/pages.json (/this-week/, /mallorca/this-week/…) are made from it too, as is the
-// page for each kind of work in src/data/work.json (/for/creative/, /mallorca/for/creative/…) and the Your apps page
-// (/your-apps/, src/yourapps.js) (scripts/pages.mjs).
+// page for each kind of work in src/data/work.json (/for/creative/, /mallorca/for/creative/…), the Your apps page
+// (/your-apps/, src/yourapps.js) and the plan page (/plan/, src/planpage.js) (scripts/pages.mjs).
 import { defineConfig } from "vite";
 import { imagetools } from "vite-imagetools";
 import { readFileSync } from "node:fs";
@@ -13,8 +13,9 @@ import { resolve, relative, dirname } from "node:path";
 import site from "./site.config.json" with { type: "json" };
 import EDITIONS from "./src/data/editions.json" with { type: "json" };
 import { applyEdition } from "./scripts/editions.mjs";
-import { homeFrom, pageFrom, workFrom, appsFrom } from "./scripts/pages.mjs";
+import { homeFrom, pageFrom, workFrom, appsFrom, planFrom } from "./scripts/pages.mjs";
 import { APPS_PATH } from "./src/yourapps.js";
+import { PLAN_PATH } from "./src/planpage.js";
 import { WORK } from "./src/work.js";
 import { PAGES, relativeHref } from "./src/pages.js";
 import { followHtml } from "./scripts/follow.mjs";
@@ -23,12 +24,12 @@ const root = import.meta.dirname;
 const EDS = Object.keys(EDITIONS.editions);
 const PAGE_KEYS = Object.keys(PAGES.pages);
 // Every page made from index.html: home, each section page, each kind of work's page, and each of those in each
-// edition. [path, edition, page, kind of work, Your apps]
+// edition. [path, edition, page, kind of work, which made page ("apps" or "plan")]
 const WORK_PAGES = Object.entries(WORK).map(([role, w]) => [`for/${w.slug}`, role]);
 const MADE = [["", "", ""], ...PAGE_KEYS.map(k => [k, "", k]), ...WORK_PAGES.map(([path, role]) => [path, "", "", role]),
   ...EDS.flatMap(e => [[e, e, ""], ...PAGE_KEYS.map(k => [`${e}/${k}`, e, k]), ...WORK_PAGES.map(([path, role]) => [`${e}/${path}`, e, "", role])]),
-  // The Your apps page (src/yourapps.js), on the site and in each edition.
-  [APPS_PATH, "", "", "", true], ...EDS.map(e => [`${e}/${APPS_PATH}`, e, "", "", true])];
+  // The Your apps page (src/yourapps.js) and the plan page (src/planpage.js), on the site and in each edition.
+  ...[["apps", APPS_PATH], ["plan", PLAN_PATH]].flatMap(([kind, at]) => [[at, "", "", "", kind], ...EDS.map(e => [`${e}/${at}`, e, "", "", kind])])];
 const madeFile = path => resolve(root, path, "index.html");
 
 const production = process.env.CONTEXT === "production";
@@ -71,12 +72,13 @@ function madePages() {
       handler(html, ctx) {
         const made = MADE.find(([path]) => ctx.filename === madeFile(path));
         if (!made) return html;
-        const [path, ed, page, role, apps] = made;
+        const [path, ed, page, role, kind] = made;
         let h = path === "" ? html : readFileSync(resolve(root, "index.html"), "utf8");
         if (ed) h = applyEdition(h, ed, EDITIONS.editions[ed]);
         const edition = ed ? { key: ed, name: EDITIONS.editions[ed].name, place: EDITIONS.editions[ed].place } : null;
         if (role) return workFrom(h, role, edition);
-        if (apps) return appsFrom(h, edition);
+        if (kind === "apps") return appsFrom(h, edition);
+        if (kind === "plan") return planFrom(h, edition);
         return page ? pageFrom(h, page, edition) : homeFrom(h, ed);
       },
     },

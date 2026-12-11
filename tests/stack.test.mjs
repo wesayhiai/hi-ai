@@ -189,14 +189,15 @@ test("the Your apps page: a landing, the four questions, the stack and how it's 
     assert.match(h, /<html lang="en"[^>]* data-page="your-apps">/);
     assert.ok(h.includes(`<title>Your apps | HI AI${ek ? ` ${EDITIONS.editions[ek].name}` : ""}</title>`), `${ek}: title`);
     for (const [id] of APPS_SECTIONS) assert.ok(h.includes(` id="${id}"`), `${ek}: #${id}`);
-    for (const id of ["yaRole", "yaPlace", "yaOut", "yaOffer", "yaSaid", "plan", "make"]) assert.ok(h.includes(` id="${id}"`), `${ek}: #${id}`);
+    for (const id of ["yaRole-other", "yaPlace-other", "yaOut", "yaOffer", "yaSaid"]) assert.ok(h.includes(` id="${id}"`), `${ek}: #${id}`);
+    assert.doesNotMatch(h, /<select/, `${ek}: buttons, not dropdowns (the owner: "the drop down is confusing")`);
     for (const [, id] of h.matchAll(/<a [^>]*?href="#([\w-]+)"/g)) assert.ok(h.includes(` id="${id}"`), `${ek}: #${id} isn't on the page`);
     const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), [], `${ek}: repeated ids`);
     assert.ok(h.includes(`href="${appsHref(ek)}"`) || h.includes(`href="/${ek ? `${ek}/` : ""}${APPS_PATH}/"`), `${ek}: the footer's editions point here`);
   }
   const mallorca = pages.find(([ek]) => ek === "mallorca")?.[1];
-  if (mallorca) assert.match(mallorca, /<option value="pm" selected>/, "the edition's place is picked to start with");
+  if (mallorca) assert.match(mallorca, /id="yaPlace-pm" value="pm" checked>/, "the edition's place is picked to start with");
   assert.equal([...appsSections().matchAll(/name="yaApp"/g)].length, APP_KEYS.length, "every app can be picked");
   assert.equal([...appsSections().matchAll(/name="yaPay"/g)].length, APP_KEYS.filter(k => !S.apps[k].payOnly).length, "I pay for it, on each app with a free plan");
   assert.match(appsSections(), /Not tried it yet[\s\S]*Dabbled a bit[\s\S]*Use it most weeks/, "the plain answers, as in the plan");
@@ -241,6 +242,8 @@ test("every plan ends with a Your apps card, built from the apps they pay for", 
   assert.match(card, /<h2 class="ph">Your apps<\/h2>/);
   assert.match(card, /href="\/mallorca\/your-apps\/"/);
   assert.match(planCardHtml(planNote({ role: "dev", place: "uk", tools: [], budget: "0", experience: "never" }), "/your-apps/"), /Tell us which apps you use/);
-  const main = read("src/main.js");
-  assert.match(main, /h \+= planCardHtml\(apps, fromHere\(appsHref\(ED\?\.key\)\)\);\n {2}h \+= `<div class="actions">/);
+  // The plan from the answers alone, on the plan page, ends with it (src/planpage.js rulesHtml).
+  const page = read("src/planpage.js");
+  assert.match(page, /apps: planCardHtml\(note, links\.apps \?\? "#"\)/);
+  assert.match(page, /h \+= apps;\n {2}return \{ html: h, text: planText\(p\) \};/);
 });

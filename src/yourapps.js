@@ -5,6 +5,7 @@
 // loads; the page script fills the stack as people answer. Nothing is sent anywhere, logged or kept.
 // Everything above mountYourApps is pure (data in, HTML text out), so the build and the tests share it.
 import ROLES from "./data/roles.json" with { type: "json" };
+import W from "./data/work.json" with { type: "json" };
 import LOCAL from "./data/local.json" with { type: "json" };
 import OPTIONS from "./data/options.json" with { type: "json" };
 import { STACK as S, checkStackAnswers, buildStack } from "./plan/stack.js";
@@ -40,11 +41,13 @@ export function appsLanding(mark) {
 const chip = (name, type, value, text, checked, id = `${name}-${value}`) =>
   `<label><input type="${type}" name="${name}" id="${id}" value="${esc(value)}"${checked ? " checked" : ""}><span>${esc(text)}</span></label>`;
 
-/* The four questions, the stack under them and how it's built. place: the edition's place, picked to start with. */
+/* The four questions, the stack under them and how it's built. place: the edition's place, picked to start with. Every
+   question is buttons, the work in the pills' own words (11 Dec 2026, with the plan page: "the drop down is
+   confusing"). */
 export function appsSections({ place = "" } = {}) {
   const head = (h, dek) => `  <div class="sechead"><h2>${h}</h2><p class="dek">${dek}</p></div>\n`;
-  const roles = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === "other" ? " selected" : ""}>${esc(r.label)}</option>`).join("");
-  const places = Object.entries(LOCAL.places).map(([k, v]) => `<option value="${k}"${k === (place || "other") ? " selected" : ""}>${esc(v)}</option>`).join("");
+  const roles = [...Object.entries(W.work).map(([k, w]) => [k, w.chip]), ["other", "Something else"]].map(([k, t]) => chip("yaRole", "radio", k, t, k === "other")).join("");
+  const places = Object.entries(LOCAL.places).map(([k, v]) => chip("yaPlace", "radio", k, v, k === (place || "other"))).join("");
   const groups = S.groups.map(g => `<div class="yagrp"><p class="yagn">${esc(g.name)}</p><ul class="yaapps">${g.apps.map(k => {
     const app = S.apps[k];
     const pay = app.payOnly ? `<span class="yapay yaonly">Paid plans only</span>`
@@ -62,8 +65,9 @@ export function appsSections({ place = "" } = {}) {
   return [
     `<section class="wsec ya" id="ya-ask">\n${head("Tell us four things", "Your stack changes as you answer. Nothing leaves your device, and nothing is kept.")}`
       + `<div class="yaform card">\n`
-      + `  <fieldset class="q"><legend><span class="n">1</span>Your work, and where you do it</legend><div class="yasel">`
-      + `<label for="yaRole">Your work</label><select id="yaRole">${roles}</select><label for="yaPlace">Where you work</label><select id="yaPlace">${places}</select></div></fieldset>\n`
+      + `  <fieldset class="q"><legend><span class="n">1</span>Your work, and where you do it</legend>`
+      + `<fieldset class="plsub"><legend>Your work</legend><div class="chips">${roles}</div></fieldset>`
+      + `<fieldset class="plsub"><legend>Where you work</legend><div class="chips">${places}</div></fieldset></fieldset>\n`
       + `  <fieldset class="q"><legend><span class="n">2</span>The apps you use <span class="hint">pick any, and tick the ones you pay for, even if work pays</span></legend>\n${groups}\n  </fieldset>\n`
       + `  <fieldset class="q"><legend><span class="n">3</span>What you’d spend on top, each month</legend><div class="chips">${budgets}</div></fieldset>\n`
       + `  <fieldset class="q"><legend><span class="n">4</span>Where you’ve got to with AI</legend><div class="chips">${levels}</div></fieldset>\n`
@@ -82,10 +86,11 @@ function sources(x) {
   return `<p class="yaso">${x.shown ? `Shown: ${esc(x.shown)}. ` : ""}${links}. Checked ${esc(dayLabel(x.date))}.</p>`;
 }
 
-/* One app or feature, with what it's for, who gets it or its price, one Keep in mind and its sources. */
-function tile(x) {
+/* One app or feature, with what it's for, who gets it or its price, one Keep in mind and its sources. The plan page
+   (src/planpage.js) shows the same tiles, with the assistant's own line in place of what it's for (.yause). */
+export function tile(x) {
   const top = x.tag || x.status ? `<p class="yain">${x.tag ? esc(x.tag) : ""}${x.status ? ` <span class="yast">${esc(x.status)}</span>` : ""}</p>` : "";
-  return `<div class="yat">${top}<p class="yanm">${esc(x.name)}</p><p>${esc(x.use)}</p>`
+  return `<div class="yat">${top}<p class="yanm">${esc(x.name)}</p><p class="yause">${esc(x.use)}</p>`
     + `<p class="yawho"><b>${esc(x.whoLabel)}:</b> ${esc(x.who)}</p><p class="yakm"><b>Keep in mind:</b> ${esc(x.keep)}</p>${sources(x)}</div>`;
 }
 
@@ -153,9 +158,10 @@ export function mountYourApps({ work = "", place = "", showUnset = false } = {})
   const out = $("yaOut");
   if (!out) return () => {};
   let placeTouched = false;
-  if (work && Object.hasOwn(ROLES, work)) $("yaRole").value = work;
-  if (place && Object.hasOwn(LOCAL.places, place)) $("yaPlace").value = place;
   const checked = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+  const pick = (name, v) => { const i = $(`${name}-${v}`); if (i) i.checked = true; };
+  if (work && Object.hasOwn(ROLES, work)) pick("yaRole", work);
+  if (place && Object.hasOwn(LOCAL.places, place)) pick("yaPlace", place);
   function render() {
     const paid = new Set(checked("yaPay"));
     for (const p of document.querySelectorAll('input[name="yaPay"]')) {
@@ -164,7 +170,7 @@ export function mountYourApps({ work = "", place = "", showUnset = false } = {})
       if (!on) p.checked = false;
     }
     const r = checkStackAnswers({
-      role: $("yaRole").value, place: $("yaPlace").value, budget: checked("yaBudget")[0] ?? "0", experience: checked("yaExp")[0] ?? "never",
+      role: checked("yaRole")[0] ?? "other", place: checked("yaPlace")[0] ?? "other", budget: checked("yaBudget")[0] ?? "0", experience: checked("yaExp")[0] ?? "never",
       apps: checked("yaApp").map(key => ({ key, paid: paid.has(key) })),
     });
     if (!r.ok) return;
@@ -181,13 +187,13 @@ export function mountYourApps({ work = "", place = "", showUnset = false } = {})
     $("yaSaid").textContent = `Your stack: ${s.already.length} already in your apps, ${s.free.length} free to add, ${s.paid ? "one paid step" : "no paid step"}.`;
   }
   $("ya-ask").addEventListener("change", e => {
-    if (e.target.id === "yaPlace") placeTouched = true;
+    if (e.target.name === "yaPlace") placeTouched = true;
     render();
   });
   render();
   return v => {
     if (placeTouched || !Object.hasOwn(LOCAL.places, v)) return;
-    $("yaPlace").value = v;
+    pick("yaPlace", v);
     render();
   };
 }

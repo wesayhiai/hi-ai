@@ -99,7 +99,8 @@ export function workSectionsFor(role) {
   return [...(WORK[role]?.disciplines ? [["w-crafts", "Every craft"]] : []), ...WORK_SECTIONS, ...pro];
 }
 
-/* The landing of a page for a kind of work: its heading, its craft and links to the sections below. No switcher to
+/* The landing of a page for a kind of work: its heading, its craft, a way into the plan page with this work picked
+   (the page keeps the work for the visit, src/main.js showWork) and links to the sections below. No switcher to
    the other kinds of work (the owner, 8 Dec 2026: "remove this from the landing of the individual sector pages").
    mark: the split circle. A kind of work with a photo (roles.json "images") shows it beside the heading, with the
    circle on its corner: the slot has its shape from the start, and the page script fills it (src/images.js). */
@@ -111,6 +112,7 @@ export function workLanding(role, mark) {
   return `<div class="wrap wide">\n<section class="land wland" aria-labelledby="pageH">\n  <div class="landt">\n`
     + `    <p class="dk">Your work</p>\n    <h1 id="pageH">Your ${esc(w.skills)} skills, <mark>supported by AI.</mark></h1>\n`
     + `    <p class="lede">${esc(r.craft)} That stays yours. Here’s where AI can support it.</p>\n`
+    + `    <p class="wplan"><a class="btn blue sm" href="#plan" data-go="plan">Get a plan for this work</a></p>\n`
     + `    <nav class="landl" aria-label="On this page">${workSectionsFor(role).map(([id, t]) => `<a href="#${id}" data-go="${id}">${t}</a>`).join("")}</nav>\n`
     + `  </div>\n  ${side}\n</section>\n</div>\n`;
 }
@@ -173,6 +175,6 @@ export function workSections(role, { to, place = "" }) {
       + guards.map(g => `  <div class="tile${g.own ? " keep" : ""}"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`
         + (g.link ? `<p class="glink">${ext(g.link.url, `${esc(g.link.name)}${NEW_TAB}`)}</p>` : "") + "</div>").join("\n") + "\n</div>\n</section>",
     `<section class="wsec" id="w-prompts">\n${head("Prompts for your week", "One for each job above. Paste it into any free assistant and swap the [brackets] for your own words.")}<div class="cgrid two">\n${tries}\n</div>\n`
-      + `<div class="wcta"><p>Want a plan for your exact week? Tell us about it in a sentence.</p><button class="btn blue" type="button" data-ask="">Tell us your situation</button></div>\n</section>`,
+      + `<div class="wcta"><p>Want a plan for your exact week? Four quick answers.</p><a class="btn blue" href="#plan" data-go="plan">Get a plan for this work</a></div>\n</section>`,
   ].join("\n\n");
 }

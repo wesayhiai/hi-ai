@@ -1,16 +1,18 @@
 // The section pages (src/data/pages.json, 8 Dec 2026): each dashboard tile and bar stop has a page of its own with a
-// landing, made from index.html by scripts/pages.mjs, and the home page keeps only the headline, the dashboard, the
-// plan and the weekly email. These check the pages are complete, every link lands, and the kinds of work under the
-// headline match roles.json.
+// landing, made from index.html by scripts/pages.mjs, and the home page keeps only the headline, the dashboard and the
+// weekly email. The plan has a page of its own (/plan/, 11 Dec 2026), as does Your apps. These check the pages are
+// complete, every link lands, and the kinds of work under the headline match roles.json.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { homeFrom, pageFrom, workFrom } from "../scripts/pages.mjs";
+import { homeFrom, pageFrom, workFrom, planFrom } from "../scripts/pages.mjs";
 import { applyEdition } from "../scripts/editions.mjs";
 import { PAGES, pageOf, hrefFor, relativeHref } from "../src/pages.js";
 import EDITIONS from "../src/data/editions.json" with { type: "json" };
 import ROLES from "../src/data/roles.json" with { type: "json" };
 import { WORK, workHref } from "../src/work.js";
+import { planHref } from "../src/planpage.js";
+import { appsHref } from "../src/yourapps.js";
 
 const read = p => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const src = read("index.html");
@@ -19,16 +21,18 @@ const EDS = Object.entries(EDITIONS.editions);
 const ROLE_KEYS = Object.keys(WORK);
 // Every page the build makes: [label, html, page key, edition key]. A kind of work's page has no page key.
 const BUILT = [["home", homeFrom(src), "", ""], ...KEYS.map(k => [k, pageFrom(src, k), k, ""]),
-  ...ROLE_KEYS.map(r => [workHref(r), workFrom(src, r), "", ""])];
+  ...ROLE_KEYS.map(r => [workHref(r), workFrom(src, r), "", ""]), [planHref(), planFrom(src), "", ""]];
 for (const [ek, ed] of EDS) {
   const e = applyEdition(src, ek, ed), edition = { key: ek, name: ed.name, place: ed.place };
   BUILT.push([`${ek} home`, homeFrom(e, ek), "", ek], ...KEYS.map(k => [`${ek}/${k}`, pageFrom(e, k, edition), k, ek]),
-    ...ROLE_KEYS.map(r => [workHref(r, ek), workFrom(e, r, edition), "", ek]));
+    ...ROLE_KEYS.map(r => [workHref(r, ek), workFrom(e, r, edition), "", ek]), [planHref(ek), planFrom(e, edition), "", ek]);
 }
 // Paths a link may go to: home, each page, each kind of work's, each edition's, and the other pages.
-const PATHS = new Set(["/", "/how-it-works/", "/privacy/", ...KEYS.map(k => `/${k}/`), ...ROLE_KEYS.map(r => workHref(r))]);
+const PATHS = new Set(["/", "/how-it-works/", "/privacy/", ...KEYS.map(k => `/${k}/`), ...ROLE_KEYS.map(r => workHref(r)), planHref(), appsHref()]);
 for (const [ek] of EDS) {
   PATHS.add(`/${ek}/`);
+  PATHS.add(planHref(ek));
+  PATHS.add(appsHref(ek));
   for (const k of KEYS) PATHS.add(`/${ek}/${k}/`);
   for (const r of ROLE_KEYS) PATHS.add(workHref(r, ek));
 }
@@ -63,17 +67,21 @@ test("hrefFor gives each part's page, and relativeHref the same from a folder do
   assert.equal(hrefFor("ask"), "/#ask");
   assert.equal(hrefFor("ask", "mallorca"), "/mallorca/#ask");
   assert.equal(hrefFor("nothing-here"), null);
+  assert.equal(hrefFor("plan"), "/plan/", "the plan is a page of its own");
+  assert.equal(hrefFor("plan", "mallorca"), "/mallorca/plan/");
+  assert.equal(hrefFor("pl-how"), "/plan/#pl-how");
   assert.equal(relativeHref("/this-week/", 0), "this-week/index.html");
   assert.equal(relativeHref("/good-to-know/#news", 2), "../../good-to-know/index.html#news");
   assert.equal(relativeHref("/", 1), "../index.html");
   assert.equal(relativeHref("https://example.com/", 1), "https://example.com/");
 });
 
-test("the home page keeps the headline, the dashboard, the plan and the weekly email, and nothing under them", () => {
-  /** The sections live on their pages now; the home page links to them. The try prompts stay as a template for TRY. */
+test("the home page keeps the headline, the dashboard and the weekly email, and nothing under them", () => {
+  /** The sections live on their pages now; the home page links to them. The try prompts stay as a template for TRY.
+      The plan and the answers sheet moved to the plan page (11 Dec 2026). */
   const home = BUILT[0][1];
-  for (const id of ["dash", "steps", "plan", "aisec", "newsletter"]) assert.ok(home.includes(` id="${id}"`), `#${id}`);
-  for (const id of ["weekly", "listen", "learn", "latest-tools", "communities", "local", "pledge", "worries", "news", "help"]) {
+  for (const id of ["dash", "steps", "sit", "newsletter"]) assert.ok(home.includes(` id="${id}"`), `#${id}`);
+  for (const id of ["plan", "aisec", "ov", "plForm", "weekly", "listen", "learn", "latest-tools", "communities", "local", "pledge", "worries", "news", "help"]) {
     assert.ok(!home.includes(` id="${id}"`), `#${id} should be on its page`);
   }
   const tpl = home.match(/<template id="tryTpl">([\s\S]*?)<\/template>/)?.[1] ?? "";
@@ -115,7 +123,7 @@ test("the kinds of work under the headline are the roles, in place of the line",
   const works = [...src.matchAll(/data-work="([\w-]+)"/g)].map(m => m[1]);
   assert.deepEqual(works, Object.keys(ROLES).filter(k => k !== "other"));
   const main = read("src/main.js");
-  for (const f of ["function pickWork", "function showWork", "sessionStorage.setItem(WORK_KEY", "renderDTry(work)", "a.role = work || \"other\""]) {
+  for (const f of ["function pickWork", "function showWork", "sessionStorage.setItem(WORK_KEY", "renderDTry(work)", "role: work || \"other\""]) {
     assert.ok(main.includes(f), `main.js: ${f}`);
   }
 });

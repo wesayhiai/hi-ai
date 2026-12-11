@@ -31,7 +31,9 @@ button that sat there is removed for now (the owner, 7 Dec 2026). The site is mu
 
 Also on 6 Dec 2026 the home page was rebuilt around one question box, like opening a chat: "What's your situation?".
 The visitor types a sentence or two in any language and the page tailors itself (see "The situation box" below). The
-question sheet is still there, behind "Answer a few quick questions" and "Change my answers".
+question sheet is still there, behind "Answer a few quick questions" and "Change my answers". Since 11 Dec 2026 (branch
+`claude/plan-page`, not live) the sheet, the plan under the card and the written plan are gone: the card's sentence
+goes to the plan page, which asks with buttons and has an assistant (see "The plan page and its assistant").
 
 Built from a single-file prototype on 6 Dec 2026. The prototype is kept at `docs/prototype.html` and the original
 handoff at `docs/handoff.md`; read the handoff for the tone rules and the full task list.
@@ -59,7 +61,9 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/data/sources.json`, `scripts/refresh.mjs`, `docs/refresh.md` | The weekly refresh: the trusted sources per kind of work, the script that reads their feeds and reports what's stale (`content/inbox/<date>.json`, not committed), and the runbook the Sunday session follows (see "Keeping it current"). |
 | `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, with ai support", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
-| `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
+| `src/main.js` | Every page's behaviour: the home card (its sentence goes to the plan page), the weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder; it mounts Your apps and the plan page. |
+| `src/planpage.js` | The plan page (`/plan/`): its sections (`planLanding()`, `planSections()`), the plan from the answers alone (`rulesHtml()`), the assistant's plan (`renderWritten()`, text only), and `mountPlanPage()`. |
+| `src/plan/assist.js` | The plan assistant, pure: what a request may hold (`checkAssistRequest()`), ask or write (`stage()`), what Claude may build on (`grounding()`), the prompt and schema, and `readAssist()`, which checks every reply. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
 | `src/pro.js`, `src/data/pro.json`, `pro/` (and `mallorca/pro/`) | "I’m a pro: keep me in the know": one "Did you know" per AI release in the apps each kind of work uses (`proList()`, `proFor()`, `proCard()`, `proMini()`, `proSection()`). Its page is a stub like the others. See "Keep me in the know". |
 | `src/images.js` | Image slots: builds the `<img>` with a srcset from `src/images/`, or a placeholder; fills the HTML's `data-img` slots. |
@@ -71,12 +75,13 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
 | `src/font-fallbacks.css` | Stand-ins for Figtree while it loads (see "No jump when the fonts arrive"). Made by `scripts/font-fallbacks.mjs`; don't edit by hand. |
-| `netlify/functions/plan.mts` | `POST /api/plan`: the written plan. |
+| `netlify/functions/assist.mts` | `POST /api/assist`: the plan page's assistant. |
+| `netlify/functions/plan.mts` | `POST /api/plan`: the written plan. No page calls it since the plan page; removing it is the owner's call. |
 | `netlify/functions/status.mts` | `GET /api/status`: what every page asks on load (are the AI calls on, and a place guess). Its own function so its limit is its own. |
-| `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
+| `netlify/functions/situation.mts` | `POST /api/situation`: the box. No page calls it since the plan page (the card's sentence is read in the browser); removing it is the owner's call. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
 | `netlify/lib/counts.mjs`, `scripts/counts.mjs` | The daily counts of plans and situations (Netlify Blobs), and the owner's table of them. See "Counting (no cookies)". |
-| `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
+| `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans, 4,000 situations and 3,000 assistant calls a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
 | `tests/` | Engine and situation tests, `/api/plan`, `/api/status` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
@@ -91,6 +96,8 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
   headless Chrome with the live CSP. Exit 1 at 0.01 or more. `--font-delay=800` holds the fonts back like a slow
   connection; `--reduced-motion`; or name the paths (`/privacy/`). Needs playwright-core (`PLAYWRIGHT_CORE`, by
   default the copy in launch-service's install UI) and Playwright's Chrome.
+- In a git worktree, `netlify dev` builds the functions from the main checkout, not the worktree (seen 11 Dec 2026: a
+  new function didn't load). Pass `--functions "$PWD/netlify/functions"` when previewing a worktree.
 - Preview: start `hi-ai` with the preview tools (`~/Sites/.claude/launch.json`, port 4340). It builds, then serves
   `dist/` through `netlify dev` with the live headers and CSP, and both APIs answered by the fake API (it reads the
   box with the word list, so the preview reacts to what you type). If another session already has 4340, the preview
@@ -98,6 +105,9 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - `npm run dev`: Vite alone, for quick page edits (no API; the dev server's inline styles are fine there).
 
 ## The written plan (`/api/plan`)
+
+Since the plan page (11 Dec 2026) no page calls `/api/plan` or `/api/situation`; both stay until the owner says to
+remove them, so nothing on other branches breaks. The notes below describe them as they were.
 
 - The written plan comes back in the language the visitor picks (`language`, from `options.json`; the picker starts
   on the browser's language). The plan it grounds on stays in English for now.
@@ -608,6 +618,49 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   widths still wrap differently in the stand-ins; of the common phone and desktop widths only Hospitality at 360px and
   Managing people at 390/393px, as before.
 
+## The plan page and its assistant (11 Dec 2026)
+
+The owner: "THE GET A FREE PLAN IS PRETTY GENERIC, especially if you use ai alot. it needs a specific plan page too
+the drop down is confusing. I think there should maybe be some ai assistant for the plan page for more unique
+answers". Proposed in the private artifact 2bmB7vzLGy43vmeKT3uKZL; built on branch `claude/plan-page` (on Your apps,
+`claude/your-apps-3d0714`, with "In the know" merged), to go live together with version E on the owner's yes.
+
+- `/plan/` (and `/mallorca/plan/`): its own page, made by `planFrom()` in `scripts/pages.mjs` like Your apps. Its
+  first section's id is `plan`, so `#plan` from anywhere (`src/pages.js`) goes there. Ways in: the home card (Next
+  keeps the sentence in `sessionStorage` under `hiaiPlanText` for the plan page to read once, never in the address),
+  "Get my free plan" under Questions people ask, the nudge, the house ad, a button at the top and the foot of every
+  work page, and the old `/#get-plan` link.
+- Four questions, all buttons (no `<select>` on the page or on Your apps; a test checks): your work (the pills' own
+  words, plus Something else) and whether you work, are starting out or run a business (then team size); how much
+  you use AI now (the plain answers; new, novice and pro stay internal); which apps you use, with "I pay for it", and
+  what you'd spend on top (`stack.json` budgets); what you want to get done first, with E's six jobs for the work as
+  ideas that fill it and put that job first. Where they work shows as a line with Change. The sentence from the card
+  is read with the word list in the browser and picks what it can; a line says what it picked.
+- "Make my plan" shows the plan from the answers alone at once (`rulesHtml()`: E's jobs, prompts, guardrails, four
+  weeks, help near you and the Your apps card). Then, if `/api/status` says the AI is on, the assistant asks one
+  follow-up (new) or two (novice and pro may write after one), with tap answers and a box, and writes the plan in
+  its place; the first plan moves behind "The plan from your answers alone". Two changes ("Shorter, in Spanish…")
+  and the plan is final. At most five calls a plan. Every failure keeps the first plan and says why in a line.
+- The written plan: a title, two lines on what they bring, Your skills, the job it builds on, **Start with what you
+  have** (tiles from our lists, by id: the same stack Your apps builds, plus What's new items for pros), four weeks
+  (new and novice) or a workflow (pro), a prompt to copy, checks, the words used, apps we haven't checked (by name
+  only), spend on top (from our lists) and help near them. Copy my plan copies it as text with the sources.
+- `/api/assist` (`netlify/functions/assist.mts`): POST `{answers, goal, job, turns, changes}`, checked by
+  `checkAssistRequest()` (unknown fields, a job that isn't theirs, too many follow-ups for the level or too many
+  changes: 400). The server rebuilds the facts (`grounding()`) and the prompt; the visitor's words are fenced and the
+  system text is the same for everyone at a level. Structured output with a fixed schema (no length keywords);
+  `readAssist()` drops unknown ids and words, any sentence with a link, address, markup or price (a prompt's
+  `[PRICE]` stays), caps every list, and refuses a plan with no title or under two steps. The page sets every word
+  the assistant wrote with `textContent`, with its `lang`.
+- The reply is JSON at the end of a stream that sends a space every 2 s while Claude works, so a slow write doesn't
+  time out; a call stops after 25 s; a visitor who leaves stops it. Failures before the reply: 429 busy/limit, 502,
+  503 off; after it started: `{error: "cut"}`.
+- Guards as the other calls: 10/min per IP, same-site Origin, JSON only, an 8 KB body, `max_tokens` 2500
+  (`assistMaxTokens`), its own daily count (`dailyAssistCap`, 3,000 calls, about 600 plans; env
+  `AI_DAILY_ASSIST_CAP`) and the shared money caps. Nothing the visitor typed is logged; a test checks.
+- Tests: `assist.test.mjs` (the core), `assist-api.test.mjs` (the function against the fake, which asks and writes
+  like Claude would), `planpage.test.mjs` (the page, and the page script in jsdom).
+
 ## Your apps (11 Dec 2026)
 
 The owner: "a service that explains and builds tech stacks for people around their situation, apps used and
@@ -653,12 +706,13 @@ open decisions. Built on version E (`claude/home-flow-4c2e71`), on branch `claud
   books or not. `offer.price` and `offer.length` are null: previews and local builds show "€[set]" and a button that
   says booking isn't open (`__SHOW_UNSET__`); a live build leaves the offer out until they're set. A labelled
   sponsor on the page: not yet.
-- Every plan ends with a "Your apps" card (`planCardHtml()` in `main.js` `build()`): the AI already in the apps the
+- Every plan from the answers alone ends with a "Your apps" card (`planCardHtml()`, from `rulesHtml()` in `src/planpage.js`): the AI already in the apps the
   plan's sheet says they pay for (Adobe, Microsoft 365, Google, Canva; "Xero or QuickBooks" and "a paid AI
   assistant" don't say which, so the card asks on the page), and a link to the page. The copied plan adds a
   YOUR APPS line.
-- Nothing links to the page yet but the plan's card. Where else it goes (the dashboard, the Tools page, the bar) is
-  the owner's call.
+- Links to the page: the plan's card and the written plan's "Build your stack of apps". Where else it goes (the
+  dashboard, the Tools page, the bar) is the owner's call. Its first question is buttons too since the plan page
+  (the owner: "the drop down is confusing").
 - When version E and "In the know" (`claude/happy-bhabha-59c923`) merge, this branch's changes to `main.js`,
   `styles.css`, `vite.config.js`, `scripts/pages.mjs` and this file are small additions at the end or beside the
   work pages; "In the know" adds a `pro` page in the same files, so expect conflicts only where both add a line.
@@ -683,13 +737,13 @@ lower, the page leads with "Start here", "Try it" and local help; it never says 
   last; nothing is hidden. The main site keeps the editor's order, so local stories sit at the end of
   `stories.json`. A test checks each edition has at least one story from its own place.
 - On an edition, the place starts on the edition's and the visitor's location never changes it (they can). The
-  rest of the page (plan, sheet, written plan) is the same code.
+  rest of the page, and the plan page, are the same code.
 - Ads can be meant for editions: `"editions": ["mallorca"]`. They show only there, before ads that run everywhere
   (paid still before house). `house-balearics` is the Mallorca one. Dealing also avoids two ads to the same place
   on one page while there's a choice.
 - On the main site, a visitor the server places in the Balearics gets one note, once a session: "In Mallorca? There's
   an edition for the island…" with a link and "Stay here". Nobody is redirected. It's fixed in place (no layout
-  shift) and never shows over the sheet or the nudge.
+  shift) and never shows over the nudge.
 - Draft copy for the owner to check: the Mallorca lede ("Tell us about your work in Spanish, Catalan, English,
   German or any language. We'll show you where AI can help, and where to find help on the island."), the five example chips (Spanish,
   Catalan, English, German, Spanish) and the house ad ("Help on the island").
@@ -817,6 +871,10 @@ know sharing the latest release for figma, xero or whatever the industry apps or
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
 - Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
   to write to the three `askFirst` groups (needs the contact email first).
+- The plan page: go live with version E (agreed 11 Dec 2026: together, on the owner's yes); remove `/api/plan` and
+  `/api/situation`; "Most weeks, in my work" as the top level's words; the daily assistant cap (3,000 calls); a
+  voice read of the assistant's rules with the tone session; whether "Help near you"'s place picker (the one
+  dropdown left, on /near-you/) becomes buttons too.
 - Your apps: the set-up prices and session lengths for each level, and the stack check's price; whether people book
   on HI AI or on Not Bad Studio's site; where else the page is linked from; the labelled sponsor (not yet).
 

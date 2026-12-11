@@ -3,10 +3,10 @@
   {
    "id": "house-situation",
    "sponsor": "HI AI",
-   "link": "#ask",
+   "link": "#plan",
    "tone": "blue",
-   "headline": "What’s your situation?",
-   "text": "Tell us in a sentence or two. Get a free plan for your work.",
+   "headline": "Want a plan for your work?",
+   "text": "Four quick answers, and a free plan built around them.",
    "cta": "Start",
    "images": {}
   },

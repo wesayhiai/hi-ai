@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { planSections } from "../src/planpage.js";
 
 const V = JSON.parse(fs.readFileSync(new URL("../src/data/videos.json", import.meta.url), "utf8"));
 const PLAYLIST = /^https:\/\/www\.youtube\.com\/playlist\?list=PL[\w-]+$/;
@@ -40,18 +41,17 @@ test("the words follow the tone rules", () => {
   assert.doesNotMatch(all, /zero to hero|game.?chang|supercharg|unlock/i);
 });
 
-test("the home page has the video section, a bar link to it and the three questions up top", () => {
+test("the home page has the video section, a bar link to it and the sentence box up top", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /<section class="learn" id="learn"/);
   assert.match(html, /<div class="vgrid" id="videos"><\/div>/);
   assert.match(html, /<a href="#learn" data-go="learn">Videos<\/a>/);
-  // Either the three dropdowns (versions A and B) or the three steps (version C) ask work, stage and AI use.
-  const ids = html.includes('id="steps"') ? ["steps", "stepN", "s2q", "s3q", "s4q"] : ["pkRole", "pkAud", "pkExp", "pkOut"];
-  for (const id of ids) assert.match(html, new RegExp(`id="${id}"`), id);
-  if (html.includes('id="steps"')) {
-    for (const k of ["early", "person", "owner"]) assert.match(html, new RegExp(`data-aud="${k}"`), k);
-    for (const k of ["never", "dabbled", "weekly"]) assert.match(html, new RegExp(`data-exp="${k}"`), k);
-  }
+  // The card is the sentence only; the plan page asks work, stage and AI use, with buttons (11 Dec 2026).
+  for (const id of ["steps", "ask", "sit", "send"]) assert.match(html, new RegExp(`id="${id}"`), id);
+  for (const id of ["s2q", "s3q", "s4q", "pkRole", "ov"]) assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
+  const plan = planSections();
+  for (const k of ["early", "person", "owner"]) assert.match(plan, new RegExp(`name="plAud" id="plAud-${k}"`), k);
+  for (const k of ["never", "dabbled", "weekly"]) assert.match(plan, new RegExp(`name="plExp" id="plExp-${k}"`), k);
   // YouTube is linked, never embedded.
   assert.doesNotMatch(html, /youtube(-nocookie)?\.com\/embed/);
 });

@@ -1,4 +1,4 @@
-// Calling Claude for /api/plan and /api/situation: the settings (ai.config.json plus the environment variables that override it), the
+// Calling Claude for /api/assist, /api/plan and /api/situation: the settings (ai.config.json plus the environment variables that override it), the
 // client, and what a call cost. Adapted from Shake It Local's helper.
 //
 // Environment (Netlify, scope Functions):
@@ -8,7 +8,8 @@
 //   AI_MONTHLY_CAP_USD   overrides the monthly spend cap (US$).
 //   AI_DAILY_PLAN_CAP    overrides how many plans a day, at most.
 //   AI_DAILY_SITUATION_CAP  overrides how many situations (the home page box) a day, at most.
-//   AI_OFF               "1" turns both AI calls off; the rest of the site is unaffected.
+//   AI_DAILY_ASSIST_CAP  overrides how many plan assistant calls (/api/assist) a day, at most.
+//   AI_OFF               "1" turns every AI call off; the rest of the site is unaffected.
 
 import Anthropic from "@anthropic-ai/sdk";
 import base from "../../ai.config.json" with { type: "json" };
@@ -28,6 +29,7 @@ export function settings(env = process.env) {
     monthlyCapUsd: num(env.AI_MONTHLY_CAP_USD, base.monthlyCapUsd),
     dailyPlanCap: num(env.AI_DAILY_PLAN_CAP, base.dailyPlanCap),
     dailySituationCap: num(env.AI_DAILY_SITUATION_CAP, base.dailySituationCap),
+    dailyAssistCap: num(env.AI_DAILY_ASSIST_CAP, base.dailyAssistCap),
     apiKey,
     baseURL: env.ANTHROPIC_BASE_URL || undefined,
     off,
