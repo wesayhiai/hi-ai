@@ -179,6 +179,39 @@ test("every kind of work has six jobs in its own words, each with a ready prompt
   assert.doesNotMatch(JSON.stringify(ROLES), BANNED);
 });
 
+test("what your skills bring reads as what people are good at, in the site's voice", () => {
+  /** The owner, 12 Dec 2026: the "Your skills" lines read "really mundane", a list of duties. They now say what someone
+      is good at in that job and what clients, guests or the team value them for. Every one (each job's craft, each
+      kind of work's craft under its heading and Creative's crafts) is one short line that fits the card, ends in a
+      full stop with curly apostrophes, keeps people as the subject, and never makes AI a tool, a partner or a coach
+      or promises with "will". */
+  const lines = [
+    ...Object.entries(ROLES).flatMap(([k, r]) => [[k, r.craft], ...r.tasks.map(t => [`${k}: ${t.title}`, t.craft])]),
+    ...WORK.designer.disciplines.map(d => [`Creative craft: ${d.name}`, d.skills]),
+  ];
+  for (const [where, line] of lines) {
+    assert.ok(line.length <= 90, `${where}: short enough for the card (${line.length})`);
+    assert.match(line, /\.$/, `${where}: ends in a full stop`);
+    assert.doesNotMatch(line, /'/, `${where}: curly apostrophes`);
+    assert.doesNotMatch(line, /^AI\b/, `${where}: the line is about the person, not AI`);
+    assert.doesNotMatch(line, /\b(tools?|partner|coach\w*|teammate|sidekick|know-how|will)\b/i, `${where}: "${line}"`);
+  }
+});
+
+test("no job makes AI a person: no partner, tutor or coach in a title, an AI line or a free way in", () => {
+  /** AI isn't a person (CLAUDE.md, "Brand voice"). The owner, 12 Dec 2026, renamed "A practice partner for learners",
+      "An honest editor for your drafts" and "A patient tutor for any new skill", and the free ways in that called a
+      free assistant "a study partner" or "a patient tutor" went with them. A ready prompt may still ask an assistant
+      to act a part ("Act as a patient tutor for…"): that's the reader's instruction, not how we describe AI. */
+  for (const [k, r] of Object.entries(ROLES)) {
+    for (const t of r.tasks) {
+      for (const part of [t.title, t.ai, t.free]) {
+        assert.doesNotMatch(part, /\b(partner|tutor|coach\w*|teammate|sidekick)\b/i, `${k}: "${part}"`);
+      }
+    }
+  }
+});
+
 test("a kind of work's page: a week in it, every prompt, and how others do it", () => {
   /** Three moments from a real week sit above the jobs; the prompts section has one per job; the others section is
       there even before its stories are. */

@@ -643,6 +643,22 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   first three and the page shows for all six. The plan still picks four by time sink. The parity test swaps
   `roles.json` into the prototype before comparing, so the prototype stays the reference for ranking, tools,
   guardrails, weeks and local help, not for the jobs' words.
+- Each job's `craft` is its "Your skills" line: what someone is good at in that job and what clients, guests or the
+  team value them for ("A nose for the line that doesn’t add up, and a sign-off clients can rely on."), never a list
+  of duties (the owner, 12 Dec 2026: the old lines were "really mundane"; they picked the direction from the preview
+  https://claude.ai/artifact/EcsAUehBNxVz2UeYHeqjrQ, "Yes, do them all"). Show it, don't announce it: a moment of the
+  skill, not praise. Each is a phrase that reads after the "Your skills" label and after "Stays yours:" (the page's
+  prompts lowercase its first letter), up to 90 characters so the quick start's card never grows, with people as the
+  subject and safety kept as part of the skill where it matters (allergy answers, certifying work, checking facts,
+  names out of AI apps). The same goes for each kind of work's own `craft` (under its page's heading, then "That
+  stays yours.", and the plan's "Your craft") and Creative's `disciplines` skills. `tests/work.test.mjs` checks all
+  of them for length, full stop, curly apostrophes and the banned words (tool, partner, coach, know-how, will).
+- No job title, AI line or free way in makes AI a person (the owner, 12 Dec 2026, "Yes, rename them"): "A practice
+  partner for learners" is "Practice questions for learners", "An honest editor for your drafts" is "Honest notes on
+  your drafts", "A patient tutor for any new skill" is "Learn any new skill, step by step", and the free ways in no
+  longer call a free assistant "a study partner" or "a patient tutor". A ready prompt may still ask an assistant to
+  act a part ("Act as a patient tutor for…"). `tests/work.test.mjs` checks titles, AI lines and free ways in for
+  partner, tutor, coach, teammate and sidekick.
 - `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
   <skills> skills, supported by AI.", and in the home page's turning headline unless `word` is shorter), the
   stories' world that goes first, three guardrail keys from

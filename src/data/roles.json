@@ -2,7 +2,7 @@
  "designer": {
   "label": "Designer or creative",
   "name": "creative",
-  "craft": "The idea, the eye and the craft, from a layout to a headline. Knowing why the work works.",
+  "craft": "Ideas people remember, and an eye that knows why the work works.",
   "images": [
    {
     "src": "roles/designer-studio-desk.jpg",
@@ -15,7 +15,7 @@
     "sink": "format",
     "title": "Resize a campaign for every channel",
     "ai": "Makes the size variants, extends backgrounds and batch-exports the set.",
-    "craft": "Which format leads with what, and checking every crop and line break.",
+    "craft": "Knowing what each size should lead with, so the idea still lands in every crop.",
     "tools": {
      "adobe": "Generative Expand in Photoshop and Firefly Design (beta) for variants. Check what your plan includes.",
      "canva": "Magic Switch to resize, if your plan includes it."
@@ -27,7 +27,7 @@
     "sink": "drafts",
     "title": "Early routes, moodboards and headline options",
     "ai": "Gathers rough visual routes, references and twenty headline options to push against.",
-    "craft": "The idea, the taste and the edit. Raw generations and lines never go to a client.",
+    "craft": "The taste to spot the one route worth making, and the craft that makes it yours.",
     "tools": {
      "adobe": "Firefly Boards for moodboards with your team. Read the usage terms before client work.",
      "canva": "Magic Media for quick mood images.",
@@ -40,7 +40,7 @@
     "sink": "research",
     "title": "Research a client before the kick-off",
     "ai": "Sums up the client’s market, how competitors look and sound, and what to ask.",
-    "craft": "Your read on what will set them apart, and the questions only you would ask.",
+    "craft": "Your read on what sets them apart, and the questions that make a client sit up.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -53,7 +53,7 @@
     "sink": "admin",
     "title": "Proposals, scopes and chasers",
     "ai": "Turns your call notes into a proposal draft, a scope list and a polite chaser.",
-    "craft": "Pricing, promises and the tone of the relationship.",
+    "craft": "Knowing what your work is worth, and chasing without souring a good relationship.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -66,7 +66,7 @@
     "sink": "comms",
     "title": "Make sense of client feedback",
     "ai": "Sorts a long feedback thread into clear changes, open questions and contradictions.",
-    "craft": "Reading what the client really means, and pushing back where the work needs it.",
+    "craft": "Hearing what the client means, not just what they wrote, and standing up for the work.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -79,7 +79,7 @@
     "sink": "learning",
     "title": "Learn a new tool or technique faster",
     "ai": "Explains steps, sets practice briefs and gives honest critique of your attempts.",
-    "craft": "Making things by hand first, and your own eye. Use AI to speed up, not to skip.",
+    "craft": "An eye built by making things yourself. Use AI to learn faster, not to skip the making.",
     "tools": {
      "adobe": "Ask the in-app AI Assistant (beta) why it did something, not only to do it."
     },
@@ -91,7 +91,7 @@
  "creative": {
   "label": "Photographer or video maker",
   "name": "photographer or video maker",
-  "craft": "Seeing, framing, directing people and telling a story. The decision about which frame matters.",
+  "craft": "Seeing the moment, putting people at ease and knowing which frame tells the story.",
   "images": [
    {
     "src": "roles/street-filming.jpg",
@@ -104,7 +104,7 @@
     "sink": "format",
     "title": "Cull, tag and batch-edit a shoot",
     "ai": "Spots blinks and blur, groups similar frames and syncs your edit across them.",
-    "craft": "Your selects, your look and the final grade.",
+    "craft": "Knowing the frame that tells the story, and a look clients book you for.",
     "tools": {
      "adobe": "Assisted Culling and Denoise in Lightroom, if your plan includes them."
     },
@@ -115,7 +115,7 @@
     "sink": "admin",
     "title": "Shot lists, call sheets and quotes",
     "ai": "Turns a brief into a shot list, a timed call sheet and a quote outline.",
-    "craft": "Reading the brief, the light and the people on the day.",
+    "craft": "Planning for what the day really needs, and putting people at ease when it comes.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -128,7 +128,7 @@
     "sink": "drafts",
     "title": "Captions, descriptions and alt text",
     "ai": "Drafts captions, video descriptions and alt text from your notes.",
-    "craft": "What the picture is really about, and your voice.",
+    "craft": "Seeing what the picture is really about, and saying it in a voice that’s yours.",
     "tools": {
      "adobe": "Lightroom’s AI-generated alt text, if your version has it.",
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
@@ -140,7 +140,7 @@
     "sink": "format",
     "title": "Transcripts, rough cuts and subtitles",
     "ai": "Transcribes interviews, finds the strongest lines and makes subtitles for you to fix.",
-    "craft": "The story, the pacing and every word the subtitles put in someone’s mouth.",
+    "craft": "Finding the story in hours of footage, and subtitles true to every speaker.",
     "tools": {
      "adobe": "Text-based editing and captions in Premiere Pro."
     },
@@ -151,7 +151,7 @@
     "sink": "customers",
     "title": "Client emails, including the awkward ones",
     "ai": "Drafts clear, friendly replies about usage rights, late payment and reshoots.",
-    "craft": "Your prices, your rights and the relationship.",
+    "craft": "Standing by your prices and your rights, and keeping clients who come back.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -164,11 +164,11 @@
     "sink": "learning",
     "title": "Plan practice shoots and learn new techniques",
     "ai": "Breaks a technique into steps, suggests practice shoots and explains settings.",
-    "craft": "Your eye. Practise on real shoots, not only in the chat.",
+    "craft": "An eye trained on real shoots. Practise behind the camera, not only in the chat.",
     "tools": {
      "adobe": "Ask Lightroom’s or Premiere’s in-app help to explain a tool before you use it."
     },
-    "free": "A free assistant as a study partner.",
+    "free": "A free assistant, with your camera’s manual pasted in.",
     "example": "I want to learn [off-camera flash or colour grading in DaVinci Resolve]. Plan four practice shoots, one a week, each building on the last, and tell me what to look for in the results."
    }
   ]
@@ -176,7 +176,7 @@
  "writer": {
   "label": "Writer or marketer",
   "name": "writer or marketer",
-  "craft": "Knowing the audience, finding the angle and writing in a voice people trust.",
+  "craft": "Finding the angle others missed, in a voice readers trust.",
   "images": [
    {
     "src": "roles/notebook-and-laptop.jpg",
@@ -189,7 +189,7 @@
     "sink": "drafts",
     "title": "Angles and outlines from your notes",
     "ai": "Turns your notes and interviews into angles and an outline you can write from.",
-    "craft": "The angle, the facts and your voice. Rewrite every line you keep.",
+    "craft": "The angle nobody else spotted, and a voice readers trust. Rewrite every line you keep.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -202,7 +202,7 @@
     "sink": "format",
     "title": "One piece, every channel",
     "ai": "Turns one article into a newsletter, social posts and a short video script.",
-    "craft": "What each audience needs, and cutting what doesn’t fit.",
+    "craft": "Knowing what each audience cares about, and the nerve to cut the rest.",
     "tools": {
      "canva": "Magic Write for quick post copy beside your designs.",
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
@@ -214,7 +214,7 @@
     "sink": "research",
     "title": "Background research and fact checks",
     "ai": "Finds sources, sums up reports and lists the claims to check.",
-    "craft": "Checking every fact against the original. AI can invent sources.",
+    "craft": "Checking facts at the source, the habit editors trust you for. AI can invent sources.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -225,7 +225,7 @@
     "sink": "numbers",
     "title": "Campaign results into a clear update",
     "ai": "Reads campaign figures, spots what changed and drafts the update.",
-    "craft": "Knowing why it worked, and what to try next.",
+    "craft": "Reading why it worked, and spotting the next idea worth backing.",
     "tools": {
      "m365": "Copilot in Excel, if your licence includes it.",
      "google": "Gemini in Sheets, if your plan includes it."
@@ -237,7 +237,7 @@
     "sink": "comms",
     "title": "Inbox triage and replies",
     "ai": "Sorts your inbox and drafts replies to editors, clients and pitches.",
-    "craft": "Relationships, and the final word on everything you send.",
+    "craft": "The relationships that get your pitches read, and the final word on what you send.",
     "tools": {
      "m365": "Copilot in Outlook, if your licence includes it.",
      "google": "Gemini in Gmail, if your plan includes it."
@@ -247,9 +247,9 @@
    },
    {
     "sink": "learning",
-    "title": "An honest editor for your drafts",
+    "title": "Honest notes on your drafts",
     "ai": "Gives line-by-line notes on clarity, rhythm and clichés.",
-    "craft": "Your voice. Take the notes you agree with and leave the rest.",
+    "craft": "A voice readers know as yours. Take the notes you agree with and leave the rest.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -261,7 +261,7 @@
  "dev": {
   "label": "Developer",
   "name": "developer",
-  "craft": "Understanding the problem, designing systems and reading code critically.",
+  "craft": "Getting to the real problem, and building systems people can rely on.",
   "images": [
    {
     "src": "roles/developer-screens.jpg",
@@ -274,7 +274,7 @@
     "sink": "drafts",
     "title": "Tests, boilerplate and repetitive changes",
     "ai": "Writes the first pass of tests, scaffolding and repeated edits across files.",
-    "craft": "The design, the review and knowing what the code must never do.",
+    "craft": "A design the team can build on, and knowing what the code must never do.",
     "tools": {
      "assistant": "Your paid assistant, or a coding tool such as GitHub Copilot or Cursor."
     },
@@ -285,7 +285,7 @@
     "sink": "research",
     "title": "Find your way around unfamiliar code",
     "ai": "Explains a codebase, traces a request through it and maps what calls what.",
-    "craft": "Your judgement on what to change, and why.",
+    "craft": "The judgement to change one thing without breaking three others.",
     "tools": {
      "assistant": "Your paid assistant, or a coding tool that can read the whole repo."
     },
@@ -296,7 +296,7 @@
     "sink": "research",
     "title": "Debug with a second pair of eyes",
     "ai": "Suggests likely causes from the error and the code, and what to log next.",
-    "craft": "Reproducing it, and proving the fix. Don’t paste a fix you don’t understand.",
+    "craft": "The patience to reproduce it, and a fix you can explain. Never paste one you can’t.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -307,7 +307,7 @@
     "sink": "admin",
     "title": "Docs, commit messages and pull request notes",
     "ai": "Drafts docs, changelogs and pull request descriptions from your diff.",
-    "craft": "What reviewers need to know, and what you’re accountable for.",
+    "craft": "Knowing what the next person needs to know, and standing behind what you ship.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -318,7 +318,7 @@
     "sink": "comms",
     "title": "Turn bug reports into clear tasks",
     "ai": "Turns long issue threads into a short summary, steps to reproduce and checks.",
-    "craft": "Deciding what matters to the people using it, and what to build.",
+    "craft": "Seeing the problem through the user’s eyes, and choosing what’s worth building.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -329,11 +329,11 @@
     "sink": "learning",
     "title": "Learn a new language or framework",
     "ai": "Explains concepts with small examples and sets exercises.",
-    "craft": "Writing it yourself until it sticks.",
+    "craft": "Understanding that sticks, because you wrote it yourself.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
-    "free": "A free assistant as a patient tutor.",
+    "free": "A free assistant. Ask for small examples, one at a time.",
     "example": "I know [JavaScript] well and need to learn [Rust] for [a command-line tool]. Teach me the five concepts that differ most, each with a tiny example, then give me an exercise to write without help."
    }
   ]
@@ -341,7 +341,7 @@
  "finance": {
   "label": "Bookkeeper or accountant",
   "name": "bookkeeper or accountant",
-  "craft": "Professional judgement, interpreting rules for a client and sign-off responsibility.",
+  "craft": "The judgement clients come to you for: numbers they can trust and advice they can act on.",
   "images": [
    {
     "src": "roles/calculator-and-notes.jpg",
@@ -354,7 +354,7 @@
     "sink": "numbers",
     "title": "Month-end bank reconciliations",
     "ai": "Matches bank lines to invoices and receipts, and flags what doesn’t fit.",
-    "craft": "Sign-off, judgement and the client’s tax position.",
+    "craft": "A nose for the line that doesn’t add up, and a sign-off clients can rely on.",
     "tools": {
      "accounting": "Reconciliation suggestions in Xero (JAX) or QuickBooks (Intuit Assist)."
     },
@@ -365,7 +365,7 @@
     "sink": "admin",
     "title": "Receipts, bills and data entry",
     "ai": "Reads receipts and bills and pulls out supplier, date, amount and VAT.",
-    "craft": "Checking every figure, and knowing what’s allowable.",
+    "craft": "An eye for the figure that looks wrong, and knowing what’s allowable.",
     "tools": {
      "accounting": "Dext or Hubdoc to capture receipts into Xero or QuickBooks."
     },
@@ -376,7 +376,7 @@
     "sink": "comms",
     "title": "Chasers and client updates",
     "ai": "Drafts polite chasers for missing paperwork and unpaid invoices.",
-    "craft": "The relationship, and knowing when to pick up the phone.",
+    "craft": "Knowing when to pick up the phone instead, and clients who stay for years.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -389,7 +389,7 @@
     "sink": "research",
     "title": "New rules and guidance, summed up",
     "ai": "Sums up new tax rules and guidance, and what changes for your clients.",
-    "craft": "Checking the official source, and the advice you give.",
+    "craft": "Spotting which changes matter to which client, checked at the official source.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -400,7 +400,7 @@
     "sink": "customers",
     "title": "Explain the numbers to a client",
     "ai": "Turns a set of accounts into a short note on what they mean for the business.",
-    "craft": "The advice, and the hard conversations.",
+    "craft": "Turning numbers into advice an owner can act on, even when it’s hard news.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -413,7 +413,7 @@
     "sink": "numbers",
     "title": "Cash-flow forecasts and what-ifs",
     "ai": "Builds a first forecast from past months and tests what-if changes.",
-    "craft": "The assumptions, and the call on what’s realistic.",
+    "craft": "Saying what’s realistic and what’s wishful, because you know the business.",
     "tools": {
      "m365": "Copilot in Excel, if your licence includes it.",
      "google": "Gemini in Sheets, if your plan includes it."
@@ -439,7 +439,7 @@
     "sink": "drafts",
     "title": "Lesson plans for mixed ability",
     "ai": "Drafts a lesson outline with versions for different levels.",
-    "craft": "Knowing your class, and what they need next.",
+    "craft": "Seeing every learner in the room, and the next step that’s right for each.",
     "tools": {
      "google": "Gemini in Google Classroom, if your school has it.",
      "m365": "Copilot for Microsoft 365 Education, if your school has it."
@@ -451,7 +451,7 @@
     "sink": "drafts",
     "title": "Quizzes, worksheets and worked examples",
     "ai": "Writes quiz questions, worked examples and practice sheets at the level you set.",
-    "craft": "Checking every answer. AI gets maths and facts wrong.",
+    "craft": "Spotting where your class trips up, and checking every answer. AI gets facts wrong.",
     "tools": {
      "google": "Gemini in Google Forms or Classroom, if your school has it.",
      "m365": "Copilot in Microsoft Forms, if your school has it."
@@ -463,7 +463,7 @@
     "sink": "admin",
     "title": "Report comments and feedback",
     "ai": "Drafts report comments and feedback from your notes on each learner.",
-    "craft": "Knowing the learner. Every comment must be true and yours.",
+    "craft": "Knowing each learner well enough to write the comment only you could write.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it."
@@ -475,7 +475,7 @@
     "sink": "comms",
     "title": "Emails to parents, learners and colleagues",
     "ai": "Drafts clear, kind emails about trips, worries and changes.",
-    "craft": "Judgement on what to say, and safeguarding. Keep personal details out of any AI app.",
+    "craft": "The right words for a worried parent, and the safeguarding call. No names in AI apps.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it."
@@ -485,9 +485,9 @@
    },
    {
     "sink": "learning",
-    "title": "A practice partner for learners",
+    "title": "Practice questions for learners",
     "ai": "Asks one question at a time, gives hints and explains again another way.",
-    "craft": "Motivation, and checking they really understood.",
+    "craft": "Sensing when a learner needs a push or a pause, and checking it really went in.",
     "tools": {
      "google": "Gemini for Education, if your school has turned it on."
     },
@@ -498,7 +498,7 @@
     "sink": "research",
     "title": "Real examples that explain it better",
     "ai": "Finds real-world examples, analogies and resources for a topic.",
-    "craft": "Choosing what fits your learners, and checking sources.",
+    "craft": "The example that makes it click, and checking where it comes from.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -510,7 +510,7 @@
  "trades": {
   "label": "Tradesperson or field worker",
   "name": "tradesperson or field worker",
-  "craft": "Hands-on skill, on-site judgement and safety. Experience that no tool has.",
+  "craft": "Skilled hands, a sharp read of the job on site, and work that’s safe and built to last.",
   "images": [
    {
     "src": "roles/electrician-ladder-lights.jpg",
@@ -523,7 +523,7 @@
     "sink": "admin",
     "title": "Quotes from your site notes and photos",
     "ai": "Turns your notes and photos into a clear, itemised quote.",
-    "craft": "Your price, your read of the job and what you’ll stand behind.",
+    "craft": "Sizing up a job in one visit, and a price you’re happy to stand behind.",
     "tools": {
      "assistant": "Your paid assistant, or Tradify, ServiceM8 or Jobber if you already use one."
     },
@@ -534,7 +534,7 @@
     "sink": "admin",
     "title": "Job reports and handover notes",
     "ai": "Drafts job write-ups and handover notes from a voice note on the drive home.",
-    "craft": "The test results and the sign-off. Only you can certify the work.",
+    "craft": "Work you’re proud to put your name to. Only you can test and certify it.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -545,7 +545,7 @@
     "sink": "customers",
     "title": "Answer enquiries and book jobs",
     "ai": "Drafts replies to the questions you get every week, ready to send.",
-    "craft": "Knowing which jobs to take, and how to price them.",
+    "craft": "Knowing which jobs are worth taking, and customers who ring you back next time.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -556,7 +556,7 @@
     "sink": "numbers",
     "title": "Materials lists and costs",
     "ai": "Works out materials from your measurements and shows the sums.",
-    "craft": "Measuring on site, and knowing waste and what’s in stock.",
+    "craft": "Measuring right the first time, and knowing the waste before you start.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -567,7 +567,7 @@
     "sink": "research",
     "title": "Regs and manufacturer guidance, found fast",
     "ai": "Finds and sums up the regulations, data sheets and fitting instructions.",
-    "craft": "The final check against the official regs or the manual. AI can be wrong about rules.",
+    "craft": "Knowing the regs well enough to spot a wrong answer, and checking the official text.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -578,11 +578,11 @@
     "sink": "learning",
     "title": "Learn new kit and methods",
     "ai": "Explains new kit, like heat pumps or solar, step by step, and quizzes you.",
-    "craft": "Hands-on practice and proper training. AI is a study partner, not a qualification.",
+    "craft": "Skill earned on real jobs and proper courses. AI can help you study, not qualify you.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
-    "free": "A free assistant as a study partner.",
+    "free": "A free assistant to quiz you before the course.",
     "example": "I’m [an electrician] learning about [heat pump installs]. Explain the five things that are most different from [gas boilers], then quiz me with five questions."
    }
   ]
@@ -603,7 +603,7 @@
     "sink": "customers",
     "title": "Replies to reviews",
     "ai": "Drafts warm replies to good reviews and calm ones to bad reviews.",
-    "craft": "Your welcome, and owning what went wrong.",
+    "craft": "A welcome guests remember, and owning it when a night goes wrong.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -614,7 +614,7 @@
     "sink": "comms",
     "title": "Bookings and enquiries in every language",
     "ai": "Drafts answers to common questions in the languages your guests speak.",
-    "craft": "Allergy and safety answers always come from you and your kitchen.",
+    "craft": "A warm welcome before guests arrive. Allergy answers always come from your kitchen.",
     "tools": {
      "google": "Gemini in Gmail, if your plan includes it.",
      "m365": "Copilot in Outlook, if your licence includes it."
@@ -626,7 +626,7 @@
     "sink": "admin",
     "title": "Rotas, orders and supplier emails",
     "ai": "Drafts a rota from availability and an order from your stock count.",
-    "craft": "Fairness to your team, and knowing your busy days.",
+    "craft": "A rota your team thinks is fair, and knowing your busy days before they come.",
     "tools": {
      "m365": "Copilot in Excel, if your licence includes it.",
      "google": "Gemini in Sheets, if your plan includes it."
@@ -638,7 +638,7 @@
     "sink": "drafts",
     "title": "Menus, product descriptions and posts",
     "ai": "Drafts menu lines, product copy and social posts in your voice.",
-    "craft": "The food, the product and an honest description of both.",
+    "craft": "What makes each dish or product special, described honestly.",
     "tools": {
      "canva": "Magic Write next to your menu and post designs.",
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
@@ -650,7 +650,7 @@
     "sink": "numbers",
     "title": "Waste, stock and busy days",
     "ai": "Spots patterns in sales and waste, and suggests what to order.",
-    "craft": "What you know about your regulars, the weather and the season.",
+    "craft": "Knowing your regulars, the season and what a sunny Friday does to the till.",
     "tools": {
      "m365": "Copilot in Excel, if your licence includes it.",
      "google": "Gemini in Sheets, if your plan includes it."
@@ -662,7 +662,7 @@
     "sink": "learning",
     "title": "Train new staff faster",
     "ai": "Turns your know-how into a simple first-week guide and a short quiz.",
-    "craft": "Showing them how it’s done, and your standards.",
+    "craft": "Showing new people how it’s done, and the standards guests come back for.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -674,7 +674,7 @@
  "admin": {
   "label": "Admin or operations",
   "name": "admin or operations professional",
-  "craft": "Keeping a team running, knowing how things really get done and building trust.",
+  "craft": "Knowing how things really get done, and the trust that keeps a team running.",
   "images": [
    {
     "src": "roles/desk-paperwork.jpg",
@@ -687,7 +687,7 @@
     "sink": "comms",
     "title": "Triage the inbox and draft replies",
     "ai": "Sorts email by what needs you, drafts routine replies and flags deadlines.",
-    "craft": "Priorities, tact and what gets sent.",
+    "craft": "A feel for what’s urgent, the tact people rely on, and the final say on what’s sent.",
     "tools": {
      "m365": "Copilot in Outlook, if your licence includes it.",
      "google": "Gemini in Gmail, if your plan includes it."
@@ -699,7 +699,7 @@
     "sink": "admin",
     "title": "Meeting notes and action lists",
     "ai": "Turns a recording or notes into decisions and actions with owners and dates.",
-    "craft": "Checking it’s right before it goes out.",
+    "craft": "Knowing who really owns what, and checking it’s right before it goes out.",
     "tools": {
      "m365": "Copilot in Teams, if your licence includes it.",
      "google": "Gemini in Meet, if your plan includes it."
@@ -711,7 +711,7 @@
     "sink": "format",
     "title": "Spreadsheet formulas, templates and tidy documents",
     "ai": "Writes formulas, tidies documents and builds templates you can reuse.",
-    "craft": "Knowing what the team needs, and keeping it simple.",
+    "craft": "Building what the team actually uses, and keeping it simple enough that they do.",
     "tools": {
      "m365": "Copilot in Excel or Word, if your licence includes it.",
      "google": "Gemini in Sheets or Docs, if your plan includes it."
@@ -723,7 +723,7 @@
     "sink": "research",
     "title": "Compare suppliers and quotes",
     "ai": "Lays out quotes side by side: price, what’s included and what’s missing.",
-    "craft": "The decision, and the relationship with suppliers.",
+    "craft": "The call on what’s good value, and suppliers who pick up when you ring.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it."
@@ -735,7 +735,7 @@
     "sink": "admin",
     "title": "Step-by-step guides for how things are done",
     "ai": "Turns how you do a task into a clear checklist anyone can follow.",
-    "craft": "Knowing the exceptions, and who to ask.",
+    "craft": "Knowing the exceptions and who to ask. That’s what keeps a place running.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it."
@@ -747,7 +747,7 @@
     "sink": "learning",
     "title": "Get more from the software you already have",
     "ai": "Explains features of the tools you use, step by step.",
-    "craft": "Setting it up right for your team.",
+    "craft": "Setting it up so it fits how your team really works.",
     "tools": {
      "m365": "Ask Copilot how to do something in the app you’re in.",
      "google": "Ask Gemini in the side panel how to do it."
@@ -773,7 +773,7 @@
     "sink": "comms",
     "title": "Status updates and reports",
     "ai": "Turns tracker updates and notes into a clear status report.",
-    "craft": "The honest status, and saying the hard thing early.",
+    "craft": "An honest status, and the nerve to say the hard thing early.",
     "tools": {
      "m365": "Copilot in Word or Teams, if your licence includes it.",
      "google": "Gemini in Docs, if your plan includes it."
@@ -785,7 +785,7 @@
     "sink": "admin",
     "title": "Meeting notes and action lists",
     "ai": "Turns a meeting into decisions, actions and owners.",
-    "craft": "Following up, and holding people to it kindly.",
+    "craft": "Following up, and holding people to it kindly, so things actually happen.",
     "tools": {
      "m365": "Copilot in Teams, if your licence includes it.",
      "google": "Gemini in Meet, if your plan includes it."
@@ -797,7 +797,7 @@
     "sink": "drafts",
     "title": "Plans, timelines and scopes",
     "ai": "Drafts a first plan with phases, milestones and dependencies.",
-    "craft": "Knowing your team’s real pace and the real deadline.",
+    "craft": "Knowing your team’s real pace, and a deadline people believe.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -810,7 +810,7 @@
     "sink": "numbers",
     "title": "Budgets and resourcing",
     "ai": "Builds a budget sheet and shows who’s over-booked, week by week.",
-    "craft": "The trade-offs, and the conversation with whoever holds the money.",
+    "craft": "Weighing the trade-offs, and a calm conversation with whoever holds the money.",
     "tools": {
      "m365": "Copilot in Excel, if your licence includes it.",
      "google": "Gemini in Sheets, if your plan includes it."
@@ -822,7 +822,7 @@
     "sink": "research",
     "title": "Risks and lessons learned",
     "ai": "Lists likely risks from the plan and sums up past lessons.",
-    "craft": "Judging which risks really matter.",
+    "craft": "A feel for which risks really matter, from projects you’ve seen go wrong.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -833,7 +833,7 @@
     "sink": "customers",
     "title": "Stakeholder emails and hard news",
     "ai": "Drafts the email that says it’s late or over budget, clearly and calmly.",
-    "craft": "Owning the message, and the relationship.",
+    "craft": "Owning bad news, and keeping people’s trust while you deliver it.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it."
@@ -846,7 +846,7 @@
  "support": {
   "label": "Sales or customer support",
   "name": "sales or customer support professional",
-  "craft": "Listening, empathy, trust and solving the real problem behind the question.",
+  "craft": "Listening properly, and solving the real problem behind the question.",
   "images": [
    {
     "src": "roles/contact-centre.jpg",
@@ -860,7 +860,7 @@
     "sink": "customers",
     "title": "Sum up tickets and draft replies",
     "ai": "Sums up long tickets and drafts replies in your company’s tone.",
-    "craft": "Empathy, and the fix that actually solves it.",
+    "craft": "Hearing the frustration behind the ticket, and the fix that actually solves it.",
     "tools": {
      "assistant": "Your help desk’s own AI (Zendesk, Intercom or Freshdesk), if your team has it."
     },
@@ -871,7 +871,7 @@
     "sink": "research",
     "title": "Prepare for a call",
     "ai": "Pulls together what you know about a customer before you speak.",
-    "craft": "Listening, and asking the right question.",
+    "craft": "Listening well, and the question that gets to what they really need.",
     "tools": {
      "assistant": "Your CRM’s AI (HubSpot or Salesforce), if your team has it."
     },
@@ -882,7 +882,7 @@
     "sink": "drafts",
     "title": "Follow-ups and proposals",
     "ai": "Drafts follow-up emails and proposals from your call notes.",
-    "craft": "Your judgement on price and promises.",
+    "craft": "Promising only what you can deliver, and a price that keeps them coming back.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it."
@@ -894,7 +894,7 @@
     "sink": "learning",
     "title": "Practise hard conversations",
     "ai": "Plays an upset customer or a tough buyer so you can practise.",
-    "craft": "Real empathy, and knowing when to escalate.",
+    "craft": "Staying calm with an upset customer, and knowing when to escalate.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -905,7 +905,7 @@
     "sink": "admin",
     "title": "Help articles and saved replies",
     "ai": "Turns repeat questions into help articles and saved replies.",
-    "craft": "Checking every step works as written.",
+    "craft": "Knowing where customers get stuck, and checking every step works as written.",
     "tools": {
      "assistant": "Your help desk’s own AI, if your team has it."
     },
@@ -916,7 +916,7 @@
     "sink": "numbers",
     "title": "Spot trends in tickets and the pipeline",
     "ai": "Groups tickets by theme and spots changes in the sales pipeline.",
-    "craft": "Deciding what to fix first, and telling the team.",
+    "craft": "Choosing what to fix first, and making the team care about it.",
     "tools": {
      "m365": "Copilot in Excel, if your licence includes it.",
      "google": "Gemini in Sheets, if your plan includes it."
@@ -929,7 +929,7 @@
  "manager": {
   "label": "Manager or people lead",
   "name": "manager or people lead",
-  "craft": "Hard conversations, hiring decisions, coaching and building a team that trusts you.",
+  "craft": "Hiring well, the hard conversations, and a team that trusts you.",
   "images": [
    {
     "src": "roles/one-to-one-window.jpg",
@@ -942,7 +942,7 @@
     "sink": "admin",
     "title": "Job ads and first-month plans",
     "ai": "Drafts job ads, interview questions and a first-month plan.",
-    "craft": "Choosing people, and hiring fairly. Check ads for biased wording.",
+    "craft": "Spotting people who’ll grow, and hiring fairly. Check ads for biased wording.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it.",
@@ -955,7 +955,7 @@
     "sink": "comms",
     "title": "Team updates and meeting summaries",
     "ai": "Turns threads and meetings into short, clear updates for the team.",
-    "craft": "What you decide, and what you say to whom.",
+    "craft": "Knowing what each person needs to hear, and how to say it.",
     "tools": {
      "m365": "Copilot in Teams, if your licence includes it.",
      "google": "Gemini in Meet, if your plan includes it."
@@ -967,7 +967,7 @@
     "sink": "learning",
     "title": "One-to-ones and development plans",
     "ai": "Suggests questions and development steps from your notes.",
-    "craft": "The conversation, and knowing the person. Keep personal details out.",
+    "craft": "Seeing what each person could grow into. Keep personal details out of AI apps.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -978,7 +978,7 @@
     "sink": "drafts",
     "title": "Plan the feedback you need to give",
     "ai": "Helps you plan what to say, so it’s clear and kind.",
-    "craft": "Saying it yourself, face to face.",
+    "craft": "Saying it yourself, face to face, in a way people can hear and act on.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -989,7 +989,7 @@
     "sink": "numbers",
     "title": "Turn reports into briefings",
     "ai": "Sums up dashboards and spots trends.",
-    "craft": "Interpretation, and the decision.",
+    "craft": "Reading what the numbers mean for your team, and making the call.",
     "tools": {
      "m365": "Copilot in Excel, if your licence includes it.",
      "google": "Gemini in Sheets, if your plan includes it."
@@ -1001,7 +1001,7 @@
     "sink": "research",
     "title": "New employment rules, summed up",
     "ai": "Sums up new employment rules and drafts first versions of policies.",
-    "craft": "Checking with HR or an employment adviser before anything is final.",
+    "craft": "Fairness to your people. Check with HR or an employment adviser before it’s final.",
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
@@ -1013,14 +1013,14 @@
  "other": {
   "label": "Something else",
   "name": "person with a skill worth protecting",
-  "craft": "The part of your work that depends on judgement, relationships and experience.",
+  "craft": "The judgement, relationships and experience people come to you for.",
   "images": [],
   "tasks": [
    {
     "sink": "admin",
     "title": "Notes, summaries and follow-ups",
     "ai": "Turns rough notes or a call transcript into a tidy summary and action list.",
-    "craft": "Deciding what matters and what you agree to.",
+    "craft": "Knowing what matters, and what you’re really agreeing to.",
     "tools": {
      "m365": "Copilot in Teams, Word and Outlook, if your licence includes it.",
      "google": "Gemini in Meet, Docs and Gmail, if your plan includes it.",
@@ -1033,7 +1033,7 @@
     "sink": "drafts",
     "title": "First drafts of anything written",
     "ai": "Gives you a rough version to react to in minutes.",
-    "craft": "The point, the voice and every fact.",
+    "craft": "Your point, your voice, and every fact checked.",
     "tools": {
      "assistant": "Your existing assistant subscription."
     },
@@ -1044,7 +1044,7 @@
     "sink": "research",
     "title": "Quick research and comparisons",
     "ai": "Summarises options and lists questions you had not thought of.",
-    "craft": "Checking sources and choosing.",
+    "craft": "Checking the sources, and the call that fits your situation.",
     "tools": {
      "assistant": "Your assistant’s search mode, if it has one."
     },
@@ -1053,9 +1053,9 @@
    },
    {
     "sink": "learning",
-    "title": "A patient tutor for any new skill",
+    "title": "Learn any new skill, step by step",
     "ai": "Explains, quizzes you and sets practice tasks at your level.",
-    "craft": "Doing the practice yourself, by hand.",
+    "craft": "The practice you put in yourself. That’s what makes the skill yours.",
     "tools": {
      "assistant": "Your existing assistant subscription."
     },
