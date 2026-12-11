@@ -978,8 +978,9 @@ know sharing the latest release for figma, xero or whatever the industry apps or
 ## Your work, asked once and kept on this device (11 Dec 2026)
 
 The owner: "quick one on the homepage, should be a pop up industry choice or remebered if logged in (in future) or
-remebered by google", then "then everything is relevant". Built on branch `claude/work-popup`; not live until the
-owner's yes.
+remebered by google", then "then everything is relevant". Built on branch `claude/work-popup` (private preview
+https://claude.ai/artifact/WbHG2QgbxonFa4ZFoiUT51) and live since 11 Dec 2026 (the owner: "Yes, put it live, keep
+Skip remembered").
 
 - **The pop-up** (`#workAsk` in index.html's hero, `src/askwork.js`): on the home page and each edition's, a first
   visit with no choice (none kept on the device, none from earlier in the visit, no `#…` in the address) opens a modal
@@ -991,7 +992,7 @@ owner's yes.
 - **A pick** is the same as a pill: the headline stops on that work, the quick start opens, and READ, TRY, the TOOLS
   strip, In the know, This week, the reading list and the plan page all put that work first. Skip, Escape or a click
   outside it mean every kind of work. Whatever they choose, Skip included, is kept, so it never asks again on that
-  device.
+  device (the owner, 11 Dec 2026: "keep Skip remembered").
 - **Kept on the device:** one value in localStorage, "hiaiWork": a key of `work.json` or "none". No time, count or id;
   never sent, logged or put in an address; no cookie. `src/askwork.js` is the only file that touches localStorage
   (`tests/askwork.test.mjs` checks every file in `src/`). The visit's choice (`sessionStorage` "hiaiWork", as before)
@@ -1059,8 +1060,8 @@ There's no account. If one comes:
 - The plan page: going live (the owner's yes); page
   descriptions that still say "Tell us your situation" (the owner: "will check when live"); where else to link
   Your apps (the same).
-- "What's your work?": going live (the owner's yes); whether Skip should be kept on the device (now) or ask again
-  next visit; which "remembered by Google" option, if any (see "Your work, asked once…").
+- "What's your work?": which "remembered by Google" option, if any (see "Your work, asked once…"; suggested: better
+  titles and descriptions for the /for/ pages). Live, and Skip stays remembered (the owner, 11 Dec 2026).
 - Your apps: the set-up prices and session lengths for each level, and the stack check's price; whether people book
   on HI AI or on Not Bad Studio's site; where else the page is linked from; the labelled sponsor (not yet).
 
