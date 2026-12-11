@@ -6,9 +6,10 @@
 // TUC shows a Cloudflare check.
 //
 // Two more kinds are warnings, not failures (11 Dec 2026, after CI flagged links that open fine in a browser):
-// - A site that never answers the connection, even on a second try. CI runs in the US, and some local sites only
-//   answer visitors from their own country: palma.es (PalmaActiva) opens from Spain but times out from GitHub.
-//   A site that has really gone usually fails to resolve (ENOTFOUND) or refuses the connection, and those still fail.
+// - A site that doesn't answer in time, even on a second try. CI runs in the US, and some local sites only answer
+//   visitors from their own country: palma.es (PalmaActiva) opens from Spain but times out from GitHub. Others are
+//   just slow once: an Asana article took over 20 seconds on GitHub and half a second from Spain. A site that has
+//   really gone usually fails to resolve (ENOTFOUND), refuses the connection or answers 404, and those still fail.
 // - Response headers too big for Node: gemini.google.com sends about 26 KB, over Node's 16 KB default. Run with
 //   --max-http-header-size=65536 (npm run links and CI do), and anything bigger still is listed, not failed.
 //
@@ -34,13 +35,15 @@ for (const f of files) for (const u of urlsIn(f)) if (!found.has(u)) found.set(u
 const HOMEISH = /^\/?([a-z]{2}([-_][a-z]{2})?\/?)?(index\.html?)?$/i;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15 HI-AI-link-check";
 
-/* One request, tried a second time if the connection itself timed out, so a slow moment doesn't count as dead. */
+/* One request, tried a second time if it timed out (the connection, or the 20 seconds for an answer), so a slow
+   moment doesn't count as dead. */
+const TIMEOUTS = new Set(["UND_ERR_CONNECT_TIMEOUT", "TimeoutError"]);
 async function get(href) {
   const once = () => fetch(href, { redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "user-agent": UA, accept: "text/html,*/*" } });
   try {
     return await once();
   } catch (err) {
-    if ((err.cause?.code || err.name) !== "UND_ERR_CONNECT_TIMEOUT") throw err;
+    if (!TIMEOUTS.has(err.cause?.code || err.name)) throw err;
     return await once();
   }
 }
@@ -56,7 +59,7 @@ async function check(url) {
       const code = err.cause?.code || err.name;
       // Some government sites send an incomplete certificate chain: browsers fill the gap, Node doesn't.
       if (/CERT|SIGNATURE|SELF_SIGNED/.test(code)) return { url, status: "blocked", detail: `certificate: ${code}` };
-      if (code === "UND_ERR_CONNECT_TIMEOUT") return { url, status: "blocked", detail: "no answer to the connection, twice (some sites only answer visitors from their own country)" };
+      if (TIMEOUTS.has(code)) return { url, status: "blocked", detail: `no answer in time, twice: ${code} (some sites only answer visitors from their own country)` };
       if (code === "UND_ERR_HEADERS_OVERFLOW") return { url, status: "blocked", detail: "response headers too big for the checker" };
       return { url, status: "dead", detail: code };
     }
