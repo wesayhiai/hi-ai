@@ -11,7 +11,8 @@
 //   just slow once: an Asana article took over 20 seconds on GitHub and half a second from Spain. A site that has
 //   really gone usually fails to resolve (ENOTFOUND), refuses the connection or answers 404, and those still fail.
 // - Any request that fails before an answer (a timeout, a dropped connection) is tried once more after a short pause:
-//   GitHub's runners hit a different flaky site each run (turistec.org dropped the connection once, then opened).
+//   GitHub's runners hit a different flaky site each run. One that drops the connection twice goes on the by-hand
+//   list like a timeout: turistec.org drops GitHub's connections every time and opens every time from Spain.
 // - Response headers too big for Node: gemini.google.com sends about 26 KB, over Node's 16 KB default. Run with
 //   --max-http-header-size=65536 (npm run links and CI do), and anything bigger still is listed, not failed.
 //
@@ -40,6 +41,7 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15
 /* One request, tried a second time after a pause if it failed before any answer (a timeout, a dropped
    connection), so a bad moment doesn't count as dead. An answer, even a 404, is never retried. */
 const TIMEOUTS = new Set(["UND_ERR_CONNECT_TIMEOUT", "TimeoutError"]);
+const DROPPED = new Set(["UND_ERR_SOCKET", "ECONNRESET"]);
 async function get(href) {
   const once = () => fetch(href, { redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "user-agent": UA, accept: "text/html,*/*" } });
   try {
@@ -62,6 +64,7 @@ async function check(url) {
       const code = err.cause?.code || err.name;
       // Some government sites send an incomplete certificate chain: browsers fill the gap, Node doesn't.
       if (/CERT|SIGNATURE|SELF_SIGNED/.test(code)) return { url, status: "blocked", detail: `certificate: ${code}` };
+      if (DROPPED.has(code)) return { url, status: "blocked", detail: `connection dropped, twice: ${code} (some sites turn away visitors from other countries)` };
       if (TIMEOUTS.has(code)) return { url, status: "blocked", detail: `no answer in time, twice: ${code} (some sites only answer visitors from their own country)` };
       if (code === "UND_ERR_HEADERS_OVERFLOW") return { url, status: "blocked", detail: "response headers too big for the checker" };
       return { url, status: "dead", detail: code };
