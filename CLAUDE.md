@@ -70,6 +70,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `netlify/functions/status.mts` | `GET /api/status`: what every page asks on load (are the AI calls on, and a place guess). Its own function so its limit is its own. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
+| `netlify/lib/counts.mjs`, `scripts/counts.mjs` | The daily counts of plans and situations (Netlify Blobs), and the owner's table of them. See "Counting (no cookies)". |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
@@ -80,6 +81,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - `npm test`: all tests (no network, no spend).
 - `npm run build`: static site into `dist/`.
 - `npm run links`: check every outside link. Exit 1 on dead links or links that now land on a home page.
+- `npm run counts`: the daily counts on the live site, last 30 days (see "Counting (no cookies)").
 - `node scripts/layout-shift.mjs` (after a build): how much `/` and `/mallorca/` move as they load, at 390 and 1440px, in
   headless Chrome with the live CSP. Exit 1 at 0.01 or more. `--font-delay=800` holds the fonts back like a slow
   connection; `--reduced-motion`; or name the paths (`/privacy/`). Needs playwright-core (`PLAYWRIGHT_CORE`, by
@@ -131,6 +133,45 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - AI off, over a cap, busy, refused or failed: the page reads the note with the word list in the browser and opens
   the sheet prefilled, with a note to check it. When `/api/status` already said the AI is off, nothing is sent.
 - Showing a plan from the sheet tailors the page the same way (world, reading list), with or without the box.
+
+## Counting (no cookies)
+
+On 10 Dec 2026 the owner asked how to add analytics and agreed: count only what already reaches our own servers, with
+nothing added to the pages, so the CSP and the no-cookie promise stay. Spain's AEPD allows some audience counting
+without consent under conditions (its January 2024 guide); counting on the server avoids the question. The monthly
+numbers are for the ad media kit (`docs/media-kit.md`, on the monetise branch), which needs audience figures before
+ads can be sold. Built 11 Dec 2026.
+
+- What's counted (`netlify/lib/counts.mjs`): one number a day per counter, in the Netlify Blobs store `counts`
+  (previews, branch deploys and `netlify dev` use `counts-preview`, as the meter does), one JSON per month:
+  `month/2026-12` → `{"2026-12-11": {"plans": 3, "situations": 12}}`. Days run midnight to midnight UTC.
+  - `plans`: a written plan streamed to the end. `situations`: a note from the box read and answered.
+  - `plansRefused`, `situationsRefused`: turned away by the spend meter (a cap reached, or the meter unreadable).
+  - `plansFailed`, `situationsFailed`: the call to Claude went wrong (busy, a refusal, cut short, an unreadable
+    reply), or the visitor left before the plan finished.
+  - Not counted: requests turned away at the door (other sites, bad JSON, the AI switched off), and Netlify's per-IP
+    rate limit, which answers 429 before our function runs, so we never see those requests.
+- What's never counted or kept: IP addresses, browser or user agent, country, text, answers, anything per visitor.
+  No script, pixel or ping in the pages, no cookie, nothing stored on the device. A test checks the store holds only
+  month keys, dates, counter names and whole numbers after requests carrying a note.
+- Blobs has no atomic add. Each count reads the month's JSON (a strong read, so not a cached copy) and writes it back
+  only if its etag hasn't changed (compare-and-swap, as the meter does), retrying up to 6 times after a short random
+  wait. Counts that arrive together all land; a burst that loses 6 races in a row, or Blobs being down, drops one. So
+  the numbers can be a little low, never high. One key per event would never lose one, but it leaves a key per plan
+  and needs a listing of thousands of keys to read a day.
+- Never in the way: the functions call `tally()` without waiting and hand it to `context.waitUntil`; it gives up
+  after 4 seconds and never throws. Logs name the counter only. `tests/counts.test.mjs` checks each outcome counts
+  once, a hanging or failing store neither slows nor breaks a reply, and nothing in the functions awaits a count.
+- Reading them: `npm run counts` in this folder prints a table of the last 30 days, with totals (`--days 90`,
+  `--to 2026-12-31`, `--preview`, `--json`). "·" means nothing was counted that day. It reads through the Netlify CLI
+  (the motion-demos copy, or `NETLIFY_BIN`) with the owner's own sign-in: `netlify login` once, and run it in the
+  hi-ai folder, which is linked to the wesayhiai project. No new secrets, env vars or public endpoint.
+- The meter (`meter.mjs`, store `ai-meter`) still keeps its own totals for the caps; the counts are kept apart.
+- Page views will come from Netlify's server-side Web Analytics once the owner switches it on (it's paid, so it's
+  their call). It isn't on yet, so the privacy page mentions only the plan and situation counts. When it goes on:
+  check it counts on Netlify's servers with nothing added to the pages (a script would need the CSP and the privacy
+  page changed), then add a line to the privacy page's "What we count", such as "Netlify, our host, also counts page
+  views from the pages it sends; nothing runs on the page for it.", and change the page's date.
 
 ## The magazine layout (7 Dec 2026)
 
