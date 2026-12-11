@@ -984,9 +984,10 @@ Skip remembered").
 
 - **The pop-up** (`#workAsk` in index.html's hero, `src/askwork.js`): on the home page and each edition's, a first
   visit with no choice (none kept on the device, none from earlier in the visit, no `#…` in the address) opens a modal
-  `<dialog>` 600 ms after load: "What's your work?", a line on what changes, the twelve kinds of work as big buttons (the
-  pills' own words and order, three across, two on phones; no dropdown) and Skip, with "Kept on this device. Never sent
-  to us." It sits in the top layer, so nothing on the page moves (`node scripts/layout-shift.mjs` 0.0000–0.0003 on `/`
+  `<dialog>` 600 ms after load: "Pick your industry" (the owner, 11 Dec 2026; it was "What's your work?"), under it
+  "Let’s see how your skills can be supported by AI." (the owner's words), the twelve kinds of work as big buttons (the pills' own words and order, three across, two on phones;
+  no dropdown) and Skip, with "Kept on this device. Never sent to us." In the step card's blue (the owner: "make it
+  the blue"): white type, white buttons, the one picked in lime. It sits in the top layer, so nothing on the page moves (`node scripts/layout-shift.mjs` 0.0000–0.0003 on `/`
   and `/mallorca/`, first visit and `--kept`, with the fonts held back and with reduced motion). A sheet from the
   bottom on phones, all twelve and Skip on a 320 × 568 screen without scrolling.
 - **A pick** is the same as a pill: the headline stops on that work, the quick start opens, and READ, TRY, the TOOLS

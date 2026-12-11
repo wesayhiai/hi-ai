@@ -38,7 +38,7 @@ test("the pop-up's buttons are the pills', in their order, with Skip and no drop
   assert.deepEqual(picks, pills);
   assert.deepEqual(picks.map(([k]) => k), Object.keys(WORK));
   const dlg = home.match(/<dialog class="askwork" id="workAsk"[\s\S]*?<\/dialog>/)[0];
-  assert.match(dlg, /<h2 id="workAskH">What’s your work\?<\/h2>/);
+  assert.match(dlg, /<h2 id="workAskH">Pick your industry<\/h2>/); // the owner, 11 Dec 2026
   assert.match(dlg, /id="workSkip">Skip</);
   assert.match(dlg, /Never sent to us\./);
   assert.doesNotMatch(dlg, /<select|<form| style=| on[a-z]+=/i, "buttons only, and nothing the CSP forbids");

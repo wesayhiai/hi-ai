@@ -148,9 +148,12 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .worknb .lnk{margin-right:6px}
 /* "What's your work?" (src/askwork.js): a modal <dialog> on a first visit, in the top layer, so nothing on the page
    moves when it opens or closes. A card in the middle on wide screens, a sheet from the bottom on phones. The kinds of
-   work are big buttons in a grid (three across, two on phones), so a long name wraps inside its button. */
-.askwork{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:24px 24px 18px;border:1.5px solid var(--ink);border-radius:var(--r-lg);background:var(--card);color:var(--ink);box-shadow:0 8px 0 rgba(18,18,24,.25),0 24px 60px rgba(0,0,0,.25)}
+   work are big buttons in a grid (three across, two on phones), so a long name wraps inside its button.
+   In the step card's blue (11 Dec 2026, the owner: "make it the blue"): white type (6.2:1), the kinds as white
+   buttons, the one picked in lime, the same as the card's Next. */
+.askwork{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:24px 24px 18px;border:1.5px solid var(--ai-ink);border-radius:var(--r-lg);background:var(--ai-ink);color:#fff;box-shadow:0 8px 0 rgba(18,18,24,.25),0 24px 60px rgba(0,0,0,.25)}
 .askwork:focus{outline:none}
+.askwork :focus-visible{outline-color:var(--hi)}
 .askwork::backdrop{background:rgba(18,18,24,.5)}
 .askwork[open]{animation:awin .22s ease-out}
 @keyframes awin{from{opacity:0;transform:translateY(12px)}}
@@ -158,14 +161,16 @@ a.btn,a.btn:hover{color:var(--paper);text-decoration:none}
 .awmk svg{display:block;width:44px;height:44px;transform:rotate(-7deg)}
 .awmk .t{font-family:var(--brand);font-weight:900;font-size:62px;letter-spacing:-2.8px}
 .askwork h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.02em}
-.awlede{margin-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
+.awlede{margin-top:10px;font-size:16px;line-height:1.45;color:#E4DEFF;text-wrap:balance}
 .awr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.awr button{appearance:none;min-height:48px;padding:6px 12px;font-family:var(--body);font-weight:600;font-size:15.5px;line-height:1.15;color:var(--ink);background:var(--card);border:1.5px solid var(--edge-line);border-radius:var(--r-sm);cursor:pointer;text-align:center}
-.awr button:hover{border-color:var(--ink);background:var(--hi-soft)}
-.awr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.awfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.awfoot p{font-size:13.5px;line-height:1.4;color:var(--muted)}
+.awr button{appearance:none;min-height:48px;padding:6px 12px;font-family:var(--body);font-weight:600;font-size:15.5px;line-height:1.15;color:var(--ink);background:#fff;border:1.5px solid #fff;border-radius:var(--r-sm);cursor:pointer;text-align:center}
+.awr button:hover{border-color:var(--hi);background:var(--hi-soft)}
+.awr button[aria-pressed="true"]{background:var(--hi);border-color:var(--ink);color:var(--ink)}
+.awfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.24)}
+.awfoot p{font-size:13.5px;line-height:1.4;color:#E4DEFF;text-wrap:balance}
 .awfoot .btn{flex:none}
+.awfoot .btn.alt{color:#fff;border-color:#fff}
+.awfoot .btn.alt:hover{background:#fff;border-color:#fff;color:var(--ink)}
 @media (max-width:599.98px){
   .askwork{width:100vw;max-width:none;max-height:calc(100dvh - 24px);margin:auto 0 0;padding:18px 16px 14px;border-width:1.5px 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
   .askwork h2{font-size:24px}
