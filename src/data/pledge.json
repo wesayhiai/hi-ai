@@ -1,0 +1,88 @@
+{
+ "_about": "We say HI AI: what we believe and how we work (the owner's picks, 11 Dec 2026: name A, \"We say HI AI\", and the skills wording \"Your know-how, taken further with AI.\", current for now, not final). Not a pledge: a community you join by saying it and working that way. One source for every page and picture that shows it. The build fills <!--pledge--> in index.html (the section on /our-promise/ and the editions) and <!--pledge-versions--> on /join/ from here (src/pledge.js), and scripts/kit.mjs draws the kit's pictures from it (know: the know-how line on the card and the banners). Two levels: now (how we work today) and next (what we're building). The core speaks as we, the community. Three versions say it their own way: each has five Now lines (a business as we, at work and student as I) and four Next lines, the first three the core's word for word and the last its own. tests/pledge.test.mjs checks that and the voice: say 'your know-how' or 'your skills', never 'human intelligence'; never call AI itself a tool; no servant words, no hype.",
+ "name": "We say HI AI",
+ "heading": "Your know-how, taken further with AI.",
+ "spine": "We build it in a progressive, responsible and informed way.",
+ "know": { "i": "My know-how, taken further with AI.", "we": "Our know-how, taken further with AI." },
+ "why": "Clients come to you for what you know. Using AI well is part of that now: work back sooner, research that goes wider, a better result, and some time back for you. What you keep doing, you keep getting better at. Just starting out? You’re one of us too.",
+ "now": {
+  "label": "Now",
+  "title": "How we work",
+  "lines": [
+   "Our know-how leads. Using AI well takes it further.",
+   "We know what an app does, what it costs and where our data goes.",
+   "We check every result, and own it.",
+   "We say when we used AI.",
+   "We keep private things out of AI apps, at work and at home."
+  ]
+ },
+ "next": {
+  "label": "Next",
+  "title": "What we’re building",
+  "lines": [
+   "Know-how that gets sharper every year, AI skills included.",
+   "Young people learning the craft, with AI’s support.",
+   "Better work for clients: back sooner, better researched, better value.",
+   "Time back for family and the things we love."
+  ]
+ },
+ "versions": {
+  "business": {
+   "tab": "A business",
+   "title": "For a business",
+   "who": "Owners, managers and teams",
+   "nowTitle": "How we work",
+   "now": [
+    "Our people’s know-how leads. Using AI well takes it further.",
+    "We know what an app does, what it costs and where our data goes.",
+    "We check every result, and own it.",
+    "We say when we used AI.",
+    "We keep customers’ and staff’s private details out of AI apps."
+   ],
+   "next": [
+    "Know-how that gets sharper every year, AI skills included.",
+    "Young people learning the craft, with AI’s support.",
+    "Better work for clients: back sooner, better researched, better value.",
+    "Time we save goes into training, quality and our people’s evenings."
+   ]
+  },
+  "work": {
+   "tab": "At work",
+   "title": "For you at work",
+   "who": "Employees and freelancers",
+   "nowTitle": "How I work",
+   "now": [
+    "My know-how leads. Using AI well takes it further.",
+    "I know what an app does, what it costs and where my data goes.",
+    "I check every result, and own it.",
+    "I say when I used AI.",
+    "I keep private things out of AI apps: mine, my clients’ and my employer’s."
+   ],
+   "next": [
+    "Know-how that gets sharper every year, AI skills included.",
+    "Young people learning the craft, with AI’s support.",
+    "Better work for clients: back sooner, better researched, better value.",
+    "I pass on what I know to people newer than me."
+   ]
+  },
+  "student": {
+   "tab": "A student",
+   "title": "For students",
+   "who": "At school, college, university or in training",
+   "nowTitle": "How I learn",
+   "now": [
+    "I build my know-how first. Using AI well takes it further.",
+    "I know what an app does, what it costs and where my data goes.",
+    "I check every result, and only hand in work I can explain.",
+    "I say when I used AI.",
+    "I keep private things out of AI apps, at school and at home."
+   ],
+   "next": [
+    "Know-how that gets sharper every year, AI skills included.",
+    "Young people learning the craft, with AI’s support.",
+    "Better work for clients: back sooner, better researched, better value.",
+    "I build the skills that last: judgement, care and working with people."
+   ]
+  }
+ }
+}

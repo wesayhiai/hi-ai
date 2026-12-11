@@ -21,8 +21,10 @@
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/unbounded": "^5.3.1",
     "@fontsource/space-mono": "^5.3.1",
+    "fontkit": "^2.0.4",
     "jsdom": "^31.0.1",
     "vite": "^8.4.1",
-    "vite-imagetools": "^12.0.2"
+    "vite-imagetools": "^12.0.2",
+    "wawoff2": "^2.0.1"
   }
 }

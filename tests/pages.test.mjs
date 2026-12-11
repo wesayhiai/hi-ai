@@ -28,7 +28,7 @@ for (const [ek, ed] of EDS) {
     ...ROLE_KEYS.map(r => [workHref(r, ek), workFrom(e, r, edition), "", ek]), [planHref(ek), planFrom(e, edition), "", ek]);
 }
 // Paths a link may go to: home, each page, each kind of work's, each edition's, and the other pages.
-const PATHS = new Set(["/", "/how-it-works/", "/privacy/", ...KEYS.map(k => `/${k}/`), ...ROLE_KEYS.map(r => workHref(r)), planHref(), appsHref()]);
+const PATHS = new Set(["/", "/how-it-works/", "/privacy/", "/join/", ...KEYS.map(k => `/${k}/`), ...ROLE_KEYS.map(r => workHref(r)), planHref(), appsHref()]);
 for (const [ek] of EDS) {
   PATHS.add(`/${ek}/`);
   PATHS.add(planHref(ek));

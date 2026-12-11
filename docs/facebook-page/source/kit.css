@@ -2,14 +2,13 @@
    Chrome (see ../README.md). Fonts come from the site's own node_modules (run npm ci first). */
 @font-face{font-family:"Unbounded";src:url("../../../node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2") format("woff2");font-weight:200 900}
 @font-face{font-family:"Figtree";src:url("../../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2");font-weight:300 900}
-@font-face{font-family:"Space Mono";src:url("../../../node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2") format("woff2");font-weight:700}
 @font-face{font-family:"Caveat";src:url("../../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2") format("woff2");font-weight:400 700}
 :root{--hi:#C6FF3D;--ai:#7C5CFF;--ai-ink:#5B3DF0;--pop:#FF5FA2;--paper:#F6F6F3;--ink:#121218;--muted:#585866;--sec-ai:#E9E3FF;--sec-hi:#EBF8C9}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--paper);color:var(--ink);font-family:"Figtree",sans-serif;-webkit-font-smoothing:antialiased}
 .frame{position:relative;overflow:hidden}
 .brand{font-family:"Unbounded",sans-serif;font-weight:900}
-.mono{font-family:"Space Mono",monospace;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.mono{font-family:"Figtree",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 /* The split circle: "hi" in ink on lime over "ai" in white on violet, an ink rim. */
 svg text.t{font-family:"Unbounded",sans-serif;font-weight:900;font-size:76px;letter-spacing:-3.4px}
 svg text.w{font-family:"Unbounded",sans-serif;font-weight:900;font-size:24px}

@@ -25,7 +25,7 @@ reduced motion doesn't turn. The words are `work.json`'s `skills` (or its shorte
 kept in step by `tests/work.test.mjs`. The brand is HI AI everywhere (it was "Say Hi
 AI"): one `BRAND` constant in `src/plan/engine.js` for generated text, plus the HTML. The header mark is the
 handover's "hiai" wordmark in two tones, without its "we say" line (the owner, 7 Dec 2026: "make the nav logo just
-hiai"; the footer keeps "we say"). On the right of the header, "Human made, AI supported." links to the pledge
+hiai"; the footer keeps "we say"). On the right of the header, "Human made, AI supported." links to We say HI AI
 (`#pledge` on the home page and editions, `/#pledge` elsewhere), on two lines on phones. The "Free first step"
 button that sat there is removed for now (the owner, 7 Dec 2026). The site is multilingual.
 
@@ -46,6 +46,15 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - Everything factual has a source link, a date and a "Keep in mind" caveat. No invented stats, prices or features.
 - Simple everyday words, no jargon, in every language. The site is multilingual, so never write "plain English". Start
   free or with tools people already pay for.
+- The voice, from the brand tone work (the owner's picks, 11 Dec 2026; the full guide and its reasons are in the voice
+  session's notes, `hi-ai-voice-and-name.md`): HI AI is a community, and what we believe is called **We say HI AI**,
+  never "the pledge". The skills wording is **"Your know-how, taken further with AI."** (the owner: "for now", so
+  current, not final); it's on /join/, the kit and the social kits, while the site's headline still says "Your skills,
+  supported by AI.". AI itself is never "a tool": name the product (ChatGPT, Claude, Gemini, Copilot) or say "app" or
+  "assistant"; "tools" is fine for software in general ("tools you already pay for", Excel, a booking system). No
+  servant words (put AI to work, harness AI, make AI work for you, grunt work, hand it the legwork): people use AI.
+  AI isn't a teammate or a coach: "with AI's support". Show a human moment that using AI well makes room for, always
+  beside the quality of the work, never a number of hours saved. `tests/pledge.test.mjs` checks these in pledge.json.
 
 ## Layout
 
@@ -223,12 +232,12 @@ fonts.
 - Calm by default: paper `#F6F6F3`, white cards with hairline edges, each section on a soft colour panel (see
   "Clean cards"). The Gen Z touches are accents: sticker labels
   (lime, ink edge, hard shadow, a slight tilt), the split circle as bullet, placeholder and ad badge, and three bold
-  colour moments (the weekly email band, the lime pledge card, the ink footer).
+  colour moments (the weekly email band, the lime We say HI AI card, the ink footer).
 - In the plan, "Your skills" is a lime sticker and "AI support" a violet one, so the brand rule carries the meaning.
 - The hero mark (`.hlogo`, inline SVG in the page's fonts) is the split circle ("hi" in ink on lime over "ai" in
-  white on violet, as in the footer, with a small ink "x" on the line between them: the owner, 8 Dec 2026, "fit a
-  small x in between the hi ai on the roundel logo… HI x AI"; the footer's and the landings' circles have it too,
-  the favicon has no letters) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
+  white on violet, as in the footer; the small ink "x" between them that the owner asked for on 8 Dec 2026 is gone
+  for now, on every circle and in the kit: "remove the x on the logo for now", 10 Dec 2026; the favicon has no
+  letters) with HUMAN INTELLIGENCE over the top in ink and ARTIFICIAL INTELLIGENCE
   under the bottom in violet, as free-standing words: no ring band, no die-cut edge (the owner, 7 Dec 2026: "the hi
   ai previous logo with the words around it, not in a container"; "SUPPORTED BY AI" underneath was tried and
   dropped the same day: "change the logo back to artificial intelligence"). With the unfolding wordmark
@@ -253,7 +262,7 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
 - The question box is one wide white bar with a solid "Get my plan" button.
 - Each section in the column sits on its own soft panel, alternating violet `--sec-ai` and lime `--sec-hi` down the
   column (the owner, 7 Dec 2026: "add a bit more colour to the sections to help it be clearer"). It's done with
-  `nth-of-type`, so ads in between and an edition's reordering keep the turn; the pledge keeps its own lime card. On
+  `nth-of-type`, so ads in between and an edition's reordering keep the turn; the We say HI AI section keeps its own lime card. On
   phones the panels reach 8px further out. A grey third tint was tried and dropped as too flat.
 - Gone since the story order (8 Dec 2026), kept here for the history: the start block (`#start`): a feature card (`.feat`: pill label, big heading, one black button, photo right) is the
   cover of this week's issue. Its heading and intro are `#issueTitle` / `#issueIntro` (moved out of `#weekly`), and
@@ -279,7 +288,7 @@ for the Gen Z stickers. Only the layout and feel were taken: nothing of that sit
 - Stickers are flat (no gloss or gradients; the owner: "go back to the flat sticker design"): a solid fill, a white
   or ink edge, a hard offset shadow, a slight tilt. Add one as `<span class="stk …" aria-hidden="true">` tucked into a
   card corner; the card must read the same without it. Today (since 8 Dec 2026): `.slogan` ("No slop. Just skills.")
-  on the pledge card, `.nametag` ("Hello, my name is human") on People like you, the "hi" and "ai" keys with a pink
+  on the We say HI AI card, `.nametag` ("Hello, my name is human") on People like you, the "hi" and "ai" keys with a pink
   cursor in Try it's top corner. Icons that do a job (the podcast and group tiles) stay straight: only stickers tilt.
 - Vite never inlines font files (`assetsInlineLimit` in `vite.config.js`): a data: font breaks the CSP.
 
@@ -394,7 +403,7 @@ in a first step, with reference material at the end. Two versions were built for
   support your skills with AI." (the owner, 8 Dec 2026: "simplify this… maybe a colour", then that line); the
   question it asks is in the label for screen readers, "1 of 3" too, and the dots alone show the step. Beside READ
   the heading stays at the top and the field sits at the foot
-  (People like you, Find your people, Help near you, Our promise); READ beside them, this week's stories as a carousel
+  (People like you, Find your people, Help near you, We say HI AI, once called Our promise); READ beside them, this week's stories as a carousel
   (it moves on its own, see below; nearby stories first on an edition, then your world's); then LISTEN (three
   newest episodes), WATCH (the five courses, in the videos section's order) and TRY (the three prompts one at a time,
   "Another one" and Copy); then TOOLS, a card per tool that jumps to its review. Every tile links to its full
@@ -463,9 +472,9 @@ What changed, in both:
   "How it works" (`#how`) and "Who it's for" (`#who`). The routes and cards only pointed at sections; the three steps
   and the audiences are now one line and two links in People like you's closing card, which also links
   /how-it-works/.
-- "What is HI AI?" is part of the pledge: pill "The HI AI pledge", the heading "Use AI, and keep getting better at
-  what you do.", the goal in a line, the five promises (unchanged), then what you get. `#about` is the pledge's text,
-  so old links land there. "Why this matters now" (`#signals`) is the end of the reading list (`#news`).
+- "What is HI AI?" is part of the We say HI AI section (once the pledge): pill "We say HI AI", the heading "Your
+  know-how, taken further with AI.", the spine, the why, Now and Next (see "We say HI AI and the supporter kit"),
+  then what you get. `#about` is that section's text, so old links land there. "Why this matters now" (`#signals`) is the end of the reading list (`#news`).
 - The issue's number, headline and intro sit in a small editor's note at the top of This week (`.wnote`), since the
   feature card has gone.
 - People like you (`#people`, `.people`): six kinds of work (café, bar or shop; a trade; designer; teacher or
@@ -480,7 +489,7 @@ What changed, in both:
   podcasts 4, reading list 4, communities the spotlight and 3. The button's space is in the HTML, so nothing jumps.
   `[hidden]{display:none!important}` in the CSS makes `hidden` win over a card's own `display`: before it, hidden
   community cards still showed and "Show all groups" did nothing.
-- Stickers moved with their sections: the slogan to the pledge card, the name tag to People like you, the hi/ai keys
+- Stickers moved with their sections: the slogan to the pledge card (now We say HI AI), the name tag to People like you, the hi/ai keys
   to Try it (from a 640px column).
 - Column panels now start on lime (`nth-of-type(odd)`), so Try it differs from the violet People like you above it.
 - The section bar has eight stops in page order (A: Our promise, People like you, Try it, Videos, This week,
@@ -521,7 +530,7 @@ dashboard tile and section-bar stop has its own page: `/this-week/`, `/podcasts/
   then the page's sections with the leaderboard, an inline ad and the rail, then the plan and the weekly email. An
   edition's changes go in first. Each page's `<html>` has `data-page`.
 - The landing's h1 and line come from the first section's own heading and line, which then leave the section so
-  they aren't said twice; Our promise sets `h1` and `lede` in `pages.json`; Good to know takes its index (`head`).
+  they aren't said twice; We say HI AI (`our-promise`) sets `h1` and `lede` in `pages.json`; Good to know takes its index (`head`).
 - Links: the section bar goes to the pages (the one you're on marked `aria-current`); any other `href="#id"
   data-go="id"` link whose part isn't on the page goes to the page it's on (`hrefFor()`), and a link to nowhere stops
   the build. Links the script writes (the tools strip, the plan, the reply, the ads) do the same (`goAttrs()`,
@@ -780,6 +789,55 @@ our own, show them on the site, spotlight one a week in the email, and open a Fa
   called "HI AI" (the owner, 7 Dec 2026), with the username @wesayhiai; "We Say Hi AI" only if Facebook refuses
   the name.
 
+## We say HI AI and the supporter kit (10-11 Dec 2026)
+
+The owner, 10 Dec 2026: "refine and tighten the pledge to reflect, and explain our responsible, progressive and
+sustainable use of AI… There are levels to this: the now and the next", plus a page of posts, badges and stickers that
+businesses, employees and students can use to say they're part of it. Then: "i dont think it should be called a
+pledge, more of an inspirational community". The brand tone session wrote three names and three skills wordings; the
+owner picked (11 Dec 2026) name A, **We say HI AI**, and **"Your know-how, taken further with AI."** ("for now").
+
+- `src/data/pledge.json` is the one source (the file and code keep the pledge name, so nothing breaks): the name, the
+  heading (the know-how line), the spine ("We build it in a progressive, responsible and informed way."), a "why",
+  `know` (the know-how line as I and as we, for the card and banners), **Now** ("How we work", five lines, as we) and
+  **Next** ("What we're building", four lines), and three versions (business as we; at work and student as I), each
+  with five Now lines (the core said in its voice, one or two lines its own) and four Next lines (the core's first
+  three word for word, then its own). `src/pledge.js` writes the HTML; the build fills `<!--pledge-->` in
+  `index.html` (the section, so the home page, editions and /our-promise/), and `<!--pledge-versions-->`,
+  `<!--pledge-spine-->` and `<!--pledge-why-->` in `join/index.html`. Change the words in the JSON only.
+  `tests/pledge.test.mjs` checks the shape, the voice (no "pledge", "a tool" for AI, servant or coach words, hype or
+  "human intelligence"; curly apostrophes; short lines) and that nothing visible on the section or /join/ says pledge.
+- The section bar, the dashboard link and the page say "We say HI AI"; the address stays /our-promise/ and the anchor
+  `#pledge`, so old links work. The button is "Say it with us".
+- **/join/** ("Join HI AI", in every footer and behind "Say it with us"): "Say HI AI. Show how you work.", saying it
+  is joining. A standalone page with its own `src/join.js` and `src/join.css` (classes start `k`; `.joinkit` because
+  `.kit` is the home quick start). Sections: three ways to say it (radio pills; CSS `:has()` shows the one picked, so
+  it works without JavaScript), a card the visitor makes ("Sam Lee says HI AI.", the know-how line, where, the Now
+  lines; drawn on a canvas on their device, saved as hi-ai-card.png, nothing sent), badges and stickers, LinkedIn
+  posts (words to copy with one human moment each and #WeSayHIAI, a picture, alt text), profile and Page banners
+  (the know-how line), an email line and website code, fair use. Sharing is a plain link to LinkedIn's share page,
+  never a LinkedIn script or embed.
+- **The kit files** are in `public/kit/`, made by `node scripts/kit.mjs` (it empties the folder first). It draws every
+  badge, sticker, post and banner as SVG with the text turned into outlines (Figtree and Unbounded from
+  `node_modules`, unpacked with fontkit and wawoff2), so the files need no fonts, then saves PNGs with sharp, a zip
+  of everything, `join-share.png` (the page's share picture, not in the zip) and `manifest.json`. The seal
+  (`hi-ai-seal-*`) reads WE SAY HI AI over PROGRESSIVE · RESPONSIBLE · INFORMED. **Run it after any change to
+  `pledge.json`**: the manifest carries its hash and `tests/kit.test.mjs` fails until the kit is remade. The test
+  also checks every file is offered on /join/, each has light and dark SVG and PNG, the sizes match, and the SVGs
+  carry no scripts, links or text elements.
+- Sizes (LinkedIn's help pages, checked 10 Dec 2026): posts 1200 × 1200, profile banner 1584 × 396, Page cover
+  1512 × 256 (the older 1128 × 191 is the same shape). Rendering the kit needs no browser.
+- Fair use on /join/: use the badges only if you say HI AI and work that way; it's how you work, not our approval or
+  a certificate; keep the marks as they are; beside your brand, never in it; we may ask for a badge to come down.
+- The social kits say it too: `docs/facebook-page/` (post 3, `post-3-we-say-hi-ai.png`) and `docs/linkedin-page/`
+  (merged in from its own session on 11 Dec 2026; post 2, `post-2-we-say-hi-ai.png`, plus a short Words list). Their
+  covers, post 1s, tagline and Intro use the know-how line. Redraw them with headless Chrome (each README says how).
+  The LinkedIn Page's link goes in `site.config.json` `social.linkedin` once the owner has made the Page.
+- Not done yet: the site's own headline, unfolding logo line, plan card labels and work page headings still say "Your
+  skills, supported by AI." / "with ai support" / "Your skills" + "AI support". Moving them to the know-how wording is
+  the voice notes' round 8 list (`index.html`, `src/unfold.js`, `src/turn.js`, `work.json`, `src/main.js`,
+  `src/work.js`, `scripts/pages.mjs`, `src/plan/engine.js` with parity CHANGES), with its own preview first.
+
 ## Content changes
 
 - When a role, link or wording changes on purpose, add it to `CHANGES` in `tests/parity.test.mjs` so the parity
@@ -860,7 +918,7 @@ know sharing the latest release for figma, xero or whatever the industry apps or
   Real images for the slots.
 - Privacy-friendly analytics (none yet; the CSP and the privacy page need updating if one is added).
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
-- Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
+- Communities: whether to open a Facebook Group later and who moderates it; a "Says HI AI" label; OK
   to write to the three `askFirst` groups (needs the contact email first).
 - The plan page: going live (the owner's yes); page
   descriptions that still say "Tell us your situation" (the owner: "will check when live"); where else to link

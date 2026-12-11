@@ -35,8 +35,8 @@
    "nav": "Tools",
    "kicker": "Tools",
    "sections": ["latest-tools"],
-   "title": "Latest AI tools, reviewed",
-   "description": "What's new in the AI tools people use most, what they cost and what to watch. Independent: nothing here is sponsored."
+   "title": "Latest AI apps, reviewed",
+   "description": "What's new in the AI apps people use most, what they cost and what to watch. Independent: nothing here is sponsored."
   },
   "pro": {
    "nav": "For pros",
@@ -62,14 +62,14 @@
    "description": "Advice, training, your rights at work and business support, from official bodies where you work."
   },
   "our-promise": {
-   "nav": "Our promise",
-   "kicker": "Our promise",
+   "nav": "We say HI AI",
+   "kicker": "We say HI AI",
    "tone": "ai",
    "sections": ["pledge"],
-   "title": "Our promise",
+   "title": "We say HI AI",
    "h1": "Human made, AI supported.",
-   "lede": "Why HI AI exists, and the five promises behind everything on it.",
-   "description": "The HI AI pledge: use AI, and keep getting better at what you do."
+   "lede": "Why HI AI exists, how we work today, and what we’re building.",
+   "description": "We say HI AI: your know-how, taken further with AI. How we work today, and what we’re building."
   },
   "good-to-know": {
    "nav": "Good to know",

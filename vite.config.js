@@ -19,6 +19,7 @@ import { PLAN_PATH } from "./src/planpage.js";
 import { WORK } from "./src/work.js";
 import { PAGES, relativeHref } from "./src/pages.js";
 import { followHtml } from "./scripts/follow.mjs";
+import { pledgeHtml, versionsHtml, lineText } from "./src/pledge.js";
 
 const root = import.meta.dirname;
 const EDS = Object.keys(EDITIONS.editions);
@@ -57,6 +58,18 @@ function followLine() {
   return {
     name: "follow-line",
     transformIndexHtml: html => html.replace("<!--follow-->", followHtml(site.social, { preview: !production })),
+  };
+}
+
+/* We say HI AI, from src/data/pledge.json (src/pledge.js): <!--pledge--> in index.html's #pledge, which the pages made
+   from it carry to /our-promise/ and the editions, and <!--pledge-versions-->, <!--pledge-spine--> and
+   <!--pledge-why--> on /join/. One source, so the site, the kit page and the kit's pictures (scripts/kit.mjs) never
+   say different things. */
+function pledgeText() {
+  return {
+    name: "pledge-text",
+    transformIndexHtml: html => html.replace("<!--pledge-->", pledgeHtml()).replace("<!--pledge-versions-->", versionsHtml())
+      .replace("<!--pledge-spine-->", lineText("spine")).replace("<!--pledge-why-->", lineText("why")),
   };
 }
 
@@ -128,7 +141,7 @@ function preloadFont() {
 }
 
 export default defineConfig({
-  plugins: [madePages(), siteValues(), followLine(), preloadFont(), imagetools(), previewLinks()],
+  plugins: [madePages(), siteValues(), followLine(), pledgeText(), preloadFont(), imagetools(), previewLinks()],
   // Communities marked askFirst (src/data/communities.json) show in previews and local builds, never on the live site.
   // The Your apps set-up offer shows with its price still "€[set]" in previews and local builds; live, it waits for one.
   define: { __SHOW_ASK_FIRST__: JSON.stringify(!production), __RELATIVE_LINKS__: JSON.stringify(relativeLinks), __SHOW_UNSET__: JSON.stringify(!production) },
@@ -140,6 +153,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, "index.html"),
         how: resolve(import.meta.dirname, "how-it-works/index.html"),
+        join: resolve(import.meta.dirname, "join/index.html"),
         privacy: resolve(import.meta.dirname, "privacy/index.html"),
         notFound: resolve(import.meta.dirname, "404.html"),
         ...Object.fromEntries(MADE.filter(([path]) => path).map(([path]) => [path.replaceAll("/", "-"), madeFile(path)])),

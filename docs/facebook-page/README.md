@@ -11,7 +11,7 @@ Facebook below were checked on Meta's own help pages on 7 December 2026, with th
 | `profile-picture-1080.png` | Profile picture: the split hi/ai circle, tilted like the site's mark. PNG, as Meta suggests for a logo. |
 | `cover-1640x624.png` | Cover, sharp on big screens. |
 | `cover-851x315.jpg` | The same cover at the size Meta says loads fastest (36 KB, under its 100 KB). Use either. |
-| `post-1-hello.png`, `post-2-find-your-people.png`, `post-3-pledge.png` | Pictures for the first three posts, 1080 × 1350 (4:5). |
+| `post-1-hello.png`, `post-2-find-your-people.png`, `post-3-we-say-hi-ai.png` | Pictures for the first three posts, 1080 × 1350 (4:5). |
 | `source/` | The HTML the pictures are drawn from, in the site's own fonts and colours. |
 
 ## Before you start
@@ -31,23 +31,26 @@ Facebook below were checked on Meta's own help pages on 7 December 2026, with th
      ([Page name rules](https://www.facebook.com/help/519912414718764?locale=en_GB)). HI and AI read as acronyms
      (human intelligence, artificial intelligence). A reviewer could still read "HI" as the word "hi", hence the
      fallback.
-   - Keep "Your skills, supported by AI." for the Intro, not the name.
+   - Keep "Your know-how, taken further with AI." for the Intro, not the name.
 2. **Category: "Community"**, plus the closest education category the picker offers (type "education" and choose).
    - Meta says pick the most specific fit, and you can change it any time
      ([categories](https://www.facebook.com/help/222732947737668?locale=en_GB)).
    - Don't pick "Nonprofit organisation" unless HI AI is a registered charity: charity details there need
      verification and can't be changed yourself
      ([Page info](https://www.facebook.com/help/160672070698623?locale=en_GB)).
-3. **Intro** (101 characters at most; this is 100):
+3. **Intro** (101 characters at most; this is 93):
 
-   > Your skills, supported by AI. Free plans for your work, in everyday words. Human made, AI supported.
+   > Your know-how, taken further with AI. Free plans in everyday words. Human made, AI supported.
+
+   "Your know-how, taken further with AI." is the owner's wording for now (11 Dec 2026), not final. If it changes,
+   change the Intro, the cover and post 1 with it.
 
 4. **Longer description**, if the Page offers one under About or Details:
 
-   > HI AI is a free guide, and a movement, for anyone working alongside AI. Tell us about your work in a sentence or
-   > two, in any language, and get a plan: what your skills bring, where AI can take some of the load, and how to
-   > start with tools you already have. Every week we share the news in everyday words and a group near you to learn
-   > with. No sign-up, and we don't keep what you type.
+   > HI AI is a free guide, and a community, for skilled people who use AI well in the work they're good at. Tell us
+   > about your work in a sentence or two, in any language, and get a plan: what your skills bring, where AI can take
+   > some of the load, and how to start with tools you already have. Every week we share the news in everyday words
+   > and a group near you to learn with. No sign-up, and we don't keep what you type.
 
 5. **Profile picture:** `profile-picture-1080.png`. Facebook crops it to a circle and shows it at 176 × 176 on a
    computer and 196 × 196 on a phone; Meta asks for at least 320 × 320
@@ -80,7 +83,7 @@ spotlight (see the community plan). `[link]` is the site's address once it's liv
 > No sign-up. We don't keep what you type. Try it: [link]
 
 Alt text: "The HI AI mark, a circle split into lime 'hi' and violet 'ai', with HUMAN INTELLIGENCE and ARTIFICIAL
-INTELLIGENCE around it, a 'No slop. Just skills.' sticker and the words 'Your skills, supported by AI.'"
+INTELLIGENCE around it, a 'No slop. Just skills.' sticker and the words 'Your know-how, taken further with AI.'"
 
 **2. Find your people** (`post-2-find-your-people.png`)
 
@@ -94,14 +97,19 @@ INTELLIGENCE around it, a 'No slop. Just skills.' sticker and the words 'Your sk
 Alt text: "A 'Hello, my name is human' name tag above the words Meetups, Union learning, Library sessions, Free
 courses and Online groups, and the headline 'Find your people.'"
 
-**3. The pledge** (`post-3-pledge.png`)
+**3. We say HI AI** (`post-3-we-say-hi-ai.png`)
 
-> Five promises for anyone using AI at work. Your skills first. Real reps for people starting out. Start with the
-> tools you have. Say when AI helped. Put the time saved back into training and quality.
+> We say HI AI: hi to AI, on our terms. Our know-how leads, and using AI well takes it further. How we work now: we
+> know what an app does, what it costs and where our data goes; we check every result, and own it; we say when we
+> used AI; and we keep private things out of AI apps, at work and at home. Next: know-how that gets sharper every
+> year, young people learning the craft with AI's support, and time back for family and the things we love.
 >
-> Which one matters most where you work? Tell us below. The full pledge: [link]#pledge
+> There are versions for businesses, people at work and students, with badges and posts to share: [link]/join/
+>
+> #WeSayHIAI
 
-Alt text: "The HI AI pledge on lime green, its five promises numbered one to five."
+Alt text: "We say HI AI, on lime green: your know-how, taken further with AI. Five numbered lines under Now and four
+under Next."
 
 ## Good to know
 

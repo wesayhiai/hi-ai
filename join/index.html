@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join HI AI: say it with us, get the kit</title>
+<meta name="description" content="Say HI AI as a business, at work or as a student, then download badges, stickers, LinkedIn posts and banners to show how you work. Free.">
+<meta property="og:title" content="Join HI AI: say it with us">
+<meta property="og:description" content="Your know-how, taken further with AI. Say HI AI, then use the badges, posts and banners. Free.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.{{site.domain}}/kit/join-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Say HI AI. Show how you work. The HI AI seal on lime.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/join.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap wide">
+  <a class="mark" href="/" aria-label="HI AI home"><span class="wm" aria-hidden="true"><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span></a>
+  <div class="nav"><a class="motto" href="/our-promise/"><span>Human made,</span> <span>AI supported.</span></a></div>
+</div>
+</header>
+<nav class="cats" aria-label="Sections">
+<div class="wrap wide">
+  <a href="/this-week/">This week</a><a href="/podcasts/">Podcasts</a><a href="/videos/">Videos</a><a href="/try-it/">Try it</a><a href="/tools/">Tools</a><a href="/communities/">Communities</a><a href="/near-you/">Near you</a><a href="/our-promise/">We say HI AI</a><a href="/good-to-know/">Good to know</a>
+</div>
+</nav>
+
+<!-- The supporter kit (10 Dec 2026; reworded for "We say HI AI", 11 Dec 2026). Its three versions, the spine and
+     the why line come from src/data/pledge.json at build time (the pledge-* markers below, filled by src/pledge.js).
+     Every file offered here is in public/kit/, drawn by scripts/kit.mjs, which also makes hi-ai-kit.zip;
+     tests/kit.test.mjs checks each link has its file. The card maker (src/join.js) draws on the visitor's own device:
+     nothing they type is sent anywhere. -->
+<main id="main">
+<div class="wrap wide">
+<section class="land" aria-labelledby="joinH">
+  <div class="landt">
+    <p class="dk">Join</p>
+    <h1 id="joinH">Say HI AI. Show how you work.</h1>
+    <p class="lede">Say hi to AI, on your terms: your best work, and time for the long lunch. Saying it is joining. Pick the version that fits you, then use the badges, posts and banners. Free, with nothing to sign up to.</p>
+    <nav class="landl" aria-label="On this page"><a href="#take">Say it</a><a href="#card">Your card</a><a href="#badges">Badges and stickers</a><a href="#posts">LinkedIn posts</a><a href="#banners">Banners</a><a href="#signature">Email and websites</a><a href="#fair">Fair use</a></nav>
+  </div>
+  <span class="landmk" aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span>
+</section>
+</div>
+
+<div class="wrap wide joinkit">
+
+<section class="ks ktake" id="take" aria-labelledby="takeH">
+  <div class="sechead"><h2 id="takeH">Three ways to say it</h2><p class="dek"><!--pledge-spine--> <!--pledge-why--></p></div>
+  <!--pledge-versions-->
+  <p class="knote">Saying HI AI is how you work, not a form you fill in. Nothing is sent to us, and you don’t need to tell anyone. If you’d like to, the rest of this page helps.</p>
+</section>
+
+<section class="ks kcard" id="card" aria-labelledby="cardH">
+  <div class="sechead"><h2 id="cardH">Make your card</h2><p class="dek">Add a name to make a picture to share. It’s drawn on your device, and nothing you type is sent anywhere.</p></div>
+  <div class="kmaker">
+    <div class="kform">
+      <label for="cardName">Name <span>Yours, or your business’s</span></label>
+      <input id="cardName" type="text" maxlength="48" autocomplete="name" placeholder="Sam Rivera">
+      <label for="cardWhere">Where <span>Optional: your work, team or school</span></label>
+      <input id="cardWhere" type="text" maxlength="56" autocomplete="organization" placeholder="Rivera Joinery, Bristol">
+      <p class="kver">Version: <b id="cardVer">For you at work</b> <a href="#take">Change</a></p>
+      <p class="kbtns"><button class="btn blue" type="button" id="cardSave" disabled>Save my card</button></p>
+      <p class="kst" id="cardSt" role="status"></p>
+      <noscript><p class="kst">The card needs JavaScript. The ready-made pictures below work without it.</p></noscript>
+    </div>
+    <div class="kcanvas"><canvas id="cardCanvas" width="1080" height="1080" role="img" aria-label="Your HI AI card"></canvas></div>
+  </div>
+</section>
+
+<section class="ks kbadges" id="badges" aria-labelledby="badgesH">
+  <div class="sechead"><h2 id="badgesH">Badges and stickers</h2><a class="more" href="/kit/hi-ai-kit.zip" download>Everything, zip 1.6 MB</a><p class="dek">For your website, slides, email or laptop. Light ones go on light backgrounds, dark ones on dark. SVG stays sharp at any size; PNG works everywhere.</p></div>
+  <div class="kgrid">
+    <article class="ktile">
+      <div class="kprev"><span class="l"><img src="/kit/hiai-mark-light.svg" width="220" height="220" alt="" loading="lazy"></span><span class="d"><img src="/kit/hiai-mark-dark.svg" width="220" height="220" alt="" loading="lazy"></span></div>
+      <h3>The hi / ai mark</h3><p>The split circle: your skills over AI.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/hiai-mark-light.svg" download>SVG</a><a href="/kit/hiai-mark-light.png" download>PNG</a><span>Dark</span><a href="/kit/hiai-mark-dark.svg" download>SVG</a><a href="/kit/hiai-mark-dark.png" download>PNG</a></p>
+    </article>
+    <article class="ktile">
+      <div class="kprev wide"><span class="l"><img src="/kit/human-made-badge-light.svg" width="432" height="128" alt="" loading="lazy"></span><span class="d"><img src="/kit/human-made-badge-dark.svg" width="432" height="128" alt="" loading="lazy"></span></div>
+      <h3>Human made, AI supported.</h3><p>The badge for your site, slides or shop window.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/human-made-badge-light.svg" download>SVG</a><a href="/kit/human-made-badge-light.png" download>PNG</a><span>Dark</span><a href="/kit/human-made-badge-dark.svg" download>SVG</a><a href="/kit/human-made-badge-dark.png" download>PNG</a></p>
+    </article>
+    <article class="ktile">
+      <div class="kprev"><span class="l"><img src="/kit/hi-ai-seal-light.svg" width="400" height="400" alt="" loading="lazy"></span><span class="d"><img src="/kit/hi-ai-seal-dark.svg" width="400" height="400" alt="" loading="lazy"></span></div>
+      <h3>The HI AI seal</h3><p>Progressive, responsible, informed. A way of working, not a certificate.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/hi-ai-seal-light.svg" download>SVG</a><a href="/kit/hi-ai-seal-light.png" download>PNG</a><span>Dark</span><a href="/kit/hi-ai-seal-dark.svg" download>SVG</a><a href="/kit/hi-ai-seal-dark.png" download>PNG</a></p>
+    </article>
+    <article class="ktile">
+      <div class="kprev wide"><span class="l"><img src="/kit/sticker-ai-helped-i-light.svg" width="553" height="187" alt="" loading="lazy"></span><span class="d"><img src="/kit/sticker-ai-helped-i-dark.svg" width="553" height="187" alt="" loading="lazy"></span></div>
+      <h3>AI helped. I checked.</h3><p>Say when AI helped, on the work itself.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/sticker-ai-helped-i-light.svg" download>SVG</a><a href="/kit/sticker-ai-helped-i-light.png" download>PNG</a><span>Dark</span><a href="/kit/sticker-ai-helped-i-dark.svg" download>SVG</a><a href="/kit/sticker-ai-helped-i-dark.png" download>PNG</a></p>
+    </article>
+    <article class="ktile">
+      <div class="kprev wide"><span class="l"><img src="/kit/sticker-ai-helped-we-light.svg" width="601" height="190" alt="" loading="lazy"></span><span class="d"><img src="/kit/sticker-ai-helped-we-dark.svg" width="601" height="190" alt="" loading="lazy"></span></div>
+      <h3>AI helped. We checked.</h3><p>The same, for a business or a team.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/sticker-ai-helped-we-light.svg" download>SVG</a><a href="/kit/sticker-ai-helped-we-light.png" download>PNG</a><span>Dark</span><a href="/kit/sticker-ai-helped-we-dark.svg" download>SVG</a><a href="/kit/sticker-ai-helped-we-dark.png" download>PNG</a></p>
+    </article>
+    <article class="ktile">
+      <div class="kprev"><span class="l"><img src="/kit/sticker-no-slop-light.svg" width="483" height="279" alt="" loading="lazy"></span><span class="d"><img src="/kit/sticker-no-slop-dark.svg" width="483" height="279" alt="" loading="lazy"></span></div>
+      <h3>No slop. Just skills.</h3><p>For laptops, notebooks and the end of a deck.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/sticker-no-slop-light.svg" download>SVG</a><a href="/kit/sticker-no-slop-light.png" download>PNG</a><span>Dark</span><a href="/kit/sticker-no-slop-dark.svg" download>SVG</a><a href="/kit/sticker-no-slop-dark.png" download>PNG</a></p>
+    </article>
+    <article class="ktile">
+      <div class="kprev"><span class="l"><img src="/kit/sticker-name-tag-light.svg" width="375" height="340" alt="" loading="lazy"></span><span class="d"><img src="/kit/sticker-name-tag-dark.svg" width="395" height="348" alt="" loading="lazy"></span></div>
+      <h3>Hello, my name is human</h3><p>For events, meetups and your profile.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/sticker-name-tag-light.svg" download>SVG</a><a href="/kit/sticker-name-tag-light.png" download>PNG</a><span>Dark</span><a href="/kit/sticker-name-tag-dark.svg" download>SVG</a><a href="/kit/sticker-name-tag-dark.png" download>PNG</a></p>
+    </article>
+    <article class="ktile">
+      <div class="kprev"><span class="l"><img src="/kit/sticker-hi-ai-keys-light.svg" width="380" height="290" alt="" loading="lazy"></span><span class="d"><img src="/kit/sticker-hi-ai-keys-dark.svg" width="380" height="290" alt="" loading="lazy"></span></div>
+      <h3>The hi and ai keys</h3><p>A bit of fun for slides and screens.</p>
+      <p class="kdl"><span>Light</span><a href="/kit/sticker-hi-ai-keys-light.svg" download>SVG</a><a href="/kit/sticker-hi-ai-keys-light.png" download>PNG</a><span>Dark</span><a href="/kit/sticker-hi-ai-keys-dark.svg" download>SVG</a><a href="/kit/sticker-hi-ai-keys-dark.png" download>PNG</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="ks kposts" id="posts" aria-labelledby="postsH">
+  <div class="sechead"><h2 id="postsH">Posts for LinkedIn</h2><p class="dek">Copy the words, save the picture, then post from your own account. Change the words as much as you like.</p></div>
+  <div class="kpgrid">
+    <article class="kpost">
+      <img src="/kit/linkedin-post-business.png" width="1200" height="1200" loading="lazy" alt="A lime card from HI AI: “Our people’s know-how leads. Using AI well takes it further.”, three lines of how we work, a sticker reading “AI helped. We checked.” and “We say HI AI.”">
+      <div class="body">
+        <p class="kfor">For a business</p>
+        <div class="ktext" id="postBusiness"><p>We say HI AI.</p><p>Clients come to us for our people’s know-how. Using AI well takes it further: work back sooner, better researched, better value. So this is how we work:</p><p>Our people’s know-how leads. Using AI well takes it further.<br>We know what an app does, what it costs and where our data goes.<br>We check every result, and own it.<br>We say when we used AI.<br>We keep customers’ and staff’s private details out of AI apps.</p><p>Next, the time we save goes into training, quality and our people’s evenings. Some weeks that’s the team home for the school run, with every job still checked.</p><p>Say it with us, free for any business, team or person: https://www.wesayhi.ai/join/</p><p>#WeSayHIAI</p></div>
+        <p class="kbtns"><button class="btn sm" type="button" data-copy="postBusiness">Copy the post</button><a class="btn alt sm" href="/kit/linkedin-post-business.png" download>Save the picture</a></p>
+        <p class="kst" role="status"></p>
+        <p class="kalt"><b>Alt text for the picture:</b> <span id="altBusiness">A lime card from HI AI that says “Our people’s know-how leads. Using AI well takes it further.” with three lines of how we work and “We say HI AI.”</span> <button class="linkish" type="button" data-copy="altBusiness">Copy</button></p>
+      </div>
+    </article>
+    <article class="kpost">
+      <img src="/kit/linkedin-post-work.png" width="1200" height="1200" loading="lazy" alt="A soft violet card from HI AI: “My know-how leads. Using AI well takes it further.”, three lines of how I work, a “Hello, my name is human” sticker and “I say HI AI.”">
+      <div class="body">
+        <p class="kfor">For you at work</p>
+        <div class="ktext" id="postWork"><p>I say HI AI.</p><p>People come to me for what I know. Using AI well takes it further: the research goes wider, and the first rounds come back sooner. So this is how I work:</p><p>My know-how leads. Using AI well takes it further.<br>I know what an app does, what it costs and where my data goes.<br>I check every result, and own it.<br>I say when I used AI.</p><p>Some weeks the time I get back is an afternoon at the school gates. The work still goes out on time, every page mine.</p><p>Next, I pass on what I know to people newer than me.</p><p>If that sounds like you, say it with us: https://www.wesayhi.ai/join/</p><p>#WeSayHIAI</p></div>
+        <p class="kbtns"><button class="btn sm" type="button" data-copy="postWork">Copy the post</button><a class="btn alt sm" href="/kit/linkedin-post-work.png" download>Save the picture</a></p>
+        <p class="kst" role="status"></p>
+        <p class="kalt"><b>Alt text for the picture:</b> <span id="altWork">A soft violet card from HI AI that says “My know-how leads. Using AI well takes it further.” with three lines of how I work and “I say HI AI.”</span> <button class="linkish" type="button" data-copy="altWork">Copy</button></p>
+      </div>
+    </article>
+    <article class="kpost">
+      <img src="/kit/linkedin-post-student.png" width="1200" height="1200" loading="lazy" alt="A white card from HI AI: “I check every result, and only hand in work I can explain.”, three lines of how I learn, hi and ai keys, and “I say HI AI.”">
+      <div class="body">
+        <p class="kfor">For students</p>
+        <div class="ktext" id="postStudent"><p>I say HI AI, as a student.</p><p>AI can draft an essay in seconds. Learning to think, write and make things myself takes longer, and it’s the part that stays with me. So this is how I learn:</p><p>I build my know-how first. Using AI well takes it further.<br>I check every result, and only hand in work I can explain.<br>I say when I used AI.<br>I keep private things out of AI apps, at school and at home.</p><p>When AI saves me time, I spend it on practice, or on something I love. The work is still mine, and I can explain every line.</p><p>Next, I build the skills that last: judgement, care and working with people.</p><p>Free for anyone: https://www.wesayhi.ai/join/</p><p>#WeSayHIAI</p></div>
+        <p class="kbtns"><button class="btn sm" type="button" data-copy="postStudent">Copy the post</button><a class="btn alt sm" href="/kit/linkedin-post-student.png" download>Save the picture</a></p>
+        <p class="kst" role="status"></p>
+        <p class="kalt"><b>Alt text for the picture:</b> <span id="altStudent">A white card from HI AI that says “I check every result, and only hand in work I can explain.” with three lines of how I learn and “I say HI AI.”</span> <button class="linkish" type="button" data-copy="altStudent">Copy</button></p>
+      </div>
+    </article>
+  </div>
+  <p class="kshare">Or share this page: <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wesayhi.ai%2Fjoin%2F" target="_blank" rel="noopener">Share on LinkedIn</a>. A plain link: nothing from LinkedIn loads here.</p>
+</section>
+
+<section class="ks kbanners" id="banners" aria-labelledby="bannersH">
+  <div class="sechead"><h2 id="bannersH">Profile banners</h2><p class="dek">For the top of your LinkedIn profile or your business’s Page. Your photo or logo sits over the lower left, so the words are on the right.</p></div>
+  <div class="kbgrid">
+    <figure><img src="/kit/linkedin-banner-person-lime.png" width="1584" height="396" loading="lazy" alt="Lime banner: “My know-how, taken further with AI. I say HI AI.” with the hi / ai mark."><figcaption><b>For you, lime</b> 1584 × 396 <a href="/kit/linkedin-banner-person-lime.png" download>Save</a></figcaption></figure>
+    <figure><img src="/kit/linkedin-banner-person-violet.png" width="1584" height="396" loading="lazy" alt="Violet banner: “My know-how, taken further with AI. I say HI AI.” with the hi / ai mark."><figcaption><b>For you, violet</b> 1584 × 396 <a href="/kit/linkedin-banner-person-violet.png" download>Save</a></figcaption></figure>
+    <figure><img src="/kit/linkedin-banner-company-lime.png" width="1512" height="256" loading="lazy" alt="Lime banner: “Our know-how, taken further with AI. We say HI AI.” with the hi / ai mark."><figcaption><b>For a business, lime</b> 1512 × 256 <a href="/kit/linkedin-banner-company-lime.png" download>Save</a></figcaption></figure>
+    <figure><img src="/kit/linkedin-banner-company-violet.png" width="1512" height="256" loading="lazy" alt="Violet banner: “Our know-how, taken further with AI. We say HI AI.” with the hi / ai mark."><figcaption><b>For a business, violet</b> 1512 × 256 <a href="/kit/linkedin-banner-company-violet.png" download>Save</a></figcaption></figure>
+  </div>
+  <p class="kfine">LinkedIn’s sizes, from its help pages on 10 December 2026: 1584 × 396 for a profile, 1512 × 256 for a Page cover. Older guides give 1128 × 191 for a Page, which is the same shape, so the business banners fit either.</p>
+</section>
+
+<section class="ks ksig" id="signature" aria-labelledby="sigH">
+  <div class="sechead"><h2 id="sigH">Email signatures and websites</h2><p class="dek">A line of words, the small badge, or both.</p></div>
+  <div class="ksgrid">
+    <div class="kbox">
+      <h3>A line to add</h3>
+      <p class="kline" id="lineI">Human made, AI supported. I say HI AI: wesayhi.ai/join</p>
+      <p class="kbtns"><button class="btn alt sm" type="button" data-copy="lineI">Copy</button></p>
+      <p class="kline" id="lineWe">Human made, AI supported. We say HI AI: wesayhi.ai/join</p>
+      <p class="kbtns"><button class="btn alt sm" type="button" data-copy="lineWe">Copy</button></p>
+      <p class="kst" role="status"></p>
+    </div>
+    <div class="kbox">
+      <h3>The small badge</h3>
+      <p class="ksmall"><img src="/kit/human-made-line-light.svg" width="220" height="34" alt="Human made, AI supported."><img class="kdark" src="/kit/human-made-line-dark.svg" width="220" height="34" alt=""></p>
+      <p class="kdl"><span>Light</span><a href="/kit/human-made-line-light.svg" download>SVG</a><a href="/kit/human-made-line-light.png" download>PNG</a><span>Dark</span><a href="/kit/human-made-line-dark.svg" download>SVG</a><a href="/kit/human-made-line-dark.png" download>PNG</a></p>
+      <p>In an email signature, add the PNG at 220 pixels wide and link it to https://www.wesayhi.ai/join/.</p>
+    </div>
+    <div class="kbox wide">
+      <h3>For your website</h3>
+      <p>Save the badge to your own site and use it like this. Please host your own copy rather than linking to ours, so your visitors’ browsers never call our server.</p>
+      <pre class="kcode" id="snippet">&lt;a href="https://www.wesayhi.ai/join/"&gt;&lt;img src="/images/human-made-line-light.svg" width="220" height="34" alt="Human made, AI supported. We say HI AI."&gt;&lt;/a&gt;</pre>
+      <p class="kbtns"><button class="btn alt sm" type="button" data-copy="snippet">Copy the code</button></p>
+      <p class="kst" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="ks kfair" id="fair" aria-labelledby="fairH">
+  <div class="sechead"><h2 id="fairH">Fair use</h2><p class="dek">The badges are free to use. A few rules keep them meaning something.</p></div>
+  <ul class="krules">
+    <li><b>Mean it.</b> Use the badges and stickers only if you say HI AI and work that way. If you stop, take them down.</li>
+    <li><b>It’s how you work, not our approval.</b> Showing the badge doesn’t mean HI AI has checked, certified or endorses you, your business or your work. Don’t say or suggest it does.</li>
+    <li><b>Keep the mark as it is.</b> No new colours, stretching, cropping, extra words or effects, and leave some space around it. Light versions on light backgrounds, dark on dark.</li>
+    <li><b>Not your logo.</b> Use the badges beside your own name and brand, never as part of them, and not on anything you sell.</li>
+    <li><b>Change the words freely.</b> The ready-made posts are yours to edit.</li>
+  </ul>
+  <p class="kfine">The HI AI name and marks belong to HI AI, run by {{site.operator}}. We may ask you to take a badge down if it’s used in a way that misleads people. Questions: <a href="mailto:{{site.contactEmail}}">{{site.contactEmail}}</a>.</p>
+  <p class="kzip"><a class="btn" href="/kit/hi-ai-kit.zip" download>Download everything (zip, 1.6 MB)</a></p>
+</section>
+
+</div>
+</main>
+<footer class="foot">
+<div class="wrap wide">
+  <div class="footbrand"><span aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><circle class="rim" cx="110" cy="110" r="109"/><path d="M10 110a100 100 0 0 1 200 0z" fill="#C6FF3D"/><path d="M10 110a100 100 0 0 0 200 0z" fill="#7C5CFF"/><text class="t" x="110" y="70" text-anchor="middle" dominant-baseline="central" fill="#121218">hi</text><text class="t" x="110" y="150" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF">ai</text></svg></span><span class="wm" aria-hidden="true"><small>we say</small><span class="hiai"><span class="h">hi</span><span class="a">ai</span></span></span><p class="sign">Human made, AI supported.</p></div>
+  <nav aria-label="More"><a href="/">Home</a><a href="/join/" aria-current="page">Join HI AI</a><a href="/how-it-works/">How this works</a><a href="/privacy/">Privacy</a></nav>
+  <!--follow-->
+  <p class="indep"><b>Independent.</b> Nothing here is sponsored: no tool maker pays to be reviewed or listed, and there are no affiliate links. Ads are marked “Advertisement” and never shape what we write.</p>
+  <p>General guidance only. It is not legal, financial, HR or safety advice.</p>
+</div>
+</footer>
+</body>
+</html>

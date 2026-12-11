@@ -164,7 +164,7 @@ export function workSections(role, { to, place = "" }) {
   return [
     ...(crafts ? [`<section class="wsec" id="w-crafts">\n${head(`Every ${esc(w.skills)} craft`, `${esc(craftNames)} and more. What stays yours in each, and where AI can support it.`)}<div class="wcrafts">\n${crafts}\n</div>\n</section>`] : []),
     `<section class="wsec" id="w-tasks">\n${head("Where AI can help", `A week in ${esc(lower(w.chip))}, and ${NUMBER[r.tasks.length] ?? r.tasks.length} jobs in it, each split into what your skills bring and where AI can support you.`)}${week}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
-    `<section class="wsec" id="w-tools">\n${head("Tools worth knowing", `${own.length ? `Made for ${esc(lower(w.chip))} first, then what you may already pay for` : "Start with what you already pay for, or a free assistant"}. In alphabetical order, and nobody pays to be here.`)}`
+    `<section class="wsec" id="w-tools">\n${head("Apps worth knowing", `${own.length ? `Made for ${esc(lower(w.chip))} first, then what you may already pay for` : "Start with what you already pay for, or a free assistant"}. In alphabetical order, and nobody pays to be here.`)}`
       + (toolsDate ? `<p class="upd">Prices and news checked ${esc(dayLabel(toolsDate))}</p>\n` : "") + `<div class="wtools">\n${[...own, ...tools].join("\n")}\n</div>\n</section>`,
     `<section class="wsec" id="w-news">\n${head("This week, for your work", "What changed in AI, and what it means for you. Stories for your work come first.", `<a class="more" href="${to("weekly")}">All this week’s stories</a>`)}`
       + (newsDate ? `<p class="upd">Updated ${esc(dayLabel(newsDate))}</p>\n` : "")

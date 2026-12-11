@@ -1,0 +1,112 @@
+/* The supporter kit page (/join/): what we say, three ways, the card maker, the badges and stickers, posts, banners,
+   signature lines and fair use. Builds on src/styles.css (its tokens, .land, .sechead, .btn and the pledge's .plnn
+   levels). Each section is a soft panel, lime and violet in turn, like the column on the other pages. Every picture
+   has its width and height, and every box a fixed shape, so nothing moves as the page loads. */
+.joinkit{padding-bottom:44px}
+.ks{margin-top:28px;padding:30px 28px;border-radius:var(--r-lg);background:var(--sec);container-type:inline-size;scroll-margin-top:16px}
+.ks:nth-of-type(odd){--sec:var(--sec-hi)}
+.ks:nth-of-type(even){--sec:var(--sec-ai)}
+@media (max-width:640px){.ks{margin-left:-8px;margin-right:-8px;padding:24px 16px;border-radius:var(--r)}}
+.ks .sechead .dek{max-width:46em}
+.kfine{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:62em}
+.kbtns{display:flex;flex-wrap:wrap;gap:8px}
+.kst{font-size:14px;font-weight:600;color:var(--ai-ink);min-height:1.45em}
+.kclip{position:fixed;left:-9999px;top:0;opacity:0}
+
+/* Who's taking it: radio buttons drawn as pills. The ticked one is ink with lime words. */
+.kwho{border:0;margin:0 0 18px;padding:0;min-width:0}
+.kwho legend{padding:0;margin-bottom:10px;font-weight:700;font-size:15px}
+.kpicks{display:flex;flex-wrap:wrap;gap:8px}
+.kpick{position:relative;display:inline-flex}
+.kpick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kpick span{display:inline-block;font-weight:700;font-size:15.5px;line-height:1.2;padding:11px 20px;border-radius:99px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink)}
+.kpick input:checked+span{background:var(--ink);color:var(--hi)}
+.kpick input:focus-visible+span{outline:3px solid var(--ai);outline-offset:2px}
+.kpick input:not(:checked):hover+span{background:var(--hi-soft)}
+
+/* The three versions: lime cards like the section on /our-promise/. Only the ticked one shows; a browser without :has()
+   shows all three, each under its own heading. */
+.kvs{display:grid;gap:18px}
+.kv{background:var(--hi);color:#121218;border:1.5px solid #121218;border-radius:var(--r-lg);box-shadow:0 6px 0 #121218;padding:26px 24px 28px;container-type:inline-size}
+@container (min-width:560px){.kv{padding:32px 34px 34px}}
+.kv>h3{font-family:var(--display);font-weight:850;font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+.kv>h3 small{display:block;margin-top:4px;font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0;color:#3A3A44}
+.ktake:has(input[value="business"]:checked) .kv:not([data-v="business"]),
+.ktake:has(input[value="work"]:checked) .kv:not([data-v="work"]),
+.ktake:has(input[value="student"]:checked) .kv:not([data-v="student"]){display:none}
+.knote{margin-top:18px;font-size:15px;color:var(--muted);max-width:46em}
+
+/* The card maker: the form, then the card. Side by side once there's room. */
+.kmaker{display:grid;gap:20px;align-items:start}
+@container (min-width:760px){.kmaker{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.kform{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px 18px;min-width:0}
+.kform label{font-weight:700;font-size:15.5px;margin-top:8px}
+.kform label:first-child{margin-top:0}
+.kform label span{font-weight:500;color:var(--muted);font-size:14px;margin-left:6px}
+.kform input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--edge-line);border-radius:var(--r-sm);background:#fff;color:var(--ink);width:100%;min-width:0}
+.kform input:focus{outline:3px solid var(--ai);outline-offset:1px;border-color:var(--ink)}
+.kver{font-size:15px;margin:10px 0 6px}
+.kver a{margin-left:6px;font-weight:600}
+.kform .btn[disabled]{opacity:.5;cursor:default;transform:none}
+.kcanvas canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:var(--r);border:1.5px solid #121218;box-shadow:0 6px 0 #121218;background:var(--card)}
+
+/* Badges and stickers: each tile shows the light version on paper and the dark one on near-black, then its files. */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ktile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.kprev{display:grid;grid-template-columns:1fr 1fr;height:150px;border-bottom:1px solid var(--line)}
+.kprev span{display:grid;place-items:center;padding:14px;min-width:0}
+.kprev .l{background:var(--paper)}
+.kprev .d{background:#1E1E26}
+.kprev img{display:block;max-width:100%;max-height:112px;width:auto;height:auto}
+/* Wide badges: light over dark, so they show at a readable size. */
+.kprev.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}
+.kprev.wide span{padding:8px 16px}
+.kprev.wide img{max-height:56px}
+.ktile h3{font-size:17.5px;line-height:1.2;padding:14px 16px 0}
+.ktile>p{padding:3px 16px 0;font-size:15px;color:var(--muted)}
+.ktile>p.kdl{margin-top:auto;padding:12px 16px 16px}
+.kdl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
+.kdl span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kdl span:not(:first-child){margin-left:8px}
+.kdl a{font-weight:700;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--edge-line);border-radius:99px;padding:4px 11px}
+.kdl a:hover{border-color:var(--ink);color:var(--ai-ink)}
+
+/* LinkedIn posts: the picture, the words to copy, the alt text. Three across on wide screens. */
+.kpgrid{display:grid;gap:18px}
+@container (min-width:960px){.kpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpost{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.kpost>img{display:block;width:100%;height:auto;aspect-ratio:1}
+@container (min-width:620px) and (max-width:959.98px){.kpost{flex-direction:row;align-items:flex-start}.kpost>img{width:40%;flex:none}}
+.kpost .body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;min-width:0;flex:1}
+.kfor{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px}
+.ktext{display:grid;gap:9px;font-size:15px;line-height:1.5;background:var(--paper);border-radius:var(--r-sm);padding:14px 16px;overflow-wrap:anywhere}
+.kalt{font-size:13.5px;color:var(--muted)}
+.kalt b{color:var(--ink)}
+.kshare{margin-top:18px;font-size:15px}
+
+/* Banners: the picture at full width, its size and a save link under it. */
+.kbgrid{display:grid;gap:16px}
+@container (min-width:900px){.kbgrid{grid-template-columns:1fr 1fr}}
+.kbgrid figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.kbgrid img{display:block;width:100%;height:auto}
+.kbgrid figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+.kbgrid figcaption b{color:var(--ink)}
+.kbgrid figcaption a{margin-left:auto;font-weight:700}
+
+/* Signatures and websites. */
+.ksgrid{display:grid;gap:16px}
+@container (min-width:760px){.ksgrid{grid-template-columns:1fr 1fr}.kbox.wide{grid-column:1/-1}}
+.kbox{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
+.kbox h3{font-size:18px}
+.kbox>p{font-size:15px}
+.kline{background:var(--paper);border-radius:var(--r-sm);padding:10px 12px}
+.ksmall{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ksmall img{display:block;width:220px;height:auto}
+.ksmall img.kdark{box-sizing:content-box;padding:8px;background:#1E1E26;border-radius:6px}
+.kcode{margin:0;font-family:var(--body);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:var(--r-sm);padding:12px 14px}
+
+/* Fair use. */
+.krules{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:54em}
+.krules li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 16px;font-size:16px}
+.krules b{display:block;margin-bottom:2px}
+.kzip{margin-top:22px}
