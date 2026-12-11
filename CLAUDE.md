@@ -52,8 +52,9 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 
 The owner picked these on 11 Dec 2026 from the voice page (private: https://claude.ai/artifact/KSvGurWYXGy6YGZSnSmtkr,
 which has the reasons, examples and evidence; the history is in the voice session's notes, `hi-ai-voice-and-name.md`).
-This section is the rulebook for new copy, kits, posts and the plan assistant's prompt. The live site still says
-"Your skills" / "AI support" until wording 2 has its own preview and the owner's yes (see "Where it changes" below).
+This section is the rulebook for new copy, kits, posts and the plan assistant's prompt. The site itself says "Your
+skills, supported by AI." / "Your skills" + "AI support": the owner went back to it on 11 Dec 2026 (see "Where it
+changes" below).
 
 ### The name and the belief
 
@@ -116,11 +117,15 @@ what's worth adding next, templates and spot-checks. Never assume anyone is anxi
 
 - The name and wording are already on /join/, `src/data/pledge.json`, the kit and the social kits (see "We say HI AI and
   the supporter kit"); `tests/pledge.test.mjs` checks the banned words in pledge.json.
-- On the live site, wording 2 is a separate change with its own preview and the owner's yes: the headline and turning
-  words (index.html, src/turn.js, work.json and tests/work.test.mjs), the logo unfold (src/unfold.js, check 320px),
-  the plan card labels (src/main.js, src/work.js, scripts/pages.mjs, src/plan/engine.js with parity CHANGES),
-  editions.json, the How it works lede, and the tone rule above ("Each task card reads 'Your skills' then 'AI
-  support'"). The voice page's "Where it changes" lists every line.
+- On the live site, the owner went back to the skills wording (11 Dec 2026, evening: "go back to your skills, with AI
+  support"). Wording 2 was live for about an hour that evening (merge 51bec4d, with 1e51676), then both were reverted,
+  so the site is as it was at 55f51a6: headline "Your skills, supported by AI.", logo "human intelligence, with ai
+  support", cards "Your skills" / "AI support". Don't move the site to the know-how wording again without the owner
+  asking. The switch, if it's wanted later, is commit df3acaf (it adds `src/voice.js`, which holds the words in one
+  place, and sizes the headline to its box so the longer line fits); its preview is
+  https://claude.ai/artifact/H6aWnEyWYnEMC32QRzDwYX. Still in the know-how wording, from the pledge kit: /join/,
+  `src/data/pledge.json` (the We say HI AI section) and the supporter and social kits; whether they go back too is
+  the owner's call.
 
 ## Layout
 
@@ -908,10 +913,9 @@ owner picked (11 Dec 2026) name A, **We say HI AI**, and **"Your know-how, taken
   (merged in from its own session on 11 Dec 2026; post 2, `post-2-we-say-hi-ai.png`, plus a short Words list). Their
   covers, post 1s, tagline and Intro use the know-how line. Redraw them with headless Chrome (each README says how).
   The LinkedIn Page's link goes in `site.config.json` `social.linkedin` once the owner has made the Page.
-- Not done yet: the site's own headline, unfolding logo line, plan card labels and work page headings still say "Your
-  skills, supported by AI." / "with ai support" / "Your skills" + "AI support". Moving them to the know-how wording is
-  the voice notes' round 8 list (`index.html`, `src/unfold.js`, `src/turn.js`, `work.json`, `src/main.js`,
-  `src/work.js`, `scripts/pages.mjs`, `src/plan/engine.js` with parity CHANGES), with its own preview first.
+- The site's own headline, unfolding logo line, plan card labels and work page headings say "Your skills, supported by
+  AI." / "with ai support" / "Your skills" + "AI support": the owner went back to it on 11 Dec 2026 after an hour of
+  the know-how wording (see "Where it changes" under "Brand voice").
 
 ## Content changes
 
