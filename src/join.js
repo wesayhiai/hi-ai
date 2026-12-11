@@ -5,6 +5,7 @@
 import "./fonts.js";
 import "./join.css";
 import { PLEDGE, DEFAULT_VERSION } from "./pledge.js";
+import { unfold } from "./unfold.js";
 
 const $ = id => document.getElementById(id);
 const chosen = () => document.querySelector('input[name="pv"]:checked')?.value || DEFAULT_VERSION;
@@ -184,3 +185,6 @@ function card() {
   ]).catch(() => null) : Promise.resolve();
   fonts.then(() => { ready = true; save.disabled = false; draw(); });
 }
+
+/* ---- The header's wordmark unfolds into "human intelligence, with ai support", as on every other page. */
+unfold();
