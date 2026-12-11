@@ -31,33 +31,29 @@
 <p>HI AI is run by {{site.operator}}. Questions about your data go to <a href="mailto:{{site.contactEmail}}">{{site.contactEmail}}</a>.</p>
 
 <h2>Your plan</h2>
-<p>Your plan is built in your browser from your answers, whether you pick them yourself or the box reads them from what you type. We don’t store them anywhere.</p>
+<p>Your plan starts from four answers on the plan page: your work, how much you use AI, the apps you use and what you want to get done first. The first version is built in your browser from those answers. We don’t store them anywhere.</p>
 
-<h2>What you type in the box, if you use it</h2>
-<p>When you send your situation from the box on the home page, what you typed goes to our server and on to Anthropic, whose AI model, Claude, reads it, picks the matching answers from our questions and writes a one-line hello. We use it only for that, because you asked us to.</p>
+<h2>The sentence on the home page, if you write one</h2>
+<p>When you write a sentence in the box on the home page and press Next, your browser reads it for your work, your apps and where you work, and takes it to the plan page. It doesn’t go to our server for that. On the plan page it waits under question 4, where you can change it or delete it before you ask for your plan.</p>
+
+<h2>Our assistant, when you ask for your plan</h2>
+<p>When you press “Make my plan”, your four answers and what you wrote under question 4 go to our server and on to Anthropic, whose AI model, Claude, asks you a question or two and writes your plan. Your replies to its questions, and any changes you ask for, go the same way. We never ask for your name or email.</p>
 <ul>
   <li>Please don’t type names, contact details, health or money matters, or anything about other people. Your plan doesn’t need them.</li>
-  <li>We don’t store what you type or what comes back, and we don’t log it. Our logs only say whether something went wrong, never what you wrote.</li>
+  <li>We don’t store your answers, what you type or the plan that comes back, and we don’t log them. Our logs only say whether something went wrong, never what you wrote.</li>
   <li>Anthropic is a US company. It handles the request under its <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener noreferrer">commercial terms</a>, which say it doesn’t train its models on this kind of data.</li>
-  <li>If our AI is switched off or has reached its spending limit, what you typed doesn’t go to Anthropic. The page reads what it can from it in your browser instead.</li>
-</ul>
-
-<h2>The written starter plan, if you ask for it</h2>
-<p>When you press “Write my starter plan”, the options you picked (things like your kind of work, the country you work in and the tools you pay for) go to our server and on to Anthropic, whose AI model, Claude, writes the plan. It gets the options only: what you typed in the box isn’t sent again, and we never ask for your name or email.</p>
-<ul>
-  <li>We don’t store your answers or the plan that comes back, and we don’t log them.</li>
-  <li>Anthropic is a US company. It handles the request under its <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener noreferrer">commercial terms</a>, which say it doesn’t train its models on this kind of data.</li>
-  <li>We keep only running totals of how many plans were written and situations read, and what they cost, so we can cap spending.</li>
+  <li>If our assistant is switched off or has reached its spending limit, nothing goes to Anthropic. You get the plan from your answers alone, built in your browser.</li>
+  <li>We keep only running totals of how many times the assistant was used and what it cost, so we can cap spending.</li>
 </ul>
 
 <h2>What we count</h2>
-<p>To see how much the site is used, our server keeps a daily total of the plans it writes and the situations it reads from the box, and of the times it couldn’t, because we’d reached our spending limit or something went wrong. That’s all it keeps: a number for each day. Not your answers or what you typed, not your IP address or browser, nothing that could tell you apart from anyone else. Nothing extra runs on the page for it, and nothing is stored on your device. We may share these totals, for example with advertisers.</p>
+<p>To see how much the site is used, our server keeps a daily total of the plans our assistant writes and changes, and of the times it couldn’t, because we’d reached our spending limit or something went wrong. That’s all it keeps: a number for each day. Not your answers or what you typed, not your IP address or browser, nothing that could tell you apart from anyone else. Nothing extra runs on the page for it, and nothing is stored on your device. We may share these totals, for example with advertisers.</p>
 
 <h2>Hosting</h2>
 <p>The site is hosted by Netlify. Like any web host, it handles your IP address to send you the pages and to stop people overloading the site. When the page loads, Netlify works out which country you’re connecting from so we can pre-select where you work. We don’t store it, and you can change it.</p>
 
 <h2>Cookies and storage</h2>
-<p>We don’t use cookies, and no analytics or tracking script runs on the page. If you close the “Want a plan” prompt, your browser remembers that until you close the tab, so it doesn’t ask again. Our fonts and images are hosted here, not by Google or anyone else.</p>
+<p>We don’t use cookies, and no analytics or tracking script runs on the page. Some choices last only until you close the tab, kept in your browser and never sent to us: closing the “Want a plan” prompt, so it doesn’t ask again; the kind of work you picked, so the pages put it first; and the sentence from the home page’s box, until the plan page has read it. Our fonts and images are hosted here, not by Google or anyone else.</p>
 
 <h2>Ads</h2>
 <p>Some boxes on the home page are ads, and each one is labelled “Advertisement” with who it’s from. They are pictures and links we host ourselves, with no ad network behind them, so they don’t set cookies, track you or tell anyone you visited. If you click one, you go to the advertiser’s site, which has its own privacy rules.</p>
