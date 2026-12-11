@@ -8,6 +8,9 @@ have (JPG or PNG, at least 1200 px wide for photos). Folders:
 - `roles/`: one per role, named in `src/data/roles.json` (shown beside the plan's summary).
 - `sections/`: the fixed sections of the home page, named in `src/data/section-images.json`.
 - `ads/`: direct-sold ads, named in `src/data/ads.json`, at twice the slot size (1456×180, 640×200, 600×500, 600×1200).
+- `videos/`: each video course's own YouTube thumbnail, named in `src/data/videos.json`. Not added by hand:
+  `scripts/video-thumbs.mjs` downloads them every week in the refresh (`docs/refresh.md`, step 6), and the build
+  makes 160, 320 and 640 px WebP from them.
 
 Only real photos we have the rights to, or illustrations that are clearly illustrations. No stock or AI-made
 pictures passed off as real photos. Every image needs alt text in the JSON; `npm test` checks it and that the file is
@@ -95,3 +98,19 @@ Keep a line here for every image that isn't ours, so its rights can be checked l
 | `stories/phone-call-waiting.jpg` | [StockSnap, "Phone Call" by Direct Media](https://stocksnap.io/photo/phone-call-6WFSVFZQ9F) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
 | `stories/trip-planning-map.jpg` | [StockSnap, "Background Travel" by Chatree Petjan](https://stocksnap.io/photo/background-travel-HJGIY622S1) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
 | `stories/desk-handshake.jpg` | [StockSnap, "Work Business" by Kristin Hardwick](https://stocksnap.io/photo/work-business-J5LXKNDREC) (960 px copy; the full size needs StockSnap's download button) | CC0 | 11 Dec 2026 |
+
+### Video thumbnails (`videos/`)
+
+These aren't CC0: each is the channel's own thumbnail for the video its playlist opens with, shown only on that
+course's card, next to a link to the playlist on YouTube, the way YouTube shows it. They're saved here rather than
+loaded from YouTube so no visitor's address reaches Google, refreshed every week and deleted after 30 days without a
+refresh, per YouTube's developer policies. Each card's credit names the channel; the footer of the videos section says
+the thumbnails are YouTube's.
+
+| File | Source | Fetched |
+| --- | --- | --- |
+| `videos/google-ai-essentials.jpg` | Grow with Google, first video of [Google AI Essentials](https://www.youtube.com/playlist?list=PLTZYG7bZ1u6odEjsbShM_-zrzrgiBlm7I) | weekly, see `thumb.fetched` |
+| `videos/openai-academy.jpg` | OpenAI, first video of [OpenAI Academy](https://www.youtube.com/playlist?list=PLOXw6I10VTv-b--yfoyxalr34VJ1ouY6_) | weekly, see `thumb.fetched` |
+| `videos/ai-fluency-framework-and-foundations.jpg` | Anthropic, first video of [AI Fluency](https://www.youtube.com/playlist?list=PLf2m23nhTg1NjL3-jL3s0qZCYzO07ZQPv) | weekly, see `thumb.fetched` |
+| `videos/microsoft-365-copilot-training.jpg` | Microsoft Support, first video of [Microsoft 365 Copilot Training](https://www.youtube.com/playlist?list=PLOMhzCoazpNFjJ7HL_vQLdo_mLzuc90Z2) | weekly, see `thumb.fetched` |
+| `videos/make-ai-work-for-you.jpg` | Grow with Google, first video of [Make AI Work for You](https://www.youtube.com/playlist?list=PLTZYG7bZ1u6pjtxBt4IQxPTYVH7J2dwOo) | weekly, see `thumb.fetched` |

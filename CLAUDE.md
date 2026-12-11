@@ -594,6 +594,22 @@ What changed, in both:
   channels only, no creator channels or affiliate links, and each playlist was opened and its owner, title, count and
   lengths read on 8 Dec 2026. We link out and embed nothing, so nothing from YouTube loads on the page.
   `tests/videos.test.mjs` checks the fields, the playlist links, the order and that nothing is embedded.
+- Video thumbnails (owner, 12 Dec 2026: "can the videos have image thumbnails"): every course card on `/videos/` leads
+  with its playlist's own YouTube thumbnail in a 16:9 box, with a small lime play mark (bottom left) and the course's
+  short `time` ("1 h 40 min", "13 videos") in the corner; the wide basics card puts it on the left from a 600px
+  column. The thumbnail is a link to the playlist (out of the tab order: the "Watch on YouTube" button goes to the same
+  place) and its alt text says what the thumbnail shows. WATCH rows on the home page lead with the same thumbnail at
+  64 by 36, with empty alt (the row's words name the course). Nothing is embedded and nothing loads from YouTube:
+  `scripts/video-thumbs.mjs` asks YouTube's oEmbed endpoint for the video each playlist opens with, downloads its
+  1280x720 thumbnail (maxresdefault, else hq720: both 16:9 with no black bars, so nothing is cropped) into
+  `src/images/videos/`, and records `images` and `thumb` (`video`, `fetched`) in `videos.json`; the build makes 160,
+  320 and 640px WebP (`THUMBS` in `src/images.js`). YouTube's developer policies ask that stored data is refreshed or
+  deleted within 30 days, so the weekly refresh runs the script every Sunday (`docs/refresh.md`, step 6), the script
+  deletes a thumbnail it couldn't refresh for 30 days and any file no course uses, and `refresh.mjs` reports when
+  they're due. A course with no thumbnail shows the photo of its `fallback` kind of work (`videoImages()` in
+  `src/match.js`). A new picture needs alt text written by hand after looking at it: `npm test` fails on the script's
+  stand-in. The privacy page has a Videos paragraph linking YouTube's terms and Google's privacy policy, and the
+  section's footer says the thumbnails are YouTube's. They aren't CC0: they're logged apart in `src/images/README.md`.
 
 ## Pages (8 Dec 2026)
 

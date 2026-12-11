@@ -11,7 +11,7 @@
 // Every slot has a fixed shape (aspect-ratio in CSS), so nothing moves when an image arrives. With no image, the slot
 // shows a quiet placeholder in the site's colours, hidden from screen readers.
 
-const PHOTOS = import.meta.glob(["./images/**/*.{jpg,jpeg,png,webp,avif}", "!./images/ads/**", "!./images/tools/**"], {
+const PHOTOS = import.meta.glob(["./images/**/*.{jpg,jpeg,png,webp,avif}", "!./images/ads/**", "!./images/tools/**", "!./images/videos/**"], {
   eager: true,
   import: "default",
   query: { w: "400;800;1200", format: "webp", as: "picture" },
@@ -20,6 +20,14 @@ const AD_FILES = import.meta.glob("./images/ads/**/*.{jpg,jpeg,png,webp}", {
   eager: true,
   import: "default",
   query: { format: "webp", quality: "86" },
+});
+
+// Each course's YouTube thumbnail (src/images/videos/, saved on the site by scripts/video-thumbs.mjs, so nothing loads
+// from YouTube). They show at most about 360px wide on a card and 64px in WATCH, so 160, 320 and 640px are enough.
+const THUMBS = import.meta.glob("./images/videos/*.jpg", {
+  eager: true,
+  import: "default",
+  query: { w: "160;320;640", format: "webp", as: "picture" },
 });
 
 // Each tool's own icon (src/images/tools/<slug>.png, from the maker's site), for "Latest AI tools, reviewed". They
@@ -49,7 +57,7 @@ export const adUrl = path => AD_FILES[`./images/${path}`] ?? null;
    says how wide the slot shows, so the browser fetches the right width. */
 export function imgHtml(entry, sizes) {
   if (!entry || typeof entry.src !== "string") return "";
-  const p = PHOTOS[`./images/${entry.src}`];
+  const p = PHOTOS[`./images/${entry.src}`] ?? THUMBS[`./images/${entry.src}`];
   if (!p) {
     console.warn("Image not found in src/images:", entry.src);
     return "";

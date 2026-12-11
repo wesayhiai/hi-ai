@@ -17,7 +17,7 @@ import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js"
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import { hrefFor, pageOf, relativeHref } from "./pages.js";
 import { WORK, workHref, workTries, kitHtml, roleTools } from "./work.js";
-import { forWork, cardImages } from "./match.js";
+import { forWork, cardImages, videoImages } from "./match.js";
 import { mountYourApps, appsHref } from "./yourapps.js";
 import { mountPlanPage, planHref, CARRY_KEY, PLAN_PATH } from "./planpage.js";
 import { keptWork as deviceWork, keepWork, mountWorkAsk } from "./askwork.js";
@@ -64,6 +64,9 @@ const SIZES = {
   role: "(min-width: 1100px) 240px, 28vw",
   kit: "(min-width: 1000px) 280px, (min-width: 600px) 45vw, 1px",
   dnews: "(min-width: 1000px) 420px, (min-width: 700px) 45vw, 90vw",
+  vcard: "(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw",
+  vbasic: "(min-width: 1100px) 340px, (min-width: 700px) 42vw, 92vw",
+  dwatch: "64px",
 };
 /* Placeholder tints for story pictures, in turn, while a story has no photo. */
 const STORY_TONES = ["sun", "blue", "human"];
@@ -91,10 +94,16 @@ const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "
 function dRow(url, icon, main, sub) {
   return `<li>${ext(url, `<span class="dic" aria-hidden="true">${icon}</span><span class="dtx"><b>${main}</b><span class="dsub">${sub}</span></span><span class="vh">, opens in a new tab</span>`, "drow")}</li>`;
 }
+/* A course's thumbnail for its WATCH row, with a small play mark on it (or its fallback photo, src/match.js). The
+   row's words name the course, so the picture is decoration here: empty alt, no credit. */
+function dThumb(c) {
+  const im = videoImages(c, ROLES)[0];
+  return `${im ? imgHtml({ ...im, alt: "", credit: undefined }, SIZES.dwatch) : ""}<span class="vplay">${PLAY}</span>`;
+}
 /* WATCH: the basics and a course per assistant, in the order of the videos section (basics last for weekly users). */
 function renderDVids(exp = "") {
   if (!DASH) return;
-  const row = (c, basic = false) => dRow(c.url, PLAY,
+  const row = (c, basic = false) => dRow(c.url, dThumb(c),
     `${esc(basic ? c.label : c.assistant)} <span class="dby">from ${esc(c.by)}</span>`, `${esc(c.title)} · ${esc(c.length)}`);
   const courses = VIDEOS.courses.map(c => row(c)), basics = row(VIDEOS.basics, true);
   $("dVids").innerHTML = (exp === "weekly" ? [...courses, basics] : [basics, ...courses]).join("");
@@ -183,21 +192,27 @@ if (DASH) {
 /* ---------- from zero to confident, on video ---------- */
 // Free courses from the company that makes each assistant (src/data/videos.json). "AI so far" sets the note, and
 // puts the basics first for anyone new and last for anyone who uses AI most weeks. Links open YouTube; nothing from
-// YouTube loads on this page.
+// YouTube loads on this page: each card's thumbnail is saved on the site (scripts/video-thumbs.mjs).
 const LEARN_NOTE = {
   "": "New to AI? Start with the basics. Already using it? Go to the course for your assistant.",
   never: "Starting from zero is fine. Begin with the basics, then the short course for whichever assistant you try.",
   dabbled: "You’ve tried it. Pick the assistant you use and work through its course.",
   weekly: "You use it most weeks, so skip the basics. Go straight to the course for your assistant.",
 };
+/* One course as a card: its thumbnail (a link to the playlist, with a play mark and the short length), then what it
+   is. The thumbnail link is left out of the tab order, as the "Watch on YouTube" button goes to the same place. */
 function vidCard(c, basic = false) {
+  const pic = mediaHtml(videoImages(c, ROLES), { tone: "human", sizes: basic ? SIZES.vbasic : SIZES.vcard });
   return `<article class="vc${basic ? " basic" : ""}">
+    <a class="vthumb" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1">${pic}<span class="vplay" aria-hidden="true">${PLAY}</span>${c.time ? `<span class="vtime">${esc(c.time)}</span>` : ""}<span class="vh">, ${esc(c.title)} on YouTube, opens in a new tab</span></a>
+    <div class="vbody">
     <p class="vby"><b>${esc(basic ? c.label : c.assistant)}</b> <span>from ${esc(c.by)}</span></p>
     <h3>${esc(c.title)}</h3>
     <p class="vlen">${esc(c.length)}</p>
     <p class="vwhat">${esc(c.what)}</p>
     <p class="keep2"><b>Keep in mind:</b> ${esc(c.keepInMind)}</p>
     ${ext(c.url, `Watch on YouTube<span class="vh">: ${esc(c.title)}, opens in a new tab</span>`, "btn sm")}
+    </div>
   </article>`;
 }
 function renderVideos(exp = "") {

@@ -1,14 +1,27 @@
 {
-  "_about": "Free video courses on YouTube for \"From zero to confident, on video\" (#learn on the home page). One course for anyone starting from zero, then one per main assistant from the company that makes it, in alphabetical order so no brand is favoured. Official channels only: no creator channels, no affiliate links. Every playlist was opened on the date in checked, and its owner, title, lesson count and lengths read from the playlist page. The page links out to YouTube and embeds nothing, so nothing from YouTube loads on our page.",
+  "_about": "Free video courses on YouTube for \"From zero to confident, on video\" (#learn on the home page). One course for anyone starting from zero, then one per main assistant from the company that makes it, in alphabetical order so no brand is favoured. Official channels only: no creator channels, no affiliate links. Every playlist was opened on the date in checked, and its owner, title, lesson count and lengths read from the playlist page. The page links out to YouTube and embeds nothing. Each card shows its playlist’s own YouTube thumbnail, saved on our site by scripts/video-thumbs.mjs and refreshed every week (images, thumb), so nothing from YouTube loads on our page either. time is the short length on the thumbnail. fallback is the kind of work whose photo stands in if a course has no thumbnail.",
   "checked": "2026-12-08",
   "basics": {
     "label": "New to AI?",
     "by": "Google",
     "title": "Google AI Essentials",
     "length": "Five lessons, about 1 hour 40 minutes",
+    "time": "1 h 40 min",
     "what": "What AI is, how to ask it well and how to use it responsibly. Works with any assistant.",
     "keepInMind": "Longer lessons, from 8 to 30 minutes each.",
-    "url": "https://www.youtube.com/playlist?list=PLTZYG7bZ1u6odEjsbShM_-zrzrgiBlm7I"
+    "url": "https://www.youtube.com/playlist?list=PLTZYG7bZ1u6odEjsbShM_-zrzrgiBlm7I",
+    "fallback": "teacher",
+    "images": [
+      {
+        "src": "videos/google-ai-essentials.jpg",
+        "alt": "Title card for the first lesson, Introduction to Artificial Intelligence, with the presenter smiling in a red jacket",
+        "credit": "Thumbnail: Grow with Google on YouTube"
+      }
+    ],
+    "thumb": {
+      "video": "bknUn7yMwNI",
+      "fetched": "2026-12-11"
+    }
   },
   "courses": [
     {
@@ -16,36 +29,88 @@
       "by": "OpenAI",
       "title": "OpenAI Academy",
       "length": "13 short videos, most under 2 minutes",
+      "time": "13 videos",
       "what": "Your first question, better questions, everyday tasks, spotting scams and what not to share.",
       "keepInMind": "The last few are stories from small businesses rather than how-tos.",
-      "url": "https://www.youtube.com/playlist?list=PLOXw6I10VTv-b--yfoyxalr34VJ1ouY6_"
+      "url": "https://www.youtube.com/playlist?list=PLOXw6I10VTv-b--yfoyxalr34VJ1ouY6_",
+      "fallback": "writer",
+      "images": [
+        {
+          "src": "videos/openai-academy.jpg",
+          "alt": "White title card for the first video, Start Here: Meet ChatGPT, with the OpenAI logo in the corner",
+          "credit": "Thumbnail: OpenAI on YouTube"
+        }
+      ],
+      "thumb": {
+        "video": "4UTn7oWvSJc",
+        "fetched": "2026-12-11"
+      }
     },
     {
       "assistant": "Claude",
       "by": "Anthropic",
       "title": "AI Fluency: Framework and Foundations",
       "length": "12 lessons, about 70 minutes",
+      "time": "70 min",
       "what": "What to hand to AI, how to describe it, how to check what comes back and how to stay responsible.",
       "keepInMind": "It teaches how to work with AI rather than which buttons to press, so it helps with any assistant.",
-      "url": "https://www.youtube.com/playlist?list=PLf2m23nhTg1NjL3-jL3s0qZCYzO07ZQPv"
+      "url": "https://www.youtube.com/playlist?list=PLf2m23nhTg1NjL3-jL3s0qZCYzO07ZQPv",
+      "fallback": "projects",
+      "images": [
+        {
+          "src": "videos/ai-fluency-framework-and-foundations.jpg",
+          "alt": "The words AI Fluency Course over a presenter talking to camera in front of bookshelves",
+          "credit": "Thumbnail: Anthropic on YouTube"
+        }
+      ],
+      "thumb": {
+        "video": "-UN9sNqQ0t4",
+        "fetched": "2026-12-11"
+      }
     },
     {
       "assistant": "Copilot",
       "by": "Microsoft",
       "title": "Microsoft 365 Copilot Training",
       "length": "Hour-long sessions, one for each kind of job",
+      "time": "1 h each",
       "what": "Start with the Copilot Chat session, then the one for your work: finance, sales, marketing, HR, legal, operations or IT.",
       "keepInMind": "Made for people using Microsoft 365 at work.",
-      "url": "https://www.youtube.com/playlist?list=PLOMhzCoazpNFjJ7HL_vQLdo_mLzuc90Z2"
+      "url": "https://www.youtube.com/playlist?list=PLOMhzCoazpNFjJ7HL_vQLdo_mLzuc90Z2",
+      "fallback": "admin",
+      "images": [
+        {
+          "src": "videos/microsoft-365-copilot-training.jpg",
+          "alt": "Microsoft title card for the first session in the playlist, Microsoft 365 Copilot for Finance",
+          "credit": "Thumbnail: Microsoft Support on YouTube"
+        }
+      ],
+      "thumb": {
+        "video": "us45FnG9x3k",
+        "fetched": "2026-12-11"
+      }
     },
     {
       "assistant": "Gemini",
       "by": "Google",
       "title": "Make AI Work for You",
       "length": "A 36-minute course, then 24 short how-tos",
+      "time": "36 min",
       "what": "Gemini for everyday work: customer replies, proposals, FAQs and spreadsheets.",
       "keepInMind": "Some how-tos use Google Workspace tools such as Sheets.",
-      "url": "https://www.youtube.com/playlist?list=PLTZYG7bZ1u6pjtxBt4IQxPTYVH7J2dwOo"
+      "url": "https://www.youtube.com/playlist?list=PLTZYG7bZ1u6pjtxBt4IQxPTYVH7J2dwOo",
+      "fallback": "support",
+      "images": [
+        {
+          "src": "videos/make-ai-work-for-you.jpg",
+          "alt": "The words Make AI work for you over a presenter smiling at a desk with a laptop and a mug, Grow with Google in the corner",
+          "credit": "Thumbnail: Grow with Google on YouTube"
+        }
+      ],
+      "thumb": {
+        "video": "a-fmRIW8u-8",
+        "fetched": "2026-12-11"
+      }
     }
   ]
 }

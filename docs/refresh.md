@@ -37,6 +37,7 @@ committed). The report it prints says:
 - **Tool prices and news**: due once `checked` in `tools.json` is over 30 days old, and which tools have had no news
   for 60 days.
 - **Reading list and podcasts**: due after 14 and 30 days.
+- **Video thumbnails**: due every week (step 6).
 - **Feeds that failed.** Open those sites by hand. A source with `"feed": null` always needs a look by hand.
 
 ## 3. Write this week's stories
@@ -90,11 +91,33 @@ differs, and update `latest` and `price` in `src/data/tools.json`. Change `check
 rechecked. A new tool needs everything its card shows: one independent review (not on the maker's site), its
 maker's icon in `src/images/tools/<slug>.png`, `roles`, and alphabetical order. Nobody pays to be listed.
 
-## 6. Reading list, podcasts and "How others do it"
+## 6. Reading list, podcasts, videos and "How others do it"
 
 When they're due, refresh `feed.json` and `podcasts.json` the same way: real pieces, opened and read, tagged with
 `roles`. Add new real examples to a kind of work's `others` in `work.json` when the sources turn them up: who, what
 they use AI for, what stays theirs, the source, its link and date. Never an invented person or quote.
+
+**Video thumbnails, every week.** Each course in `src/data/videos.json` shows its YouTube playlist's own thumbnail,
+saved in `src/images/videos/` so the page never loads anything from YouTube. Refresh them every Sunday, whether or not
+anything else changed:
+
+```bash
+node scripts/video-thumbs.mjs
+```
+
+It asks YouTube's oEmbed endpoint which video each playlist opens with, downloads that video's 1280x720 thumbnail,
+and updates the course's `images` and `thumb` (`video`, `fetched`). YouTube's developer policies ask that stored data
+is refreshed or deleted within 30 days: the weekly run keeps every thumbnail well inside that, the script deletes a
+thumbnail it hasn't been able to refresh for 30 days, and deletes any file no course uses. Then:
+
+- **New picture** (the script lists it): open the file, look at it, and write `alt` in `videos.json` by hand: what
+  the thumbnail shows, in a sentence. `npm test` fails while the script's stand-in alt text is still there.
+- **FAILED**: it keeps the old thumbnail until it's 30 days old, then the card shows the photo of the course's
+  `fallback` kind of work. Try again later; a playlist that's gone needs a new course or removing.
+- **A new course**: add it with everything its card shows, a `fallback` kind of work (one with a photo) and an
+  optional short `time` for the thumbnail's corner ("1 h 40 min", "13 videos"), then run the script.
+- Only official channels' playlists, linked out to YouTube. Never embed a player, and never point an `<img>` at
+  `i.ytimg.com`: `npm test` checks both.
 
 ## 7. Check it
 

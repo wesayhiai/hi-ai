@@ -616,7 +616,13 @@ a.kgo:hover{transform:translateY(-2px)}
 .drow:hover{background:var(--paper)}
 .drow:hover b{color:var(--ai-ink)}
 .dic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ai-soft);color:var(--ai)}
-.dwatch .dic{background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset}
+/* WATCH rows lead with the course's thumbnail (64 by 36, a fixed box so nothing moves when it loads) and a small play
+   mark on it. */
+.dwatch .drow{grid-template-columns:64px minmax(0,1fr)}
+.dwatch .dic{position:relative;width:64px;height:36px;border-radius:var(--r-sm);overflow:hidden;background:var(--hi-soft);box-shadow:0 0 0 1px var(--line) inset}
+.dwatch .dic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dwatch .dic .vplay{left:50%;top:50%;bottom:auto;width:20px;transform:translate(-50%,-50%);box-shadow:0 0 0 1.25px #121218 inset}
+.dwatch .dic .vplay svg{width:12px;height:12px;margin-left:1px}
 .dic svg{width:18px;height:18px}
 .dtx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dtx b{font-size:15.5px;line-height:20px;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -756,15 +762,27 @@ a.kgo:hover{transform:translateY(-2px)}
 
 /* ---------- From zero to confident, on video (8 Dec 2026) ----------
    A wide card for the basics, then one card per assistant (src/data/videos.json). The note under the heading
-   follows the "AI so far" pick; its space is kept. */
+   follows the "AI so far" pick; its space is kept. Each card leads with its course's YouTube thumbnail (12 Dec
+   2026, the owner: "can the videos have image thumbnails"), saved on the site, in a 16:9 box with a play mark and the
+   short length; the wide card puts it on the left once there's room. */
 .learn .lnote{margin:-8px 0 16px;font-weight:600;font-size:16px;min-height:3em}
 .vgrid{display:grid;gap:14px}
 @container (min-width:600px){
   .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vc.basic{grid-column:1/-1}
+  .vc.basic{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:20px}
+  .vc.basic .vthumb{flex:0 0 44%}
   .learn .lnote{min-height:1.5em}
 }
-.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.vbody{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.vthumb{position:relative;display:block;border-radius:var(--r-sm);overflow:hidden;color:#121218}
+.vthumb .media{border-radius:inherit}
+.vthumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(18,18,24,.1);pointer-events:none} /* an edge for white thumbnails on white cards */
+.vthumb .credit{display:none}
+.vplay{position:absolute;left:10px;bottom:10px;display:grid;place-items:center;width:clamp(30px,12%,40px);aspect-ratio:1;border-radius:50%;background:var(--hi);color:#121218;box-shadow:0 0 0 1.5px #121218 inset,0 2px 8px rgba(18,18,24,.28);transition:transform .15s ease}
+.vplay svg{width:50%;height:50%;margin-left:5%}
+.vthumb:hover .vplay{transform:scale(1.08)}
+.vtime{position:absolute;right:10px;bottom:10px;font-size:12.5px;font-weight:700;line-height:1;letter-spacing:.01em;background:rgba(18,18,24,.8);color:#fff;padding:5px 8px;border-radius:var(--r-sm);white-space:nowrap}
 .vc.basic{background:var(--hi-soft);border-color:var(--hi-line)}
 .vby{font-size:14px;color:var(--muted)}
 .vby b{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hi);background:#121218;border-radius:99px;padding:4px 10px 3px;margin-right:4px}
