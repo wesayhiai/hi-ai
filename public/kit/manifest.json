@@ -1,9 +1,29 @@
 {
  "_about": "Made by scripts/kit.mjs. pledge is a hash of src/data/pledge.json when the pictures were drawn; tests/kit.test.mjs checks it.",
- "pledge": "e8bfa4ac3359fd1c",
+ "pledge": "7a106b3fa3f6c9c8",
  "files": {
   "hi-ai-kit.zip": {
-   "bytes": 1705410
+   "bytes": 1711771
+  },
+  "hi-ai-seal-dark.png": {
+   "bytes": 174103,
+   "width": 1200,
+   "height": 1200
+  },
+  "hi-ai-seal-dark.svg": {
+   "bytes": 17581,
+   "width": 400,
+   "height": 400
+  },
+  "hi-ai-seal-light.png": {
+   "bytes": 186135,
+   "width": 1200,
+   "height": 1200
+  },
+  "hi-ai-seal-light.svg": {
+   "bytes": 17581,
+   "width": 400,
+   "height": 400
   },
   "hiai-mark-dark.png": {
    "bytes": 46604,
@@ -66,64 +86,44 @@
    "height": 72
   },
   "join-share.png": {
-   "bytes": 95606,
+   "bytes": 87915,
    "width": 1200,
    "height": 627
   },
   "linkedin-banner-company-lime.png": {
-   "bytes": 38535,
+   "bytes": 32369,
    "width": 1512,
    "height": 256
   },
   "linkedin-banner-company-violet.png": {
-   "bytes": 34803,
+   "bytes": 28983,
    "width": 1512,
    "height": 256
   },
   "linkedin-banner-person-lime.png": {
-   "bytes": 51161,
+   "bytes": 47019,
    "width": 1584,
    "height": 396
   },
   "linkedin-banner-person-violet.png": {
-   "bytes": 46606,
+   "bytes": 42493,
    "width": 1584,
    "height": 396
   },
   "linkedin-post-business.png": {
-   "bytes": 136005,
+   "bytes": 145090,
    "width": 1200,
    "height": 1200
   },
   "linkedin-post-student.png": {
-   "bytes": 108253,
+   "bytes": 122355,
    "width": 1200,
    "height": 1200
   },
   "linkedin-post-work.png": {
-   "bytes": 118482,
+   "bytes": 133421,
    "width": 1200,
    "height": 1200
-  },
-  "pledge-seal-dark.png": {
-   "bytes": 181564,
-   "width": 1200,
-   "height": 1200
-  },
-  "pledge-seal-dark.svg": {
-   "bytes": 13493,
-   "width": 400,
-   "height": 400
-  },
-  "pledge-seal-light.png": {
-   "bytes": 193902,
-   "width": 1200,
-   "height": 1200
-  },
-  "pledge-seal-light.svg": {
-   "bytes": 13493,
-   "width": 400,
-   "height": 400
   },
   "sticker-ai-helped-i-dark.png": {
    "bytes": 46635,

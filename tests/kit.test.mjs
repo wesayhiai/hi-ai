@@ -65,7 +65,7 @@ test("the LinkedIn pictures are the sizes LinkedIn asks for, and small enough to
   for (const f of FILES.filter(x => x.endsWith(".png"))) assert.ok(MANIFEST.files[f].bytes < 3e6, `${f} is under 3 MB`);
 });
 
-test("the ready-made posts say the pledge's own words, and nothing loads from LinkedIn", () => {
+test("the ready-made posts say the versions' own words, and nothing loads from LinkedIn", () => {
   const ids = { business: "postBusiness", work: "postWork", student: "postStudent" };
   for (const k of VERSION_KEYS) {
     const m = page.match(new RegExp(`<div class="ktext" id="${ids[k]}">([\\s\\S]*?)</div>`));

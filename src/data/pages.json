@@ -62,14 +62,14 @@
    "description": "Advice, training, your rights at work and business support, from official bodies where you work."
   },
   "our-promise": {
-   "nav": "Our promise",
-   "kicker": "Our promise",
+   "nav": "We say HI AI",
+   "kicker": "We say HI AI",
    "tone": "ai",
    "sections": ["pledge"],
-   "title": "Our promise",
+   "title": "We say HI AI",
    "h1": "Human made, AI supported.",
-   "lede": "Why HI AI exists, what we do today, and what we’re building toward.",
-   "description": "The HI AI pledge: use AI, and keep getting better at what you do."
+   "lede": "Why HI AI exists, how we work today, and what we’re building.",
+   "description": "We say HI AI: your know-how, taken further with AI. How we work today, and what we’re building."
   },
   "good-to-know": {
    "nav": "Good to know",

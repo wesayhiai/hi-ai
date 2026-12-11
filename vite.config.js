@@ -18,7 +18,7 @@ import { APPS_PATH } from "./src/yourapps.js";
 import { WORK } from "./src/work.js";
 import { PAGES, relativeHref } from "./src/pages.js";
 import { followHtml } from "./scripts/follow.mjs";
-import { pledgeHtml, versionsHtml } from "./src/pledge.js";
+import { pledgeHtml, versionsHtml, lineText } from "./src/pledge.js";
 
 const root = import.meta.dirname;
 const EDS = Object.keys(EDITIONS.editions);
@@ -60,13 +60,15 @@ function followLine() {
   };
 }
 
-/* The pledge from src/data/pledge.json (src/pledge.js): <!--pledge--> in index.html's #pledge, which the pages made from
-   it carry to /our-promise/ and the editions, and <!--pledge-versions--> on /join/. One source, so the site, the kit
-   page and the kit's pictures (scripts/kit.mjs) never say different things. */
+/* We say HI AI, from src/data/pledge.json (src/pledge.js): <!--pledge--> in index.html's #pledge, which the pages made
+   from it carry to /our-promise/ and the editions, and <!--pledge-versions-->, <!--pledge-spine--> and
+   <!--pledge-why--> on /join/. One source, so the site, the kit page and the kit's pictures (scripts/kit.mjs) never
+   say different things. */
 function pledgeText() {
   return {
     name: "pledge-text",
-    transformIndexHtml: html => html.replace("<!--pledge-->", pledgeHtml()).replace("<!--pledge-versions-->", versionsHtml()),
+    transformIndexHtml: html => html.replace("<!--pledge-->", pledgeHtml()).replace("<!--pledge-versions-->", versionsHtml())
+      .replace("<!--pledge-spine-->", lineText("spine")).replace("<!--pledge-why-->", lineText("why")),
   };
 }
 

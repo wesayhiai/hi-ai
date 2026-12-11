@@ -1,5 +1,5 @@
 // The supporter kit's files (public/kit/, offered on /join/): the hi/ai mark, the "Human made, AI supported." badges,
-// the pledge seal and the stickers, each as SVG and PNG for light and dark backgrounds; three LinkedIn post pictures;
+// the HI AI seal and the stickers, each as SVG and PNG for light and dark backgrounds; three LinkedIn post pictures;
 // profile banners; and one zip of everything. Run it by hand after changing src/data/pledge.json or a drawing here:
 //
 //   node scripts/kit.mjs
@@ -174,16 +174,20 @@ function badge(dark = false, oneLine = false) {
     + place(mark(dark), 14, 14, m) + lines.map((l, i) => text(l, { f, size, x: 14 + m + 22, y: top + i * lh, fill })).join(""));
 }
 
-/* The pledge seal: the mark in a ring that reads THE HI AI PLEDGE over SKILLS FIRST · AI IN SUPPORT. A promise
-   people make, not a certificate: the fair-use rules on /join/ say so. */
+/* The HI AI seal: the mark in a ring that reads WE SAY HI AI over PROGRESSIVE · RESPONSIBLE · INFORMED, the way we
+   build our know-how. A way of working, not a certificate: the fair-use rules on /join/ say so. The bottom words are
+   longer, so they're set smaller, to fit between the two dots. */
+const SEAL_TOP = "WE SAY HI AI", SEAL_BOTTOM = "PROGRESSIVE · RESPONSIBLE · INFORMED";
 function seal(dark = false) {
   const R = 200, ring = dark ? C.ink : C.white, edge = dark ? C.white : C.ink, words = dark ? C.hi : C.ink, f = UNB(800), size = 27;
   const cap = f.capHeight * (size / f.unitsPerEm), mid = 166;
+  let small = 21;
+  while (small > 12 && width(SEAL_BOTTOM, f, small, 0.03) > 400) small -= 0.5;
   return art(400, 400,
     `<circle cx="${R}" cy="${R}" r="196" fill="${ring}" stroke="${edge}" stroke-width="6"/>`
     + `<circle cx="${R}" cy="${R}" r="137" fill="none" stroke="${edge}" stroke-width="3"/>`
-    + arcText("THE HI AI PLEDGE", { f, size, cx: R, cy: R, r: mid - cap / 2, side: "top", track: 0.08, fill: words })
-    + arcText("SKILLS FIRST · AI IN SUPPORT", { f, size: 21, cx: R, cy: R, r: mid + (f.capHeight * (21 / f.unitsPerEm)) / 2, side: "bottom", track: 0.03, fill: words })
+    + arcText(SEAL_TOP, { f, size, cx: R, cy: R, r: mid - cap / 2, side: "top", track: 0.08, fill: words })
+    + arcText(SEAL_BOTTOM, { f, size: small, cx: R, cy: R, r: mid + (f.capHeight * (small / f.unitsPerEm)) / 2, side: "bottom", track: 0.03, fill: words })
     + `<circle cx="${R - 158}" cy="${R}" r="6" fill="${dark ? C.hi : C.ai}"/><circle cx="${R + 158}" cy="${R}" r="6" fill="${dark ? C.hi : C.ai}"/>`
     + place(mark(dark), R - 125, R - 125, 250));
 }
@@ -257,7 +261,7 @@ function wordmark(size, onDark = false) {
 const DOMAIN = "wesayhi.ai/join";
 
 /* A square post picture, 1200 × 1200: the wordmark and a sticker along the top, then a pill, the headline line from
-   the version's pledge and three more of its lines in the middle, and who's taken it along the bottom. */
+   the version's Now lines and three more of them in the middle, and who says HI AI along the bottom. */
 function post({ bg, pill, head, lines, sign, sticker, stickerAt }) {
   const S = 1200, x = 96, maxW = S - x * 2, f = FIG(850), foot = 132, top = 250, bottom = S - foot - 70;
   // The type shrinks a step at a time until the block fits between the top row and the footer.
@@ -327,7 +331,7 @@ const ITEMS = [
   { id: "hiai-mark", title: "HI AI mark: a circle split into hi and ai", draw: d => mark(d), px: 1024 },
   { id: "human-made-badge", title: "Human made, AI supported.", draw: d => badge(d), px: 1200 },
   { id: "human-made-line", title: "Human made, AI supported.", draw: d => badge(d, true), px: 880 },
-  { id: "pledge-seal", title: "The HI AI pledge: skills first, AI in support", draw: d => seal(d), px: 1200 },
+  { id: "hi-ai-seal", title: "We say HI AI: progressive, responsible, informed", draw: d => seal(d), px: 1200 },
   { id: "sticker-no-slop", title: "No slop. Just skills.", draw: d => slogan(d), px: 1000 },
   { id: "sticker-name-tag", title: "Hello, my name is human", draw: d => nametag(d), px: 900 },
   { id: "sticker-hi-ai-keys", title: "hi and ai keys, with a cursor", draw: d => keys(d), px: 1000 },
@@ -345,20 +349,22 @@ for (const it of ITEMS) {
 
 /* LinkedIn posts, one per version. */
 const POSTS = {
-  business: { bg: C.hi, pill: "THE HI AI PLEDGE", head: V.business.now[0], lines: [V.business.now[1], V.business.now[2], V.business.now[4]], sign: "We’ve taken the HI AI pledge.", sticker: helped(false, "We"), stickerAt: [600, 52, 520] },
-  work: { bg: C.secAi, pill: "THE HI AI PLEDGE", head: V.work.now[0], lines: [V.work.now[1], V.work.now[2], V.work.now[3]], sign: "I’ve taken the HI AI pledge.", sticker: nametag(false), stickerAt: [810, 36, 310] },
-  student: { bg: C.white, pill: "THE HI AI PLEDGE", head: V.student.now[4], lines: [V.student.now[0], V.student.now[1], V.student.now[2]], sign: "I’ve taken the HI AI pledge.", sticker: keys(false), stickerAt: [790, 40, 330] },
+  business: { bg: C.hi, pill: "WE SAY HI AI", head: V.business.now[0], lines: [V.business.now[1], V.business.now[2], V.business.now[4]], sign: "We say HI AI.", sticker: helped(false, "We"), stickerAt: [600, 52, 520] },
+  work: { bg: C.secAi, pill: "WE SAY HI AI", head: V.work.now[0], lines: [V.work.now[1], V.work.now[2], V.work.now[3]], sign: "I say HI AI.", sticker: nametag(false), stickerAt: [810, 36, 310] },
+  student: { bg: C.white, pill: "WE SAY HI AI", head: V.student.now[2], lines: [V.student.now[0], V.student.now[3], V.student.now[4]], sign: "I say HI AI.", sticker: keys(false), stickerAt: [790, 40, 330] },
 };
-for (const [k, p] of Object.entries(POSTS)) await png(`linkedin-post-${k}.png`, svgFile(post(p), `HI AI pledge: ${V[k].title}`), 1, C.white);
+for (const [k, p] of Object.entries(POSTS)) await png(`linkedin-post-${k}.png`, svgFile(post(p), `We say HI AI: ${V[k].title}`), 1, C.white);
 
-/* Banners: a person's in two colours, a company's in two. */
+/* Banners: a person's in two colours, a company's in two. The heading is the know-how line (the owner's wording,
+   11 Dec 2026), shorter than a Now line, so it sits big beside the photo. */
+const KNOW = PLEDGE.know;
 const BANNERS = {
-  "linkedin-banner-person-lime": { w: 1584, h: 396, bg: C.hi, ink: C.ink, accent: C.aiInk, head: V.work.now[0], sign: `I’ve taken the HI AI pledge · ${DOMAIN}`, size: 70 },
-  "linkedin-banner-person-violet": { w: 1584, h: 396, bg: C.ai, ink: C.white, accent: C.hi, head: V.work.now[0], sign: `I’ve taken the HI AI pledge · ${DOMAIN}`, size: 70, onDark: true },
-  "linkedin-banner-company-lime": { w: 1512, h: 256, bg: C.hi, ink: C.ink, accent: C.aiInk, head: V.business.now[0], sign: `We’ve taken the HI AI pledge · ${DOMAIN}`, size: 46 },
-  "linkedin-banner-company-violet": { w: 1512, h: 256, bg: C.ai, ink: C.white, accent: C.hi, head: V.business.now[0], sign: `We’ve taken the HI AI pledge · ${DOMAIN}`, size: 46, onDark: true },
+  "linkedin-banner-person-lime": { w: 1584, h: 396, bg: C.hi, ink: C.ink, accent: C.aiInk, head: KNOW.i, sign: `I say HI AI · ${DOMAIN}`, size: 70 },
+  "linkedin-banner-person-violet": { w: 1584, h: 396, bg: C.ai, ink: C.white, accent: C.hi, head: KNOW.i, sign: `I say HI AI · ${DOMAIN}`, size: 70, onDark: true },
+  "linkedin-banner-company-lime": { w: 1512, h: 256, bg: C.hi, ink: C.ink, accent: C.aiInk, head: KNOW.we, sign: `We say HI AI · ${DOMAIN}`, size: 46 },
+  "linkedin-banner-company-violet": { w: 1512, h: 256, bg: C.ai, ink: C.white, accent: C.hi, head: KNOW.we, sign: `We say HI AI · ${DOMAIN}`, size: 46, onDark: true },
 };
-for (const [k, b] of Object.entries(BANNERS)) await png(`${k}.png`, svgFile(banner(b), "HI AI pledge banner"), 1, b.bg);
+for (const [k, b] of Object.entries(BANNERS)) await png(`${k}.png`, svgFile(banner(b), "HI AI banner"), 1, b.bg);
 
 /* The picture a link to /join/ shows when it's shared (og:image): 1200 × 627, the size LinkedIn asks for. Not in the
    zip: it's for the page, not for supporters. */
@@ -367,12 +373,12 @@ function shareCard() {
   let body = `<rect width="${w}" height="${h}" fill="${C.hi}"/>`;
   for (let gx = 24; gx < w; gx += 28) for (let gy = 24; gy < h; gy += 28) body += `<circle cx="${gx}" cy="${gy}" r="2.4" fill="${C.ink}" fill-opacity=".1"/>`;
   body += place(wordmark(64), 80, 64, width("hiai", UNB(900), 64, -0.045));
-  ["Take the pledge.", "Show you’re part of it."].forEach((l, i) => { body += text(l, { f, size, x: 80, y: 392 + i * 90, track: -0.03, fill: C.ink }); });
-  body += text("Your skills, supported by AI. Badges, posts and banners, free.", { f: FIG(600), size: 32, x: 80, y: 560, fill: C.ink });
+  ["Say HI AI.", "Show how you work."].forEach((l, i) => { body += text(l, { f, size, x: 80, y: 392 + i * 90, track: -0.03, fill: C.ink }); });
+  body += text("Your know-how, taken further with AI. Badges, posts and banners, free.", { f: FIG(600), size: 32, x: 80, y: 560, fill: C.ink });
   body += place(seal(false), 876, 40, 262, 8);
   return art(w, h, body);
 }
-await png("join-share.png", svgFile(shareCard(), "HI AI: take the pledge"), 1, C.hi);
+await png("join-share.png", svgFile(shareCard(), "HI AI: say it with us"), 1, C.hi);
 const zipped = files.filter(f => f !== "join-share.png");
 
 /* The zip: every file above, with fixed dates so the zip only changes when a picture does. */

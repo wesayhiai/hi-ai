@@ -1,4 +1,4 @@
-/* The supporter kit page (/join/): the pledge three ways, the card maker, the badges and stickers, posts, banners,
+/* The supporter kit page (/join/): what we say, three ways, the card maker, the badges and stickers, posts, banners,
    signature lines and fair use. Builds on src/styles.css (its tokens, .land, .sechead, .btn and the pledge's .plnn
    levels). Each section is a soft panel, lime and violet in turn, like the column on the other pages. Every picture
    has its width and height, and every box a fixed shape, so nothing moves as the page loads. */
@@ -24,7 +24,7 @@
 .kpick input:focus-visible+span{outline:3px solid var(--ai);outline-offset:2px}
 .kpick input:not(:checked):hover+span{background:var(--hi-soft)}
 
-/* The three versions: lime cards like the pledge on /our-promise/. Only the ticked one shows; a browser without :has()
+/* The three versions: lime cards like the section on /our-promise/. Only the ticked one shows; a browser without :has()
    shows all three, each under its own heading. */
 .kvs{display:grid;gap:18px}
 .kv{background:var(--hi);color:#121218;border:1.5px solid #121218;border-radius:var(--r-lg);box-shadow:0 6px 0 #121218;padding:26px 24px 28px;container-type:inline-size}

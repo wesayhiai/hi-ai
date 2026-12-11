@@ -1,6 +1,6 @@
-// The supporter kit page (/join/): copy buttons, and the pledge card, drawn on a canvas on the visitor's own device
+// The supporter kit page (/join/): copy buttons, and the HI AI card, drawn on a canvas on the visitor's own device
 // from their name and the version they picked. Nothing they type leaves the page: no request, no storage. The
-// version picker itself is radio buttons, and CSS shows the version that's ticked (src/join.css), so the pledge reads
+// version picker itself is radio buttons, and CSS shows the version that's ticked (src/join.css), so the versions read
 // the same without this script.
 import "./fonts.js";
 import "./join.css";
@@ -52,7 +52,7 @@ document.addEventListener("click", e => {
   });
 });
 
-/* ---- The pledge card: 1080 × 1080, the version's colours as on the ready-made posts. ---- */
+/* ---- The HI AI card: 1080 × 1080, the version's colours as on the ready-made posts. ---- */
 const canvas = $("cardCanvas");
 if (canvas) card();
 
@@ -109,36 +109,32 @@ function card() {
     if (mark.complete && mark.naturalWidth) {
       ctx.save(); ctx.translate(S - X - 92, 140); ctx.rotate((-7 * Math.PI) / 180); ctx.drawImage(mark, -92, -92, 184, 184); ctx.restore();
     }
-    // The middle: the pill, the big line, who and where, then the version's Now lines. Measured first, so the
-    // block sits in the middle of the space between the top row and the footer, dropping Now lines that don't fit.
+    // The middle: who says HI AI (the name if there is one), the know-how line, where, then the version's Now lines.
+    // Measured first, so the block sits in the middle of the space between the top row and the footer, dropping Now
+    // lines that don't fit.
     const foot = S - 118, top = 250, bottom = foot - 44;
-    const big = even(we ? "We’ve taken the HI AI pledge." : "I’ve taken the HI AI pledge.", FIG(850, 80), S - X * 2);
-    const nl = who ? lines(who, FIG(800, 54), S - X * 2).slice(0, 2) : [];
+    const said = who ? `${who} says HI AI.` : we ? "We say HI AI." : "I say HI AI.";
+    let bs = 80, big = even(said, FIG(850, bs), S - X * 2);
+    if (big.length > 3) { bs = 62; big = even(said, FIG(850, bs), S - X * 2).slice(0, 4); }
+    const bl = Math.round(bs * 1.05), cap = bs * 0.72;
+    const sub = lines(PLEDGE.know[we ? "we" : "i"], FIG(800, 44), S - X * 2);
     const pl = place ? [lines(place, FIG(600, 34), S - X * 2)[0]] : [];
     let now = v.now.map(l => lines(l, FIG(600, 32), S - X * 2 - 64));
-    const height = list => 46 + 92 + (big.length - 1) * 84 + (nl.length ? 76 + (nl.length - 1) * 60 : 0)
-      + (pl.length ? (nl.length ? 52 : 76) : 0) + (list.length ? 76 + list.reduce((t, ls) => t + ls.length * 40 + 14, -54) : 0) + 10;
+    const height = list => cap + (big.length - 1) * bl + 66 + (sub.length - 1) * 52 + (pl.length ? 52 : 0)
+      + (list.length ? 76 + list.reduce((t, ls) => t + ls.length * 40 + 14, -54) : 0) + 10;
     while (now.length > 3 && height(now) > bottom - top) now = now.slice(0, -1);
-    let y = top + Math.max(0, (bottom - top - height(now)) / 2) + 34;
-    ctx.font = FIG(700, 24); spacing("1.4px");
-    const pill = "THE HI AI PLEDGE", pw = ctx.measureText(pill).width + 36;
-    ctx.fillStyle = C.ink; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(X, y - 34, pw, 46, 8); else ctx.rect(X, y - 34, pw, 46); ctx.fill();
-    ctx.fillStyle = C.hi; ctx.fillText(pill, X + 18, y - 3);
-    y += 12 + 92 - 34 + 30;
+    let y = top + Math.max(0, (bottom - top - height(now)) / 2) + cap;
     spacing("-2px");
-    ctx.font = FIG(850, 80); ctx.fillStyle = C.ink;
-    big.forEach((l, i) => ctx.fillText(l, X, y + i * 84));
-    y += (big.length - 1) * 84;
+    ctx.font = FIG(850, bs); ctx.fillStyle = C.ink;
+    big.forEach((l, i) => ctx.fillText(l, X, y + i * bl));
+    y += (big.length - 1) * bl + 66;
     spacing("-1px");
-    if (nl.length) {
-      y += 76;
-      ctx.font = FIG(800, 54); ctx.fillStyle = C.aiInk;
-      nl.forEach((l, i) => ctx.fillText(l, X, y + i * 60));
-      y += (nl.length - 1) * 60;
-    }
+    ctx.font = FIG(800, 44); ctx.fillStyle = C.aiInk;
+    sub.forEach((l, i) => ctx.fillText(l, X, y + i * 52));
+    y += (sub.length - 1) * 52;
     spacing("0px");
     if (pl.length) {
-      y += nl.length ? 52 : 76;
+      y += 52;
       ctx.font = FIG(600, 34); ctx.fillStyle = C.ink; ctx.fillText(pl[0], X, y);
     }
     y += 76;
@@ -170,12 +166,12 @@ function card() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "hi-ai-pledge-card.png";
+        a.download = "hi-ai-card.png";
         document.body.append(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
-        st.textContent = "Saved as hi-ai-pledge-card.png. Thanks for taking the pledge.";
+        st.textContent = "Saved as hi-ai-card.png. Thanks for saying HI AI.";
       }, "image/png");
     } catch {
       st.textContent = "Couldn’t save the card here. Try another browser.";
