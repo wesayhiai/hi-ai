@@ -252,7 +252,7 @@ test("Where AI can help is one table of the jobs, and loses none of their detail
     assert.equal(rows.length, ROLES[k].tasks.length, `${k}: a row a job`);
     ROLES[k].tasks.forEach((t, i) => {
       for (const part of [t.title, t.craft, t.ai, t.free]) assert.ok(rows[i].includes(unesc(part)), `${k} job ${i + 1}: "${part}"`);
-      assert.ok(rows[i].includes(`<b class="wjl wjm">${VOICE.own}</b>`) && rows[i].includes(`<b class="wjl wja">${VOICE.ai}</b>`) && rows[i].includes("<b>Free way in:</b>"), `${k} job ${i + 1}: labelled with the words in src/voice.js`);
+      assert.match(rows[i], /<b class="wjl wjm">Your skills<\/b>[\s\S]*<b class="wjl wja">AI support<\/b>[\s\S]*<b>Free way in:<\/b>/, `${k} job ${i + 1}: labelled`);
     });
     assert.match(sec, /<div class="wjh" aria-hidden="true">/, `${k}: the column labels, once`);
     assert.ok(!sec.includes('class="task"'), `${k}: no card per job`);
