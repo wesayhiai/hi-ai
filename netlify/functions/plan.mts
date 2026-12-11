@@ -8,12 +8,16 @@
 // (netlify/lib/meter.mjs), a small body limit, a fixed max_tokens, and same-site requests only. Answers are never
 // logged or stored: logs carry only the kind of failure.
 //
+// Counted (netlify/lib/counts.mjs): a number a day of plans written, turned away by the meter, and gone wrong. Only
+// the numbers, never anything about the request, and the reply never waits for them.
+//
 // POST only. Whether plans are on, and the place guess, come from GET /api/status (netlify/functions/status.mts), which
 // has its own limit: Netlify counts a limit per function, so page views must not share this one.
 import type { Config, Context } from "@netlify/functions";
 import { checkAnswers, buildPlan, planText, aiPrompt } from "../../src/plan/engine.js";
 import { settings, getClient, costUsd, errorKind, pageError } from "../lib/claude.mjs";
 import { meterStore, allowed, record } from "../lib/meter.mjs";
+import { tally } from "../lib/counts.mjs";
 import { json, readJsonPost } from "../lib/http.mjs";
 
 const MAX_BODY = 4096;
@@ -33,6 +37,7 @@ export default async (req: Request, context: Context) => {
   const gate = await allowed(meter, cfg);
   if (!gate.ok) {
     console.warn("Written plans paused:", gate.why);
+    tally(context, "plansRefused");
     return json({ error: gate.why === "meter" ? "busy" : "limit" }, 429);
   }
 
@@ -56,6 +61,7 @@ export default async (req: Request, context: Context) => {
   } catch (err) {
     const kind = errorKind(err);
     console.error("Plan call failed:", kind);
+    tally(context, "plansFailed");
     return json({ error: pageError(kind) }, kind === "rate-limited" ? 429 : 502);
   }
 
@@ -74,11 +80,13 @@ export default async (req: Request, context: Context) => {
         const msg = await stream.finalMessage();
         const outcome = msg.stop_reason === "refusal" ? "refused" : msg.stop_reason === "max_tokens" ? "cut" : "ok";
         if (outcome !== "ok") send(`\n\n[[error:${outcome}]]`);
+        tally(context, outcome === "ok" ? "plans" : "plansFailed");
         await record(meter, { usd: costUsd(cfg, msg.model || cfg.model, msg.usage), outcome });
       } catch (err) {
         const kind = errorKind(err);
         if (open) console.error("Plan stream failed:", kind);
         send(`\n\n[[error:${sent ? "cut" : pageError(kind)}]]`);
+        tally(context, "plansFailed");
         await record(meter, { usd: worstCase, outcome: "failed" });
       } finally {
         if (open) { open = false; controller.close(); }
