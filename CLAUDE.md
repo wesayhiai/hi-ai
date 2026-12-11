@@ -967,8 +967,9 @@ know sharing the latest release for figma, xero or whatever the industry apps or
 - First set, checked 10 Dec 2026: 36 items from September to 9 December 2026, every kind of work with two to four.
   Swapped on purpose: Toast (its help page gives only a "last updated" date) for Square's Squaremates; Housecall Pro
   (US "coming soon") for ServiceM8's MCP link. Some items are US only so far (Squaremates, QuickBooks in Claude): the
-  card says so. Cursor was left out (it's being renamed). Not live yet: preview
-  https://claude.ai/artifact/WhVohZcYGAT3C9oCXJCUKC, waiting for the owner's yes.
+  card says so. Cursor was left out (it's being renamed). Live since 11 Dec 2026 (main 4651029, merged with Your
+  apps); the owner confirmed on 12 Dec ("Yes, put it live"). Checked live: /pro/ 36 cards, the dashboard tile and
+  #w-pro on the work pages. First preview: https://claude.ai/artifact/WhVohZcYGAT3C9oCXJCUKC.
 
 ## Hosting and publishing (live since 7 Dec 2026)
 
