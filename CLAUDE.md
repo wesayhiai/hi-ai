@@ -606,7 +606,10 @@ Owner's answers, 11 Dec 2026: `/api/plan` and `/api/situation` removed (see "Rem
 the 3,000-calls-a-day cap kept; the daily counts moved into `/api/assist` (see "Counting"); "I work in" under Help
 near you made buttons (the seven places from `local.json`, written into `index.html` so nothing moves on load; no
 dropdown is left on the site, `pages.test.mjs` checks it); the assistant's wording sent to the tone session for a
-voice read. The privacy and How this works pages now describe the plan page and the assistant instead of the box and
+voice read, whose 14 changes are applied (the assistant's opening line, VOICE and FACTS rules, the intro, skills and
+pro checkpoint, the heading "A plan for your week, built on what you already do well.", Q2's middle line, Q4's
+placeholder, two error lines, and "Choose the apps for this plan"; the "Your skills" / "AI support" labels stay
+until the owner's skills wording goes live as its own change). The privacy and How this works pages now describe the plan page and the assistant instead of the box and
 the starter plan. Still to check once live: page descriptions that say "Tell us your situation", and where else to
 link Your apps.
 
@@ -695,7 +698,8 @@ open decisions. Built on version E (`claude/home-flow-4c2e71`), on branch `claud
   plan's sheet says they pay for (Adobe, Microsoft 365, Google, Canva; "Xero or QuickBooks" and "a paid AI
   assistant" don't say which, so the card asks on the page), and a link to the page. The copied plan adds a
   YOUR APPS line.
-- Links to the page: the plan's card and the written plan's "Build your stack of apps". Where else it goes (the
+- Links to the page: the plan's card and the written plan's "Choose the apps for this plan" (was "Build your stack of
+  apps" until the tone session's read, 11 Dec 2026). Where else it goes (the
   dashboard, the Tools page, the bar) is the owner's call. Its first question is buttons too since the plan page
   (the owner: "the drop down is confusing").
 - When version E and "In the know" (`claude/happy-bhabha-59c923`) merge, this branch's changes to `main.js`,
@@ -856,7 +860,7 @@ know sharing the latest release for figma, xero or whatever the industry apps or
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
 - Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
   to write to the three `askFirst` groups (needs the contact email first).
-- The plan page: going live (the owner's yes); the tone session's voice read of the assistant's rules and copy; page
+- The plan page: going live (the owner's yes); page
   descriptions that still say "Tell us your situation" (the owner: "will check when live"); where else to link
   Your apps (the same).
 - Your apps: the set-up prices and session lengths for each level, and the stack check's price; whether people book

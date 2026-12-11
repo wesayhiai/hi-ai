@@ -52,8 +52,9 @@ test("the words follow the tone rules", () => {
   /** Your skills lead; AI is never "a tool"; no servant words, no coach, no plain English. */
   const all = planSections() + planLanding("") + read("src/planpage.js").match(/const AI_SAID = \{[\s\S]*?\n\};\nconst NOTE = \{[\s\S]*?\n\};/)[0];
   const words = all.replace(/<[^>]+>/g, " ");
-  assert.doesNotMatch(words, /\btools?\b|\bcoach|put AI to work|plain English|harness|leverage|supercharg|unlock/i);
-  assert.match(words, /with AI in support/);
+  assert.doesNotMatch(words, /\btools?\b|\bcoach|put AI to work|plain English|harness|leverage|supercharg|unlock|\bboost|journey|seamless|effortless|teammate|sidekick|grunt work|resting/i);
+  assert.match(words, /built on what you already do well/, "the heading shows it rather than announcing it (tone session, 11 Dec 2026)");
+  assert.doesNotMatch(words, /your skills lead/i);
 });
 
 test("nothing breaks the strict CSP, and new tabs are safe", () => {

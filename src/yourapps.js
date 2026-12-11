@@ -145,7 +145,7 @@ export function planCardHtml(note, href) {
   return `<h2 class="ph">Your apps</h2><div class="tile yaplan"><h3>${note.names.length ? "Already in your apps" : "The AI already in your apps"}</h3><p>${line}</p>`
     + (items ? `<ul class="yachips">${items}</ul>` : "")
     + (note.unsure ? `<p class="yanote">Your accounting app or assistant may have more. Pick it on the page to check.</p>` : "")
-    + `<p class="glink"><a href="${esc(href)}">Build your stack of apps</a></p></div>`;
+    + `<p class="glink"><a href="${esc(href)}">Choose the apps for this plan</a></p></div>`;
 }
 
 /* ---------- the page script's part (src/main.js calls it) ---------- */

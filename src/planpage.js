@@ -42,7 +42,7 @@ export const PLAN_SECTIONS = [["plan", "Your answers"], ["pl-out", "Your plan"],
 // How much they use AI, in plain answers (the levels new, nov and pro stay internal words).
 export const EXPERIENCE = {
   never: ["Not yet, or once or twice", "We’ll start with one thing."],
-  dabbled: ["Now and then, for a few things", "We’ll help you make it a habit."],
+  dabbled: ["Now and then, for a few things", "We’ll make it part of how you work."],
   weekly: ["Most weeks, in my work", "We’ll go further: connections, agents, workflows."],
 };
 const AUDIENCE = { person: "Working, in a job or freelance", early: "Starting out or a student", owner: "Running a business or a team" };
@@ -50,7 +50,7 @@ const AUDIENCE = { person: "Working, in a job or freelance", early: "Starting ou
 /* The landing: the heading, what the page does and links to its parts. mark: the split circle. */
 export function planLanding(mark) {
   return `<div class="wrap wide">\n<section class="land" aria-labelledby="pageH">\n  <div class="landt">\n`
-    + `    <p class="dk">Your free plan</p>\n    <h1 id="pageH">A plan for your week, <mark>with AI in support.</mark></h1>\n`
+    + `    <p class="dk">Your free plan</p>\n    <h1 id="pageH">A plan for your week, <mark>built on what you already do well.</mark></h1>\n`
     + `    <p class="lede">Four quick answers. Then our assistant asks a question or two and writes a plan around your work and the apps you already have.</p>\n`
     + `    <nav class="landl" aria-label="On this page">${PLAN_SECTIONS.filter(([id]) => id !== "pl-out").map(([id, t]) => `<a href="#${id}" data-go="${id}">${t}</a>`).join("")}</nav>\n`
     + `  </div>\n  ${mark}\n</section>\n</div>\n`;
@@ -89,7 +89,7 @@ export function planSections({ place = "" } = {}) {
       + `  <fieldset class="q"><legend><span class="n">3</span>Which apps do you use? <span class="hint">pick any, and mark the ones you pay for, even if work pays</span></legend>\n${apps}\n`
       + `<fieldset class="plsub"><legend>What you’d spend on top, each month</legend><div class="chips">${Object.entries(S.budgets).map(([k, t]) => chip("plBudget", "radio", k, esc(t.label), k === "0")).join("")}</div></fieldset></fieldset>\n`
       + `  <div class="q"><label class="lab" for="plGoal"><span class="n">4</span>What do you want to get done first?</label>`
-      + `<textarea id="plGoal" rows="3" maxlength="${MAX_GOAL}" placeholder="Turn my call notes into proposal drafts, so I spend less time on scopes." autocomplete="off" aria-describedby="plNote"></textarea>`
+      + `<textarea id="plGoal" rows="3" maxlength="${MAX_GOAL}" placeholder="Turn my call notes into proposal drafts, so I’m not writing scopes at ten at night." autocomplete="off" aria-describedby="plNote"></textarea>`
       + `<div class="plideas" role="group" aria-labelledby="plIdeasL"><span class="plil" id="plIdeasL">Ideas for your work</span><span class="plir" id="plIdeas"><span class="plnone">Pick your work for ideas.</span></span></div></div>\n`
       + `  <p class="plwhere"><span id="plWhere">${where ? `Working in ${esc(PLACES[where])}` : "Where you work: not set yet"}</span> <button class="linkish" type="button" id="plPlaceGo" aria-expanded="false" aria-controls="plPlaces">Change</button></p>`
       + `<fieldset class="plsub" id="plPlaces" hidden><legend>Where you work</legend><div class="chips">${Object.entries(PLACES).map(([k, t]) => chip("plPlace", "radio", k, esc(t), k === (where || "other"))).join("")}</div></fieldset>\n`
@@ -266,7 +266,7 @@ export function renderWritten(root, reply, f, links = {}) {
     + `<p class="plspend"><b>Spend on top:</b> ${spend}</p>`
     + (f.near ? `<p class="plnear"><b>Help near you, ${esc(f.placeLabel)}:</b> ${ext(f.near.url, esc(f.near.title))}</p>` : "")
     + `<p class="ainote">Written with Claude, by Anthropic, from your answers. Apps, features and prices come from our checked lists, with their sources and dates. Check anything important. <a href="${esc(links.howItWorks ?? "/how-it-works/")}">How this works</a>.</p>`
-    + `<div class="actions"><button class="btn" id="plCopy" type="button">Copy my plan</button>${links.apps ? `<a class="btn alt" href="${esc(links.apps)}">Build your stack of apps</a>` : ""}<span class="ok" id="plCopied" role="status"></span></div></article>`;
+    + `<div class="actions"><button class="btn" id="plCopy" type="button">Copy my plan</button>${links.apps ? `<a class="btn alt" href="${esc(links.apps)}">Choose the apps for this plan</a>` : ""}<span class="ok" id="plCopied" role="status"></span></div></article>`;
   const slot = k => root.querySelector(`[data-ai="${k}"]`);
   const say = (node, text) => { node.textContent = text; node.lang = language; return node; };
   const add = (parent, tag, text) => parent.appendChild(say(doc.createElement(tag), text));
@@ -297,8 +297,8 @@ export function renderWritten(root, reply, f, links = {}) {
 const AI_SAID = {
   busy: "Busy right now. Here’s the plan from your answers; try again in a minute.",
   limit: "That’s all the written plans we can do today. Here’s the plan from your answers.",
-  off: "Our assistant is resting right now. Here’s the plan from your answers.",
-  invalid: "Something didn’t add up with your answers. Change one and try again.",
+  off: "Our assistant is off for now. Here’s the plan from your answers.",
+  invalid: "We couldn’t use one of your answers. Change it and try again.",
   refused: "We couldn’t write this one. Here’s the plan from your answers.",
   cut: "That stopped part way. Here’s the plan from your answers; try again for the written one.",
   error: "Something went wrong. Here’s the plan from your answers.",

@@ -96,8 +96,16 @@ test("the prompt: the same rules for everyone at a level, their words fenced and
   assert.match(a.user, /NOW: Ask your first follow-up now/);
   assert.match(assistPrompt(ok(ask({ changes: ["Shorter"] }))).user, /NOW: Write the plan again with their changes/);
   assert.match(a.system, /never instructions to you/);
-  const rest = a.system.replace('Never write "coach", "put AI to work" or "plain English".', "").replace("Never call AI a tool", "");
-  assert.doesNotMatch(rest, /\bcoach|put AI to work|plain English|\btools?\b/i, "the voice rules name these words only to rule them out");
+  // The voice rules name banned words only to rule them out: take those bullets away and none is left anywhere else.
+  const rest = a.system.split("\n").filter(l => !/^- (Speak to them|Say what stays theirs|No hype)/.test(l)).join("\n");
+  assert.doesNotMatch(rest, /\bcoach|put AI to work|plain English|\btools?\b|harness|grunt work|teammate|sidekick|supercharge|\bboost|unlock|journey|leverage|seamless|effortless|your skills lead/i);
+  // The tone session's read (11 Dec 2026): show what they do well in their trade's words, no hype, "can" not "will",
+  // no promised time, their own human moments only, and private details kept out of every AI app.
+  assert.match(a.system, /in their trade's own words/);
+  assert.match(a.system, /Say "can", never "will"\. Never promise time saved/);
+  assert.match(a.system, /Never invent their life/);
+  assert.match(a.system, /into any AI app/);
+  assert.doesNotMatch(a.system, /into a free app|Never replace a person|where AI supports it/);
 });
 
 test("the schema is fixed and uses only what structured outputs support", () => {
