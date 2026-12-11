@@ -10,6 +10,8 @@
 //   visitors from their own country: palma.es (PalmaActiva) opens from Spain but times out from GitHub. Others are
 //   just slow once: an Asana article took over 20 seconds on GitHub and half a second from Spain. A site that has
 //   really gone usually fails to resolve (ENOTFOUND), refuses the connection or answers 404, and those still fail.
+// - Any request that fails before an answer (a timeout, a dropped connection) is tried once more after a short pause:
+//   GitHub's runners hit a different flaky site each run (turistec.org dropped the connection once, then opened).
 // - Response headers too big for Node: gemini.google.com sends about 26 KB, over Node's 16 KB default. Run with
 //   --max-http-header-size=65536 (npm run links and CI do), and anything bigger still is listed, not failed.
 //
@@ -35,15 +37,16 @@ for (const f of files) for (const u of urlsIn(f)) if (!found.has(u)) found.set(u
 const HOMEISH = /^\/?([a-z]{2}([-_][a-z]{2})?\/?)?(index\.html?)?$/i;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15 HI-AI-link-check";
 
-/* One request, tried a second time if it timed out (the connection, or the 20 seconds for an answer), so a slow
-   moment doesn't count as dead. */
+/* One request, tried a second time after a pause if it failed before any answer (a timeout, a dropped
+   connection), so a bad moment doesn't count as dead. An answer, even a 404, is never retried. */
 const TIMEOUTS = new Set(["UND_ERR_CONNECT_TIMEOUT", "TimeoutError"]);
 async function get(href) {
   const once = () => fetch(href, { redirect: "manual", signal: AbortSignal.timeout(20_000), headers: { "user-agent": UA, accept: "text/html,*/*" } });
   try {
     return await once();
   } catch (err) {
-    if (!TIMEOUTS.has(err.cause?.code || err.name)) throw err;
+    if (/CERT|SIGNATURE|SELF_SIGNED|HEADERS_OVERFLOW/.test(err.cause?.code || err.name)) throw err;
+    await new Promise(done => setTimeout(done, 3000));
     return await once();
   }
 }
