@@ -118,9 +118,11 @@ export function pageFrom(html, key, ed = null) {
   return linkUp(dress(h, { attrs: ` data-page="${key}"`, path: key, title: page.title, description: page.description }, ed), key, edKey);
 }
 
-/* A page's <main>: its landing, its sections with the ads beside them, and the weekly email. */
-function laidOut(p, land, sections) {
-  return `\n${land}\n<div class="page wrap wide">\n<div class="col">\n\n${p.leaderboard}\n`
+/* A page's <main>: its landing, its sections with the ads beside them, and the weekly email. top: false leaves out the
+   strip at the top of the column, so the ads sit only in the column on the right (and, on narrower screens without
+   it, once at the end). */
+function laidOut(p, land, sections, { top = true } = {}) {
+  return `\n${land}\n<div class="page wrap wide">\n<div class="col">\n\n${top ? p.leaderboard : ""}\n`
     + `${sections}\n\n${p.inline}\n</div>\n${p.rail}</div>\n\n${p.email}\n`;
 }
 
@@ -151,7 +153,8 @@ export function workFrom(html, role, ed = null) {
     return href;
   };
   const sections = [workSections(role, { to, place: ed?.place ?? "" }), proSection(role, { to })].filter(Boolean).join("\n\n");
-  const main = laidOut(p, workLanding(role, MARK), sections);
+  // The ads stay on the right, beside the page, never across it (the owner, 11 Dec 2026: "keep the ads to the right").
+  const main = laidOut(p, workLanding(role, MARK), sections, { top: false });
   const title = `${w.chip}, supported by AI`;
   const description = `${w.chip}, with AI in support: where it helps, the tools worth knowing, this week’s news, guardrails and prompts to copy.`;
   const h = dress(p.pre + main + p.post, { attrs: ` data-page="for/${w.slug}" data-kind="${role}"`, path: `for/${w.slug}`, title, description }, ed);

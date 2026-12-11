@@ -125,9 +125,13 @@ export function workSections(role, { to, place = "" }) {
 
   // A real week in this work (work.json "week"): three moments the tasks below help with.
   const week = w.week?.length ? `  <ol class="wweek" aria-label="A week in ${esc(lower(w.chip))}">${w.week.map(m => `<li><b>${esc(m.when)}</b><span>${esc(m.text)}</span></li>`).join("")}</ol>\n` : "";
-  const tasks = r.tasks.map((t, i) => `  <article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3></header>`
-    + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
-    + `<div class="tool"><b>Free way in: </b>${esc(t.free)}</div></article>`).join("\n");
+  /* The jobs as one table (the owner, 11 Dec 2026: "simplify the where ai can help section without losing the
+     detail"): a row each, the job, what your skills bring, and where AI supports it with the free way in under it.
+     The two column labels are said once at the top; on a narrow column each row carries its own. */
+  const tasks = `  <div class="wjh" aria-hidden="true"><span>The job</span><span><b class="wjl wjm">Your skills</b></span><span><b class="wjl wja">AI support</b></span></div>\n`
+    + r.tasks.map((t, i) => `  <article class="wjob"><h3>${i + 1}. ${esc(t.title)}</h3>`
+      + `<p class="wme"><b class="wjl wjm">Your skills</b>${esc(t.craft)}</p>`
+      + `<p class="wai"><b class="wjl wja">AI support</b>${esc(t.ai)}<span class="wjfree"><b>Free way in:</b> ${esc(t.free)}</span></p></article>`).join("\n");
 
   // The tools made for this work first (tools.json "roles"), each with our short take, its price and its review.
   const own = roleTools(role).map(t => `  <article class="wt wown" id="wt-${t.slug}"><h3><span class="wti" data-icon="${t.slug}">${SPARK}</span><span>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></span></h3>`
@@ -163,7 +167,7 @@ export function workSections(role, { to, place = "" }) {
 
   return [
     ...(crafts ? [`<section class="wsec" id="w-crafts">\n${head(`Every ${esc(w.skills)} craft`, `${esc(craftNames)} and more. What stays yours in each, and where AI can support it.`)}<div class="wcrafts">\n${crafts}\n</div>\n</section>`] : []),
-    `<section class="wsec" id="w-tasks">\n${head("Where AI can help", `A week in ${esc(lower(w.chip))}, and ${NUMBER[r.tasks.length] ?? r.tasks.length} jobs in it, each split into what your skills bring and where AI can support you.`)}${week}<div class="wtasks">\n${tasks}\n</div>\n</section>`,
+    `<section class="wsec" id="w-tasks">\n${head("Where AI can help", `A week in ${esc(lower(w.chip))}, and ${NUMBER[r.tasks.length] ?? r.tasks.length} jobs in it, each split into what your skills bring and where AI can support you.`)}${week}<div class="wjobs">\n${tasks}\n</div>\n</section>`,
     `<section class="wsec" id="w-tools">\n${head("Apps worth knowing", `${own.length ? `Made for ${esc(lower(w.chip))} first, then what you may already pay for` : "Start with what you already pay for, or a free assistant"}. In alphabetical order, and nobody pays to be here.`)}`
       + (toolsDate ? `<p class="upd">Prices and news checked ${esc(dayLabel(toolsDate))}</p>\n` : "") + `<div class="wtools">\n${[...own, ...tools].join("\n")}\n</div>\n</section>`,
     `<section class="wsec" id="w-news">\n${head("This week, for your work", "What changed in AI, and what it means for you. Stories for your work come first.", `<a class="more" href="${to("weekly")}">All this week’s stories</a>`)}`

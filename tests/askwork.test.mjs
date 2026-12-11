@@ -61,7 +61,9 @@ test("the page script asks only when nothing's chosen, and the two notes wait fo
   assert.match(main, /if \(askWaiting\) \{ edWaiting = where; return; \}/, "the Mallorca note waits");
   assert.match(main, /if \(nudgeSeen\(\) \|\| ON_PLAN \|\| askWaiting \|\| /, "so does the nudge");
   assert.match(main, /function asked\(\) \{\n {2}askWaiting = false;\n {2}if \(edWaiting\) offerEdition\(edWaiting\);/, "and shows after");
-  assert.match(main, /onPick: role => \{\n {4}keepWork\(role\);\n {4}pickWork\(role, !!role\);/, "a pick tailors the page and is kept");
+  assert.match(main, /onPick: role => \{\n {4}keepWork\(role\);\n {4}if \(role\) \{ leaving = true; location\.assign\(fromHere\(workHref\(role, ED\?\.key\)\)\); return; \}\n {4}pickWork\("", false\);/,
+    "a pick is kept and opens that work's page (the owner: \"the pop up choice should go directly to the sector page\"); Skip stays");
+  assert.match(main, /onClose: \(\) => \{ if \(!leaving\) asked\(\); \}/, "nothing shows at the foot of a page that's leaving");
 });
 
 test("the privacy page says what stays on the device and how to clear it", () => {

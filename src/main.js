@@ -649,18 +649,20 @@ $("workStart")?.addEventListener("click", () => { pickWork(work, true); $("workC
 
 /* ---------- "What's your work?" ---------- */
 // On a first visit to the home page with no choice made, a pop-up asks, with the kinds of work as buttons and Skip
-// (src/askwork.js). A pick tailors the whole page at once, as a pill does, and opens the quick start. Whatever they
-// choose, Skip included, stays on this device, so it never asks again there; "Change" under the pills opens it again.
-// It never stacks with the two notes at the foot of the page: the Mallorca edition's note and the plan nudge wait until
-// it's closed (askWaiting).
-let askWaiting = false, edWaiting = "";
+// (src/askwork.js). A pick opens that work's own page (the owner, 11 Dec 2026: "the pop up choice should go directly
+// to the sector page"), and the home page is tailored to it when they come back. Skip stays on the home page, for
+// every kind of work. Whatever they choose, Skip included, stays on this device, so it never asks again there;
+// "Change" under the pills opens it again. It never stacks with the two notes at the foot of the page: the Mallorca
+// edition's note and the plan nudge wait until it's closed (askWaiting), and stay away when the page is leaving.
+let askWaiting = false, edWaiting = "", leaving = false;
 const askWork = mountWorkAsk({
   onPick: role => {
     keepWork(role);
-    pickWork(role, !!role);
-    (document.querySelector('[data-work][aria-pressed="true"]') ?? document.querySelector("[data-work]"))?.focus({ preventScroll: true });
+    if (role) { leaving = true; location.assign(fromHere(workHref(role, ED?.key))); return; }
+    pickWork("", false);
+    document.querySelector("[data-work]")?.focus({ preventScroll: true });
   },
-  onClose: asked,
+  onClose: () => { if (!leaving) asked(); },
 });
 /* The pop-up has closed (or this browser can't show one): what waited for it may show now. */
 function asked() {

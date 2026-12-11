@@ -101,7 +101,6 @@ test("the quick start opens on a pick, never on arrival", () => {
       dashboard down while the page loads. */
   const main = read("src/main.js");
   assert.match(main, /const role = b\.dataset\.work === work \? "" : b\.dataset\.work;\s*keepWork\(role\);\s*pickWork\(role, true\);/, "a click opens it");
-  assert.ok(main.includes("pickWork(role, !!role);"), "so does a pick in the pop-up, a user's action too");
   assert.match(main, /if \(saved\) pickWork\(saved\);/, "a kept choice doesn't");
   assert.ok(main.includes("if (kit && work && open)"), "only open shows it");
 });
@@ -226,5 +225,35 @@ test("each kind of work has two or three tools of its own and a photo of the wor
     assert.ok(own.length >= 2 && own.length <= 3, `${k}: ${own.length} tools of its own`);
     const img = ROLES[k].images?.[0];
     assert.ok(img?.src?.startsWith("roles/") && img.alt && img.credit, `${k}: a credited photo`);
+  }
+});
+
+test("a kind of work's page keeps its ads on the right, never across the page", () => {
+  /** The owner, 11 Dec 2026: "keep the ads to the right". No strip at the top of the column: the ads sit in the column
+      on the right on wide screens, and once at the end of the page where there's no room for that column. */
+  for (const [k] of KINDS) {
+    const h = workFrom(src, k);
+    assert.ok(!h.includes('data-slot="leaderboard"'), `${k}: no strip across the page`);
+    const rail = h.match(/<aside class="rail" aria-label="Advertisements">[\s\S]*?<\/aside>/)?.[0] ?? "";
+    assert.ok(rail.includes('data-slot="box"'), `${k}: ads in the column on the right`);
+    assert.ok(h.indexOf('class="ad box inline"') > h.indexOf('id="w-prompts"'), `${k}: the narrow-screen ad comes after the page`);
+  }
+});
+
+test("Where AI can help is one table of the jobs, and loses none of their detail", () => {
+  /** The owner, 11 Dec 2026: "simplify the where ai can help section without losing the detail". One row a job: its
+      title, what your skills bring, where AI supports it and the free way in, every word from roles.json. The column
+      labels are said once at the top, and each row keeps its own for screen readers and narrow screens. */
+  for (const [k] of KINDS) {
+    const h = workFrom(src, k);
+    const sec = h.match(/<section class="wsec" id="w-tasks">[\s\S]*?<\/section>/)[0];
+    const rows = [...sec.matchAll(/<article class="wjob">[\s\S]*?<\/article>/g)].map(m => m[0]);
+    assert.equal(rows.length, ROLES[k].tasks.length, `${k}: a row a job`);
+    ROLES[k].tasks.forEach((t, i) => {
+      for (const part of [t.title, t.craft, t.ai, t.free]) assert.ok(rows[i].includes(unesc(part)), `${k} job ${i + 1}: "${part}"`);
+      assert.match(rows[i], /<b class="wjl wjm">Your skills<\/b>[\s\S]*<b class="wjl wja">AI support<\/b>[\s\S]*<b>Free way in:<\/b>/, `${k} job ${i + 1}: labelled`);
+    });
+    assert.match(sec, /<div class="wjh" aria-hidden="true">/, `${k}: the column labels, once`);
+    assert.ok(!sec.includes('class="task"'), `${k}: no card per job`);
   }
 });

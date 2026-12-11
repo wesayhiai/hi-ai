@@ -657,13 +657,18 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   tools page groups every tool by the kind of work it's for, the visitor's own first.
 - The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,
   links to the sections; no switcher to the other kinds of work, the owner: "remove this from the landing of the
-  individual sector pages"), then Where AI can help (each task's
-  your skills / AI support split and its free way in), Tools worth knowing (each paid tool the tasks name, in
+  individual sector pages"), then Where AI can help (a week in the work as three lines, then the six jobs as one
+  table, a row each: the job, what your skills bring, where AI supports it with its free way in under it; the column
+  labels once at the top, and on each row for screen readers and where the column is under 680px and rows stack;
+  the owner, 11 Dec 2026: "simplify the where ai can help section without losing the detail"; it was a card a job),
+  Tools worth knowing (each paid tool the tasks name, in
   alphabetical order, with what to use it for, its official page and our review where there is one, then the free
   assistants), This week (that work's own stories first, newest first, at least four and up to six, filled by
   `main.js` with their photos and dates, and "Updated …" from the data), How others in … use it, Guardrails (the
-  watch-out, then the three) and a prompt for each job, with "Tell us your situation" for the full plan. Ads,
-  plan and weekly email as on the other pages. Everything comes from data that's already checked.
+  watch-out, then the three) and a prompt for each job, with "Tell us your situation" for the full plan. The ads
+  stay on the right (the owner, 11 Dec 2026: "keep the ads to the right"): no strip across the top of the column
+  (`laidOut(…, { top: false })`), the rail beside the page from 1100px, and below that one box at the end of the
+  page. Plan and weekly email as on the other pages. Everything comes from data that's already checked.
 - `<html>` has `data-page="for/<slug>"` (two folders down, which `main.js` uses for relative links) and
   `data-kind="<role>"`. Never `data-work` there: the pills are found by `[data-work]`, and an `<html data-work>`
   caught every click on the page. Arriving on a work page makes that work the visit's choice.
@@ -990,9 +995,11 @@ Skip remembered").
   the blue"): white type, white buttons, the one picked in lime. It sits in the top layer, so nothing on the page moves (`node scripts/layout-shift.mjs` 0.0000–0.0003 on `/`
   and `/mallorca/`, first visit and `--kept`, with the fonts held back and with reduced motion). A sheet from the
   bottom on phones, all twelve and Skip on a 320 × 568 screen without scrolling.
-- **A pick** is the same as a pill: the headline stops on that work, the quick start opens, and READ, TRY, the TOOLS
-  strip, In the know, This week, the reading list and the plan page all put that work first. Skip, Escape or a click
-  outside it mean every kind of work. Whatever they choose, Skip included, is kept, so it never asks again on that
+- **A pick** opens that work's own page, `/for/<slug>/` (in an edition, its own; the owner, 11 Dec 2026: "the pop up
+  choice should go directly to the sector page"). Back on the home page it's as a pill: the headline stops on that
+  work, and READ, TRY, the TOOLS strip, In the know, This week, the reading list and the plan page all put that work
+  first. Change opens the pop-up again, and a pick there opens the page too. Skip, Escape or a click outside it stay
+  on the home page, for every kind of work. Whatever they choose, Skip included, is kept, so it never asks again on that
   device (the owner, 11 Dec 2026: "keep Skip remembered").
 - **Kept on the device:** one value in localStorage, "hiaiWork": a key of `work.json` or "none". No time, count or id;
   never sent, logged or put in an address; no cookie. `src/askwork.js` is the only file that touches localStorage
