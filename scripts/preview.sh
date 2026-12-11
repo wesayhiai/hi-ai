@@ -1,7 +1,7 @@
 #!/bin/bash
-# Local preview of the production build at http://localhost:4340, with /api/plan and /api/situation answered by the
-# fake Claude API (free, canned replies; the situation box is read with the page's own word list) and Netlify's
-# headers, CSP included, applied as they are live. Rebuilds first.
+# Local preview of the production build at http://localhost:4340, with /api/assist (the plan page's assistant)
+# answered by the fake Claude API (free, sample replies) and Netlify's headers, CSP included, applied as they are
+# live. Rebuilds first.
 # For quick page edits without the API, "npm run dev" runs Vite alone.
 # Needs the Netlify CLI; by default the copy in motion-demos (set NETLIFY_BIN to use another).
 # Two previews at once (another session already has 4340): the preview tools pass a free port as PORT, or pass the

@@ -68,23 +68,21 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `src/pro.js`, `src/data/pro.json`, `pro/` (and `mallorca/pro/`) | "I’m a pro: keep me in the know": one "Did you know" per AI release in the apps each kind of work uses (`proList()`, `proFor()`, `proCard()`, `proMini()`, `proSection()`). Its page is a stub like the others. See "Keep me in the know". |
 | `src/images.js` | Image slots: builds the `<img>` with a srcset from `src/images/`, or a placeholder; fills the HTML's `data-img` slots. |
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
-| `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
+| `src/plan/engine.js` | The plan engine. Pure, shared by the pages and the assistant's server side, so the plan from the answers alone and the assistant's facts come from the same lists. |
 | `src/plan/stack.js`, `src/data/stack.json` | Your apps: the stack for someone's work, place, apps (and which they pay for), budget and level (`checkStackAnswers()`, `buildStack()`), and the plan's card (`fromPlan()`, `planNote()`). Rules only, pure. Every feature and price with its maker's page, a date and a Keep in mind. |
 | `src/yourapps.js` | The Your apps page (`appsLanding()`, `appsSections()`, `stackHtml()`, `offerHtml()`, `appsHref()`), the "Your apps" card at the end of every plan (`planCardHtml()`), and `mountYourApps()`, which `main.js` calls to fill the stack as people answer. |
-| `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
+| `src/plan/situation.js` | The home page's sentence, pure: the word list (`guessFromText()`) that reads it in the browser, which "This week" world and reading filter fit a plan, and `readSituation()`/`cleanWelcome()`, unused since `/api/situation` went. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
 | `src/font-fallbacks.css` | Stand-ins for Figtree while it loads (see "No jump when the fonts arrive"). Made by `scripts/font-fallbacks.mjs`; don't edit by hand. |
 | `netlify/functions/assist.mts` | `POST /api/assist`: the plan page's assistant. |
-| `netlify/functions/plan.mts` | `POST /api/plan`: the written plan. No page calls it since the plan page; removing it is the owner's call. |
 | `netlify/functions/status.mts` | `GET /api/status`: what every page asks on load (are the AI calls on, and a place guess). Its own function so its limit is its own. |
-| `netlify/functions/situation.mts` | `POST /api/situation`: the box. No page calls it since the plan page (the card's sentence is read in the browser); removing it is the owner's call. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
-| `netlify/lib/counts.mjs`, `scripts/counts.mjs` | The daily counts of plans and situations (Netlify Blobs), and the owner's table of them. See "Counting (no cookies)". |
+| `netlify/lib/counts.mjs`, `scripts/counts.mjs` | The daily counts of the assistant's plans (Netlify Blobs), and the owner's table of them. See "Counting (no cookies)". |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans, 4,000 situations and 3,000 assistant calls a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
-| `tests/` | Engine and situation tests, `/api/plan`, `/api/status` and `/api/situation` against the fake API, a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
+| `tests/` | Engine and situation tests, `/api/status` (`status.test.mjs`), the assistant (`assist.test.mjs`, and `assist-api.test.mjs` against the fake API), the daily counts (`counts.test.mjs`), a parity test against the prototype, ads (`ads.test.mjs`), images plus the CSP rules (`images.test.mjs`), local editions (`editions.test.mjs`), the pages and the kinds of work (`pages.test.mjs`), each kind of work's page and the quick start (`work.test.mjs`), podcasts (`podcasts.test.mjs`), communities plus the Follow line (`communities.test.mjs`) and the Figtree stand-ins (`fonts.test.mjs`). |
 
 ## Commands
 
@@ -99,55 +97,28 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - In a git worktree, `netlify dev` builds the functions from the main checkout, not the worktree (seen 11 Dec 2026: a
   new function didn't load). Pass `--functions "$PWD/netlify/functions"` when previewing a worktree.
 - Preview: start `hi-ai` with the preview tools (`~/Sites/.claude/launch.json`, port 4340). It builds, then serves
-  `dist/` through `netlify dev` with the live headers and CSP, and both APIs answered by the fake API (it reads the
-  box with the word list, so the preview reacts to what you type). If another session already has 4340, the preview
+  `dist/` through `netlify dev` with the live headers and CSP, and the assistant answered by the fake API (sample
+  replies built from the same checked lists). If another session already has 4340, the preview
   tools pass a free `PORT` and `scripts/preview.sh` moves the fake API (+58) and netlify's static server (-341) with it.
 - `npm run dev`: Vite alone, for quick page edits (no API; the dev server's inline styles are fine there).
 
-## The written plan (`/api/plan`)
+## Removed: `/api/plan` and `/api/situation` (11 Dec 2026)
 
-Since the plan page (11 Dec 2026) no page calls `/api/plan` or `/api/situation`; both stay until the owner says to
-remove them, so nothing on other branches breaks. The notes below describe them as they were.
+The owner said yes to removing both once the plan page replaced them: `/api/plan` wrote the optional starter plan
+from the answers sheet, and `/api/situation` read the home page's box with Claude. Gone with them: their tests, the
+engine's `aiPrompt()` and `languageFor()`, `situationPrompt()`/`situationSchema()`, `acceptLanguages()`, the fake
+API's plan stream and box replies, and the `maxTokens`, `dailyPlanCap`, `situationMaxTokens` and `dailySituationCap`
+settings. `AI_DAILY_PLAN_CAP` and `AI_DAILY_SITUATION_CAP` may still be set in Netlify; they do nothing now and can be
+deleted there. `readSituation()` and `cleanWelcome()` stay in `situation.js`, unused by the site, with their tests.
 
-- The written plan comes back in the language the visitor picks (`language`, from `options.json`; the picker starts
-  on the browser's language). The plan it grounds on stays in English for now.
-- POST takes option keys only (`checkAnswers` in the engine rejects anything else); the server rebuilds the plan and
-  the prompt itself. Answers are never logged or stored; logs carry only the kind of failure.
-- Guards: Netlify rate limit 10/min per IP, same-site Origin, 4 KB body, `max_tokens` 3000, spend meter with
-  monthly, daily and plans-a-day caps. Over a cap the page says so and the rules-based plan carries on.
-- POST only. Every page asks `GET /api/status` on load (`{live, place}`), a separate function with a loose limit
-  (120/min per IP). Netlify counts a rate limit per function, and while the check was `GET /api/plan` every page view
-  used up one of the visitor's ten plan requests a minute (seen on live, 9 Dec 2026). Keep the on-load check off
-  `/api/plan` and `/api/situation`; a test checks it.
+What still holds from them:
+- Every page asks `GET /api/status` on load (`{live, place}`), a function of its own with a loose limit (120/min per
+  IP). Netlify counts a rate limit per function, and while the check was `GET /api/plan` every page view used up one
+  of the visitor's ten plan requests a minute (seen on live, 9 Dec 2026). Keep the on-load check off `/api/assist`;
+  `tests/status.test.mjs` checks it, and that no page calls the removed paths.
 - Env (Netlify, functions scope): `ANTHROPIC_API_KEY` (via `scripts/set-key.sh`), optional `AI_MODEL`,
-  `AI_MONTHLY_CAP_USD`, `AI_DAILY_PLAN_CAP`, `AI_OFF=1`.
-- The page renders AI text with `textContent` only. Keep it that way.
-- Haiku 5.5 has no server-side refusal fallback; a refusal ends the stream with `[[error:refused]]`.
-
-## The situation box (`/api/situation`)
-
-- The hero is one question: "What's your situation?", a textarea (500 characters), a send button (Enter sends,
-  Shift+Enter is a new line) and example chips that fill it, one of them in Spanish. Under it, the privacy line.
-- POST takes `{text}` only. Claude (`claude-haiku-5-5`, effort low, `max_tokens` 1500, 8 s timeout, no retry) answers in
-  structured output: the engine's option keys (audience, role, place, tools, experience, timeSinks, worries, team
-  fields, language) or null/[] where the note doesn't say, plus `understood` and a one-line `welcome` in the note's
-  language. Budget isn't asked; it stays "Free only".
-- Nothing from the model is trusted: `readSituation()` keeps own fields with known keys only, caps lists, drops team
-  answers for non-owners, fills place from the connection's country and language from Accept-Language, then runs
-  `checkAnswers`. The page checks the answers again. `cleanWelcome()` drops links, markup and addresses, and the page
-  sets the welcome with `textContent` only.
-- The note is fenced in `<note>` tags (any the visitor typed are removed) and the rules say it is data, not
-  instructions. The text is never logged or stored; logs carry only the kind of failure (a test checks this).
-- Guards as `/api/plan`: 10/min per IP, same-site Origin, JSON only, 4 KB body, its own daily count
-  (`dailySituationCap`, env `AI_DAILY_SITUATION_CAP`) and the shared money caps. `AI_OFF=1` turns both calls off.
-- On success the page shows the plan straight away and a reply under the box (welcome, what it picked up, links to
-  the plan, "This week" for their world, the reading list filter, help near them), sets the written plan's language,
-  and fills the question sheet so "Change my answers" opens on it. Lists (tools, time sinks, worries) always follow
-  the note; single answers the note didn't give keep what the page had.
-- Not understood (a greeting, off-topic): the sheet opens with the welcome as its note, keeping only place and language.
-- AI off, over a cap, busy, refused or failed: the page reads the note with the word list in the browser and opens
-  the sheet prefilled, with a note to check it. When `/api/status` already said the AI is off, nothing is sent.
-- Showing a plan from the sheet tailors the page the same way (world, reading list), with or without the box.
+  `AI_MONTHLY_CAP_USD`, `AI_DAILY_ASSIST_CAP`, `AI_OFF=1`.
+- AI text is set with `textContent` only. Keep it that way.
 
 ## Counting (no cookies)
 
@@ -159,31 +130,36 @@ ads can be sold. Built 11 Dec 2026.
 
 - What's counted (`netlify/lib/counts.mjs`): one number a day per counter, in the Netlify Blobs store `counts`
   (previews, branch deploys and `netlify dev` use `counts-preview`, as the meter does), one JSON per month:
-  `month/2026-12` → `{"2026-12-11": {"plans": 3, "situations": 12}}`. Days run midnight to midnight UTC.
-  - `plans`: a written plan streamed to the end. `situations`: a note from the box read and answered.
-  - `plansRefused`, `situationsRefused`: turned away by the spend meter (a cap reached, or the meter unreadable).
-  - `plansFailed`, `situationsFailed`: the call to Claude went wrong (busy, a refusal, cut short, an unreadable
-    reply), or the visitor left before the plan finished.
+  `month/2026-12` → `{"2026-12-11": {"plans": 3, "changes": 1, "plansFailed": 1}}`. Days run midnight to midnight UTC.
+  Counted by `/api/assist`, the plan page's assistant (until the plan page, by `/api/plan` and `/api/situation`; the
+  owner asked on 11 Dec 2026 for the counts to move when those went).
+  - `plans`: the assistant wrote a plan (its first version). `changes`: it rewrote one when the visitor asked.
+  - `plansRefused`: a call turned away by the spend meter (a cap reached, or the meter unreadable).
+  - `plansFailed`: a call to Claude went wrong (busy, a refusal, cut short, an unreadable reply), or the visitor left.
+  - Refused and failed count calls, not plans (a plan takes up to five calls). A follow-up question isn't counted.
+  - Days from before the plan page keep their numbers: `plans` were then the written starter plans, and
+    `situations`, `situationsRefused`, `situationsFailed` the box. The table shows the box's columns only for days
+    that have them.
   - Not counted: requests turned away at the door (other sites, bad JSON, the AI switched off), and Netlify's per-IP
     rate limit, which answers 429 before our function runs, so we never see those requests.
 - What's never counted or kept: IP addresses, browser or user agent, country, text, answers, anything per visitor.
   No script, pixel or ping in the pages, no cookie, nothing stored on the device. A test checks the store holds only
-  month keys, dates, counter names and whole numbers after requests carrying a note.
+  month keys, dates, counter names and whole numbers after calls carrying a typed goal.
 - Blobs has no atomic add. Each count reads the month's JSON (a strong read, so not a cached copy) and writes it back
   only if its etag hasn't changed (compare-and-swap, as the meter does), retrying up to 6 times after a short random
   wait. Counts that arrive together all land; a burst that loses 6 races in a row, or Blobs being down, drops one. So
   the numbers can be a little low, never high. One key per event would never lose one, but it leaves a key per plan
   and needs a listing of thousands of keys to read a day.
-- Never in the way: the functions call `tally()` without waiting and hand it to `context.waitUntil`; it gives up
+- Never in the way: the function calls `tally()` without waiting and hand it to `context.waitUntil`; it gives up
   after 4 seconds and never throws. Logs name the counter only. `tests/counts.test.mjs` checks each outcome counts
-  once, a hanging or failing store neither slows nor breaks a reply, and nothing in the functions awaits a count.
+  once, a hanging or failing store neither slows nor breaks a reply, and nothing in the function awaits a count.
 - Reading them: `npm run counts` in this folder prints a table of the last 30 days, with totals (`--days 90`,
   `--to 2026-12-31`, `--preview`, `--json`). "·" means nothing was counted that day. It reads through the Netlify CLI
   (the motion-demos copy, or `NETLIFY_BIN`) with the owner's own sign-in: `netlify login` once, and run it in the
   hi-ai folder, which is linked to the wesayhiai project. No new secrets, env vars or public endpoint.
 - The meter (`meter.mjs`, store `ai-meter`) still keeps its own totals for the caps; the counts are kept apart.
 - Page views will come from Netlify's server-side Web Analytics once the owner switches it on (it's paid, so it's
-  their call). It isn't on yet, so the privacy page mentions only the plan and situation counts. When it goes on:
+  their call). It isn't on yet, so the privacy page mentions only the assistant's counts. When it goes on:
   check it counts on Netlify's servers with nothing added to the pages (a script would need the CSP and the privacy
   page changed), then add a line to the privacy page's "What we count", such as "Netlify, our host, also counts page
   views from the pages it sends; nothing runs on the page for it.", and change the page's date.
@@ -623,7 +599,16 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
 The owner: "THE GET A FREE PLAN IS PRETTY GENERIC, especially if you use ai alot. it needs a specific plan page too
 the drop down is confusing. I think there should maybe be some ai assistant for the plan page for more unique
 answers". Proposed in the private artifact 2bmB7vzLGy43vmeKT3uKZL; built on branch `claude/plan-page` (on Your apps,
-`claude/your-apps-3d0714`, with "In the know" merged), to go live together with version E on the owner's yes.
+`claude/your-apps-3d0714`, with "In the know" merged), rebased on `main` b469567 on 11 Dec 2026 once E, Your apps,
+In the know, the counters and the round logo were live. Not live: it waits for the owner's yes.
+
+Owner's answers, 11 Dec 2026: `/api/plan` and `/api/situation` removed (see "Removed"); "Most weeks, in my work" kept;
+the 3,000-calls-a-day cap kept; the daily counts moved into `/api/assist` (see "Counting"); "I work in" under Help
+near you made buttons (the seven places from `local.json`, written into `index.html` so nothing moves on load; no
+dropdown is left on the site, `pages.test.mjs` checks it); the assistant's wording sent to the tone session for a
+voice read. The privacy and How this works pages now describe the plan page and the assistant instead of the box and
+the starter plan. Still to check once live: page descriptions that say "Tell us your situation", and where else to
+link Your apps.
 
 - `/plan/` (and `/mallorca/plan/`): its own page, made by `planFrom()` in `scripts/pages.mjs` like Your apps. Its
   first section's id is `plan`, so `#plan` from anywhere (`src/pages.js`) goes there. Ways in: the home card (Next
@@ -871,10 +856,9 @@ know sharing the latest release for figma, xero or whatever the industry apps or
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
 - Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
   to write to the three `askFirst` groups (needs the contact email first).
-- The plan page: go live with version E (agreed 11 Dec 2026: together, on the owner's yes); remove `/api/plan` and
-  `/api/situation`; "Most weeks, in my work" as the top level's words; the daily assistant cap (3,000 calls); a
-  voice read of the assistant's rules with the tone session; whether "Help near you"'s place picker (the one
-  dropdown left, on /near-you/) becomes buttons too.
+- The plan page: going live (the owner's yes); the tone session's voice read of the assistant's rules and copy; page
+  descriptions that still say "Tell us your situation" (the owner: "will check when live"); where else to link
+  Your apps (the same).
 - Your apps: the set-up prices and session lengths for each level, and the stack check's price; whether people book
   on HI AI or on Not Bad Studio's site; where else the page is linked from; the labelled sponsor (not yet).
 

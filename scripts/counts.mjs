@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The daily counts, as a table: plans written and situations read each day on the live site, and how many were turned
-// away by the spend cap or went wrong. Read from Netlify Blobs (store "counts", written by netlify/lib/counts.mjs)
+// The daily counts, as a table: plans the plan page's assistant wrote and changed each day on the live site, and how
+// many of its calls were turned away by the spend cap or went wrong. Days from before the plan page also show the home
+// page box (/api/situation), in columns of their own that appear only when the days shown have any. Read from Netlify Blobs (store "counts", written by netlify/lib/counts.mjs)
 // through the Netlify CLI, so it uses your own Netlify sign-in. Nothing here can change the counts.
 //
 //   npm run counts                      the last 30 days
@@ -32,49 +33,46 @@ export const monthsOf = days => [...new Set(days.map(d => d.slice(0, 7)))];
 
 const n = v => (Number.isInteger(v) && v > 0 ? v : 0);
 
+// Every counter the table reads: today's (netlify/lib/counts.mjs) and the box's, kept on days before the plan page.
+const KEYS = ["plans", "changes", "plansRefused", "plansFailed", "situations", "situationsRefused", "situationsFailed"];
+const BOX = ["situations", "situationsRefused", "situationsFailed"];
+
 /* One row a day from the month records: null where nothing was counted that day. */
 export function rows(days, months) {
   return days.map(day => {
     const c = months[day.slice(0, 7)]?.[day];
     if (!c || typeof c !== "object") return { day, counts: null };
-    return {
-      day,
-      counts: {
-        plans: n(c.plans), situations: n(c.situations),
-        plansRefused: n(c.plansRefused), situationsRefused: n(c.situationsRefused),
-        plansFailed: n(c.plansFailed), situationsFailed: n(c.situationsFailed),
-      },
-    };
+    return { day, counts: Object.fromEntries(KEYS.map(k => [k, n(c[k])])) };
   });
 }
 
-/* The table as text. */
+/* The table as text. The box's columns show only when the days shown have any of its counts. */
 export function render(list, { store = "counts" } = {}) {
   const fmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   const label = day => fmt.format(new Date(`${day}T00:00:00Z`)).replace(",", "");
-  const head = ["Day", "Plans", "Situations", "Capped p/s", "Failed p/s"];
-  const total = { plans: 0, situations: 0, plansRefused: 0, situationsRefused: 0, plansFailed: 0, situationsFailed: 0 };
-  const body = list.map(({ day, counts: c }) => {
-    if (!c) return [label(day), "·", "·", "·", "·"];
-    for (const k of Object.keys(total)) total[k] += c[k];
-    return [label(day), c.plans, c.situations, `${c.plansRefused}/${c.situationsRefused}`, `${c.plansFailed}/${c.situationsFailed}`];
-  });
-  const foot = ["Total", total.plans, total.situations, `${total.plansRefused}/${total.situationsRefused}`, `${total.plansFailed}/${total.situationsFailed}`];
-  const table = [head, ...body, foot].map(r => r.map(String));
+  const total = Object.fromEntries(KEYS.map(k => [k, 0]));
+  for (const { counts: c } of list) if (c) for (const k of KEYS) total[k] += c[k];
+  const box = BOX.some(k => total[k] > 0);
+  const head = ["Day", "Plans", "Changes", "Capped", "Failed", ...(box ? ["Box", "Box capped/failed"] : [])];
+  const cells = c => [c.plans, c.changes, c.plansRefused, c.plansFailed, ...(box ? [c.situations, `${c.situationsRefused}/${c.situationsFailed}`] : [])];
+  const body = list.map(({ day, counts: c }) => (c ? [label(day), ...cells(c)] : [label(day), ...head.slice(1).map(() => "·")]));
+  const table = [head, ...body, ["Total", ...cells(total)]].map(r => r.map(String));
   const widths = head.map((_, i) => Math.max(...table.map(r => r[i].length)));
-  const line = r => r.map(String).map((cell, i) => (i ? cell.padStart(widths[i] + 3) : cell.padEnd(widths[i]))).join("");
+  const line = r => r.map((cell, i) => (i ? cell.padStart(widths[i] + 3) : cell.padEnd(widths[i]))).join("");
   const first = list[0]?.day, last = list.at(-1)?.day;
   return [
     `HI AI daily counts (${store === "counts" ? "live site" : "previews"}), ${first} to ${last}, days in UTC`,
     "",
-    line(head),
+    line(table[0]),
     ...table.slice(1, -1).map(line),
-    "-".repeat(line(head).length),
-    line(foot),
+    "-".repeat(line(table[0]).length),
+    line(table.at(-1)),
     "",
-    "Plans: written plans streamed to the end. Situations: notes from the box read and answered.",
-    "Capped: turned away by the spend cap. Failed: the call to Claude went wrong or the visitor left.",
-    "p/s: plans / situations. ·: nothing counted that day (nobody asked, or before counting began).",
+    "Plans: plans the assistant wrote. Changes: plans it rewrote when asked. Before the plan page went live, Plans were",
+    "the written starter plans (/api/plan).",
+    "Capped: calls turned away by the spend cap. Failed: calls to Claude that went wrong, or the visitor left. These count",
+    "calls, and a plan takes up to five. ·: nothing counted that day (nobody asked, or before counting began).",
+    ...(box ? ["Box: notes from the home page box read by Claude (/api/situation), before the plan page went live."] : []),
     "Netlify's per-IP rate limit answers before our functions run, so those requests aren't here.",
   ].join("\n");
 }

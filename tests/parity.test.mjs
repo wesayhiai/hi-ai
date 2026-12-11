@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { JSDOM } from "jsdom";
-import { OPTIONS, ROLES, PLACES, MAX_SINKS, checkAnswers, buildPlan, planText, aiPrompt } from "../src/plan/engine.js";
+import { OPTIONS, ROLES, PLACES, MAX_SINKS, checkAnswers, buildPlan, planText } from "../src/plan/engine.js";
 
 // Deliberate content changes since the prototype, applied to it before comparing, so the test still checks
 // everything else. Add a line here whenever a role, link or wording changes on purpose.
@@ -54,7 +54,8 @@ function randomAnswers(r) {
 }
 
 test("the engine matches the prototype on 400 random sets of answers", () => {
-  /** Guards the move from one HTML file to data files: same tasks, tools, wording, links and prompt. */
+  /** Guards the move from one HTML file to data files: same tasks, tools, wording and links. (The AI prompt it
+      also compared went with /api/plan on 11 Dec 2026.) */
   let html = fs.readFileSync(new URL("../docs/prototype.html", import.meta.url), "utf8");
   for (const [was, now] of CHANGES) {
     assert.ok(html.includes(was), `prototype no longer has: ${was.slice(0, 60)}`);
@@ -63,7 +64,6 @@ test("the engine matches the prototype on 400 random sets of answers", () => {
   const from = html.indexOf("var ROLES={"), to = html.indexOf("var ROLEORDER=");
   assert.ok(from > 0 && to > from, "prototype has no ROLES table before ROLEORDER");
   html = html.slice(0, from) + ROLES_JS.replace(/<\/script/gi, "<\\/script") + "\n" + html.slice(to);
-  html = html.replace("initAI();", "window.__aiPrompt=aiPrompt;initAI();");
   const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true });
   const { window } = dom;
   const doc = window.document;
@@ -84,11 +84,6 @@ test("the engine matches the prototype on 400 random sets of answers", () => {
       set(a.answers);
       const text = planText(buildPlan(a.answers));
       assert.equal(text, window.__txt, `plan text differs for ${JSON.stringify(a.answers)}`);
-      // The rules (system) were rewritten on purpose on 6 Dec 2026 and are pinned in engine.test.mjs; what we tell
-      // the AI about the reader and their plan must still match.
-      const { user } = aiPrompt(a.answers, text);
-      const proto = window.__aiPrompt();
-      assert.equal(user, proto.slice(proto.indexOf("ABOUT THE READER\n")), `prompt differs for ${JSON.stringify(a.answers)}`);
     }
   } finally {
     window.close();

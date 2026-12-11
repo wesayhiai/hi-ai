@@ -132,6 +132,8 @@ test("over the spend cap or the day's count, it stops and says so, and its count
       assert.equal((await r.json()).error, "limit");
     });
   }
+  // The removed /api/plan and /api/situation had caps of their own. Their variables may still be set in Netlify, and
+  // they never stop the assistant.
   await withEnv({ AI_DAILY_PLAN_CAP: "0", AI_DAILY_SITUATION_CAP: "0" }, async () => {
     assert.equal((await post(body())).status, 200);
   });

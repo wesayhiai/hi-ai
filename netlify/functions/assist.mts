@@ -10,13 +10,17 @@
 // The reply is JSON, sent at the end. While Claude works the response carries a space every couple of seconds (JSON
 // allows leading whitespace), so the connection stays open on a slow write. A visitor who leaves stops the call.
 //
-// Guards, as the other AI calls: Netlify's per-IP rate limit (config below), same-site only, JSON only, an 8 KB body,
-// a fixed max_tokens and a time limit, and the spend meter (its own count a day, the same money caps). What the
-// visitor typed is never logged or stored: logs carry only the kind of failure.
+// Guards: Netlify's per-IP rate limit (config below), same-site only, JSON only, an 8 KB body, a fixed max_tokens and
+// a time limit, and the spend meter (its own count a day, and the money caps). What the visitor typed is never logged
+// or stored: logs carry only the kind of failure.
+//
+// Counted (netlify/lib/counts.mjs): a number a day of plans written, plans changed, and calls turned away by the meter
+// or gone wrong. Only the numbers, never anything about the request, and the reply never waits for them.
 import type { Config, Context } from "@netlify/functions";
 import { MAX_BODY, checkAssistRequest, stage, grounding, assistPrompt, assistSchema, readAssist } from "../../src/plan/assist.js";
 import { settings, getClient, costUsd, errorKind, pageError } from "../lib/claude.mjs";
 import { meterStore, allowed, record } from "../lib/meter.mjs";
+import { tally } from "../lib/counts.mjs";
 import { json, readJsonPost } from "../lib/http.mjs";
 
 const SCHEMA = assistSchema();
@@ -40,6 +44,7 @@ export default async (req: Request, context: Context) => {
   const gate = await allowed(meter, cfg, "assist");
   if (!gate.ok) {
     console.warn("Plan assistant paused:", gate.why);
+    tally(context, "plansRefused");
     return json({ error: gate.why === "meter" ? "busy" : "limit" }, 429);
   }
 
@@ -63,6 +68,7 @@ export default async (req: Request, context: Context) => {
   } catch (err) {
     const kind = errorKind(err);
     console.error("Assist call failed:", kind);
+    tally(context, "plansFailed");
     return json({ error: pageError(kind) }, kind === "rate-limited" ? 429 : 502);
   }
 
@@ -90,10 +96,14 @@ export default async (req: Request, context: Context) => {
         }
         await record(meter, { usd: costUsd(cfg, msg.model || cfg.model, msg.usage), outcome, kind: "assist" });
         if (outcome !== "ok") console.warn("Assist reply not used:", outcome);
+        // A plan written counts; a follow-up question doesn't.
+        if (!reply) tally(context, "plansFailed");
+        else if (reply.kind === "plan") tally(context, r.changes.length ? "changes" : "plans");
         send(JSON.stringify(reply ?? { error: outcome === "refused" ? "refused" : outcome === "cut" ? "cut" : "error" }));
       } catch (err) {
         const kind = errorKind(err);
         if (open) console.error("Assist stream failed:", kind);
+        tally(context, "plansFailed");
         await record(meter, { usd: worstCase, outcome: "failed", kind: "assist" });
         // The reply had started, so it stopped part way: the page offers to try again.
         send(JSON.stringify({ error: "cut" }));

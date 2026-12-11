@@ -1,13 +1,11 @@
-// Calling Claude for /api/assist, /api/plan and /api/situation: the settings (ai.config.json plus the environment variables that override it), the
+// Calling Claude for /api/assist, the plan page's assistant: the settings (ai.config.json plus the environment variables that override it), the
 // client, and what a call cost. Adapted from Shake It Local's helper.
 //
 // Environment (Netlify, scope Functions):
-//   ANTHROPIC_API_KEY    the owner's key. Without it written plans are off and the page hides the button.
+//   ANTHROPIC_API_KEY    the owner's key. Without it the assistant is off, and the plan page gives the plan from the answers alone.
 //   ANTHROPIC_BASE_URL   only for local tests against scripts/fake-anthropic.mjs; leave unset otherwise.
 //   AI_MODEL             overrides ai.config.json's model.
 //   AI_MONTHLY_CAP_USD   overrides the monthly spend cap (US$).
-//   AI_DAILY_PLAN_CAP    overrides how many plans a day, at most.
-//   AI_DAILY_SITUATION_CAP  overrides how many situations (the home page box) a day, at most.
 //   AI_DAILY_ASSIST_CAP  overrides how many plan assistant calls (/api/assist) a day, at most.
 //   AI_OFF               "1" turns every AI call off; the rest of the site is unaffected.
 
@@ -27,8 +25,6 @@ export function settings(env = process.env) {
     ...base,
     model: env.AI_MODEL || base.model,
     monthlyCapUsd: num(env.AI_MONTHLY_CAP_USD, base.monthlyCapUsd),
-    dailyPlanCap: num(env.AI_DAILY_PLAN_CAP, base.dailyPlanCap),
-    dailySituationCap: num(env.AI_DAILY_SITUATION_CAP, base.dailySituationCap),
     dailyAssistCap: num(env.AI_DAILY_ASSIST_CAP, base.dailyAssistCap),
     apiKey,
     baseURL: env.ANTHROPIC_BASE_URL || undefined,

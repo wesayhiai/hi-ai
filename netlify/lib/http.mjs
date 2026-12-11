@@ -1,5 +1,5 @@
 // What every HI AI function does to a request before trusting it: same-site only, JSON only, a size limit. Shared by
-// /api/plan and /api/situation so the two can't drift apart. Nothing here logs a request's body.
+// the functions that take a POST (now /api/assist) so they can't drift apart. Nothing here logs a request's body.
 
 /* A JSON reply that browsers and proxies never cache. */
 export const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -27,7 +27,3 @@ export async function readJsonPost(req, max) {
     return { ok: false, res: json({ error: "invalid" }, 400) };
   }
 }
-
-/* The visitor's languages from the Accept-Language header, best first, for languageFor() in the engine. */
-export const acceptLanguages = req => (req.headers.get("accept-language") || "")
-  .split(",").map(part => part.split(";")[0].trim()).filter(Boolean).slice(0, 10);

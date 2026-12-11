@@ -1,9 +1,9 @@
 // The plan engine: turns a visitor's answers into their plan.
 //
-// Pure data and functions (no DOM, no network), shared by the page (src/main.js) and the /api/plan function, so the
-// AI-written plan is grounded in exactly the plan the visitor already sees. Answers are only ever keys from the option
-// lists below, which is what lets the server reject anything it doesn't recognise. The home page box takes free text,
-// but it never reaches this file: src/plan/situation.js turns it into these keys first.
+// Pure data and functions (no DOM, no network), shared by the pages (src/main.js, src/planpage.js) and the plan
+// assistant's server side (src/plan/assist.js), so the plan from the answers alone and the assistant's facts come from
+// the same lists. Answers are only ever keys from the option lists below, which is what lets the server reject anything
+// it doesn't recognise. Free text never reaches this file: src/plan/situation.js turns a sentence into these keys first.
 
 import OPTIONS from "../data/options.json" with { type: "json" };
 import ROLES from "../data/roles.json" with { type: "json" };
@@ -33,21 +33,12 @@ export const DEFAULTS = Object.freeze({
   language: "en",
 });
 
-// One choice each, and the option list it must come from. language is the one the written plan comes back in.
+// One choice each, and the option list it must come from.
 const ONE = {
   audience: OPTIONS.audience, role: ROLES, place: PLACES, budget: OPTIONS.budget, experience: OPTIONS.experience,
   teamSize: OPTIONS.teamSize, learningHours: OPTIONS.learningHours, language: OPTIONS.language,
 };
 
-/* The best language for a visitor from their browser's list (navigator.languages), or English. Catalan before
-   Spanish only if the browser puts it first. */
-export function languageFor(prefs = []) {
-  for (const tag of prefs) {
-    const k = String(tag || "").toLowerCase().split("-")[0];
-    if (Object.hasOwn(OPTIONS.language, k)) return k;
-  }
-  return "en";
-}
 // Any number of choices each.
 const MANY = { tools: OPTIONS.tools, timeSinks: OPTIONS.timeSinks, worries: OPTIONS.worries, teamMix: OPTIONS.teamMix };
 
@@ -168,55 +159,6 @@ export function planText(p) {
   if (p.local.place === "other") t += `\nHELP NEAR YOU\n${p.local.note}\n`;
   else t += `\nHELP NEAR YOU (${p.local.label})\n${localPicks(p.local).map(x => `- ${x.title} (${x.heading}): ${x.url}`).join("\n")}\n`;
   return t;
-}
-
-const label = (opts, keys, none) => keys.map(k => opts[k]).join(", ") || none;
-
-/* What the AI is asked. system holds the rules (the same for everyone but for the language); user holds this reader's
-   answers and their plan, worded as the prototype's aiPrompt() had them. The plan it grounds on is in English; the
-   written plan comes back in the reader's language. */
-export function aiPrompt(a, text) {
-  const code = Object.hasOwn(OPTIONS.language, a.language || "") ? a.language : "en";
-  const facts = [
-    `Reader is: ${OPTIONS.audience[a.audience]}`,
-    `Role: ${ROLES[a.role].label}`,
-    `Location: ${PLACES[a.place]}`,
-    `Tools already paid for: ${label(OPTIONS.tools, a.tools, "none stated")}`,
-    `Monthly budget for new AI tools: ${OPTIONS.budget[a.budget]}`,
-    `Experience with AI: ${OPTIONS.experience[a.experience]}`,
-    `Biggest time sinks: ${label(OPTIONS.timeSinks, a.timeSinks, "not stated")}`,
-    `Worries: ${label(OPTIONS.worries, a.worries, "none stated")}`,
-  ];
-  if (a.audience === "owner") {
-    facts.push(
-      `Team size: ${OPTIONS.teamSize[a.teamSize]}`,
-      `Team mix: ${label(OPTIONS.teamMix, a.teamMix, "not stated")}`,
-      `Protected learning time: ${OPTIONS.learningHours[a.learningHours]}`,
-    );
-  }
-  const system = `You are writing a free starter plan for ${BRAND}, a human-first resource: your skills first, with AI in support, never replacing people. Do not assume the reader is anxious, behind or an expert; take their level from ABOUT THE READER. Frame it as the reader’s own skills leading (their know-how, judgement and taste), sharpened first, with AI supporting them. Never lecture about humans versus AI.
-
-The reader may know very little about AI. Write warmly, in simple everyday words, with no jargon. Speak to them as "you".
-
-LANGUAGE: write the whole plan in ${OPTIONS.language[code]} (language code ${code}), section headings included, even though GROUNDING is in English. Keep tool, product and organisation names as they are, and keep links exactly as written.
-
-RULES
-- If GROUNDING has a HELP NEAR YOU section, point to those named sources only and add no other links, laws or legal claims. Say it is general information, not legal advice.
-- Use only the tool names and features in GROUNDING. Do not invent features, prices, statistics or links. If unsure, say "check what your plan includes".
-- Always make clear what stays human. Never suggest replacing a person.
-- Never suggest putting private customer, health, financial or confidential data into free tools.
-- Be concrete and brief. 330 words at most.
-
-FORMAT: plain text only. Headings are lines that start with "## ". Bullets start with "- ". No other markdown.
-Sections, in this order:
-## Where you are now (2 sentences)
-## Your first week (5 bullets, one per day, each under 25 words; on day 2 include an example instruction to type in quotes)
-## A prompt to copy (one paragraph they can paste, tailored to their top task, with placeholders in [brackets])
-## Watch-outs (3 bullets)
-## Skills to keep building (2 bullets)
-## Ask yourself in a month (one question)`;
-  const user = `ABOUT THE READER\n- ${facts.join("\n- ")}\n\nGROUNDING (the plan already shown to them)\n${text}`;
-  return { system, user };
 }
 
 /* A country code (from the visitor's connection or browser language) to one of our places. Spain's Balearic

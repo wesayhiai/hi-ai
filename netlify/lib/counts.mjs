@@ -1,17 +1,24 @@
-// Daily counts, kept without cookies: how many written plans and situation reads our own functions served each day,
-// and how many they turned away. Netlify Blobs, store "counts" (deploy previews, branch deploys and netlify dev use
-// "counts-preview", as the spend meter does). One small JSON per month:
-//   month/2026-12 → {"2026-12-11": {"plans": 3, "situations": 12, "situationsFailed": 1}, …}
+// Daily counts, kept without cookies: how many plans the plan page's assistant (/api/assist) wrote each day, and how
+// many of its calls it turned away or couldn't finish. Netlify Blobs, store "counts" (deploy previews, branch deploys
+// and netlify dev use "counts-preview", as the spend meter does). One small JSON per month:
+//   month/2026-12 → {"2026-12-11": {"plans": 3, "changes": 1, "plansFailed": 1}, …}
 // A number per counter per day and nothing else: no IP addresses, no browser, no text, no answers, nothing that could
 // tell one visitor from another. Days run midnight to midnight UTC. Read them with scripts/counts.mjs.
 //
 // The counters:
-//   plans, situations                 served: a written plan streamed to the end; a situation read and sent back
-//   plansRefused, situationsRefused   turned away by the spend meter (a cap reached, or the meter couldn't be read)
-//   plansFailed, situationsFailed     the call to Claude went wrong: busy, a refusal, cut short, an unreadable reply,
-//                                     or the visitor left before the plan finished
+//   plans          the assistant wrote a plan (the first version, sent whole to the page)
+//   changes        it rewrote a plan with a change the visitor asked for (two at most a plan)
+//   plansRefused   a call turned away by the spend meter (a cap reached, or the meter couldn't be read)
+//   plansFailed    a call to Claude went wrong: busy, a refusal, cut short, an unreadable reply, or the visitor left
+//                  before it finished
+// Refused and failed count calls, not plans: a plan takes up to five calls (src/plan/assist.js), and the visitor gets
+// the plan from their answers alone whichever call stops. A follow-up question asked is not counted.
 // Not counted: requests turned away before that (other sites, bad JSON, the AI switched off), and Netlify's per-IP
 // rate limit, which answers 429 before our function runs, so we never see those requests.
+//
+// Until the plan page (11 Dec 2026) the counts came from /api/plan and /api/situation: "plans" were written starter
+// plans, and "situations", "situationsRefused" and "situationsFailed" the home page box. Those days keep their numbers
+// and scripts/counts.mjs still shows them; nothing adds to the situation counters now.
 //
 // Blobs has no atomic increment. Each count reads the month's JSON (a strong read where the platform offers one, so
 // it isn't a cached copy) and writes it back only if nobody wrote in between (compare-and-swap on the etag, as the
@@ -25,7 +32,7 @@
 
 import { getStore } from "@netlify/blobs";
 
-export const COUNTERS = ["plans", "plansRefused", "plansFailed", "situations", "situationsRefused", "situationsFailed"];
+export const COUNTERS = ["plans", "changes", "plansRefused", "plansFailed"];
 
 const TRIES = 6;
 const GIVE_UP_MS = 4_000;

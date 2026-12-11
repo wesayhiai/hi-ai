@@ -1,4 +1,4 @@
-# HI AI on Netlify: Vite builds the static pages into dist/, and netlify/functions/plan.mts is /api/plan.
+# HI AI on Netlify: Vite builds the static pages into dist/, and netlify/functions/ holds /api/assist and /api/status.
 [build]
   command = "npm run build"
   publish = "dist"

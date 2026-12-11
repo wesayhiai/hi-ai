@@ -1,13 +1,9 @@
 {
- "note": "Settings for the AI calls: the plan assistant on the /plan/ page (POST /api/assist), and the older written starter plan (POST /api/plan) and situation reader (POST /api/situation), which no page calls since the plan page. A small, cheap model, as the handoff asks: one plan costs about $0.0005, one situation about $0.0003. All share one spend meter. The caps are the hard stop: once this month's spend reaches monthlyCapUsd, today's reaches dailyShare of it, today's plans reach dailyPlanCap or today's situations reach dailySituationCap, that feature says so and the rules-based plan carries on (the box falls back to the question sheet). The plan assistant (POST /api/assist, the /plan/ page) counts each call against dailyAssistCap: 3000 calls is about 600 plans of up to five calls each. Netlify environment variables override: AI_MODEL, AI_MONTHLY_CAP_USD, AI_DAILY_PLAN_CAP, AI_DAILY_SITUATION_CAP, AI_DAILY_ASSIST_CAP, AI_OFF=1 (turns every AI call off). The API key is ANTHROPIC_API_KEY, in Netlify only (scripts/set-key.sh), never in this repo. Prices are US$ per million tokens from Anthropic's price list (prompts under 100K tokens).",
+ "note": "Settings for the AI calls: the plan assistant on the /plan/ page (POST /api/assist), the only call to Claude since the plan page (/api/plan and /api/situation were removed on 11 Dec 2026). A small, cheap model, as the handoff asks: a call sends about 3,000 tokens (a sample request measured on 11 Dec 2026) and gets a few hundred back, about $0.0005 to $0.0007, so a plan of up to five calls costs under half a cent. At that rate the $10 month covers roughly 15,000 calls, about 3,000 plans. The caps are the hard stop: once this month's spend reaches monthlyCapUsd, today's reaches dailyShare of it, or today's calls reach dailyAssistCap (3000 calls is about 600 plans), the assistant says so and the plan from the answers alone carries on. Netlify environment variables override: AI_MODEL, AI_MONTHLY_CAP_USD, AI_DAILY_ASSIST_CAP, AI_OFF=1 (turns every AI call off). The API key is ANTHROPIC_API_KEY, in Netlify only (scripts/set-key.sh), never in this repo. Prices are US$ per million tokens from Anthropic's price list (prompts under 100K tokens).",
  "model": "claude-haiku-5-5",
  "effort": "low",
- "maxTokens": 3000,
  "monthlyCapUsd": 10,
  "dailyShare": 0.25,
- "dailyPlanCap": 2000,
- "situationMaxTokens": 1500,
- "dailySituationCap": 4000,
  "assistMaxTokens": 2500,
  "dailyAssistCap": 3000,
  "prices": {

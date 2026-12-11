@@ -1,12 +1,14 @@
-// The spend meter for the AI calls: what written plans and situation reads cost this month and today, and how many of
-// each there were today. Netlify
-// Blobs, store "ai-meter" (deploy previews and branch deploys use "ai-meter-preview"). One small JSON per month and
-// per day, updated with compare-and-swap so two plans at once can't lose each other's spend. No answers, no text,
-// no addresses: only totals. Adapted from Shake It Local's meter.
+// The spend meter for the AI calls: what the plan assistant's calls (/api/assist) cost this month and today, and how
+// many there were today. Netlify Blobs, store "ai-meter" (deploy previews and branch deploys use "ai-meter-preview").
+// One small JSON per month and per day, updated with compare-and-swap so two calls at once can't lose each other's
+// spend. No answers, no text, no addresses: only totals. Adapted from Shake It Local's meter.
 //
-// The cap: paid calls stop once the month reaches monthlyCapUsd or today reaches dailyShare of it (both kinds share
-// the money), or today has had dailyPlanCap plans (dailySituationCap situations, for the home page box), until the
-// next day or month. If the meter can't be read, nothing is spent.
+// The cap: paid calls stop once the month reaches monthlyCapUsd, today reaches dailyShare of it, or today has had
+// dailyAssistCap calls, until the next day or month. If the meter can't be read, nothing is spent.
+//
+// Until the plan page (11 Dec 2026), /api/plan and /api/situation shared this meter, as "plans" and "situations"
+// with their own outcome tallies. Those keys stay in older records; nothing adds to them now. Their spend counts
+// toward the same month, so the caps stay right on the day the plan page goes live.
 
 import { getStore } from "@netlify/blobs";
 
@@ -43,16 +45,15 @@ async function read(store, key) {
 }
 
 // What each kind of call is counted as: the per-day count, its cap in the settings, and the per-month outcome tally.
+// One kind is left, the assistant.
 const KINDS = {
-  plan: { count: "plans", cap: "dailyPlanCap", outcomes: "outcomes" },
-  situation: { count: "situations", cap: "dailySituationCap", outcomes: "situationOutcomes" },
   assist: { count: "assists", cap: "dailyAssistCap", outcomes: "assistOutcomes" },
 };
 
-/* May we make another call of this kind ("plan", "situation" or "assist")?
-   {ok: true} or {ok: false, why: "meter" | "month" | "day" | "plans" | "situations" | "assists"}. */
-export async function allowed(store, cfg, kind = "plan") {
-  const k = KINDS[kind] || KINDS.plan;
+/* May we make another call of this kind (only "assist" now)?
+   {ok: true} or {ok: false, why: "meter" | "month" | "day" | "assists"}. */
+export async function allowed(store, cfg, kind = "assist") {
+  const k = KINDS[kind] || KINDS.assist;
   const [m, d] = await Promise.all([read(store, `month/${month()}`), read(store, `day/${day()}`)]);
   if (m.failed || d.failed) return { ok: false, why: "meter" };
   if ((m.data.usd || 0) >= cfg.monthlyCapUsd) return { ok: false, why: "month" };
@@ -72,10 +73,10 @@ async function bump(store, key, fn) {
   return false;
 }
 
-/* Add one call's spend. kind: "plan" | "situation" | "assist". outcome: "ok" | "refused" | "cut" | "failed" (counted per month
-   and kind, for a quick health check). */
-export async function record(store, { usd = 0, outcome = "ok", kind = "plan" }) {
-  const k = KINDS[kind] || KINDS.plan;
+/* Add one call's spend. kind: only "assist" now. outcome: "ok" | "refused" | "cut" | "unreadable" | "failed" (counted
+   per month and kind, for a quick health check). */
+export async function record(store, { usd = 0, outcome = "ok", kind = "assist" }) {
+  const k = KINDS[kind] || KINDS.assist;
   const addUsd = d => ({ ...d, usd: Math.round(((d.usd || 0) + usd) * 1e6) / 1e6 });
   await Promise.all([
     bump(store, `month/${month()}`, d => {
