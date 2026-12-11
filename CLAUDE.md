@@ -44,15 +44,81 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - Everything factual has a source link, a date and a "Keep in mind" caveat. No invented stats, prices or features.
 - Simple everyday words, no jargon, in every language. The site is multilingual, so never write "plain English". Start
   free or with tools people already pay for.
-- The voice, from the brand tone work (the owner's picks, 11 Dec 2026; the full guide and its reasons are in the voice
-  session's notes, `hi-ai-voice-and-name.md`): HI AI is a community, and what we believe is called **We say HI AI**,
-  never "the pledge". The skills wording is **"Your know-how, taken further with AI."** (the owner: "for now", so
-  current, not final); it's on /join/, the kit and the social kits, while the site's headline still says "Your skills,
-  supported by AI.". AI itself is never "a tool": name the product (ChatGPT, Claude, Gemini, Copilot) or say "app" or
-  "assistant"; "tools" is fine for software in general ("tools you already pay for", Excel, a booking system). No
-  servant words (put AI to work, harness AI, make AI work for you, grunt work, hand it the legwork): people use AI.
-  AI isn't a teammate or a coach: "with AI's support". Show a human moment that using AI well makes room for, always
-  beside the quality of the work, never a number of hours saved. `tests/pledge.test.mjs` checks these in pledge.json.
+- The voice, the name "We say HI AI" and the know-how wording: see "Brand voice" below.
+
+## Brand voice (picked 11 Dec 2026)
+
+The owner picked these on 11 Dec 2026 from the voice page (private: https://claude.ai/artifact/KSvGurWYXGy6YGZSnSmtkr,
+which has the reasons, examples and evidence; the history is in the voice session's notes, `hi-ai-voice-and-name.md`).
+This section is the rulebook for new copy, kits, posts and the plan assistant's prompt. The live site still says
+"Your skills" / "AI support" until wording 2 has its own preview and the owner's yes (see "Where it changes" below).
+
+### The name and the belief
+
+- **The name is "We say HI AI"** (option A). It isn't a pledge: nothing to take, sign or vow. You say it, and you work
+  that way. Join: button "Say it with us", card "Sam Lee says HI AI.", badge "I say HI AI." / "We say HI AI.", hashtag
+  #WeSayHIAI. Hook: "Say hi to AI, on your terms: your best work, and time for the long lunch."
+- **Wording, current, not final** (the owner: "Your know-how, taken further with AI for now"):
+  - Tagline: "Your know-how, taken further with AI."
+  - Turning headline: "Your <hospitality> know-how, / taken further with AI."
+  - Belief: "Your know-how leads. Using AI well takes it further."
+  - Plan card labels: "Your know-how" then "Taken further with AI".
+  - Supporter card / badge: "12 years of know-how, taken further with AI." / "My know-how, taken further with AI."
+  - Logo unfold: "human intelligence, taken further with ai". The motto "Human made, AI supported." stays.
+  - Keep each string in one place (a constant or the JSON), so the wording can change again.
+- **The spine:** progressive (step by step, on top of what you know), responsible (check it, own it, say when you used
+  it, keep private things private), informed (know what an app does, what it costs and where your data goes).
+- **Now** (how we work): Our know-how leads. Using AI well takes it further. / We learn an app before we rely on it:
+  what it does, what it costs, where our data goes. / We check every result, and own it. / We say when we used AI. /
+  We keep private things out of AI apps, at work and at home.
+- **Next** (what we're building): skills that get sharper every year, AI skills included; young people learning the
+  craft, with AI's support; better work for clients (back sooner, better researched, better value); time back for
+  family and the things we love, and work from where the work allows.
+
+### How we sound
+
+Confident, not cocky. Ambitious, not hyped. Direct, not preachy (never tell anyone off for using AI, or for not using
+it). Everyday, not jargon (one idea a line, in any language). Human, not hustle. Together, not alone.
+
+Two tones from one voice: for people new to AI, one weekly task and "that time is yours"; for people using AI most weeks,
+what's worth adding next, templates and spot-checks. Never assume anyone is anxious, behind or an expert.
+
+### Writing rules
+
+- **Show it, don't announce it.** Put "uses AI well" in the list of what a good designer, chef or accountant does, then
+  say what their clients get (work back sooner, shorter timelines, lower costs, research that goes wider and stays
+  focused, a better product). Lead with the craft, then the AI skill. No lectures that "AI is a skill".
+- **AI is never "a tool".** Name the product (ChatGPT, Claude, Gemini, Copilot) or say "app" or "assistant". "Tools" is
+  fine for software in general (Excel, Canva, a booking system).
+- **No servant words, and AI isn't a person.** Never "put AI to work", "harness AI", "make AI work for you", "grunt
+  work", "hand it the legwork"; never "teammate", "partner", "sidekick", "coach". People are the subject: "Use AI to
+  sort the invoices", never "AI sorts your invoices for you".
+- **No hype.** Never supercharge, power up, boost (outside a picked tagline), unlock, game-changer, revolution, journey,
+  leverage, upskill, AI-powered, AI-first, future-proof, "don't get left behind". Never "plain English": the site is in
+  every language.
+- **Human moments.** Show an everyday moment that using AI well makes room for (the school run, a long lunch, a swim
+  before work, a hobby picked back up, work sent from somewhere you chose), always paired with the quality of the work:
+  "Home for the school run, and the work still goes out on time." A moment, not a slogan: never "work-life balance",
+  "four-day week", "work from anywhere", "passive income", "work less".
+- **Honest.** Say "can", never "will". Time saved is the reader's to spend, not our promise; never a number of hours.
+  It rests on the craft. Remote is an option, not a rule. A plan or post never invents someone's life.
+- **Earned, not a checklist.** "Learned by doing", "years of practice", "your eye", "the judgement clients come to you
+  for". Never "skill sets", "competencies", "upskill".
+- "Human intelligence" appears only in the logo unfold. "We" is the community, "you" the reader, "I" only in lines
+  people say for themselves (a card, a badge, a post). Short lines ending in a full stop; curly apostrophes.
+- **Evidence.** Every fact has its source, a date and a "Keep in mind". Quotes under 15 words, attributed, never
+  implying the person backs HI AI. Leave out people with a stake in AI (founders, investors, lab staff) or flag it;
+  mark vendor studies as vendor. Background research: the voice page's Evidence section.
+
+### Where it changes
+
+- The name and wording are already on /join/, `src/data/pledge.json`, the kit and the social kits (see "We say HI AI and
+  the supporter kit"); `tests/pledge.test.mjs` checks the banned words in pledge.json.
+- On the live site, wording 2 is a separate change with its own preview and the owner's yes: the headline and turning
+  words (index.html, src/turn.js, work.json and tests/work.test.mjs), the logo unfold (src/unfold.js, check 320px),
+  the plan card labels (src/main.js, src/work.js, scripts/pages.mjs, src/plan/engine.js with parity CHANGES),
+  editions.json, the How it works lede, and the tone rule above ("Each task card reads 'Your skills' then 'AI
+  support'"). The voice page's "Where it changes" lists every line.
 
 ## Layout
 
