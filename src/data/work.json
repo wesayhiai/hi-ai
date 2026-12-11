@@ -8,12 +8,12 @@
    "week": [{ "when": "Monday", "text": "A client wants the campaign in six sizes by Thursday." }, { "when": "Wednesday", "text": "Feedback arrives as forty comments in three places." }, { "when": "Friday", "text": "A pitch next week, and the brief is two lines long." }],
    "others": [{ "who": "FORM Brands Studio (Beth Andlaw)", "what": "Uses AI for early research, exploring directions and concepting. On one project the client’s own team generated 30 stand concepts from FORM’s creative direction.", "stayedHuman": "The studio treats AI output as a starting point, not the result, and puts the time it saves into story, craft and emotion.", "source": "Creative Boom", "url": "https://www.creativeboom.com/state-of-play/special-report-leaders-speak-out-on-how-ai-is-reshaping-the-creative-process/", "date": "2025-10-27" }, { "who": "RoseBernard Studio (Robert Polacek)", "what": "Uses AI for routine tasks, concept development, rendering and research, and reviews new tools every fortnight.", "stayedHuman": "The studio says no jobs have been replaced, and the team keeps the conceptual and creative work.", "source": "TNW", "url": "https://thenextweb.com/news/rosebernard-studio-robert-polacek-ai-behind-curtain-design", "date": "2026-05-15" }],
    "disciplines": [
-    { "name": "Design", "skills": "Layout, type and colour, and the system that holds a brand together.", "ai": "Resizes, extends and versions finished work for every channel." },
-    { "name": "Art direction", "skills": "The idea, the look and the call on what’s right.", "ai": "Rough moodboards and references to react to, fast." },
-    { "name": "Copywriting", "skills": "The line, the voice and knowing what to leave out.", "ai": "Lots of rough options, rewrites to length and a second pair of eyes." },
-    { "name": "Illustration", "skills": "Your hand, your style and the story in the picture.", "ai": "Reference hunting, colour tests and tidying files." },
-    { "name": "Motion", "skills": "Timing, rhythm and how things should feel as they move.", "ai": "Rough animatics, clean-up and cutting versions to length." },
-    { "name": "Brand and strategy", "skills": "The insight, the positioning and the argument for it.", "ai": "Summaries of a market, competitors and audiences, for you to check." }
+    { "name": "Design", "skills": "Type, colour and layout that make a brand feel like itself everywhere.", "ai": "Resizes, extends and versions finished work for every channel." },
+    { "name": "Art direction", "skills": "The idea, and the eye that keeps every shot and screen true to it.", "ai": "Rough moodboards and references to react to, fast." },
+    { "name": "Copywriting", "skills": "The line people repeat, and knowing what to leave out.", "ai": "Lots of rough options, rewrites to length and a second pair of eyes." },
+    { "name": "Illustration", "skills": "A hand and style people know at a glance, and the story in the picture.", "ai": "Reference hunting, colour tests and tidying files." },
+    { "name": "Motion", "skills": "Timing that makes movement feel alive, and knowing when to hold still.", "ai": "Rough animatics, clean-up and cutting versions to length." },
+    { "name": "Brand and strategy", "skills": "The insight others missed, and an argument clients say yes to.", "ai": "Summaries of a market, competitors and audiences, for you to check." }
    ]
   },
   "creative": {
