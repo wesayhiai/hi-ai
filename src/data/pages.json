@@ -1,5 +1,5 @@
 {
- "_about": "The site's pages (8 Dec 2026, the owner: 'the dashboard links should lead to pages not linked down the page, pages with a landing section'). Each key is a page's path (/this-week/), and needs a stub at <key>/index.html and at <edition>/<key>/index.html for every edition. The build (scripts/pages.mjs) makes each one from index.html: a landing section, then these sections in order, with the ads, the plan and the weekly email; the home page keeps the headline, the dashboard, the plan and the weekly email. nav: the bar's label. kicker: the pill over the heading, as on the dashboard tile; tone 'ai' makes it violet. The heading and lede come from the first section's own heading and line under it, unless h1 and lede are given. head: a block whose heading, line and links become the landing instead (Good to know's index).",
+ "_about": "The site's pages (8 Dec 2026, the owner: 'the dashboard links should lead to pages not linked down the page, pages with a landing section'). Each key is a page's path (/this-week/), and needs a stub at <key>/index.html and at <edition>/<key>/index.html for every edition. The build (scripts/pages.mjs) makes each one from index.html: a landing section, then these sections in order, with the ads, the plan and the weekly email; the home page keeps the headline, the dashboard, the plan and the weekly email. nav: the bar's label. kicker: the pill over the heading, as on the dashboard tile; tone 'ai' makes it violet. The heading and lede come from the first section's own heading and line under it, unless h1 and lede are given. head: a block whose heading, line and links become the landing instead (Good to know's index). bar: false leaves a page off the section bar (the pro page, 10 Dec 2026: the bar is a fixed three by three grid on phones), so it's reached from its dashboard tile and the kinds of work's pages.",
  "pages": {
   "this-week": {
    "nav": "This week",
@@ -37,6 +37,14 @@
    "sections": ["latest-tools"],
    "title": "Latest AI tools, reviewed",
    "description": "What's new in the AI tools people use most, what they cost and what to watch. Independent: nothing here is sponsored."
+  },
+  "pro": {
+   "nav": "For pros",
+   "kicker": "I’m a pro",
+   "bar": false,
+   "sections": ["pro"],
+   "title": "Keep me in the know",
+   "description": "For people who use AI most weeks: what’s new inside the apps each kind of work runs on, smart connections and agents, from the makers’ own notes. Nothing here is sponsored."
   },
   "communities": {
    "nav": "Communities",

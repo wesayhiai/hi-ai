@@ -54,14 +54,19 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `this-week/`, `podcasts/`, `videos/`, `try-it/`, `tools/`, `communities/`, `near-you/`, `our-promise/`, `good-to-know/` (and the same under `mallorca/`) | Stubs. The build makes each section page from `index.html` (see "Pages"). Edit `index.html`, not these. |
 | `for/<slug>/` (and the same under `mallorca/`) | Stubs. The build makes each kind of work's page (see "Pages for each kind of work"). Edit `src/work.js` and its data, not these. |
 | `src/pages.js`, `scripts/pages.mjs`, `src/data/pages.json` | The pages: which page each part is on and its address (`pageOf()`, `hrefFor()`), and at build time the home page (`homeFrom()`), each section page (`pageFrom()`) and each kind of work's page (`workFrom()`), used by `vite.config.js`. |
-| `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its two prompts (`workTries()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
+| `src/work.js`, `src/data/work.json` | The kinds of work: each one's page (`workLanding()`, `workSections()`, `workTools()`), its address (`workHref()`), its prompts (`workTries()`), the tools made for it (`roleTools()`) and the quick start under the headline (`kitHtml()`). Pure, shared by the build, `main.js` and the tests. |
+| `src/match.js` | Matching content to a kind of work (`forWork()`): what's tagged with it (`roles`) first, then its world, newest first. Used for the stories, the reading list and the work pages. |
+| `src/data/sources.json`, `scripts/refresh.mjs`, `docs/refresh.md` | The weekly refresh: the trusted sources per kind of work, the script that reads their feeds and reports what's stale (`content/inbox/<date>.json`, not committed), and the runbook the Sunday session follows (see "Keeping it current"). |
 | `src/unfold.js`, `src/turn.js` | The header's wordmark unfolding into "human intelligence, with ai support", and the home page's headline turning through the kinds of work (`turnKinds()`, and `turnTo()`, which a pick calls). |
 | `src/editions.js`, `scripts/editions.mjs` | Local editions: on the page (local-first order, place labels, which edition fits a place) and at build time (`applyEdition()`, used by `vite.config.js`). |
 | `src/main.js` | Home page behaviour: situation box, question sheet, plan, written plan, weekly issue, reading list, local help, image slots, ad slots, the weekly email placeholder. |
 | `src/ads.js` | The ad slots, pure: checks an ad (`problems()`), safe links (`linkKind()`), picks an ad per slot (`deal()`), writes its HTML (`adHtml()`). |
+| `src/pro.js`, `src/data/pro.json`, `pro/` (and `mallorca/pro/`) | "I’m a pro: keep me in the know": one "Did you know" per AI release in the apps each kind of work uses (`proList()`, `proFor()`, `proCard()`, `proMini()`, `proSection()`). Its page is a stub like the others. See "Keep me in the know". |
 | `src/images.js` | Image slots: builds the `<img>` with a srcset from `src/images/`, or a placeholder; fills the HTML's `data-img` slots. |
 | `src/images/` | Self-hosted images, by folder: `stories/`, `feed/`, `roles/`, `sections/`, `ads/`. See its README. |
 | `src/plan/engine.js` | The plan engine. Pure, shared by the page and `/api/plan`, so the AI is grounded in the plan the visitor sees. |
+| `src/plan/stack.js`, `src/data/stack.json` | Your apps: the stack for someone's work, place, apps (and which they pay for), budget and level (`checkStackAnswers()`, `buildStack()`), and the plan's card (`fromPlan()`, `planNote()`). Rules only, pure. Every feature and price with its maker's page, a date and a Keep in mind. |
+| `src/yourapps.js` | The Your apps page (`appsLanding()`, `appsSections()`, `stackHtml()`, `offerHtml()`, `appsHref()`), the "Your apps" card at the end of every plan (`planCardHtml()`), and `mountYourApps()`, which `main.js` calls to fill the stack as people answer. |
 | `src/plan/situation.js` | The situation box, pure: the JSON schema and prompt for `/api/situation`, `readSituation()` (checks any reply), `cleanWelcome()`, the no-AI word list (`guessFromText()`), and which "This week" world and reading filter fit a plan. |
 | `src/data/*.json` | Content: `roles` (12 roles), `options`, `guardrails`, `plan-copy`, `local` (help by place), `platforms` (links in the plan), `stories` (weekly issue), `feed` (reading list), `podcasts` (Have a listen), `communities` (Find your people), `ads` (ad slots), `section-images` (images for the fixed sections), `editions` (local editions). |
 | `src/styles.css`, `src/fonts.js` | Styles (design tokens in `:root`) and self-hosted fonts (no Google requests): Figtree, Unbounded, Caveat (Space Mono is no longer loaded). |
@@ -70,6 +75,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 | `netlify/functions/status.mts` | `GET /api/status`: what every page asks on load (are the AI calls on, and a place guess). Its own function so its limit is its own. |
 | `netlify/functions/situation.mts` | `POST /api/situation`: the box. |
 | `netlify/lib/claude.mjs`, `meter.mjs`, `http.mjs` | Claude client and settings; the spend meter (Netlify Blobs), adapted from Shake It Local; the shared same-site/JSON/size checks. |
+| `netlify/lib/counts.mjs`, `scripts/counts.mjs` | The daily counts of plans and situations (Netlify Blobs), and the owner's table of them. See "Counting (no cookies)". |
 | `ai.config.json` | Model (`claude-haiku-5-5`, effort low), caps ($10/month shared, 25% a day, 2,000 plans and 4,000 situations a day). |
 | `site.config.json` | Operator name, contact email, domain. A production build fails while any is empty. |
 | `scripts/` | `check-links.mjs`, `fake-anthropic.mjs` (free test double), `preview.sh`, `set-key.sh`, `follow.mjs` (the footer's Follow line), `layout-shift.mjs` and `font-fallbacks.mjs` (headless Chrome checks, sharing `serve-dist.mjs`). |
@@ -80,6 +86,7 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - `npm test`: all tests (no network, no spend).
 - `npm run build`: static site into `dist/`.
 - `npm run links`: check every outside link. Exit 1 on dead links or links that now land on a home page.
+- `npm run counts`: the daily counts on the live site, last 30 days (see "Counting (no cookies)").
 - `node scripts/layout-shift.mjs` (after a build): how much `/` and `/mallorca/` move as they load, at 390 and 1440px, in
   headless Chrome with the live CSP. Exit 1 at 0.01 or more. `--font-delay=800` holds the fonts back like a slow
   connection; `--reduced-motion`; or name the paths (`/privacy/`). Needs playwright-core (`PLAYWRIGHT_CORE`, by
@@ -131,6 +138,45 @@ handoff at `docs/handoff.md`; read the handoff for the tone rules and the full t
 - AI off, over a cap, busy, refused or failed: the page reads the note with the word list in the browser and opens
   the sheet prefilled, with a note to check it. When `/api/status` already said the AI is off, nothing is sent.
 - Showing a plan from the sheet tailors the page the same way (world, reading list), with or without the box.
+
+## Counting (no cookies)
+
+On 10 Dec 2026 the owner asked how to add analytics and agreed: count only what already reaches our own servers, with
+nothing added to the pages, so the CSP and the no-cookie promise stay. Spain's AEPD allows some audience counting
+without consent under conditions (its January 2024 guide); counting on the server avoids the question. The monthly
+numbers are for the ad media kit (`docs/media-kit.md`, on the monetise branch), which needs audience figures before
+ads can be sold. Built 11 Dec 2026.
+
+- What's counted (`netlify/lib/counts.mjs`): one number a day per counter, in the Netlify Blobs store `counts`
+  (previews, branch deploys and `netlify dev` use `counts-preview`, as the meter does), one JSON per month:
+  `month/2026-12` → `{"2026-12-11": {"plans": 3, "situations": 12}}`. Days run midnight to midnight UTC.
+  - `plans`: a written plan streamed to the end. `situations`: a note from the box read and answered.
+  - `plansRefused`, `situationsRefused`: turned away by the spend meter (a cap reached, or the meter unreadable).
+  - `plansFailed`, `situationsFailed`: the call to Claude went wrong (busy, a refusal, cut short, an unreadable
+    reply), or the visitor left before the plan finished.
+  - Not counted: requests turned away at the door (other sites, bad JSON, the AI switched off), and Netlify's per-IP
+    rate limit, which answers 429 before our function runs, so we never see those requests.
+- What's never counted or kept: IP addresses, browser or user agent, country, text, answers, anything per visitor.
+  No script, pixel or ping in the pages, no cookie, nothing stored on the device. A test checks the store holds only
+  month keys, dates, counter names and whole numbers after requests carrying a note.
+- Blobs has no atomic add. Each count reads the month's JSON (a strong read, so not a cached copy) and writes it back
+  only if its etag hasn't changed (compare-and-swap, as the meter does), retrying up to 6 times after a short random
+  wait. Counts that arrive together all land; a burst that loses 6 races in a row, or Blobs being down, drops one. So
+  the numbers can be a little low, never high. One key per event would never lose one, but it leaves a key per plan
+  and needs a listing of thousands of keys to read a day.
+- Never in the way: the functions call `tally()` without waiting and hand it to `context.waitUntil`; it gives up
+  after 4 seconds and never throws. Logs name the counter only. `tests/counts.test.mjs` checks each outcome counts
+  once, a hanging or failing store neither slows nor breaks a reply, and nothing in the functions awaits a count.
+- Reading them: `npm run counts` in this folder prints a table of the last 30 days, with totals (`--days 90`,
+  `--to 2026-12-31`, `--preview`, `--json`). "·" means nothing was counted that day. It reads through the Netlify CLI
+  (the motion-demos copy, or `NETLIFY_BIN`) with the owner's own sign-in: `netlify login` once, and run it in the
+  hi-ai folder, which is linked to the wesayhiai project. No new secrets, env vars or public endpoint.
+- The meter (`meter.mjs`, store `ai-meter`) still keeps its own totals for the caps; the counts are kept apart.
+- Page views will come from Netlify's server-side Web Analytics once the owner switches it on (it's paid, so it's
+  their call). It isn't on yet, so the privacy page mentions only the plan and situation counts. When it goes on:
+  check it counts on Netlify's servers with nothing added to the pages (a script would need the CSP and the privacy
+  page changed), then add a line to the privacy page's "What we count", such as "Netlify, our host, also counts page
+  views from the pages it sends; nothing runs on the page for it.", and change the page's date.
 
 ## The magazine layout (7 Dec 2026)
 
@@ -289,6 +335,13 @@ everything under them moved down. Now it's 0.0000 to 0.0003 on `/` and `/mallorc
 - Every slot has a fixed shape (`.media.r16x9`, `r4x3`, `r3x2`, `r1x1`), so nothing moves when an image arrives. With
   no image, it shows a placeholder in the site's colours (dot grid and the split circle), hidden from
   screen readers. `tone-blue|sun|human|ink` tints it.
+- No story or reading card goes without a photo (the owner, 11 Dec 2026). A card with no `images` of its own shows the
+  photo of the first of its `roles` that has one (`roles.json` `images`, the CC0 work photos), with that photo's alt
+  text and credit, in the same slot shape: `cardImages()` in `src/match.js`, used by the home page's stories, the
+  dashboard's READ carousel, the work pages' This week, the reading list and every edition. `npm test` checks every
+  story and reading item resolves to a real file with alt text, so a new one needs its own photo or `roles`. The
+  Sunday refresh still looks for a fitting CC0 photo first; the fallback is the safety net. Since 11 Dec 2026 every
+  story has its own (the last 15 are StockSnap and Flickr CC0, logged in `src/images/README.md`).
 - Only real photos we have rights to, or illustrations that are clearly illustrations. No stock or AI-made pictures
   passed off as real photos. `npm test` checks every image has a file and alt text, and that the slots in the HTML
   match `section-images.json`.
@@ -407,7 +460,10 @@ in a first step, with reference material at the end. Two versions were built for
   "Nothing here is sponsored" sits in the section and in every page's footer (`.indep`): no tool maker pays to be
   reviewed or listed, no affiliate links, ads marked and kept apart. Keep that true: `tests/tools.test.mjs` rejects
   tracking or affiliate codes in links and a review on the maker's own site. Recheck prices and versions before each
-  refresh, and change `checked`.
+  refresh, and change `checked`. A date may be a month alone ("2026-11") when the source gives no day; it shows as
+  "Nov 2026". 28 tools (9 Dec 2026): the six assistants anyone can use, and two or three for each kind of work
+  (`tests/work.test.mjs` checks the count). Each needs an independent review: tools with none found (Zapier, 15Five)
+  were left out rather than listed without one. Shopify was left out too: it's for shops, not hospitality.
 - The local editions' example chips are optional now (`applyEdition()` skips them when the page has none), so
   `examples` in `editions.json` only fills the chips on a page that has them.
 - On the branch the versions are stacked: A, then B's order, then C's landing, then D's dashboard (the tip). Revert
@@ -505,6 +561,13 @@ needs its role in `roles.json` (the parity test only picks the prototype's roles
 entry in `work.json`, its pill and turning word in `index.html`, its stubs and its words in `ROLE_WORDS`
 (`src/plan/situation.js`).
 
+- Each kind of work has six jobs in `roles.json`, named as people in that work would ("Month-end bank
+  reconciliations", "Quotes from your site notes and photos", "Report comments and feedback"; the owner, 9 Dec 2026:
+  "much more relatable, much more refined to the roles"). Each has `example`, a ready prompt with [brackets] to fill,
+  which the plan shows under the task with a Copy button, the quick start shows for the first job, TRY shows for the
+  first three and the page shows for all six. The plan still picks four by time sink. The parity test swaps
+  `roles.json` into the prototype before comparing, so the prototype stays the reference for ranking, tools,
+  guardrails, weeks and local help, not for the jobs' words.
 - `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
   <skills> skills, supported by AI.", and in the home page's turning headline unless `word` is shorter), the
   stories' world that goes first, three guardrail keys from
@@ -512,13 +575,27 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   `roles.json`'s but "other", in the pills' order; the test checks the pills' words match. Optional `disciplines`
   (Creative only: Design, Art direction, Copywriting, Illustration, Motion, Brand and strategy), each split into
   your skills and AI support, make an "Every creative craft" section first on that page, with its own landing link.
+  `week`: three moments from a real week in that work ("Monday: 140 bank lines from month end that don’t match yet"),
+  shown above its jobs. `others`: real, published examples of people or teams in that work using AI (who, what, what
+  stayed theirs, the source, its link and date), for "How others in … use it"; never an invented person or quote.
+- Its photo is `roles.json`'s `images` (CC0, in `src/images/roles/`): beside the landing's heading (slot
+  `data-img="role-<key>"`, filled by `main.js`, with the split circle on its corner), on top of the quick start's
+  link to the page (no credit there: the strip is too short; the work page credits it), and beside the plan's summary.
+  The 12 (9 Dec 2026) are StockSnap CC0 or Wikimedia Commons public domain, each with a row in `src/images/README.md`.
+  Weak spots to replace when better CC0 photos turn up: teaching (adult workshops, not a classroom) and sales and
+  support (a government contact centre; the other two support photos are 2003 and 2008 FEMA shots).
+- Tools made for a kind of work carry `roles` in `tools.json` (the six assistants anyone can use have none, and
+  `suite` says which kind of tool a task names they stand for: Copilot for `m365`…). The work page's Tools section
+  shows them first, the quick start names them, the dashboard's strip puts them before the assistants, and the
+  tools page groups every tool by the kind of work it's for, the visitor's own first.
 - The page (`workFrom()` in `scripts/pages.mjs`, the parts from `src/work.js`): a landing (heading, the role's craft,
   links to the sections; no switcher to the other kinds of work, the owner: "remove this from the landing of the
   individual sector pages"), then Where AI can help (each task's
   your skills / AI support split and its free way in), Tools worth knowing (each paid tool the tasks name, in
   alphabetical order, with what to use it for, its official page and our review where there is one, then the free
-  assistants), This week (four stories, that work's world first, filled by `main.js` with their photos), Guardrails
-  (the watch-out, then the three) and two prompts to copy, with "Tell us your situation" for the full plan. Ads,
+  assistants), This week (that work's own stories first, newest first, at least four and up to six, filled by
+  `main.js` with their photos and dates, and "Updated …" from the data), How others in … use it, Guardrails (the
+  watch-out, then the three) and a prompt for each job, with "Tell us your situation" for the full plan. Ads,
   plan and weekly email as on the other pages. Everything comes from data that's already checked.
 - `<html>` has `data-page="for/<slug>"` (two folders down, which `main.js` uses for relative links) and
   `data-kind="<role>"`. Never `data-work` there: the pills are found by `[data-work]`, and an `<html data-work>`
@@ -530,6 +607,61 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   AI." sat on the edge of one line at 1440px and wrapped once Figtree arrived (0.048). Swept every 5px, a few
   widths still wrap differently in the stand-ins; of the common phone and desktop widths only Hospitality at 360px and
   Managing people at 390/393px, as before.
+
+## Your apps (11 Dec 2026)
+
+The owner: "a service that explains and builds tech stacks for people around their situation, apps used and
+budget, for new, novice and pro", then "it should highlight AI support in existing apps too". Designed on the private
+preview "HI AI stacks" (claude.ai artifact 8Y5xMSfdtDwsFVQuwLcGfj); the owner then said "use its picks" on all the
+open decisions. Built on version E (`claude/home-flow-4c2e71`), on branch `claude/your-apps-3d0714`.
+
+- `/your-apps/` (and `/mallorca/your-apps/`): its own page, made by `appsFrom()` in `scripts/pages.mjs` like a work
+  page, not a `pages.json` page, so the bar keeps its nine stops (it's a 3×3 grid on phones). Four questions, in the
+  page from the build so nothing moves as it loads: your work and where you do it; the apps you use, each with "I pay
+  for it" (apps with no free plan say "Paid plans only"); what you'd spend on top (the plan's budgets, said as
+  "Nothing extra / Up to 20 a month / 20 to 100 a month / 100 or more"); and where you've got to with AI, in the
+  plan's plain answers only ("Not tried it yet / Dabbled a bit / Use it most weeks"). New, novice and pro are internal
+  words: never on the page. The stack fills under them as people answer (`mountYourApps()`); the place starts from
+  the edition or the visit's guess and the work from the visit's pick. No `<form>`, so answers can't end up in an
+  address; nothing is sent, logged or kept (a test checks the two files for fetch, storage, cookies and console).
+- The stack, always in this order: **Already in your apps** (the AI inside the apps they use, then the AI apps they
+  use, each "You use it, free" or "You pay for it"), **Couldn't confirm**, **Free to add**, **One paid step** (at most
+  one), how they fit together, set up first (three steps), leave out for now, what it costs on top, checkpoints
+  (weekly users only), new words and a moment of time back. Then, apart from the stack, the set-up offer.
+- The rules (`buildStack()`, tested over every kind of work, place, budget and level):
+  - A feature shows when its source puts it in an app they use and doesn't rule out their plan or country. `plan:
+    "paid"` features need "I pay for it". `places` are the only countries a source names; elsewhere the feature is
+    under Couldn't confirm, or under Leave out for now when the source says it's only there (`onlyThere`, US-only:
+    the owner's pick 7). Sources that disagree about a plan (the Figma agent on Starter) go under Couldn't confirm.
+  - Rolling out and beta carry that label, and their "Who gets it" names the plans (pick 8). No plans named in the
+    source (`plansNamed: false`): the card says to check yours.
+  - Someone new sees two features at most and no paid step ("give it four weeks on real work first"); novice four;
+    weekly five, newest to them first. Free to add: a free assistant if they use none (Gemini with a Google account,
+    Copilot with Microsoft 365, else any of three), then what's free and made for their work (`stack.json` "free").
+  - The paid step: never over budget, never for someone new or with "Nothing extra", never a second paid assistant;
+    it upgrades an app they use free or something just added free, their kind of work's first. Prices as each maker's
+    page showed them (the budget compares the number, whatever the currency).
+  - Rules only, no AI-written version (pick 10). Novice copy takes the "new to AI" tone one step further (pick 3).
+- `src/data/stack.json`: `features` (each with its app, where it is, who gets it, one Keep in mind, a use per kind of
+  work, a first step, a checkpoint, and its maker's pages with the day we checked; or `tool` to take the price page
+  from `tools.json`), `extras` (connections such as Xero in Gemini), `free`, `paid`, `out`, the words, the moments and
+  the offer. Facts checked 10–11 Dec 2026 on the makers' own pages; the reviewed apps' prices come from `tools.json`
+  (checked 8 Dec). Re-check a feature before you change its date, and `checked` with them.
+- Money (the owner, 11 Dec 2026): stacks free at every level, **no affiliate links** (the test rejects tracking
+  parameters), nothing sponsored. The set-up offer is Not Bad Studio's, a fixed price per level ("Switch on what you
+  have", "Set up and connect", "Workflows and agents"), separate from the stack and the same stack whether someone
+  books or not. `offer.price` and `offer.length` are null: previews and local builds show "€[set]" and a button that
+  says booking isn't open (`__SHOW_UNSET__`); a live build leaves the offer out until they're set. A labelled
+  sponsor on the page: not yet.
+- Every plan ends with a "Your apps" card (`planCardHtml()` in `main.js` `build()`): the AI already in the apps the
+  plan's sheet says they pay for (Adobe, Microsoft 365, Google, Canva; "Xero or QuickBooks" and "a paid AI
+  assistant" don't say which, so the card asks on the page), and a link to the page. The copied plan adds a
+  YOUR APPS line.
+- Nothing links to the page yet but the plan's card. Where else it goes (the dashboard, the Tools page, the bar) is
+  the owner's call.
+- When version E and "In the know" (`claude/happy-bhabha-59c923`) merge, this branch's changes to `main.js`,
+  `styles.css`, `vite.config.js`, `scripts/pages.mjs` and this file are small additions at the end or beside the
+  work pages; "In the know" adds a `pro` page in the same files, so expect conflicts only where both add a line.
 
 ## Local editions (7 Dec 2026)
 
@@ -646,6 +778,45 @@ employees and students can use to say they're part of it. The owner picked the "
   Recheck before launch.
 - The TUC link shows a Cloudflare check to scripts; check it by hand.
 
+## Keep me in the know, for pros (10 Dec 2026)
+
+The owner: "add an 'im a pro' Keep me in the know. section or flash. this starts to become a more geeky tech section
+for people wanting to push their skills, smart connections, specific tools, agents in [their] industry apps. Did you
+know sharing the latest release for figma, xero or whatever the industry apps or tools are".
+
+- One short "Did you know" per AI release inside the apps each kind of work already uses, in `src/data/pro.json`, in
+  three sorts (`kinds`, all violet, since all three are AI's): a new feature in the app (`release`), a smart connection
+  between apps, such as a connector, plugin or MCP server (`connection`), and an agent in the app (`agent`). Each item: the
+  app and its maker, the kinds of work it's for (`roles`, keys of `work.json`), the "Did you know" line (`title`, it
+  names the app), what's new, the date the maker gives (or the month alone), the maker's own page (`url` on `site`),
+  good for, keep in mind, what stays yours, the technical words it needs (`terms`), and the day it was checked.
+- Three places, all from `src/pro.js`: its own page, `/pro/` ("I’m a pro" over "Keep me in the know": the three sorts
+  explained, chips for each kind of work starting on the visit's own, eight cards then "Show all"; filled by
+  `src/main.js`); a tile at the foot of the home dashboard (`.dpro`, six to swipe on phones, three in a row from 700px,
+  the picked kind of work's first, each going to its card at `/pro/#pro-<id>`); and a section at the end of each kind of
+  work's page (`#w-pro`, after the prompts, with "In the know" in the landing's links), made at build time by
+  `workFrom()`.
+- `/pro/` is off the section bar (`"bar": false` in `pages.json`): the bar is a fixed three by three grid on phones. Ask
+  the owner before adding a tenth stop.
+- Every item comes from the maker's own release note, changelog, blog or newsroom, opened and read on the day in
+  `checked`. No press wires or news sites, no affiliate or tracking codes, nothing invented; never work round a bot
+  check. Nobody pays to be listed, and the section says so. Newest first, nothing older than six months: drop old ones
+  at each refresh and recheck the rest before changing `checked`.
+- It can be more technical than the rest of the site, but each technical word gets a line on the card (`terms`:
+  MCP, connector, plugin, agent, CRM, API, beta). `tests/pro.test.mjs` fails if an item uses one of those words
+  without its line.
+- Words: the pro tone from the voice session (direct, specific, what's new, tested on real work), still simple and
+  warm. No hype, no "supercharge", never "put AI to work"; AI isn't called a tool. What stays yours is always the
+  person's own skill.
+- `tests/pro.test.mjs` checks the fields, the maker's own site, plain links, dates (real, not after `checked`, within
+  six months, newest first), at least two items for every kind of work and four of each sort, the technical words, the
+  tone, and that the page, the tile and every work page have them.
+- First set, checked 10 Dec 2026: 36 items from September to 9 December 2026, every kind of work with two to four.
+  Swapped on purpose: Toast (its help page gives only a "last updated" date) for Square's Squaremates; Housecall Pro
+  (US "coming soon") for ServiceM8's MCP link. Some items are US only so far (Squaremates, QuickBooks in Claude): the
+  card says so. Cursor was left out (it's being renamed). Not live yet: preview
+  https://claude.ai/artifact/WhVohZcYGAT3C9oCXJCUKC, waiting for the owner's yes.
+
 ## Hosting and publishing (live since 7 Dec 2026)
 
 - **Live at https://www.wesayhi.ai.** The bare wesayhi.ai and http:// forward to it. Let's Encrypt certificate for both
@@ -679,9 +850,29 @@ employees and students can use to say they're part of it. The owner picked the "
 - The Mallorca edition's copy (lede, examples, house ad), and which edition comes next.
 - Communities: whether to open a Facebook Group later and who moderates it; the "Takes the HI AI pledge" label; OK
   to write to the three `askFirst` groups (needs the contact email first).
+- Your apps: the set-up prices and session lengths for each level, and the stack check's price; whether people book
+  on HI AI or on Not Bad Studio's site; where else the page is linked from; the labelled sponsor (not yet).
 
 ## Not built yet (handoff tasks 3 and 4)
 
 - Newsletter sign-up with double opt-in (the band on the home page is a placeholder that sends nothing).
-- The weekly content pipeline: drafts the next issue from `docs/sources.md`, holds it for approval, stamps
-  "last updated" on approval. `stories.json` and `feed.json` are the formats it should write.
+- Writing the weekly stories automatically: the refresh (see "Keeping it current") finds and tags candidates, and a
+  person or a Claude session writes them up and checks them at the source.
+
+## Keeping it current (9 Dec 2026)
+
+The owner: "a way to keep it current going forward, so this is the hub for human and AI working together". Every
+Sunday at 08:00 a scheduled Claude task on the owner's Mac ("HI AI: weekly refresh") follows `docs/refresh.md`:
+
+- `node scripts/refresh.mjs` reads the trusted sources' feeds (`src/data/sources.json`), keeps the last 10 days'
+  stories about AI, tags them by kind of work (the source's own `roles`, plus `rolesIn()` from
+  `src/plan/situation.js`, the same words the situation box reads), drops links the site already has, and writes
+  `content/inbox/<date>.json`. It prints what's stale: kinds of work with fewer than three stories from the last 21
+  days, old stories, tool checks over 30 days, and the reading list and podcasts. It never edits the site's data.
+- The session writes the stories in the house style from the originals, adds CC0 photos, rechecks tools, runs the
+  tests, build and link check, and publishes the private artifact "HI AI, this week's update" (never a design
+  version's preview). Then it asks the owner one question. **Nothing goes live without the owner's yes for that
+  week**, and the scheduled task's prompt says so too.
+- Every story has `roles` and `date`. The cards show the date, and the work pages say "Updated …" from the newest.
+  `tests/match.test.mjs` checks every `roles` tag is a real kind of work and no date is in the future;
+  `tests/refresh.test.mjs` checks the feed reading, the tagging, the stale report and `sources.json`, offline.

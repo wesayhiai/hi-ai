@@ -9,11 +9,15 @@
 // Guards, as /api/plan: Netlify's per-IP rate limit (config below), same-site only, JSON only, MAX_SITUATION
 // characters, a fixed max_tokens and a short timeout, and the spend meter (its own count a day, the same money caps).
 // What the visitor typed is never logged or stored: logs carry only the kind of failure.
+//
+// Counted (netlify/lib/counts.mjs): a number a day of situations read, turned away by the meter, and gone wrong. Only
+// the numbers, never anything about the request, and the reply never waits for them.
 import type { Config, Context } from "@netlify/functions";
 import { placeFor, languageFor } from "../../src/plan/engine.js";
 import { MAX_SITUATION, situationPrompt, situationSchema, readSituation } from "../../src/plan/situation.js";
 import { settings, getClient, costUsd, errorKind, pageError } from "../lib/claude.mjs";
 import { meterStore, allowed, record } from "../lib/meter.mjs";
+import { tally } from "../lib/counts.mjs";
 import { json, readJsonPost, acceptLanguages } from "../lib/http.mjs";
 
 // 500 characters, even if every one arrives escaped as \uXXXX, is 3,000; the rest is the {"text": ""} around it.
@@ -46,6 +50,7 @@ export default async (req: Request, context: Context) => {
   const gate = await allowed(meter, cfg, "situation");
   if (!gate.ok) {
     console.warn("Situations paused:", gate.why);
+    tally(context, "situationsRefused");
     return json({ error: gate.why === "meter" ? "busy" : "limit" }, 429);
   }
 
@@ -67,6 +72,7 @@ export default async (req: Request, context: Context) => {
   } catch (err) {
     const kind = errorKind(err);
     console.error("Situation call failed:", kind);
+    tally(context, "situationsFailed");
     // A timeout or a dropped connection may still have been charged, so count the most it could have cost.
     if (kind === "no-connection") {
       const worst = costUsd(cfg, cfg.model, { input_tokens: Math.ceil((system.length + user.length) / 3), output_tokens: cfg.situationMaxTokens });
@@ -88,9 +94,12 @@ export default async (req: Request, context: Context) => {
   await record(meter, { usd: costUsd(cfg, msg.model || cfg.model, msg.usage), outcome, kind: "situation" });
   if (outcome !== "ok") {
     console.warn("Situation not read:", outcome);
+    tally(context, "situationsFailed");
     return json({ error: outcome === "refused" ? "refused" : "error" }, 502);
   }
-  return json(readSituation(raw, fill));
+  const reply = readSituation(raw, fill);
+  tally(context, "situations");
+  return json(reply);
 };
 
 export const config: Config = {

@@ -1,0 +1,802 @@
+{
+ "_about": "I'm a pro: keep me in the know (10 Dec 2026). One short 'Did you know' per AI release in the apps each kind of work already uses: a new feature in the app (release), a smart connection between apps (connection) or an agent in the app (agent). Every item comes from the maker's own release note, blog or newsroom on the maker's own site (site), opened and read on the day in 'checked'; nothing is invented, and nobody pays to be here. roles: keys of work.json. title: the 'Did you know' line; it names the app and has no full stop. date: the day the maker's page gives, or the month alone when it gives no day. terms: keys of 'terms' below, one for each technical word the item needs, so the card explains it in a line. Newest first. Re-check before changing 'checked', and drop items older than six months.",
+ "checked": "2026-12-10",
+ "kinds": {
+  "release": {
+   "label": "New in the app",
+   "means": "A new AI feature inside an app you already use."
+  },
+  "connection": {
+   "label": "Smart connection",
+   "means": "A link between apps, so an AI assistant can read from one or act in another."
+  },
+  "agent": {
+   "label": "Agent",
+   "means": "AI that works through a job in several steps inside the app, for you to check."
+  }
+ },
+ "terms": {
+  "mcp": {
+   "word": "MCP",
+   "means": "Model Context Protocol, a shared way for AI assistants to connect to other apps, so they can read from them or do things in them.",
+   "match": "\\bMCP\\b"
+  },
+  "connector": {
+   "word": "Connector",
+   "means": "A ready-made link from an AI assistant (ChatGPT, Claude, Copilot, Gemini) to another app. You switch it on, sign in and choose what it may see.",
+   "match": "\\bconnectors?\\b"
+  },
+  "plugin": {
+   "word": "Plugin",
+   "means": "An add-on that lets one app work inside another, like QuickBooks inside Claude or Figma inside ChatGPT.",
+   "match": "\\bplug-?ins?\\b"
+  },
+  "agent": {
+   "word": "Agent",
+   "means": "AI that works through a job in several steps, such as reading, drafting and filing, rather than giving one answer. You set the job and check the result.",
+   "match": "\\bagents?\\b"
+  },
+  "crm": {
+   "word": "CRM",
+   "means": "Customer relationship management: the app where a team keeps its contacts, deals and conversations with customers.",
+   "match": "\\bCRM\\b"
+  },
+  "api": {
+   "word": "API",
+   "means": "A way for one app to talk to another directly, without anyone clicking. Developers use it to build links between apps.",
+   "match": "\\bAPIs?\\b"
+  },
+  "beta": {
+   "word": "Beta or preview",
+   "means": "An early version the maker is still testing. It can change, and may not be on every plan yet.",
+   "match": "\\b(beta|early access|public preview|in preview)\\b"
+  }
+ },
+ "items": [
+  {
+   "id": "vscode-debug-chat",
+   "app": "VS Code",
+   "by": "Microsoft",
+   "roles": [
+    "dev"
+   ],
+   "kind": "release",
+   "title": "VS Code 1.150 lets you hand a debug session to the chat agent",
+   "what": "Attach a running or paused debug session to a chat prompt and the agent gets a snapshot of the call stack, breakpoints, variables and recent console output, so you don't paste them in.",
+   "date": "2026-12-09",
+   "url": "https://code.visualstudio.com/updates/v1_150#_add-debug-session-context-to-chat",
+   "site": "visualstudio.com",
+   "goodFor": "A second look at a stubborn bug, with all the context already there.",
+   "keepInMind": "It's a snapshot from that moment, not live control of the debugger, and it can include values from your running program, so watch for keys and customer data.",
+   "staysYours": "Understanding the code, choosing the fix and testing it.",
+   "terms": [
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "gemini-workspace-agent",
+   "app": "Gemini in Google Workspace",
+   "by": "Google",
+   "roles": [
+    "writer",
+    "admin"
+   ],
+   "kind": "agent",
+   "title": "Gemini in Google Workspace now has an agent that works across Gmail, Docs, Sheets and Slides",
+   "what": "Give the Gemini agent a goal rather than steps, and it works through them across your apps. In a Google Doc you can @mention a 'mini' in a comment to get suggested edits in the margin.",
+   "date": "2026-12-09",
+   "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+   "site": "google.com",
+   "goodFor": "Turning notes and email threads into a first draft or a tracker, or getting suggestions on a passage you've highlighted.",
+   "keepInMind": "It's rolling out bit by bit, Business Standard and Business Plus first, and minis are in preview. It stops for your OK before sending anything out.",
+   "staysYours": "What to say, who to say it to, and the final wording.",
+   "terms": [
+    "agent",
+    "beta"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "quickbooks-in-claude",
+   "app": "QuickBooks",
+   "by": "Intuit",
+   "roles": [
+    "finance"
+   ],
+   "kind": "connection",
+   "title": "QuickBooks now works inside Claude, and every change waits for your approval",
+   "what": "A new QuickBooks plugin lets you ask Claude to sort transactions, reconcile accounts, deal with bills and get paid. Claude prepares each change, and nothing is recorded until you approve it.",
+   "date": "2026-12-08",
+   "url": "https://quickbooks.intuit.com/r/news/intuit-and-anthropic-announce-quickbooks-in-claude/",
+   "site": "intuit.com",
+   "goodFor": "Clearing a backlog of uncategorised transactions, or chasing unpaid invoices by asking in everyday words.",
+   "keepInMind": "It's for Claude users in the US so far, and it works on your real books, so read every change before you approve it.",
+   "staysYours": "Knowing the client's business, the tax rules and what the numbers mean.",
+   "terms": [
+    "plugin"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "figma-canvas-chatgpt",
+   "app": "Figma",
+   "by": "Figma",
+   "roles": [
+    "designer"
+   ],
+   "kind": "connection",
+   "title": "Figma now opens a live canvas inside ChatGPT",
+   "what": "Through the Figma plugin in ChatGPT, you and your team can work on a live Figma canvas in the chat, see each other's edits as they happen and change text, shapes and layouts.",
+   "date": "2026-12-03",
+   "url": "https://www.figma.com/release-notes/",
+   "site": "figma.com",
+   "goodFor": "Talking a layout through with your team in ChatGPT while you work on the real file.",
+   "keepInMind": "Edits made in the chat land on the live, shared file, so check each one before it goes anywhere.",
+   "staysYours": "The design calls: hierarchy, type, spacing and what the layout has to say.",
+   "terms": [
+    "plugin"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "github-copilot-connectors",
+   "app": "GitHub Copilot",
+   "by": "GitHub",
+   "roles": [
+    "dev"
+   ],
+   "kind": "connection",
+   "title": "GitHub Copilot can now connect to 17 more services, including Azure DevOps, Trello and Semgrep",
+   "what": "The new connectors are MCP servers checked by GitHub. Connect a service once and use it in the Copilot app, Copilot CLI, VS Code and on github.com.",
+   "date": "2026-12-03",
+   "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+   "site": "github.com",
+   "goodFor": "Letting Copilot read the ticket, the test results or the security scan while it works on the code.",
+   "keepInMind": "It's a public preview. Some connectors can change your data, such as Trello cards, and on business plans an admin may need to switch it on.",
+   "staysYours": "The shape of the code, the review, and what gets merged.",
+   "terms": [
+    "connector",
+    "mcp",
+    "beta"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "zapier-mcp-zaps",
+   "app": "Zapier",
+   "by": "Zapier",
+   "roles": [
+    "admin",
+    "projects"
+   ],
+   "kind": "connection",
+   "title": "Zapier lets Claude, ChatGPT and other assistants build Zaps for you through Zapier MCP",
+   "what": "When you keep asking your assistant for the same thing, it can suggest a Zap (a Zapier automation), build it and switch it on, so it runs whenever something happens in your apps.",
+   "date": "2026-12-01",
+   "url": "https://zapier.com/blog/agent-built-zaps/",
+   "site": "zapier.com",
+   "goodFor": "Turning a weekly chore, like logging new enquiries in a sheet, into something that runs on its own.",
+   "keepInMind": "It's open to free and paid accounts. Zapier fixes broken Zaps itself and asks first only for risky changes, so turn on review if you'd rather see every fix.",
+   "staysYours": "Knowing which steps are worth automating, where a person must approve, and checking the results.",
+   "terms": [
+    "mcp"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "framer-automations",
+   "app": "Framer",
+   "by": "Framer",
+   "roles": [
+    "designer"
+   ],
+   "kind": "agent",
+   "title": "Framer’s Agent can now run jobs on your site on its own",
+   "what": "Automations let Framer's Agent run on a schedule or when something happens on your site, like an SEO check after each publish, posted to Slack. New connectors let it read and act in Slack, Notion and Ahrefs.",
+   "date": "2026-11-24",
+   "url": "https://www.framer.com/updates/automations-connectors-slack",
+   "site": "framer.com",
+   "goodFor": "Routine site checks and reports, like a weekly analytics note or an SEO check after you publish.",
+   "keepInMind": "It runs while you're not watching and can act in the apps you connect, so choose what it may use and look over its past runs.",
+   "staysYours": "The site's design and words, and what to change from what the reports show.",
+   "terms": [
+    "agent",
+    "connector"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "shopify-chatgpt-checkout",
+   "app": "Shopify",
+   "by": "Shopify",
+   "roles": [
+    "hospitality"
+   ],
+   "kind": "connection",
+   "title": "Shopify lets shoppers buy from your store inside ChatGPT",
+   "what": "With agentic checkout, an AI agent in ChatGPT can buy your products for a shopper, paying through your own Shopify checkout. The order lands in Shopify like any other.",
+   "date": "2026-11-23",
+   "url": "https://changelog.shopify.com/posts/manage-whether-ai-agents-can-buy-your-products-for-shoppers-through-chatgpt",
+   "site": "shopify.com",
+   "goodFor": "Shops that want to sell to people who shop by asking ChatGPT.",
+   "keepInMind": "It's on by default for eligible stores, so decide whether you want it. You can turn it off in Agentic Storefronts.",
+   "staysYours": "What you stock, how you describe it, your prices and how you look after the customer.",
+   "terms": [
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "clickup-live-artifacts",
+   "app": "ClickUp",
+   "by": "ClickUp",
+   "roles": [
+    "projects"
+   ],
+   "kind": "release",
+   "title": "ClickUp builds a small app from your tasks when you describe it",
+   "what": "Describe what you need, such as a launch tracker that puts overdue work first, and ClickUp's AI builds it as a Live Artifact linked to your real tasks. It asks before it changes anything.",
+   "date": "2026-11-19",
+   "url": "https://clickup.com/news/clickup-artifacts-live",
+   "site": "clickup.com",
+   "goodFor": "A quick tracker or dashboard for one project, without building it by hand.",
+   "keepInMind": "Each person only sees what their own ClickUp permissions allow. ClickUp's note doesn't say which plans include it.",
+   "staysYours": "Deciding what the team needs to track, and what counts as late or at risk.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "gitlab-duo-goal",
+   "app": "GitLab Duo",
+   "by": "GitLab",
+   "roles": [
+    "dev"
+   ],
+   "kind": "agent",
+   "title": "GitLab Duo’s new /goal command keeps working until a task is done",
+   "what": "In GitLab 19.6, type /goal in Duo Agentic Chat and it works through a task step by step, such as fixing a set of failing tests, without you prompting after each step.",
+   "date": "2026-11-19",
+   "url": "https://docs.gitlab.com/releases/19/gitlab-19-6-released/#goal-command-in-gitlab-duo-agentic-chat",
+   "site": "gitlab.com",
+   "goodFor": "Long, fiddly jobs with a clear finish line, like getting a test suite green.",
+   "keepInMind": "It can commit, push and open merge requests without asking at each step, and each goal uses compute minutes, so review its work before you merge.",
+   "staysYours": "Deciding what done means, reviewing the change and what reaches the main branch.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "final-cut-pro-13",
+   "app": "Final Cut Pro",
+   "by": "Apple",
+   "roles": [
+    "creative"
+   ],
+   "kind": "release",
+   "title": "Final Cut Pro 13 builds in AI rotoscoping and 3D tracking",
+   "what": "MotionVFX tools are now inside Final Cut Pro, including AI rotoscoping, which cuts a subject out from its background across a whole shot, and tracking that follows the camera and surfaces in 3D.",
+   "date": "2026-11-18",
+   "url": "https://support.apple.com/en-us/102825",
+   "site": "apple.com",
+   "goodFor": "Putting titles or effects behind a person, or changing one object's colour, without masking every frame by hand.",
+   "keepInMind": "These come with Final Cut Pro in Apple Creator Studio, not the one-time purchase. Check the edges of every AI mask before you export.",
+   "staysYours": "The edit itself: which shots, the pace and the story.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "teams-assign-study",
+   "app": "Microsoft Teams",
+   "by": "Microsoft",
+   "roles": [
+    "teacher"
+   ],
+   "kind": "connection",
+   "title": "Microsoft Teams lets teachers add Study and Learn or Copilot to an assignment",
+   "what": "From Assignments in Microsoft Teams, or from your school's learning platform through Microsoft 365, teachers can add Study and Learn, which helps students work through a task step by step, or Copilot. Study and Learn starts with the assignment's title, instructions and files.",
+   "date": "2026-11-17",
+   "url": "https://techcommunity.microsoft.com/blog/educationblog/assign-study-and-learn-or-copilot-from-assignments/4572691",
+   "site": "microsoft.com",
+   "goodFor": "Homework help that starts from your own instructions and materials.",
+   "keepInMind": "Students must be 13 or over, with Copilot Chat switched on by IT. The AI rules you set are guidance students can see; they don't stop AI use elsewhere.",
+   "staysYours": "Setting the task, knowing each student and marking the work.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "square-squaremates",
+   "app": "Square",
+   "by": "Block",
+   "roles": [
+    "hospitality"
+   ],
+   "kind": "agent",
+   "title": "Square’s Squaremates agent takes on jobs across your business",
+   "what": "Squaremates, Square's business agent, works through jobs in several steps: it can spot customers who've stopped coming and draft a campaign to win them back, update prices across your catalogue, or suggest a cheaper staff rota for you to review.",
+   "date": "2026-11-12",
+   "url": "https://squareup.com/us/en/press/introducing-squaremates",
+   "site": "squareup.com",
+   "goodFor": "Owners who want the number-crunching done, so they can make the call.",
+   "keepInMind": "It's for sellers in the US so far. It proposes and you decide, so check bulk changes before they go live.",
+   "staysYours": "Deciding prices, shifts and what to do about a quiet week.",
+   "terms": [
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "photoshop-relight",
+   "app": "Photoshop",
+   "by": "Adobe",
+   "roles": [
+    "designer",
+    "creative"
+   ],
+   "kind": "release",
+   "title": "Photoshop’s new Relight adds light sources that blend into a photo",
+   "what": "Relight adds lights that blend into the scene, and you can move each one and change its colour and brightness without changing the original pixels.",
+   "date": "2026-11-10",
+   "url": "https://blog.adobe.com/en/publish/2026/11/10/explore-new-ways-create-across-creative-cloud-adobe-firefly-while-advancing-craft-precision-choice-control",
+   "site": "adobe.com",
+   "goodFor": "Trying lighting ideas on a shot or a comp before a reshoot or the final retouch.",
+   "keepInMind": "It adds light that wasn't there, so check the picture still looks true, and say so if it shows a real place or product.",
+   "staysYours": "Your eye for light: where it comes from, how strong it is, and whether the picture still feels honest.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "gmail-gemini-more-users",
+   "app": "Gmail",
+   "by": "Google",
+   "roles": [
+    "admin",
+    "support"
+   ],
+   "kind": "release",
+   "title": "Gmail’s Gemini thread summaries and Help me write now reach more Workspace users",
+   "what": "Gemini in Gmail now gives Workspace users aged 18 and over a short summary at the top of long threads, and Help me write, which drafts or tidies an email from a short prompt.",
+   "date": "2026-11-10",
+   "url": "https://workspaceupdates.googleblog.com/2026/11/expanding-gemini-in-gmail-to-more-Google-Workspace-users.html",
+   "site": "googleblog.com",
+   "goodFor": "Catching up on a long thread before you reply, or a first draft of a routine follow-up.",
+   "keepInMind": "It's on by default; you can turn it off, and so can your admin. Check the summary against the emails that matter.",
+   "staysYours": "Knowing the people, the tone each one needs and what has to happen next.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "descript-underlord-skills",
+   "app": "Descript",
+   "by": "Descript",
+   "roles": [
+    "creative"
+   ],
+   "kind": "agent",
+   "title": "Descript’s Underlord can now save your edits as reusable skills",
+   "what": "Write the instructions you give Underlord, Descript's video agent, once and save them as a skill. Type / in the Underlord chat to pick one, or save a chat where an edit went well.",
+   "date": "2026-11-06",
+   "url": "https://feedback.descript.com/changelog/release-roundupnovember-6-2026",
+   "site": "descript.com",
+   "goodFor": "Running your usual edit the same way on every episode or clip.",
+   "keepInMind": "A skill repeats exactly what you wrote, so watch each result before it goes out.",
+   "staysYours": "Knowing what a good edit looks like, and putting it into words clearly enough to reuse.",
+   "terms": [
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "smartsheet-agentic-workflows",
+   "app": "Smartsheet",
+   "by": "Smartsheet",
+   "roles": [
+    "projects",
+    "admin"
+   ],
+   "kind": "agent",
+   "title": "Smartsheet turns a request in everyday words into a job that runs on its own",
+   "what": "Ask Smartsheet for something like a weekly project summary or a check on risks and dependencies, and its Agentic Workflows run it on a schedule and send the results to the right people.",
+   "date": "2026-11-04",
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-adds-new-ai-agents-integrations-and-security-advancements-engage",
+   "site": "smartsheet.com",
+   "goodFor": "A regular project summary or an early warning on risks, without pulling it together each week.",
+   "keepInMind": "It works from your live sheets and people's own permissions, so it's only as good as the sheets behind it. Smartsheet doesn't say which plans include it.",
+   "staysYours": "Judging which risks matter, talking to the people involved and deciding what to do.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "classroom-guided-learning",
+   "app": "Google Classroom",
+   "by": "Google",
+   "roles": [
+    "teacher"
+   ],
+   "kind": "release",
+   "title": "Google Classroom lets teachers add Gemini’s Guided Learning to any assignment",
+   "what": "Guided Learning, a Gemini mode that gives step-by-step help instead of the answer, can now go on any Google Classroom assignment, using sources the teacher picks.",
+   "date": "2026-11-04",
+   "url": "https://workspaceupdates.googleblog.com/2026/11/educators-can-now-add-guided-learning-to-assignments-in-Google-Classroom-to-help-students-get-extra-support.html",
+   "site": "googleblog.com",
+   "goodFor": "Homework help that nudges students to think, built on your own materials.",
+   "keepInMind": "Teachers see AI summaries and each student's chat, so check it fits your school's privacy rules. It only works where the admin has switched Gemini on.",
+   "staysYours": "Choosing the sources, setting the task and seeing where each student got stuck.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "intercom-fin-subscriptions",
+   "app": "Fin",
+   "by": "Intercom",
+   "roles": [
+    "support"
+   ],
+   "kind": "agent",
+   "title": "Intercom’s Fin agent can now pause, resume or cancel subscriptions in Stripe and other billing apps",
+   "what": "Through ready-made connectors for Stripe, Chargebee, Paddle and Recurly, Fin looks up subscriptions, invoices and payments, and can pause, resume or cancel a subscription once the customer confirms.",
+   "date": "2026-11-03",
+   "url": "https://www.intercom.com/changes/en/162301-let-fin-manage-subscriptions-in-stripe-chargebee-paddle-and-recurly",
+   "site": "intercom.com",
+   "goodFor": "Taking routine billing questions off the queue, so the team has time for the harder cases.",
+   "keepInMind": "Fin changes real subscriptions, and in Stripe it can also issue refunds, so set its limits and review what it does.",
+   "staysYours": "Unhappy customers, exceptions, and the judgement calls on refunds.",
+   "terms": [
+    "agent",
+    "connector"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "lattice-meetings",
+   "app": "Lattice",
+   "by": "Lattice",
+   "roles": [
+    "manager"
+   ],
+   "kind": "release",
+   "title": "Lattice Meetings brings 1:1s together, with AI recaps and coaching insights",
+   "what": "Lattice Meetings puts 1:1s, group meetings and one-off chats in one place. An AI recap goes to everyone after the meeting, and Coaching Insights help managers reflect on how their 1:1s are going.",
+   "date": "2026-10-28",
+   "url": "https://lattice.com/blog/october-2026-product-updates",
+   "site": "lattice.com",
+   "goodFor": "Keeping agendas, notes and actions from 1:1s together, with a recap you don't have to write.",
+   "keepInMind": "Lattice's AI agent can join Zoom, Meet or Teams calls, and the note doesn't explain consent, so tell people first and read the recap before it becomes the record.",
+   "staysYours": "The conversation itself: listening, coaching and the trust you build with each person.",
+   "terms": [
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "servicetitan-atlas",
+   "app": "ServiceTitan",
+   "by": "ServiceTitan",
+   "roles": [
+    "trades"
+   ],
+   "kind": "agent",
+   "title": "ServiceTitan’s Atlas can now take action, not just answer questions",
+   "what": "Atlas, ServiceTitan's assistant, can now pull reports, build and change workflows, watch numbers you pick and warn you, and suggest who should take a task. It also has its own phone app, with voice.",
+   "date": "2026-10-26",
+   "url": "https://www.servicetitan.com/blog/pantheon-max-atlas-homh-next-steps",
+   "site": "servicetitan.com",
+   "goodFor": "Owners and office managers who want a warning when job costs run over, and quick answers about why.",
+   "keepInMind": "It's an early test for a few admins only, with no price yet. It can change workflows, so check what it builds before you rely on it.",
+   "staysYours": "Deciding what to watch, what a warning means for the business and what to do about it.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "copilot-cowork-education",
+   "app": "Copilot Cowork",
+   "by": "Microsoft",
+   "roles": [
+    "teacher"
+   ],
+   "kind": "agent",
+   "title": "Copilot Cowork gets an education plugin with tasks like Plan my teaching week",
+   "what": "Copilot Cowork works through longer jobs across your mail, calendar, Teams and files. The Education for Cowork plugin adds 10 education skills and 20 tasks, such as preparing a course or class.",
+   "date": "2026-10-20",
+   "url": "https://techcommunity.microsoft.com/blog/educationblog/introducing-education-for-cowork/4565876",
+   "site": "microsoft.com",
+   "goodFor": "Planning a teaching week, or pulling a course together from files you already have.",
+   "keepInMind": "It needs a paid Microsoft 365 Copilot licence and admin set-up, and it's billed by use. It asks before it sends, publishes or changes a record.",
+   "staysYours": "The teaching itself, and every judgement about a learner.",
+   "terms": [
+    "plugin"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "notion-agents-rebuilt",
+   "app": "Notion",
+   "by": "Notion",
+   "roles": [
+    "admin",
+    "projects"
+   ],
+   "kind": "agent",
+   "title": "Notion’s agents can now work on one task for more than a day",
+   "what": "Notion rebuilt its agents: they have their own computer and browser, can keep going on a task for over 24 hours, and have a Review for me mode that checks an action is safe before they take it.",
+   "date": "2026-10-19",
+   "url": "https://www.notion.com/blog/notion-ai-more-for-less",
+   "site": "notion.com",
+   "goodFor": "Handing over a longer job, like pulling notes from many pages into one status update.",
+   "keepInMind": "Agents run on Notion credits, so watch your use. Review for me checks for safety, not for whether the result is right.",
+   "staysYours": "Setting the task clearly, knowing what good looks like and signing off the result.",
+   "terms": [
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "xero-gemini",
+   "app": "Xero",
+   "by": "Xero",
+   "roles": [
+    "finance"
+   ],
+   "kind": "connection",
+   "title": "Xero now has a connected app for Google Gemini",
+   "what": "Ask Gemini for a profit and loss, your cash position or who owes you, from live Xero data, and get charts back in the chat.",
+   "date": "2026-10-14",
+   "url": "https://www.xero.com/media-releases/xero-brings-real-time-financial-intelligence-to-google-gemini/",
+   "site": "xero.com",
+   "goodFor": "Quick answers before a client call, or a cash check before a big purchase.",
+   "keepInMind": "Anything that changes the books, like sending a payment reminder, waits for your OK. Xero says the data isn't used to train Gemini.",
+   "staysYours": "Reading the figures in context and advising on what to do.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "notion-mcp",
+   "app": "Notion",
+   "by": "Notion",
+   "roles": [
+    "writer",
+    "projects"
+   ],
+   "kind": "connection",
+   "title": "Notion 3.8 lets AI assistants connect to your workspace through MCP",
+   "what": "An assistant that supports MCP can read your Notion pages for context and update docs and task lists. Admins can see who connected what, and take access away.",
+   "date": "2026-10-13",
+   "url": "https://www.notion.com/releases/2026-10-13",
+   "site": "notion.com",
+   "goodFor": "Letting the assistant you already write with pull in your notes and briefs, and tick off the plan when a draft is done.",
+   "keepInMind": "A connected assistant can change pages, not just read them, so decide who may connect and check what it changed.",
+   "staysYours": "Your ideas and your voice. Notion only holds the context.",
+   "terms": [
+    "mcp"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "workday-hiring-agent",
+   "app": "Workday",
+   "by": "Workday",
+   "roles": [
+    "manager"
+   ],
+   "kind": "agent",
+   "title": "Workday’s hiring agent can now keep open roles moving on its own",
+   "what": "On autopilot, Workday's Talent Acquisition Agent watches open roles, flags those at risk of missing their date, finds candidates, drafts outreach and helps set up interviews.",
+   "date": "2026-10-13",
+   "url": "https://newsroom.workday.com/2026-10-13-Workday-Launches-Autopilot-Agents-That-Get-Real-Work-Done-Across-HR,-Finance,-and-IT",
+   "site": "workday.com",
+   "goodFor": "Keeping several open roles on track without chasing each one by hand.",
+   "keepInMind": "It's for early adopters only, with a wider release planned for early 2027. Messages to candidates still need a recruiter's OK.",
+   "staysYours": "Choosing who joins the team, judging fit, and how every candidate is treated.",
+   "terms": [
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "bamboohr-claude",
+   "app": "BambooHR",
+   "by": "BambooHR",
+   "roles": [
+    "manager"
+   ],
+   "kind": "connection",
+   "title": "BambooHR’s Claude connector answers HR questions and pulls reports",
+   "what": "People can ask about their HR data, pull reports and take actions, such as a time-off request, from inside Claude. It's built on BambooHR's MCP server.",
+   "date": "2026-10-08",
+   "url": "https://www.bamboohr.com/about-bamboohr/press-release/bamboohr-announces-claude-connector-built-on-bamboohr-mcp",
+   "site": "bamboohr.com",
+   "goodFor": "Checking who on your team is out before you set a deadline, without opening BambooHR.",
+   "keepInMind": "It's in open beta and reads the live account. Answers follow each person's own BambooHR permissions, and you need a Claude account.",
+   "staysYours": "Planning the work fairly, and the conversations about time off and workload.",
+   "terms": [
+    "connector",
+    "mcp",
+    "beta"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wrike-mcp",
+   "app": "Wrike",
+   "by": "Wrike",
+   "roles": [
+    "projects"
+   ],
+   "kind": "connection",
+   "title": "Wrike’s MCP server lets outside AI assistants read and update your projects",
+   "what": "Wrike added more to its MCP server, so AI assistants and other companies' agents can read, write and show your Wrike work.",
+   "date": "2026-10-07",
+   "url": "https://www.wrike.com/newsroom/wrike-expands-work-delivery-capabilities-with-agentic-ai-integration/",
+   "site": "wrike.com",
+   "goodFor": "Asking the assistant you already use where a project stands, or updating a task from there.",
+   "keepInMind": "It can change work in Wrike, not just read it, and Wrike doesn't name the assistants or plans, so ask your admin what's switched on.",
+   "staysYours": "What you share, and checking any change before the team relies on it.",
+   "terms": [
+    "mcp",
+    "agent"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "mews-guest-messaging",
+   "app": "Mews",
+   "by": "Mews",
+   "roles": [
+    "hospitality"
+   ],
+   "kind": "release",
+   "title": "Mews puts every guest message in one thread, with AI answers to routine questions",
+   "what": "Mews Guest Messaging brings texts, WhatsApp, Booking.com and Expedia messages into one thread per guest. Mews AI answers routine questions from the hotel's own information, and Automations run the rules you set, like a welcome message.",
+   "date": "2026-10-01",
+   "url": "https://www.mews.com/en/press/mews-launches-guest-messaging-automations",
+   "site": "mews.com",
+   "goodFor": "Small front desks that want questions about parking or breakfast times answered fast, so staff can look after guests in person.",
+   "keepInMind": "Mews says its AI answers 80% of routine questions; that's its own figure. It answers from your property's information, so keep that up to date.",
+   "staysYours": "The welcome, the tricky requests and knowing which guest needs a personal touch.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "word-copilot-layout",
+   "app": "Copilot in Word",
+   "by": "Microsoft",
+   "roles": [
+    "writer",
+    "admin"
+   ],
+   "kind": "release",
+   "title": "Copilot in Word now lays out a document to suit its type",
+   "what": "Tell Copilot what kind of document you're making and it sets up the structure, layout, formatting and design to match.",
+   "date": "2026-10",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%e2%80%99s-new-in-microsoft-copilot--october-2026/4568528",
+   "site": "microsoft.com",
+   "goodFor": "Getting a report, proposal or brief into a clean layout quickly, so your time goes on the words.",
+   "keepInMind": "Microsoft's note doesn't say which licences get it. Check the layout against your own house style.",
+   "staysYours": "What the document says, and the order of the argument.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "quickbooks-invoice-agent",
+   "app": "QuickBooks",
+   "by": "Intuit",
+   "roles": [
+    "finance"
+   ],
+   "kind": "agent",
+   "title": "QuickBooks can now draft invoices and send payment reminders once you approve",
+   "what": "Intuit Intelligence in QuickBooks drafts invoices for you to review and, once you approve, sends reminders for unpaid ones, most urgent first.",
+   "date": "2026-10",
+   "url": "https://quickbooks.intuit.com/r/product-update/whats-new-quickbooks-fall-2026/",
+   "site": "intuit.com",
+   "goodFor": "Keeping on top of invoicing and chasing at the end of a busy month.",
+   "keepInMind": "It's a beta on Essentials to Advanced, with a monthly limit by plan. Intuit says it can make mistakes, so check each draft.",
+   "staysYours": "Knowing your clients, your terms and when to pick up the phone.",
+   "terms": [
+    "beta"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "pipedrive-nova",
+   "app": "Pipedrive",
+   "by": "Pipedrive",
+   "roles": [
+    "support"
+   ],
+   "kind": "release",
+   "title": "Pipedrive’s Nova briefs you before a sales call and drafts the CRM updates after it",
+   "what": "Nova prepares you for a call from what's already logged, records and transcribes it, then suggests updates to the deal for you to approve.",
+   "date": "2026-09-16",
+   "url": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-nova-to-turn-sales-meetings-into-crm-intelligence",
+   "site": "pipedrive.com",
+   "goodFor": "Going into a call prepared, and keeping the deal record up to date afterwards.",
+   "keepInMind": "It records calls, so set up consent and tell people they're being recorded. Pipedrive says it's on all plans at no extra cost.",
+   "staysYours": "Building the relationship, listening, and deciding what the customer needs next.",
+   "terms": [
+    "crm"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "hubspot-claude-connector",
+   "app": "HubSpot",
+   "by": "HubSpot",
+   "roles": [
+    "support"
+   ],
+   "kind": "connection",
+   "title": "HubSpot’s Claude connector now reaches leads and your support inboxes",
+   "what": "HubSpot's connector for Claude, and its MCP server, now cover much more of HubSpot, including leads, with read-only access to the Help Desk and Conversations inboxes.",
+   "date": "2026-09-15",
+   "url": "https://developers.hubspot.com/changelog/fall-2026-spotlight",
+   "site": "hubspot.com",
+   "goodFor": "Asking Claude about a lead, or last week's support conversations, without exporting anything.",
+   "keepInMind": "It follows your own HubSpot permissions, and every change it writes goes in the Audit Log. Check what it read before you share an answer.",
+   "staysYours": "Reading the customer's situation and deciding how to reply.",
+   "terms": [
+    "connector",
+    "mcp"
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "davinci-resolve-21-1",
+   "app": "DaVinci Resolve",
+   "by": "Blackmagic Design",
+   "roles": [
+    "creative"
+   ],
+   "kind": "connection",
+   "title": "DaVinci Resolve 21.1 works with AI assistants like Claude and ChatGPT Codex",
+   "what": "Ask in everyday words and a connected assistant can look through a project, organise media, change settings or set up a batch of renders.",
+   "date": "2026-09-08",
+   "url": "https://www.blackmagicdesign.com/media/release/20260908-03",
+   "site": "blackmagicdesign.com",
+   "goodFor": "Sorting a day's footage, or queuing up renders, while you get on with the cut.",
+   "keepInMind": "The assistant can change settings and render files, so keep a copy of the project. Blackmagic doesn't say whether it needs the paid Studio version.",
+   "staysYours": "Choosing the moments, shaping the cut and the grade.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "servicem8-imagine",
+   "app": "ServiceM8",
+   "by": "ServiceM8",
+   "roles": [
+    "trades"
+   ],
+   "kind": "release",
+   "title": "ServiceM8’s Imagine shows a customer the finished job from a photo",
+   "what": "In the ServiceM8 phone app, open Imagine from a job photo, describe the change, and it makes an AI picture of the finished work to set beside the photo or add to a proposal.",
+   "date": "2026-09",
+   "url": "https://www.servicem8.com/updates/imagine-now-in-the-app",
+   "site": "servicem8.com",
+   "goodFor": "Showing a customer what a new bathroom, fence or paint colour could look like before they say yes.",
+   "keepInMind": "It's an AI-made picture, not real work: tell the customer so, and make sure it shows something you can actually build.",
+   "staysYours": "Knowing what's possible on site, pricing it, and doing the job to the standard you showed.",
+   "terms": [],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "servicem8-mcp",
+   "app": "ServiceM8",
+   "by": "ServiceM8",
+   "roles": [
+    "trades"
+   ],
+   "kind": "connection",
+   "title": "ServiceM8 connects to ChatGPT and Claude through MCP",
+   "what": "ServiceM8 15 improves its MCP link, so you can ask ChatGPT or Claude to find jobs, check availability and send messages from your ServiceM8 account.",
+   "date": "2026-09",
+   "url": "https://www.servicem8.com/updates/more-powerful-ai-connections",
+   "site": "servicem8.com",
+   "goodFor": "Checking who's free next week or finding an old job from your phone, by asking in everyday words.",
+   "keepInMind": "A connected assistant can send messages for you, so read what it's about to send. ServiceM8 15 is switched on in Account, then Settings.",
+   "staysYours": "Your customers, your diary and what you promise them.",
+   "terms": [
+    "mcp"
+   ],
+   "checked": "2026-12-10"
+  }
+ ]
+}

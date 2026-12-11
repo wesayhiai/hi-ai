@@ -51,7 +51,7 @@ test("plan tasks link to the tool's official page, or to free assistants", () =>
   assert.equal(free.tasks[0].own, false);
   assert.deepEqual(free.tasks[0].links.map(l => l.name), ["ChatGPT", "Claude", "Gemini"]);
   const imageTool = buildPlan(checkAnswers(answers({ timeSinks: ["format"], tools: [] })).answers);
-  assert.match(imageTool.tasks[0].tool, /background-removal/);
+  assert.match(imageTool.tasks[0].tool, /background remover/);
   assert.deepEqual(imageTool.tasks[0].links, []);
   const theirs = buildPlan(checkAnswers(answers({ timeSinks: ["admin"], tools: ["assistant"] })).answers);
   assert.equal(theirs.tasks[0].own, true);

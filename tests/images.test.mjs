@@ -7,6 +7,7 @@ import STORIES from "../src/data/stories.json" with { type: "json" };
 import FEED from "../src/data/feed.json" with { type: "json" };
 import ROLES from "../src/data/roles.json" with { type: "json" };
 import SECTIONS from "../src/data/section-images.json" with { type: "json" };
+import { cardImages } from "../src/match.js";
 
 const IMAGES = new URL("../src/images/", import.meta.url);
 const read = p => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -32,6 +33,27 @@ test("stories, reading list, roles and sections: every image has a file and alt 
   FEED.items.forEach((n, i) => checkImages(`feed[${i}]`, n.images));
   for (const [k, r] of Object.entries(ROLES)) checkImages(`roles.${k}`, r.images);
   for (const [k, s] of Object.entries(SECTIONS)) checkImages(`section-images.${k}`, s.images);
+});
+
+test("every story and reading card shows a real photo: its own, or its kind of work's", () => {
+  /** The owner, 11 Dec 2026: no card without a photo. A story with none of its own needs a kind of work with one. */
+  const cards = [...STORIES.stories.map((s, i) => [`stories[${i}]`, s]), ...FEED.items.map((n, i) => [`feed[${i}]`, n])];
+  for (const [where, x] of cards) {
+    const im = cardImages(x, ROLES)[0];
+    assert.ok(im, `${where} "${x.title}": no photo of its own, and none of its roles has one`);
+    assert.ok(fs.existsSync(new URL(im.src, IMAGES)), `${where}: missing src/images/${im.src}`);
+    assert.ok(typeof im.alt === "string" && im.alt.trim().length >= 5, `${where}: the photo needs alt text`);
+  }
+});
+
+test("a card with no photo of its own falls back to its first kind of work that has one", () => {
+  /** Its own photo wins; then roles in order, skipping one with no photo ("other"); nothing at all is an empty list. */
+  const own = [{ src: "stories/x.jpg", alt: "Own photo" }];
+  assert.equal(cardImages({ images: own, roles: ["trades"] }, ROLES), own);
+  assert.equal(cardImages({ images: [], roles: ["trades"] }, ROLES), ROLES.trades.images);
+  assert.equal(cardImages({ roles: ["other", "finance"] }, ROLES), ROLES.finance.images);
+  assert.deepEqual(cardImages({ roles: ["other"] }, ROLES), []);
+  assert.deepEqual(cardImages({}, ROLES), []);
 });
 
 test("the image slots in the home page match section-images.json", () => {

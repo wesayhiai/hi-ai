@@ -1,0 +1,669 @@
+{
+ "_about": "The trusted sources for each kind of work (keys of work.json), read by the weekly refresh (scripts/refresh.mjs, docs/refresh.md). type says what kind of source it is, and the page labels stories by it, so a vendor never passes as news. feed: its RSS or Atom feed, or null where the site has none or turns automated readers away (check those by hand). places: where it's from. allAi (optional): every item is about AI, so the refresh doesn't filter by AI words. Add a source only after reading it for a few weeks; docs/sources.md lists the others the site has used.",
+ "sources": [
+  {
+   "name": "AAT Comment (Association of Accounting Technicians)",
+   "type": "professional body",
+   "site": "https://www.aatcomment.org.uk/",
+   "feed": "https://www.aatcomment.org.uk/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "finance"
+   ]
+  },
+  {
+   "name": "Acas",
+   "type": "official",
+   "site": "https://www.acas.org.uk",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "manager"
+   ]
+  },
+  {
+   "name": "ACCA",
+   "type": "professional body",
+   "site": "https://www.accaglobal.com/",
+   "feed": null,
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "finance"
+   ]
+  },
+  {
+   "name": "Accountancy Age",
+   "type": "trade press",
+   "site": "https://www.accountancyage.com/",
+   "feed": "https://www.accountancyage.com/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "finance"
+   ]
+  },
+  {
+   "name": "Amateur Photographer",
+   "type": "trade press",
+   "site": "https://amateurphotographer.com/",
+   "feed": "https://amateurphotographer.com/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "creative"
+   ]
+  },
+  {
+   "name": "Association for Project Management (APM)",
+   "type": "professional body",
+   "site": "https://www.apm.org.uk",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "projects"
+   ]
+  },
+  {
+   "name": "Association of Illustrators (AOI)",
+   "type": "professional body",
+   "site": "https://theaoi.com/",
+   "feed": "https://theaoi.com/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "designer"
+   ]
+  },
+  {
+   "name": "BCS, The Chartered Institute for IT",
+   "type": "professional body",
+   "site": "https://www.bcs.org/",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "dev"
+   ]
+  },
+  {
+   "name": "Call Centre Helper",
+   "type": "trade press",
+   "site": "https://www.callcentrehelper.com",
+   "feed": "https://www.callcentrehelper.com/feed",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "support"
+   ]
+  },
+  {
+   "name": "Chartered College of Teaching",
+   "type": "professional body",
+   "site": "https://chartered.college/",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "teacher"
+   ]
+  },
+  {
+   "name": "Chartered Management Institute (CMI)",
+   "type": "professional body",
+   "site": "https://www.managers.org.uk",
+   "feed": "https://www.managers.org.uk/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "manager"
+   ]
+  },
+  {
+   "name": "CineD",
+   "type": "trade press",
+   "site": "https://www.cined.com/",
+   "feed": "https://www.cined.com/feed/",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "creative"
+   ]
+  },
+  {
+   "name": "CMSWire",
+   "type": "trade press",
+   "site": "https://www.cmswire.com",
+   "feed": "https://feeds2.feedburner.com/CMSWire",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "support"
+   ]
+  },
+  {
+   "name": "Construction Dive",
+   "type": "trade press",
+   "site": "https://www.constructiondive.com",
+   "feed": "https://www.constructiondive.com/feeds/news/",
+   "places": [
+    "us"
+   ],
+   "roles": [
+    "trades",
+    "projects"
+   ]
+  },
+  {
+   "name": "Construction Management (CIOB)",
+   "type": "trade press",
+   "site": "https://constructionmanagement.co.uk",
+   "feed": "https://constructionmanagement.co.uk/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "trades",
+    "projects"
+   ]
+  },
+  {
+   "name": "Construible",
+   "type": "trade press",
+   "site": "https://www.construible.es",
+   "feed": "https://www.construible.es/feed",
+   "places": [
+    "es"
+   ],
+   "roles": [
+    "trades"
+   ]
+  },
+  {
+   "name": "Creative Bloq",
+   "type": "trade press",
+   "site": "https://www.creativebloq.com/",
+   "feed": "https://www.creativebloq.com/feeds.xml",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "designer"
+   ]
+  },
+  {
+   "name": "Creative Boom",
+   "type": "trade press",
+   "site": "https://www.creativeboom.com/",
+   "feed": "https://www.creativeboom.com/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "designer"
+   ]
+  },
+  {
+   "name": "Customer Experience Dive",
+   "type": "trade press",
+   "site": "https://www.customerexperiencedive.com",
+   "feed": "https://www.customerexperiencedive.com/feeds/news/",
+   "places": [
+    "us"
+   ],
+   "roles": [
+    "support"
+   ]
+  },
+  {
+   "name": "CX Today",
+   "type": "trade press",
+   "site": "https://www.cxtoday.com",
+   "feed": "https://www.cxtoday.com/feed/",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "support"
+   ]
+  },
+  {
+   "name": "Department for Education",
+   "type": "official",
+   "site": "https://www.gov.uk/government/organisations/department-for-education",
+   "feed": "https://www.gov.uk/government/organisations/department-for-education.atom",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "teacher"
+   ]
+  },
+  {
+   "name": "Department for Science, Innovation and Technology",
+   "type": "official",
+   "site": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology",
+   "feed": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology.atom",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "admin"
+   ]
+  },
+  {
+   "name": "Design Week",
+   "type": "trade press",
+   "site": "https://www.designweek.co.uk/",
+   "feed": "https://www.designweek.co.uk/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "designer"
+   ]
+  },
+  {
+   "name": "Dezeen",
+   "type": "trade press",
+   "site": "https://www.dezeen.com/",
+   "feed": "https://www.dezeen.com/feed/",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "designer"
+   ]
+  },
+  {
+   "name": "EdSurge",
+   "type": "news",
+   "site": "https://www.edsurge.com/",
+   "feed": "https://www.edsurge.com/articles_rss",
+   "places": [
+    "us"
+   ],
+   "roles": [
+    "teacher"
+   ]
+  },
+  {
+   "name": "Electrical Contracting News (ECN)",
+   "type": "trade press",
+   "site": "https://electricalcontractingnews.com",
+   "feed": "https://electricalcontractingnews.com/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "trades"
+   ]
+  },
+  {
+   "name": "Electrical Times",
+   "type": "trade press",
+   "site": "https://www.electricaltimes.co.uk",
+   "feed": "https://www.electricaltimes.co.uk/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "trades"
+   ]
+  },
+  {
+   "name": "Fstoppers",
+   "type": "trade press",
+   "site": "https://fstoppers.com/",
+   "feed": "https://fstoppers.com/rss.xml",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "creative"
+   ]
+  },
+  {
+   "name": "GitHub Blog",
+   "type": "vendor",
+   "site": "https://github.blog/",
+   "feed": "https://github.blog/feed/",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "dev"
+   ]
+  },
+  {
+   "name": "Hospitality Net",
+   "type": "trade press",
+   "site": "https://www.hospitalitynet.org",
+   "feed": "https://www.hospitalitynet.org/news/global.xml",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "hospitality"
+   ]
+  },
+  {
+   "name": "Hosteltur",
+   "type": "trade press",
+   "site": "https://www.hosteltur.com",
+   "feed": "https://www.hosteltur.com/rss",
+   "places": [
+    "es"
+   ],
+   "roles": [
+    "hospitality"
+   ]
+  },
+  {
+   "name": "HR Dive",
+   "type": "trade press",
+   "site": "https://www.hrdive.com",
+   "feed": "https://www.hrdive.com/feeds/news/",
+   "places": [
+    "us"
+   ],
+   "roles": [
+    "manager"
+   ]
+  },
+  {
+   "name": "ICAEW",
+   "type": "professional body",
+   "site": "https://www.icaew.com/",
+   "feed": "https://www.icaew.com/rss/technology",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "finance"
+   ]
+  },
+  {
+   "name": "Journal of Accountancy (AICPA & CIMA)",
+   "type": "professional body",
+   "site": "https://www.journalofaccountancy.com/",
+   "feed": "https://www.journalofaccountancy.com/news/feed/",
+   "places": [
+    "us"
+   ],
+   "roles": [
+    "finance"
+   ]
+  },
+  {
+   "name": "LeadDev",
+   "type": "trade press",
+   "site": "https://leaddev.com/",
+   "feed": "https://leaddev.com/rss.xml",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "dev"
+   ]
+  },
+  {
+   "name": "Linux Foundation",
+   "type": "research",
+   "site": "https://www.linuxfoundation.org/",
+   "feed": "https://www.linuxfoundation.org/blog/rss.xml",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "dev"
+   ]
+  },
+  {
+   "name": "Marketing Week",
+   "type": "trade press",
+   "site": "https://www.marketingweek.com/",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "writer"
+   ]
+  },
+  {
+   "name": "Nieman Lab",
+   "type": "trade press",
+   "site": "https://www.niemanlab.org/",
+   "feed": "https://www.niemanlab.org/feed/",
+   "places": [
+    "us"
+   ],
+   "roles": [
+    "writer"
+   ]
+  },
+  {
+   "name": "Office for National Statistics (release calendar)",
+   "type": "official",
+   "site": "https://www.ons.gov.uk",
+   "feed": "https://www.ons.gov.uk/releasecalendar?rss",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "admin"
+   ]
+  },
+  {
+   "name": "PBC Today",
+   "type": "trade press",
+   "site": "https://www.pbctoday.co.uk",
+   "feed": "https://www.pbctoday.co.uk/news/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "projects"
+   ]
+  },
+  {
+   "name": "People Management (CIPD)",
+   "type": "professional body",
+   "site": "https://www.peoplemanagement.co.uk",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "manager"
+   ]
+  },
+  {
+   "name": "Personnel Today",
+   "type": "trade press",
+   "site": "https://www.personneltoday.com",
+   "feed": "https://www.personneltoday.com/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "admin",
+    "manager"
+   ]
+  },
+  {
+   "name": "PetaPixel",
+   "type": "news",
+   "site": "https://petapixel.com/",
+   "feed": "https://petapixel.com/feed/",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "creative"
+   ]
+  },
+  {
+   "name": "Press Gazette",
+   "type": "trade press",
+   "site": "https://pressgazette.co.uk/",
+   "feed": "https://pressgazette.co.uk/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "writer"
+   ]
+  },
+  {
+   "name": "Restaurant Online (Big Hospitality now redirects here)",
+   "type": "trade press",
+   "site": "https://www.restaurantonline.co.uk",
+   "feed": "https://www.restaurantonline.co.uk/arc/outboundfeeds/rss/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "hospitality"
+   ]
+  },
+  {
+   "name": "Retail Gazette",
+   "type": "trade press",
+   "site": "https://www.retailgazette.co.uk",
+   "feed": "https://www.retailgazette.co.uk/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "hospitality"
+   ]
+  },
+  {
+   "name": "Reuters Institute for the Study of Journalism",
+   "type": "research",
+   "site": "https://reutersinstitute.politics.ox.ac.uk/",
+   "feed": "https://reutersinstitute.politics.ox.ac.uk/rss.xml",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "writer"
+   ]
+  },
+  {
+   "name": "Schools Week",
+   "type": "trade press",
+   "site": "https://schoolsweek.co.uk/",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "teacher"
+   ]
+  },
+  {
+   "name": "Screen Daily",
+   "type": "trade press",
+   "site": "https://www.screendaily.com/",
+   "feed": "https://www.screendaily.com/45202.rss",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "creative",
+    "projects"
+   ]
+  },
+  {
+   "name": "Society of Authors",
+   "type": "union",
+   "site": "https://societyofauthors.org/",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "writer"
+   ]
+  },
+  {
+   "name": "Tes",
+   "type": "trade press",
+   "site": "https://www.tes.com/magazine",
+   "feed": null,
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "teacher"
+   ]
+  },
+  {
+   "name": "The Caterer",
+   "type": "trade press",
+   "site": "https://www.thecaterer.com",
+   "feed": "https://www.thecaterer.com/rss/news",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "hospitality"
+   ]
+  },
+  {
+   "name": "The Institute of Customer Service",
+   "type": "professional body",
+   "site": "https://www.instituteofcustomerservice.com",
+   "feed": "https://www.instituteofcustomerservice.com/feed/",
+   "places": [
+    "uk"
+   ],
+   "roles": [
+    "support"
+   ]
+  },
+  {
+   "name": "The Register",
+   "type": "news",
+   "site": "https://www.theregister.com/",
+   "feed": "https://www.theregister.com/headlines.atom",
+   "places": [
+    "all"
+   ],
+   "roles": [
+    "dev"
+   ]
+  },
+  {
+   "name": "Última Hora",
+   "type": "news",
+   "site": "https://www.ultimahora.es",
+   "feed": "https://www.ultimahora.es/feed.rss",
+   "places": [
+    "es"
+   ],
+   "roles": [
+    "admin"
+   ]
+  }
+ ]
+}

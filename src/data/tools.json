@@ -1,5 +1,5 @@
 {
- "_about": "Latest AI tools, reviewed (#latest-tools and the Tools tile). Checked by hand on the date below: news and prices from each maker's own pages, opened from Spain, and one independent review per tool. Nobody pays to be listed, there are no affiliate links, and the order is alphabetical. Re-check every price and date before you change 'checked'.",
+ "_about": "Latest AI tools, reviewed (the tools page, the Tools tile and each kind of work's page). Checked by hand on the date below: news and prices from each maker's own pages, opened from Spain, and one independent review per tool. Nobody pays to be listed, there are no affiliate links, and the order is alphabetical. roles (9 Dec 2026): the kinds of work a tool is made for (keys of work.json); the assistants anyone can use have none. suite: which kind of tool a task names it stands for (adobe, canva, m365, google). site: its main page. Each tool's icon is src/images/tools/<slug>.png, from its maker. Re-check every price and date before you change 'checked'.",
  "checked": "2026-12-08",
  "tools": [
   {
@@ -36,6 +36,127 @@
     "url": "https://www.techradar.com/computing/creative-software/adobe-firefly-ai-video-editor-review",
     "rating": null,
     "gist": "Affordable, with a generous free tier and accurate images. The video tools and the assistant were still early. This review came out before the November update."
+   },
+   "suite": "adobe"
+  },
+  {
+   "name": "Adobe Lightroom",
+   "by": "Adobe",
+   "slug": "adobe-lightroom",
+   "roles": [
+    "creative"
+   ],
+   "site": "https://www.adobe.com/products/photoshop-lightroom.html",
+   "latest": {
+    "what": "Lightroom 10.0 adds AI blemish removal, Open Eyes to fix a blink (Early Access), and AI depth masks for photos without depth data",
+    "date": "2026-11-10",
+    "url": "https://helpx.adobe.com/lightroom/desktop/introduction/whats-new.html"
+   },
+   "price": {
+    "free": "A free Lightroom app for iPhone and Android, and a 7-day free trial of the full version.",
+    "paid": "Lightroom plan, €14.74 a month with VAT on a yearly plan paid monthly, or €144.33 a year. It includes Lightroom on mobile, desktop and web, Lightroom Classic, 1 TB of storage and 250 generative credits a month.",
+    "shown": "Spain, in euros with VAT",
+    "short": "Free app · from €14.74 a month",
+    "url": "https://www.adobe.com/es/products/photoshop-lightroom/plans.html"
+   },
+   "goodFor": [
+    "Editing one part of a photo with AI masks, including new depth-based masks",
+    "Sorting a big shoot faster with Assisted Culling in Lightroom Classic",
+    "Portrait clean-up: blemishes, and closed eyes in Early Access"
+   ],
+   "watchFor": [
+    "Generative results can be hit and miss, TechRadar found, and the credits aren’t refunded when you don’t like a result.",
+    "The plan is a yearly commitment even when you pay monthly, and Open Eyes is still in Early Access."
+   ],
+   "staysYours": "Your eye: the pick, the crop, the colour, and how much retouching is too much.",
+   "ourTake": "Still the everyday home for many photographers’ libraries and edits, and the AI masks save real time. Use the generative tools sparingly and check skin and eyes up close.",
+   "review": {
+    "outlet": "TechRadar",
+    "title": "Adobe Lightroom Classic (2026) review: Perfect photo organization with time-saving AI at its best — but it can be hit and miss",
+    "date": "2026-03-05",
+    "url": "https://www.techradar.com/pro/software-services/adobe-lightroom-classic-2026-review",
+    "rating": "4/5",
+    "gist": "An excellent organiser and editor, and Assisted Culling saves real time by weeding out flawed shots. The generative AI was inconsistent, and the credits it uses are costly and not refunded."
+   }
+  },
+  {
+   "name": "Asana",
+   "by": "Asana",
+   "slug": "asana",
+   "roles": [
+    "projects"
+   ],
+   "site": "https://asana.com",
+   "latest": {
+    "what": "More than 30 ready-made AI Teammates for marketing, operations and IT, plus Asana Dash, which shows what needs attention and suggests the next step",
+    "date": "2026-10-22",
+    "url": "https://asana.com/inside-asana/asana-q3-2026-release-ai-teammates"
+   },
+   "price": {
+    "free": "Personal: free forever for up to 2 users, without the AI features",
+    "paid": "Starter: $10.99 per user a month billed yearly, or $13.49 billed monthly. Includes AI Teammates, Asana Dash and AI Studio, with 5 AI requests per user a month (up to 50 per account).",
+    "shown": "US dollars, also on the Spanish page; no tax wording",
+    "short": "Free plan · AI from $10.99/user",
+    "url": "https://asana.com/pricing"
+   },
+   "goodFor": [
+    "Seeing what needs your attention across projects",
+    "Handing routine steps to ready-made AI Teammates",
+    "Automations that run across tasks, projects and portfolios"
+   ],
+   "watchFor": [
+    "Starter allows only 5 AI requests per person a month; extra requests cost $0.50–$0.60 each",
+    "Priced in dollars, and dearer than many rivals as the team grows"
+   ],
+   "staysYours": "Deciding what matters, who owns it and when it’s really done stays with you.",
+   "ourTake": "Strong for teams that already plan their work in Asana and want AI to keep it moving. The AI allowance on Starter is small, so check it covers how you work.",
+   "review": {
+    "outlet": "Tech.co",
+    "title": "Asana Review: How Good Is It and Who Is It Best For?",
+    "date": "2026-11-18",
+    "url": "https://tech.co/project-management-software/asana-review",
+    "rating": null,
+    "gist": "Tech.co finds Asana easy to use with a deep feature set, but says its price is hard to justify next to cheaper tools. It suits larger organisations more than small teams."
+   }
+  },
+  {
+   "name": "Brisk Teaching",
+   "by": "Brisk",
+   "slug": "brisk-teaching",
+   "roles": [
+    "teacher"
+   ],
+   "site": "https://www.briskteaching.com",
+   "latest": {
+    "what": "Brisk tools now work inside ChatGPT: ask for a lesson plan, quiz or student activity and it’s built in your Brisk account, with activities saved as drafts for you to check",
+    "date": "2026-09-29",
+    "url": "https://www.briskteaching.com/whats-new"
+   },
+   "price": {
+    "free": "Free for teachers: a Chrome and Edge extension with 20+ tools that work in Docs, Slides, YouTube and your LMS.",
+    "paid": "Premium for schools and districts, at a custom price. There’s no paid plan for a single teacher listed.",
+    "shown": "US dollars ($0 for teachers); school prices on request",
+    "short": "Free for teachers · schools ask",
+    "url": "https://www.briskteaching.com/plans"
+   },
+   "goodFor": [
+    "Drafting comments on a whole batch of essays, against your rubric",
+    "Changing a text’s reading level, or translating it into 50+ languages",
+    "Short AI activities for students with Brisk Boost, which you can watch and pause"
+   ],
+   "watchFor": [
+    "The free version has limits, such as on quiz creation, and your own standards, rubrics and admin controls come with the school plans.",
+    "AI feedback can miss what a student was trying to say, so read each comment before it goes back."
+   ],
+   "staysYours": "Your judgement on each student’s work, and the feedback they finally get.",
+   "ourTake": "A good free start if you plan and mark in Google Docs or Slides, since it sits right in your browser. Use it for first drafts of feedback and materials, then add your own voice.",
+   "review": {
+    "outlet": "KPBS",
+    "title": "How a San Diego English teacher is using AI in her classroom",
+    "date": "2026-05-29",
+    "url": "https://www.kpbs.org/news/education/2026/05/29/how-a-san-diego-english-teacher-is-using-ai-in-her-classroom",
+    "rating": null,
+    "gist": "A San Diego English teacher uses Brisk Boost so students get questions and feedback as they read, faster and more often than she could manage alone. She says it doesn’t do their work for them, and safety and privacy come first when she picks tools."
    }
   },
   {
@@ -72,7 +193,8 @@
     "url": "https://www.techradar.com/ai-platforms-assistants/canva-claims-its-new-ai-image-generator-is-second-only-to-openai-so-i-put-canva-craft-and-chatgpt-head-to-head-in-5-image-tests-using-their-free-versions-to-see-which-one-really-comes-out-on-top",
     "rating": null,
     "gist": "In five image tests on the free plans, the reviewer preferred ChatGPT overall, but Canva came close. Canva’s free AI allowance runs out much sooner."
-   }
+   },
+   "suite": "canva"
   },
   {
    "name": "ChatGPT",
@@ -120,10 +242,10 @@
     "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
    },
    "price": {
-    "free": "$0. Chat, web search, file creation and memory, with limits that reset every five hours and every week.",
-    "paid": "Pro, $20 a month, or $17 a month paid yearly, before tax.",
-    "shown": "US dollars, even from Spain",
-    "short": "Free plan · Pro $20 a month",
+    "free": "€0. Chat, web search, file creation and memory, with limits that reset every five hours and every week.",
+    "paid": "Pro, €21.78 a month, or €19 a month paid yearly (€217.80 up front).",
+    "shown": "Spain, in euros with 21% VAT",
+    "short": "Free plan · Pro from €19 a month",
     "url": "https://claude.com/pricing"
    },
    "goodFor": [
@@ -144,6 +266,46 @@
     "url": "https://www.tomsguide.com/ai/i-tested-chatgpt-6-vs-claude-opus-5-5-with-5-everyday-prompts-it-wasnt-even-close",
     "rating": null,
     "gist": "Claude Opus 5.5 beat ChatGPT-6 in four of five everyday tasks by digging deeper. ChatGPT gave tighter answers and won the last one. Opus is on paid plans only."
+   }
+  },
+  {
+   "name": "Claude Code",
+   "by": "Anthropic",
+   "slug": "claude-code",
+   "roles": [
+    "dev"
+   ],
+   "site": "https://claude.com/product/claude-code",
+   "latest": {
+    "what": "A new terminal command adds a remote MCP server as a claude.ai connector, so you can hook up another tool without leaving your shell (paid plans)",
+    "date": "2026-12-03",
+    "url": "https://code.claude.com/docs/en/changelog"
+   },
+   "price": {
+    "free": "Not included in the free Claude plan.",
+    "paid": "Claude Pro, €19 a month on a yearly plan (€217.80 up front), or €21.78 month to month, with usage limits that reset every five hours and every week.",
+    "shown": "Spain, in euros with VAT",
+    "short": "Not free · Pro from €19 a month",
+    "url": "https://claude.com/pricing"
+   },
+   "goodFor": [
+    "Bug fixes and tests across a whole codebase",
+    "Bigger jobs like a migration, checked step by step",
+    "Working from the terminal, your IDE, the desktop app, Slack or the web"
+   ],
+   "watchFor": [
+    "Usage limits apply on Pro, so long sessions can run out before the limit resets.",
+    "It can run commands and change files. You set its permissions, so start strict and review every change before it merges."
+   ],
+   "staysYours": "The design, the code review, and what gets merged.",
+   "ourTake": "Strong for developers who live in the terminal and want an agent that asks before it acts. It needs a paid plan, and its changes deserve the same review you’d give a new teammate’s.",
+   "review": {
+    "outlet": "The New Stack",
+    "title": "Claude Code vs. Cursor vs. Codex vs. Antigravity — six months in",
+    "date": "2026-06-01",
+    "url": "https://thenewstack.io/claude-code-vs-cursor-vs-codex-vs-antigravity-2026/",
+    "rating": null,
+    "gist": "Six months on, the main coding agents now work in much the same way. Claude Code stands out for asking approval before it acts and for handling large codebases, and the writer says cost per accepted change matters more than the monthly price."
    }
   },
   {
@@ -180,6 +342,208 @@
     "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/copilot-worked-best-when-i-knew-what-i-wanted-chatgpt-was-better-when-i-didnt-i-tested-both-ai-assistants-in-word-and-i-wasnt-expecting-the-difference-to-be-so-obvious",
     "rating": null,
     "gist": "Copilot’s deeper Word integration made it better for quick, exact edits. ChatGPT was more flexible for fuzzier problems. The test covered Word only."
+   },
+   "suite": "m365"
+  },
+  {
+   "name": "DeepL",
+   "by": "DeepL",
+   "slug": "deepl",
+   "roles": [
+    "writer",
+    "hospitality"
+   ],
+   "site": "https://www.deepl.com",
+   "latest": {
+    "what": "Aure v2, a faster voice translation model for DeepL Voice in online meetings and face-to-face conversations",
+    "date": "2026-11-26",
+    "url": "https://www.deepl.com/en/press-release/aure-v2"
+   },
+   "price": {
+    "free": "Free version: 50,000 characters of text translation a month and one file translation a month.",
+    "paid": "DeepL Pro Individual, €7.49 a month billed yearly, with a 30-day free trial. The Write Pro writing assistant is an add-on at €6.99 a month, billed yearly.",
+    "shown": "Spain, in euros with VAT",
+    "short": "Free plan · from €7.49 a month",
+    "url": "https://www.deepl.com/en/pro"
+   },
+   "goodFor": [
+    "Translating copy, emails and documents so they read naturally",
+    "Keeping brand terms the same every time with glossaries",
+    "Polishing drafts in English, German, French, Spanish, Italian and Portuguese with Write Pro"
+   ],
+   "watchFor": [
+    "Write Pro costs extra on the Individual plan, and that plan’s glossary holds only five entries per language pair.",
+    "Idioms and formal-versus-casual tone can still trip it up, so have a fluent speaker check anything important."
+   ],
+   "staysYours": "Your voice, and the final read by someone who knows the language.",
+   "ourTake": "A strong pick if you write for readers in more than one European language. Keep a native speaker in the loop for anything that goes out under your brand.",
+   "review": {
+    "outlet": "MakeUseOf",
+    "title": "I tested DeepL against Google Translate on real travel phrases, and each won where I didn’t expect",
+    "date": "2026-06-24",
+    "url": "https://www.makeuseof.com/deepl-against-google-translate-on-travel-phrases-each-won-didnt-expect/",
+    "rating": null,
+    "gist": "In side-by-side tests, DeepL handled tone and natural conversation better than Google Translate, while Google won for offline travel. The reviewer found DeepL can still stumble on idioms and on formal versus casual speech."
+   }
+  },
+  {
+   "name": "Descript",
+   "by": "Descript",
+   "slug": "descript",
+   "roles": [
+    "creative"
+   ],
+   "site": "https://www.descript.com",
+   "latest": {
+    "what": "Animate text: highlight up to 50 words of your script and Descript makes styled, animated text for that moment, using AI credits",
+    "date": "2026-12-07",
+    "url": "https://feedback.descript.com/changelog/release-roundupdecember-7-2026"
+   },
+   "price": {
+    "free": "Free: one hour of media a month, 100 AI credits to try (one time only), and 720p exports with a watermark.",
+    "paid": "Hobbyist, $16 a month per person billed yearly, or $24 month to month: 10 media hours and 400 AI credits a month, with 1080p exports and no watermark.",
+    "shown": "US dollars, even from Spain",
+    "short": "Free plan · from $16 a month",
+    "url": "https://www.descript.com/pricing"
+   },
+   "goodFor": [
+    "Editing interviews, podcasts and talking-head videos by editing the transcript",
+    "Cleaning up audio and cutting filler words",
+    "Turning a long recording into short clips for social"
+   ],
+   "watchFor": [
+    "AI features run on monthly credits, and the free plan’s 100 credits don’t renew.",
+    "Transcripts can contain errors, so check names and numbers before you publish."
+   ],
+   "staysYours": "The story, the cut, and what your guests actually said.",
+   "ourTake": "Great when your raw material is people talking, like podcasts, interviews and explainers. Check the transcript and every AI cut before it goes out.",
+   "review": {
+    "outlet": "Zapier",
+    "title": "How to use Descript: A tutorial for beginner video editors",
+    "date": "2025-06-19",
+    "url": "https://zapier.com/blog/descript-review/",
+    "rating": null,
+    "gist": "A long-time user finds Descript worth it for beginners and for people making a lot of video, thanks to editing by transcript and AI tools like Studio Sound and Underlord. Transcripts can contain errors, and free exports carry a watermark."
+   }
+  },
+  {
+   "name": "Dext",
+   "by": "Dext",
+   "slug": "dext",
+   "roles": [
+    "finance"
+   ],
+   "site": "https://dext.com/uk",
+   "latest": {
+    "what": "AI Connector lets practices ask Claude, ChatGPT or Copilot about their own Dext data. It can read but not change anything, and it comes with the Advanced plan",
+    "date": "2026-10-22",
+    "url": "https://dext.com/uk/news/dext-launches-ai-connector-letting-accounting-and-bookkeeping-practices-ask-claude-chat-gpt-and-copilot-about-their-own-practice-data"
+   },
+   "price": {
+    "free": "A 14-day free trial, and a 45-day money-back guarantee for eligible practices.",
+    "paid": "Essentials, from £12 per client a month before VAT, on a yearly plan billed monthly, with a 10-client minimum (£120 a month). The current offer halves that for the first six months.",
+    "shown": "UK, in pounds before VAT",
+    "short": "14-day trial · £12 a client",
+    "url": "https://dext.com/uk/partner/pricing"
+   },
+   "goodFor": [
+    "Pulling the details out of receipts, invoices and statements",
+    "Collecting client receipts and invoices through the app or WhatsApp",
+    "Suggested categories and supplier rules for you to approve"
+   ],
+   "watchFor": [
+    "It’s priced per client, with a 10-client minimum, and extras like AI Assist custom guidance (£5 per client) cost more.",
+    "AI suggestions still need someone to review them, and the AI Connector only comes with the Advanced plan."
+   ],
+   "staysYours": "The final call on each transaction, and the advice you give clients.",
+   "ourTake": "Built for practices handling paperwork for lots of clients. Try it on a few messy client files first, and do the per-client sums before you commit.",
+   "review": {
+    "outlet": "CPA Practice Advisor",
+    "title": "Dext Launches AI Assist to Automate Everyday Bookkeeping Decisions",
+    "date": "2026-03-23",
+    "url": "https://www.cpapracticeadvisor.com/2026/03/23/dext-launches-ai-assist-to-automate-everyday-bookkeeping-decisions/180114/",
+    "rating": null,
+    "gist": "A launch report on AI Assist, which learns from your past edits and suggests how to handle similar transactions, with every suggestion open to review. Most claims come from Dext and one beta customer, so it isn’t an independent test."
+   }
+  },
+  {
+   "name": "Figma",
+   "by": "Figma",
+   "slug": "figma",
+   "roles": [
+    "designer"
+   ],
+   "site": "https://www.figma.com",
+   "latest": {
+    "what": "The Figma agent now works in FigJam and Figma Slides: it groups sticky notes into themes, drafts specs from feedback and turns a script into a slide outline (paid plans)",
+    "date": "2026-11-23",
+    "url": "https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/"
+   },
+   "price": {
+    "free": "Starter is free: unlimited drafts, UI kits and templates, and 150 AI credits a day, up to 500 a month.",
+    "paid": "Professional, €16 a month per Full seat billed yearly, or €20 month to month, with 3,000 AI credits a month.",
+    "shown": "Spain, in euros",
+    "short": "Free plan · Pro from €16 a month",
+    "url": "https://www.figma.com/pricing/"
+   },
+   "goodFor": [
+    "Turning a design into a clickable prototype with Figma Make",
+    "Lightening design-system upkeep and other repetitive work with the Figma agent",
+    "Running workshops in FigJam, with sticky notes sorted into themes"
+   ],
+   "watchFor": [
+    "AI work uses credits, and the free plan’s allowance is small next to Professional’s.",
+    "AI output can look polished but need checking: a tester found Figma Make buggy and making changes nobody asked for."
+   ],
+   "staysYours": "The design decisions, the craft, and what you hand to developers.",
+   "ourTake": "If you already design in Figma, the AI tools are worth trying on prototypes and repetitive tasks. Treat what they make as a first draft, and keep an eye on your credits.",
+   "review": {
+    "outlet": "LogRocket Blog",
+    "title": "I tried Figma Make — here’s what it gets right (and what’s still broken)",
+    "date": "2025-06-30",
+    "url": "https://blog.logrocket.com/ux-design/figma-make-review/",
+    "rating": null,
+    "gist": "A product designer found Figma Make useful for exploring ideas and quick prototypes, but still early: buggy, clunky in places, and sometimes changing designs unasked. This review came out before the Figma agent."
+   }
+  },
+  {
+   "name": "Fin",
+   "by": "Fin (formerly Intercom)",
+   "slug": "fin",
+   "roles": [
+    "support"
+   ],
+   "site": "https://fin.ai",
+   "latest": {
+    "what": "Fin Voice now listens while it speaks, so phone calls handle pauses and interruptions more naturally",
+    "date": "2026-11-27",
+    "url": "https://fin.ai/blog/more-natural-conversations-fin-voice"
+   },
+   "price": {
+    "free": "14-day trial with every feature, Fin and add-ons; no credit card",
+    "paid": "Fin AI Agent: $0.99 per outcome ($1.99 per voice outcome). With your own help desk there’s a $49 monthly minimum, which includes 50 outcomes. Intercom help desk seats: $19 a seat a month.",
+    "shown": "US dollars; no tax wording",
+    "short": "14-day trial · $0.99 an outcome",
+    "url": "https://fin.ai/pricing"
+   },
+   "goodFor": [
+    "Answering common questions on chat, email and WhatsApp",
+    "Taking phone calls with Fin Voice",
+    "Working alongside the help desk you already use"
+   ],
+   "watchFor": [
+    "Paying per outcome is hard to forecast in a busy month",
+    "Salesforce bought Fin in September 2026, so watch for changes to plans and pricing"
+   ],
+   "staysYours": "Your tone, your policies and the cases that need a real person stay yours.",
+   "ourTake": "A well-regarded AI support agent that works with the help desk you already have. Set clear rules for when it hands over to your team, and keep an eye on the outcome bill.",
+   "review": {
+    "outlet": "Zapier",
+    "title": "Zendesk vs. Intercom: Which is better?",
+    "date": "2025-01-23",
+    "url": "https://zapier.com/blog/zendesk-vs-intercom/",
+    "rating": null,
+    "gist": "Zapier says Intercom’s Fin works well out of the box for frontline support, though its ticketing is less built for support than Zendesk’s. It suits smaller teams that want AI-led chat."
    }
   },
   {
@@ -216,6 +580,532 @@
     "url": "https://www.techradar.com/ai-platforms-assistants/googles-new-gemini-4-hydrogen-promises-to-fix-one-of-the-most-annoying-things-about-ai-having-to-ask-it-the-same-thing-over-and-over-again-i-tried-it-and-im-impressed",
     "rating": null,
     "gist": "Over a weekend project, Hydrogen remembered the writer’s requirements and needed far fewer follow-up prompts. It is one writer’s test, not a full review."
+   },
+   "suite": "google"
+  },
+  {
+   "name": "GitHub Copilot",
+   "by": "GitHub",
+   "slug": "github-copilot",
+   "roles": [
+    "dev"
+   ],
+   "site": "https://github.com/features/copilot",
+   "latest": {
+    "what": "Copilot code review can now flag a package with a known vulnerability or an uncommon licence in the pull request that adds it (public preview, Pro and up)",
+    "date": "2026-12-03",
+    "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+   },
+   "price": {
+    "free": "Free: 2,000 code completions a month, limited chat and agent use, and models like Haiku 4.5 and GPT-5 mini.",
+    "paid": "Pro, $10 a month: unlimited completions, code review, Copilot in the cloud, and $15 of AI credits a month.",
+    "shown": "US dollars, even from Spain",
+    "short": "Free plan · Pro $10 a month",
+    "url": "https://github.com/features/copilot/plans"
+   },
+   "goodFor": [
+    "Code suggestions in VS Code, Visual Studio, JetBrains, Xcode and more",
+    "Handing Copilot a task and getting a pull request back",
+    "A first-pass review on pull requests"
+   ],
+   "watchFor": [
+    "Agent work, code review and chat use AI credits, and heavy use can mean buying more.",
+    "GitHub’s own benchmark ranks its code review first, but an independent leaderboard put it fourth, so keep human reviewers."
+   ],
+   "staysYours": "The architecture, the review, and what ships.",
+   "ourTake": "The easy pick if your code already lives on GitHub, and the free plan is enough to try it. Treat its reviews as a second pair of eyes, not the last word.",
+   "review": {
+    "outlet": "The New Stack",
+    "title": "Copilot tops GitHub’s own AI code review benchmark. An independent one tells a different story.",
+    "date": "2026-10-06",
+    "url": "https://thenewstack.io/github-reviewbench-code-review/",
+    "rating": null,
+    "gist": "GitHub’s new ReviewBench puts Copilot code review at the top, but GitHub ran the rival products’ tests itself. On Martian’s independent online leaderboard, Copilot came fourth."
+   }
+  },
+  {
+   "name": "Grammarly",
+   "by": "Superhuman",
+   "slug": "grammarly",
+   "roles": [
+    "writer",
+    "admin",
+    "support"
+   ],
+   "site": "https://www.grammarly.com",
+   "latest": {
+    "what": "Grammarly’s AI Detector and AI Rewriter now offer help while you write, through Superhuman Go, instead of waiting to be asked",
+    "date": "2026-10-09",
+    "url": "https://blog.superhuman.com/grammarlys-writing-agents-become-proactive-with-go/"
+   },
+   "price": {
+    "free": "Free: spelling and grammar fixes, tone detection, and 100 AI prompts a month.",
+    "paid": "Pro, shown at €12 from Spain. Grammarly’s help centre says Pro is $12 a month on a yearly plan ($144) or $30 month to month. It adds full-sentence rewrites, plagiarism and AI-text checks, and 2,000 AI prompts a month.",
+    "shown": "Spain, in euros (billing period not shown); help centre in US dollars",
+    "short": "Free plan · Pro from €12 a month",
+    "url": "https://www.grammarly.com/plans"
+   },
+   "goodFor": [
+    "Catching typos and grammar slips in emails, docs and posts",
+    "Changing the tone, or rewriting a clunky sentence",
+    "Checking Spanish, French, Portuguese, German and Italian as well as English"
+   ],
+   "watchFor": [
+    "Suggestions are sometimes off or plain wrong, Zapier’s reviewer found, so don’t accept them on autopilot.",
+    "In March 2026, TechCrunch criticised its ‘Expert Review’ feature for framing tips as if from famous writers who weren’t involved."
+   ],
+   "staysYours": "Your voice, and the final say on every suggestion.",
+   "ourTake": "A dependable safety net for everyday writing, and the free plan covers the basics. Use the rewrites as options, not answers, so it still sounds like you.",
+   "review": {
+    "outlet": "Zapier",
+    "title": "The 6 best grammar checkers in 2027",
+    "date": "2026-11-24",
+    "url": "https://zapier.com/blog/best-ai-grammar-checker-rewording-tool/",
+    "rating": null,
+    "gist": "Zapier names Grammarly the best all-round grammar checker for most people, praising how many apps it works in and its built-in AI rewriting. The reviewer warns that some suggestions are off or totally wrong."
+   }
+  },
+  {
+   "name": "Jobber",
+   "by": "Jobber",
+   "slug": "jobber",
+   "roles": [
+    "trades"
+   ],
+   "site": "https://www.getjobber.com",
+   "latest": {
+    "what": "Jobber connectors for ChatGPT and Claude: ask about your clients, jobs, quotes and invoices, and find work that was never billed",
+    "date": "2026-09-25",
+    "url": "https://www.prnewswire.com/news-releases/jobber-launches-mcp-bringing-home-and-commercial-service-data-and-workflows-directly-into-chatgpt-and-claude-302890385.html"
+   },
+   "price": {
+    "free": "14-day free trial with the Plus plan’s features (not paid add-ons); no credit card",
+    "paid": "Core: $29 a month billed yearly, or $49 month to month, for 1 user. Jobber AI Chat and Voice are on every plan; the Receptionist is a $99-a-month add-on below Plus.",
+    "shown": "US dollars, before sales tax, even on the UK page",
+    "short": "14-day trial · from $29 a month",
+    "url": "https://www.getjobber.com/pricing/"
+   },
+   "goodFor": [
+    "Answering calls and texts while you’re on a job (Receptionist, US, Canada and UK)",
+    "Hands-free job notes and updates from site",
+    "Asking Jobber AI about your jobs and money"
+   ],
+   "watchFor": [
+    "Priced in US dollars, and the cost climbs as you add people",
+    "The custom report builder and Receptionist are only included on the top Plus plan"
+   ],
+   "staysYours": "Pricing the job, doing the work well and looking after your customers stay yours.",
+   "ourTake": "A polished, well-reviewed job app with AI throughout, from call answering to voice notes. Prices are in dollars, so UK firms should compare the full cost with local rivals.",
+   "review": {
+    "outlet": "TechRadar",
+    "title": "Jobber CRM review",
+    "date": "2026-06-02",
+    "url": "https://www.techradar.com/pro/software-services/jobber-crm-review",
+    "rating": "4/5",
+    "gist": "TechRadar finds Jobber quick to set up and easy to learn, with a useful client portal and an AI receptionist for catching leads. Costs rise fast as you add people, and reporting is basic."
+   }
+  },
+  {
+   "name": "Lattice",
+   "by": "Lattice",
+   "slug": "lattice",
+   "roles": [
+    "manager"
+   ],
+   "site": "https://lattice.com",
+   "latest": {
+    "what": "Tools like Asana, GitHub and Jira can now feed real work into AI-drafted reviews and self-updates, and the Slack app can read, draft and act on Lattice work",
+    "date": "2026-11-30",
+    "url": "https://lattice.com/blog/november-2026-product-updates"
+   },
+   "price": {
+    "free": "No free plan or trial; you can book a demo or take a free product tour",
+    "paid": "Performance: $10 a seat a month, billed yearly, with a $4,000 minimum a year. The AI Agent comes with every base product.",
+    "shown": "US dollars only, billed yearly",
+    "short": "Demo · from $10 a seat a month",
+    "url": "https://lattice.com/pricing"
+   },
+   "goodFor": [
+    "Drafting reviews from what people actually worked on",
+    "Handling 1:1s, feedback and goals in Slack",
+    "Spotting trends in engagement survey answers"
+   ],
+   "watchFor": [
+    "The $4,000 yearly minimum rules out very small teams",
+    "Linking work tools pulls activity into reviews; people choose what’s submitted, but explain it to your team first"
+   ],
+   "staysYours": "Knowing your people, and making the call on ratings, pay and growth, stays yours.",
+   "ourTake": "A thoughtful choice for growing companies that want reviews based on real work rather than memory. The yearly minimum means it suits teams big enough to reach it.",
+   "review": {
+    "outlet": "Fit Small Business",
+    "title": "4 Best Employee Engagement Software",
+    "date": "2025-03-20",
+    "url": "https://fitsmallbusiness.com/employee-engagement-tools/",
+    "rating": "4.4/5",
+    "gist": "Picks Lattice as the best engagement tool with performance reviews built in, with top marks for its features and reporting. It marks it down on price: no free trial and a $4,000 minimum a year."
+   }
+  },
+  {
+   "name": "Lightspeed",
+   "by": "Lightspeed",
+   "slug": "lightspeed",
+   "roles": [
+    "hospitality"
+   ],
+   "site": "https://www.lightspeedhq.com",
+   "latest": {
+    "what": "Lightspeed AI for restaurants can turn the charts it makes for you into live dashboard tiles and self-updating reports",
+    "date": "2026-10-22",
+    "url": "https://www.lightspeedhq.com/news/lightspeed-advances-its-connected-commerce-platform-to-help-merchants-run-smarter-and-capture-more-demand/"
+   },
+   "price": {
+    "free": "No free plan or trial on the Spanish page; you can book a live demo with an expert",
+    "paid": "Basic: €89 a month for your first till, with Lightspeed AI included. Extra tills are €49 each.",
+    "shown": "Spain, in euros, monthly; the page doesn’t say if IVA is included",
+    "short": "Demo · from €89 a month",
+    "url": "https://lightspeedhq.com/es/tpv/restaurant/precios"
+   },
+   "goodFor": [
+    "Asking which dishes earn the best margin",
+    "Live charts of sales that update through service",
+    "Running several venues from one back office"
+   ],
+   "watchFor": [
+    "No free trial, and add-ons and setup can push the total up",
+    "Its answers are only as good as your till data, so keep recipes and costs up to date"
+   ],
+   "staysYours": "Your menu, your prices and how you run the floor stay your call.",
+   "ourTake": "A solid till for sit-down restaurants and groups, now with an AI you can question about your numbers. It costs more than simpler tills, so it makes most sense once you have the volume.",
+   "review": {
+    "outlet": "NerdWallet",
+    "title": "Lightspeed Restaurant Review: Exceptional Reporting, but Expect to Pay for Add-Ons",
+    "date": "2026-10-15",
+    "url": "https://www.nerdwallet.com/business/software/reviews/lightspeed-restaurant-pos",
+    "rating": null,
+    "gist": "NerdWallet rates its reporting, recipe costing and multi-site tools highly, and sees it as best for sit-down and fine dining. Add-on fees and setup costs make the total hard to predict for small places."
+   }
+  },
+  {
+   "name": "MagicSchool",
+   "by": "MagicSchool",
+   "slug": "magicschool",
+   "roles": [
+    "teacher"
+   ],
+   "site": "https://www.magicschool.ai",
+   "latest": {
+    "what": "December update: share and co-teach quizzes, a new Printables tool, and free Level 1 and 2 teacher certifications in the MagicSchool Learning Academy",
+    "date": "2026-12-08",
+    "url": "https://www.magicschool.ai/blog-posts/whats-new-december-2026"
+   },
+   "price": {
+    "free": "Free for individual teachers: 80+ teacher tools, the Raina chatbot, quizzes and class writing feedback.",
+    "paid": "Plus, $8.33 a month billed yearly or $12.99 month to month: unlimited generations and history, and 50+ student tools.",
+    "shown": "US dollars, opened from Spain",
+    "short": "Free plan · Plus $8.33 a month",
+    "url": "https://www.magicschool.ai/pricing"
+   },
+   "goodFor": [
+    "First drafts of quizzes and lesson materials to adapt",
+    "Starting feedback on student writing, which you then shape",
+    "Printable activities with name and date lines, from a short description"
+   ],
+   "watchFor": [
+    "Unlimited generations need Plus, so heavy use on the free plan will hit limits.",
+    "AI-made materials can carry bias, mistakes or one-sided views, so check them before they reach students."
+   ],
+   "staysYours": "Knowing your students, and the judgement in every piece of feedback.",
+   "ourTake": "A wide toolbox that’s free to start, built with schools in mind. Read every output before it reaches a student, as you would a colleague’s draft.",
+   "review": {
+    "outlet": "Education Week",
+    "title": "‘I Don’t Get Burnt Out as Much:’ How These Teachers Use AI in Their Daily Work",
+    "date": "2025-02-14",
+    "url": "https://www.edweek.org/technology/i-dont-get-burnt-out-as-much-how-these-teachers-use-ai-in-their-daily-work/2025/02",
+    "rating": null,
+    "gist": "Teachers describe their everyday AI use. An AP English teacher drafts essay feedback with MagicSchool only after reading each essay herself and telling it what to cover, wary of trusting its output too much."
+   }
+  },
+  {
+   "name": "Midjourney",
+   "by": "Midjourney",
+   "slug": "midjourney",
+   "roles": [
+    "designer",
+    "creative"
+   ],
+   "site": "https://www.midjourney.com",
+   "latest": {
+    "what": "The edit model now applies style references and moodboards more strongly, and the alpha site has a new menu for changing an image’s style",
+    "date": "2026-11-17",
+    "url": "https://www.midjourney.com/updates"
+   },
+   "price": {
+    "free": "No free plan or trial on the website. A limited trial runs in the niji·journey phone app.",
+    "paid": "Basic, $10 a month or $96 a year, with about 3.3 hours of fast generation a month. Commercial use is allowed, but companies earning over $1 million a year need Pro or Mega.",
+    "shown": "US dollars, on Midjourney’s help page",
+    "short": "No free plan · from $10 a month",
+    "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
+   },
+   "goodFor": [
+    "Moodboards and visual directions for a pitch",
+    "Exploring a look with style references and your own style profile",
+    "Concept art and illustration ideas to brief from"
+   ],
+   "watchFor": [
+    "Images aren’t private on Basic or Standard. Stealth Mode, which hides them, is only on Pro and Mega.",
+    "It takes practice to prompt well, and it can wander from what you asked for."
+   ],
+   "staysYours": "The concept, the taste, and whether an image is right for the brand.",
+   "ourTake": "Still a favourite for exploring a look quickly, early in a project. There’s no free plan, and your images aren’t private unless you pay for Pro or Mega.",
+   "review": {
+    "outlet": "Tom’s Guide",
+    "title": "Midjourney isn’t the best AI image generator for most people — but it is the most fun",
+    "date": "2025-05-03",
+    "url": "https://www.tomsguide.com/ai/midjourney-isnt-the-best-ai-image-generator-for-most-people-but-it-is-the-most-fun",
+    "rating": null,
+    "gist": "The reviewer found it harder than ChatGPT for getting exactly what you ask for, but enjoyed how it takes creative risks and gives you lots of control over style. This was V7, before the V8 models."
+   }
+  },
+  {
+   "name": "Notion",
+   "by": "Notion",
+   "slug": "notion",
+   "roles": [
+    "admin",
+    "projects"
+   ],
+   "site": "https://www.notion.com",
+   "latest": {
+    "what": "Notion Notetaker: a built-in notetaker that transcribes calls on any video tool and writes summaries with action items",
+    "date": "2026-12-01",
+    "url": "https://www.notion.com/releases/2026-12-01"
+   },
+   "price": {
+    "free": "Free plan for individuals, with a limited trial of Notion AI",
+    "paid": "Business: €19.50 per seat a month, billed monthly, with monthly AI credits for each seat. Plus (€9.50) only includes a trial of Notion AI.",
+    "shown": "EU prices in euros, per seat, billed monthly (yearly saves up to 20%); no tax wording",
+    "short": "Free plan · AI from €19.50/seat",
+    "url": "https://www.notion.com/pricing"
+   },
+   "goodFor": [
+    "Meeting notes and action points, whatever tool you meet on",
+    "Finding something your team wrote down months ago",
+    "Agents that suggest edits to docs and trackers for you to approve"
+   ],
+   "watchFor": [
+    "Full AI starts on the Business plan, so the cost adds up per seat",
+    "Recording calls needs everyone’s consent; set the notetaker’s defaults before you start"
+   ],
+   "staysYours": "How you organise the work, and what you decide in the meeting, stays yours.",
+   "ourTake": "If your team already keeps its notes and plans in Notion, its AI can now take the meeting notes and help keep trackers up to date. On the Free and Plus plans you only get a trial of it.",
+   "review": {
+    "outlet": "Zapier",
+    "title": "The best AI productivity tools in 2026",
+    "date": "2025-12-01",
+    "url": "https://zapier.com/blog/best-ai-productivity-tools/",
+    "rating": null,
+    "gist": "Zapier picks Notion AI for knowledge work because it answers from your own workspace and points to its sources. It still reminds you to check the AI’s work yourself."
+   }
+  },
+  {
+   "name": "Otter.ai",
+   "by": "Otter.ai",
+   "slug": "otter",
+   "roles": [
+    "admin",
+    "manager"
+   ],
+   "site": "https://otter.ai",
+   "latest": {
+    "what": "13 more transcription languages, including German, Italian, Dutch and Portuguese, at no extra cost; following speakers who switch language mid-meeting is coming soon",
+    "date": "2026-11-10",
+    "url": "https://otter.ai/blog/otter-ai-announces-its-biggest-multilingual-leap-yet-27-new-languages-and-multilingual-capabilities"
+   },
+   "price": {
+    "free": "Basic: free, with 300 transcription minutes a month, up to 30 minutes per conversation and 20 AI chat questions a month",
+    "paid": "Pro: $16.99 per user a month, or $8.33 a month billed yearly",
+    "shown": "US dollars; the page we saw also showed a 50% offer for India-issued cards only",
+    "short": "Free plan · Pro from $8.33/mo",
+    "url": "https://otter.ai/pricing"
+   },
+   "goodFor": [
+    "Live notes from meetings and calls",
+    "Asking “what did we agree?” once the call is over",
+    "Transcribing recordings you upload"
+   ],
+   "watchFor": [
+    "It joins and records meetings, so tell everyone and get their OK first",
+    "It can stumble on technical words, so check names and numbers"
+   ],
+   "staysYours": "Listening well, and deciding what happens after the meeting, stays yours.",
+   "ourTake": "A long-standing, easy notetaker with a useful free plan for light use. Spanish was already supported, and the new languages make it handier for mixed European teams.",
+   "review": {
+    "outlet": "Zapier",
+    "title": "The 11 best AI meeting assistants in 2026",
+    "date": "2026-04-06",
+    "url": "https://zapier.com/blog/best-ai-meeting-assistant/",
+    "rating": null,
+    "gist": "Zapier names Otter its pick for asking questions about your meetings and likes how it handles uploaded recordings. It notes Otter struggles with technical language."
+   }
+  },
+  {
+   "name": "ServiceM8",
+   "by": "ServiceM8",
+   "slug": "servicem8",
+   "roles": [
+    "trades"
+   ],
+   "site": "https://www.servicem8.com/uk",
+   "latest": {
+    "what": "Office Agent drafts better quotes and invoices, reads your inbox and suggests actions, and turns reports into PDFs, all for you to approve",
+    "date": "2026-11",
+    "url": "https://www.servicem8.com/updates/office-agent-more-help-with-your-everyday-admin"
+   },
+   "price": {
+    "free": "Free plan for solo operators: 30 jobs a month and 10 AI uses a day. Paid plans have a 14-day free trial.",
+    "paid": "Starter: £25 a month for 50 jobs, with unlimited AI uses and Office Agent Standard included. Office Agent Pro is £29 extra.",
+    "shown": "UK, in pounds, VAT not included",
+    "short": "Free plan · from £25 a month",
+    "url": "https://www.servicem8.com/uk/pricing"
+   },
+   "goodFor": [
+    "Quotes and invoices drafted from the job card",
+    "Talking a job through with Office Agent on your phone",
+    "Answering business calls with the AI Phone Agent"
+   ],
+   "watchFor": [
+    "Office Agent Pro and ServiceM8 Phone cost extra each month",
+    "Best on iPhone; reviewers find the Android app more limited"
+   ],
+   "staysYours": "Your skill on the job, your prices and your word with customers stay yours.",
+   "ourTake": "Good value for small trade firms, with a real free plan and AI on every paid plan. Office Agent asks before it acts, which is the right way round.",
+   "review": {
+    "outlet": "ServiceMag",
+    "title": "ServiceM8 Review 2025: Pricing, Features, Pros & Cons for Contractors",
+    "date": "2026-04",
+    "url": "https://servicemag.org/software/servicem8",
+    "rating": "4.2/5",
+    "gist": "ServiceMag sees strong value for small, iPhone-based trade firms with one to ten technicians. Android support is limited, and some useful features sit on the dearer Premium plan."
+   }
+  },
+  {
+   "name": "Square",
+   "by": "Square",
+   "slug": "square",
+   "roles": [
+    "hospitality"
+   ],
+   "site": "https://squareup.com/gb/en",
+   "latest": {
+    "what": "Squaremates, a business agent that takes on multi-step jobs such as preparing supplier orders for you to check; for US sellers only so far",
+    "date": "2026-11-12",
+    "url": "https://squareup.com/us/en/press/introducing-squaremates"
+   },
+   "price": {
+    "free": "Free plan: £0 a month plus card fees (1.75% in person). Square AI is free for UK sellers.",
+    "paid": "Square for Restaurants Plus: £69 a month per location, with a 30-day free trial",
+    "shown": "UK, in pounds; the page doesn’t say if VAT is included in plan prices",
+    "short": "Free plan · Plus £69 a month",
+    "url": "https://squareup.com/gb/en/point-of-sale/restaurants/pricing"
+   },
+   "goodFor": [
+    "Asking how today’s sales compare, in everyday words",
+    "Seeing how weather and local events shape your trade",
+    "Charts you can pin to your dashboard"
+   ],
+   "watchFor": [
+    "Square AI launched in the UK in February 2026; we couldn’t confirm it in Spain",
+    "Card fees are where most of the cost sits"
+   ],
+   "staysYours": "Knowing your regulars, your menu and your neighbourhood stays yours.",
+   "ourTake": "A friendly till for cafés and small venues, and its AI assistant is free for UK sellers. The newest agent features reach the US first, so check what’s live where you trade.",
+   "review": {
+    "outlet": "Tech.co",
+    "title": "Square POS Review: Is This Free POS Right For You in 2026?",
+    "date": "2026-11-20",
+    "url": "https://tech.co/pos-system/square-pos-review",
+    "rating": null,
+    "gist": "Tech.co calls Square a strong choice for new and small businesses, thanks to its free plan and hospitality features. Rivals can beat it on card fees or on ease of setup for food businesses."
+   }
+  },
+  {
+   "name": "Xero",
+   "by": "Xero",
+   "slug": "xero",
+   "roles": [
+    "finance"
+   ],
+   "site": "https://www.xero.com/uk/",
+   "latest": {
+    "what": "Xero now works inside Claude and ChatGPT using live Xero data, and the ChatGPT plugin is powered by JAX, Xero’s AI assistant",
+    "date": "2026-09-16",
+    "url": "https://blog.xero.com/product-updates/claude-for-small-business-chatgpt-ai-integrations-launch/"
+   },
+   "price": {
+    "free": "No free plan. New customers can get the first month free, or 90% off for six months (offer terms apply).",
+    "paid": "Ignite, £18 a month before VAT, with smart document capture, VAT returns and 20 invoices. Xero’s JAX page lists all four plans.",
+    "shown": "UK, in pounds before VAT",
+    "short": "Month free · from £18 + VAT",
+    "url": "https://www.xero.com/uk/pricing-plans/"
+   },
+   "goodFor": [
+    "Pulling details from bills and receipts with smart document capture",
+    "Asking JAX about cash flow, or for help with invoices and quotes",
+    "Making Tax Digital: VAT returns now, and Income Tax final returns in beta"
+   ],
+   "watchFor": [
+    "On Ignite, auto-reconcile is an extra £3.50 a month, and you’re capped at 20 invoices and 10 bills.",
+    "Xero says 60% of transactions can reconcile with no human changes, but that’s its own figure, not an independent test."
+   ],
+   "staysYours": "The judgement on every number, and the advice you give clients.",
+   "ourTake": "A solid choice for UK small businesses and their bookkeepers, built around rules like Making Tax Digital. Let the AI handle capture and matching, and keep checking what it posts.",
+   "review": {
+    "outlet": "AccountingWEB",
+    "title": "Xero looks for lift-off with fixes, not fanfare",
+    "date": "2026-10-19",
+    "url": "https://www.accountingweb.co.uk/tech/accounting-software/xero-looks-for-lift-off-with-fixes-not-fanfare",
+    "rating": null,
+    "gist": "At Xero’s Bristol roadshow, long-requested fixes got top billing alongside new AI. Smart Document Capture and Auto Bank Reconciliation could save time, but the 60% hands-off figure is Xero’s own, and the event followed apologies over an influencer post and automated emails to clients."
+   }
+  },
+  {
+   "name": "Zendesk",
+   "by": "Zendesk",
+   "slug": "zendesk",
+   "roles": [
+    "support"
+   ],
+   "site": "https://www.zendesk.com",
+   "latest": {
+    "what": "Outcome AI Platform: Specialised AI Agents and a self-improving Zendesk are out now, with new unlimited-seat plans that charge by outcome",
+    "date": "2026-11-10",
+    "url": "https://www.zendesk.com/newsroom/articles/zendesk-upends-enterprise-service-with-outcomeai-platform-unlimited-seats/"
+   },
+   "price": {
+    "free": "14-day trial of Suite Professional, Copilot included",
+    "paid": "Suite Team: €55 per agent a month billed yearly, or €69 monthly, with AI agents and 5 automated resolutions per agent a month (extra ones €1.50 each)",
+    "shown": "Spain, in euros; the page doesn’t say if IVA is included",
+    "short": "14-day trial · from €55/agent",
+    "url": "https://www.zendesk.es/pricing/"
+   },
+   "goodFor": [
+    "Answering routine questions with AI agents",
+    "One shared view of email, chat and calls",
+    "Writing help and quick reports for agents (Professional)"
+   ],
+   "watchFor": [
+    "Only 5 automated resolutions per agent a month on Suite Team, then you pay per resolution",
+    "Built with bigger teams in mind, so it can feel heavy for a small shop"
+   ],
+   "staysYours": "Your judgement on the hard cases, and how you make customers feel, stays yours.",
+   "ourTake": "A mature help desk with AI agents built in and clear euro prices. It suits growing support teams more than a two-person shop.",
+   "review": {
+    "outlet": "Zapier",
+    "title": "Freshdesk vs. Zendesk: Which should you use? [2026]",
+    "date": "2026-02-02",
+    "url": "https://zapier.com/blog/zendesk-vs-freshdesk/",
+    "rating": null,
+    "gist": "Zapier sees Zendesk as the better fit for larger teams with complex support, with deeper AI including voice agents. Building agents takes more manual work, and AI costs rise as you grow."
    }
   }
  ]

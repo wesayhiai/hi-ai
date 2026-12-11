@@ -10,15 +10,16 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = fs.readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 const dash = html.match(/<div class="dash" id="dash">[\s\S]*?\n {2}<\/div>\n/)?.[0] ?? "";
 
-test("the dashboard has the step card, its links and the five tiles, in order", () => {
-  /** The owner asked for the field from version C and READ, LISTEN, WATCH and TRY containers, then latest tools. */
+test("the dashboard has the step card, its links and the six tiles, in order", () => {
+  /** The owner asked for the field from version C and READ, LISTEN, WATCH and TRY containers, then latest tools, then
+      "I'm a pro: keep me in the know" (10 Dec 2026). */
   assert.ok(dash, "no dashboard");
   assert.ok(dash.includes('<div class="steps" id="steps"'), "the step card is in the dashboard");
   assert.ok(dash.indexOf('class="dgo"') > dash.indexOf('id="steps"') && dash.indexOf('class="dgo"') < dash.indexOf('class="dt dread"'),
     "the page links sit under the step card");
-  const labels = [...dash.matchAll(/<p class="dk">(\w+)<\/p>/g)].map(m => m[1]);
-  assert.deepEqual(labels, ["Read", "Listen", "Watch", "Try", "Tools"]);
-  for (const id of ["dNews", "dPods", "dVids", "dPrompts", "dTools"]) assert.ok(dash.includes(`id="${id}"`), `#${id}`);
+  const labels = [...dash.matchAll(/<p class="dk">([^<]+)<\/p>/g)].map(m => m[1]);
+  assert.deepEqual(labels, ["Read", "Listen", "Watch", "Try", "Tools", "I’m a pro"]);
+  for (const id of ["dNews", "dPods", "dVids", "dPrompts", "dTools", "dPro"]) assert.ok(dash.includes(`id="${id}"`), `#${id}`);
 });
 
 test("the example chips are gone from the step card", () => {
@@ -29,14 +30,14 @@ test("the example chips are gone from the step card", () => {
 test("every tile and link lands on a section that's on the page", () => {
   /** A tile that links nowhere would be a dead end at the top of the page. */
   const targets = [...dash.matchAll(/<a (?:class="dmore" )?href="#([\w-]+)" data-go="\1">/g)].map(m => m[1]);
-  assert.deepEqual(targets, ["newsletter", "communities", "local", "pledge", "weekly", "listen", "learn", "try", "latest-tools"]);
+  assert.deepEqual(targets, ["newsletter", "communities", "local", "pledge", "weekly", "listen", "learn", "try", "latest-tools", "pro"]);
   for (const id of targets) assert.match(html, new RegExp(`<section [^>]*\\bid="${id}"`), `#${id} isn't a section`);
 });
 
 test("the full sections follow the tiles' order under the dashboard", () => {
   /** The column reads as the tiles do: This week, the podcasts, the videos, something to try, then the tools. */
   const at = id => html.indexOf(` id="${id}"`);
-  const order = ["weekly", "listen", "learn", "try", "latest-tools"].map(at);
+  const order = ["weekly", "listen", "learn", "try", "latest-tools", "pro"].map(at);
   assert.ok(order.every(i => i > 0), "a section is missing");
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.ok(at("dash") < at("newsletter") && at("newsletter") < order[0], "the weekly email sits between the dashboard and the column");
@@ -51,9 +52,10 @@ test("People like you is gone, and the weekly email takes its place", () => {
 });
 
 test("each news card has a photo in a box of fixed size", () => {
-  /** The owner: "the news should have the images". The photo's box is fixed, so the carousel doesn't grow as they load. */
+  /** The owner: "the news should have the images". The photo's box is fixed, so the carousel doesn't grow as they load.
+      A story with no photo of its own shows its kind of work's (cardImages, tests/images.test.mjs). */
   const main = fs.readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
-  assert.match(main, /<article class="dn">\$\{mediaHtml\(s\.images/);
+  assert.match(main, /<article class="dn">\$\{mediaHtml\(cardImages\(s, ROLES\)/);
   assert.match(css, /\.dn>\.media\{[^}]*\bheight:\d+px/);
   assert.match(css, /\.dtrack\{[^}]*\bmin-height:371px/, "the floor fits a card at its tallest: photo, three title lines, three so-what lines");
 });
@@ -66,7 +68,8 @@ test("the page is light only, even where a viewer asks for dark", () => {
 test("the dashboard's lists keep a fixed height", () => {
   /** Filled after the page loads, so each list reserves its space in the CSS: no jump at the top of the page. */
   for (const rule of [/\.dtrack\{[^}]*\bmin-height:\d+px/, /\.dn h3\{[^}]*-webkit-line-clamp:3/, /\.dn \.dso\{[^}]*-webkit-line-clamp:3/, /\.dlisten \.dl\{[^}]*\bheight:\d+px/,
-    /\.dwatch \.dl\{[^}]*\bheight:\d+px/, /\.dps\{display:grid\}/, /\.dtl\{[^}]*grid-template-rows:\d+px/, /\.dp\{grid-area:1\/1/]) {
+    /\.dwatch \.dl\{[^}]*\bheight:\d+px/, /\.dps\{display:grid\}/, /\.dtl\{[^}]*grid-template-rows:\d+px/, /\.dp\{grid-area:1\/1/,
+    /\.pml\{[^}]*grid-template-rows:\d+px/, /\.pmt\{[^}]*-webkit-line-clamp:4/, /\.dpfor\{[^}]*height:20px/]) {
     assert.match(css, rule);
   }
 });

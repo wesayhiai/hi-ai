@@ -13,11 +13,15 @@ import {
 import { MAX_SITUATION, cleanWelcome, readSituation, guessFromText, worldFor, feedFor } from "./plan/situation.js";
 import { unfold } from "./unfold.js";
 import { turnTo, turnKinds } from "./turn.js";
+import { PRO, proList, proCard, proMini, proId } from "./pro.js";
 import { deal, adHtml } from "./ads.js";
 import { adUrl, imgHtml, mediaHtml, fillSlots, toolIconHtml } from "./images.js";
 import { editionFor, editionForPlace, localFirst, placeLabel } from "./editions.js";
 import { hrefFor, pageOf, relativeHref } from "./pages.js";
-import { WORK, workHref, workTries, kitHtml } from "./work.js";
+import { WORK, workHref, workTries, kitHtml, roleTools } from "./work.js";
+import { forWork, cardImages } from "./match.js";
+import { mountYourApps, planCardHtml, appsHref } from "./yourapps.js";
+import { planNote } from "./plan/stack.js";
 import FEED from "./data/feed.json" with { type: "json" };
 import PODS from "./data/podcasts.json" with { type: "json" };
 import VIDEOS from "./data/videos.json" with { type: "json" };
@@ -61,6 +65,7 @@ const SIZES = {
   half: "(min-width: 1100px) 420px, (min-width: 600px) 50vw, 100vw",
   thumb: "88px",
   role: "(min-width: 1100px) 240px, 28vw",
+  kit: "(min-width: 1000px) 280px, (min-width: 600px) 45vw, 1px",
   dnews: "(min-width: 1000px) 420px, (min-width: 700px) 45vw, 90vw",
 };
 /* Placeholder tints for story pictures, in turn, while a story has no photo. */
@@ -166,12 +171,12 @@ function renderDPods() {
   if (!DASH) return;
   $("dPods").innerHTML = PODS.items.slice(0, 3).map(p => dRow(p.url, HEADPHONES, esc(p.title), `${esc(p.minutes)} min · ${esc(p.show)}`)).join("");
 }
-/* READ: every story this week, nearby ones first on an edition, then the ones for your world (nothing hidden). Each
-   card says what it means for you and links its source; "All this week's stories" goes to the full ones. */
+/* READ: every story this week, nearby ones first on an edition, then the ones for your work and your world, newest
+   first (src/match.js; nothing hidden). Each card says what it means for you and links its source; "All this week's
+   stories" goes to the full ones. */
 function renderDNews(w = "all") {
   if (!DASH) return;
-  const all = localFirst(ISSUE.stories, ED?.near);
-  const list = w === "all" ? all : [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))];
+  const list = localFirst(forWork(ISSUE.stories, tRole, w), ED?.near);
   const track = $("dNews");
   track.innerHTML = list.map(dnCard).join("");
   track.scrollLeft = 0;
@@ -179,7 +184,7 @@ function renderDNews(w = "all") {
 /* One story as a small card: its photo, what kind of story, where from, what it means for you and its source. */
 function dnCard(s, i) {
   const where = placeLabel(s.places), l = s.links[0];
-  return `<article class="dn">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</p>`
+  return `<article class="dn">${mediaHtml(cardImages(s, ROLES), { tone: STORY_TONES[i % 3], sizes: SIZES.dnews })}<p class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}${s.date ? `<span class="when">${esc(shortDate(s.date))}</span>` : ""}</p>`
     + `<h3>${esc(s.title)}</h3><p class="dso"><b>So what for you:</b> ${esc(s.soWhat)}</p>`
     + (l ? ext(l.url, `${esc(l.text)}<span class="vh">, opens in a new tab</span>`, "src") : "") + `</article>`;
 }
@@ -279,8 +284,8 @@ renderVideos();
    hidden), and the button opens the rest. The button's space is in the HTML from the start, so nothing jumps when
    the lists arrive. key: the list's id; its button is key + "More". */
 // Phones show fewer stories: each one is a tall card there.
-const CLIP = { stories: matchMedia("(max-width: 640px)").matches ? 3 : 5, pods: 4, feed: 4 };
-const CLIP_LABEL = { stories: n => `Show all ${n} stories`, pods: n => `Show all ${n} episodes`, feed: () => "Show the full list" };
+const CLIP = { stories: matchMedia("(max-width: 640px)").matches ? 3 : 5, pods: 4, feed: 4, proList: 8 };
+const CLIP_LABEL = { stories: n => `Show all ${n} stories`, pods: n => `Show all ${n} episodes`, feed: () => "Show the full list", proList: n => `Show all ${n}` };
 const clipOpen = new Set();
 function clip(key) {
   const list = $(key), btn = $(`${key}More`);
@@ -305,6 +310,34 @@ for (const key of Object.keys(CLIP)) {
   });
 }
 
+/* ---------- I'm a pro: keep me in the know ---------- */
+/* One "Did you know" per AI release in the apps each kind of work uses (src/data/pro.json, src/pro.js), newest first.
+   On the pro page, chips pick a kind of work (the one kept for this visit to start, else every kind) and the list
+   shows eight, then "Show all". A link to one item (#pro-<id>, from the dashboard) shows every kind and the whole
+   list, so it's always there to land on. On the dashboard, the tile shows six, the picked kind of work's first, each
+   going to its card on the pro page. A kind of work's page has its own items, made at build time (scripts/pages.mjs). */
+const keptWork = () => { try { const k = sessionStorage.getItem("hiaiWork"); return k && Object.hasOwn(WORK, k) ? k : ""; } catch { return ""; } };
+function renderProList() {
+  const f = val("pf", "all");
+  $("proList").innerHTML = proList().filter(i => f === "all" || i.roles.includes(f)).map(i => proCard(i)).join("");
+  clip("proList");
+}
+if ($("proList")) {
+  const aimed = PRO.items.some(i => `#${proId(i)}` === location.hash);
+  if (aimed) clipOpen.add("proList");
+  chips("prof", "pf", "radio", { all: "Every kind of work", ...Object.fromEntries(Object.entries(WORK).map(([k, w]) => [k, w.chip])) }, [aimed ? "all" : keptWork() || "all"]);
+  $("prof").addEventListener("change", () => { clipOpen.delete("proList"); renderProList(); });
+  $("proDate").textContent = longDate(PRO.checked);
+  renderProList();
+}
+/* The dashboard's tile, for role ("" for none): its items first, then the rest, newest first within each. */
+function renderDPro(role = "") {
+  if (!$("dPro")) return;
+  $("dPro").innerHTML = proList(role).slice(0, 6).map(i => proMini(i, $(proId(i)) ? `#${proId(i)}` : siteHref(proId(i)))).join("");
+  $("dProFor").textContent = role ? `${WORK[role].chip} first, then every other kind of work.` : "What’s new inside the apps you work in, from the makers’ own notes.";
+}
+renderDPro(keptWork());
+
 /* ---------- communities ---------- */
 /* Communities (communities.json): groups, meetups and learning networks that already exist. We link to them, we
    don't run them. They follow the visitor's place: groups there first, then online ones, then the rest, so nothing
@@ -322,7 +355,8 @@ const COMM_ICON = {
   trade: '<path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>',
 };
 const commIcon = k => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${COMM_ICON[k] || COMM_ICON.online}</g></svg>`;
-const shortDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`; };
+/** "2026-11-27" → "27 Nov 2026"; a month-only date ("2026-11", when the source gives no day) → "Nov 2026". */
+const shortDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d ? `${d} ` : ""}${MONTHS[m - 1].slice(0, 3)} ${y}`; };
 function commCard(c, i, lead) {
   const where = placeLabel(c.places) || "Online";
   const name = c.lang ? `<span lang="${esc(c.lang)}">${esc(c.name)}</span>` : esc(c.name);
@@ -373,6 +407,8 @@ function renderLocal() {
   if (d.euNote) h += `<p class="lnote">${esc(d.euNote)}</p>`;
   $("localOut").innerHTML = h;
 }
+/* The Your apps page's place follows the same guess until the visitor picks one there (src/yourapps.js). */
+let appsPlace = () => {};
 /* Change the place everywhere it shows. byVisitor: they picked it, so a later guess never overrides it. */
 function setPlace(v, byVisitor) {
   if (!Object.hasOwn(PLACES, v)) return;
@@ -382,6 +418,7 @@ function setPlace(v, byVisitor) {
   if ($("loc2")) $("loc2").value = v;
   renderLocal();
   renderComms();
+  appsPlace(v);
 }
 $("loc").addEventListener("change", () => setPlace($("loc").value, true));
 $("loc2")?.addEventListener("change", () => setPlace($("loc2").value, true));
@@ -432,7 +469,9 @@ function build() {
   p.tasks.forEach((t, i) => {
     h += `<article class="task"><header><h3>${i + 1}. ${esc(t.title)}</h3><span class="cost${t.own ? " have" : ""}">${t.own ? "Likely in your plan" : "Free tier"}</span></header>`
       + `<div class="split"><div class="me"><b>Your skills</b>${esc(t.craft)}</div><div class="ai"><b>AI support</b>${esc(t.ai)}</div></div>`
-      + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}${linkRow(t.own ? "Official page" : "Free to try", t.links)}</div></article>`;
+      + `<div class="tool"><b>${t.own ? "You already have: " : "Free way in: "}</b>${esc(t.tool)}${linkRow(t.own ? "Official page" : "Free to try", t.links)}</div>`
+      + (t.example ? `<div class="tpr"><b>Try this prompt</b><p class="pr" id="pp${i + 1}">${esc(t.example)}</p><p class="row"><button class="btn alt sm cp" type="button" data-src="pp${i + 1}">Copy</button><span class="ok" role="status"></span></p></div>` : "")
+      + `</article>`;
   });
   h += `<h2 class="ph">The skill to keep growing</h2><div class="tile keep"><h3>Your craft</h3><p>${esc(p.craft)} Do some of this by hand every week, even where AI could do it. That practice is what lets you judge AI’s work.</p></div>`;
   h += `<h2 class="ph">Guardrails</h2><div class="grid2">${p.guardrails.map(g => `<div class="tile"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>`
@@ -455,9 +494,12 @@ function build() {
     h += `<h2 class="ph">Help near you: ${esc(p.local.label)}</h2><p class="pnote">Official sources first. <a ${goAttrs("local")}>See all local links</a>.</p>`
       + `<div class="hg">${localPicks(p.local).map(x => ext(x.url, `<b>${esc(x.title)}</b><span>${esc(x.heading)}: ${esc(x.text)}</span>`)).join("")}</div>`;
   }
+  // The AI already in the apps they pay for, and the way to their full stack (src/yourapps.js).
+  const apps = planNote(a);
+  h += planCardHtml(apps, fromHere(appsHref(ED?.key)));
   h += `<div class="actions"><button class="btn" id="copy" type="button">Copy my plan</button><button class="btn alt" id="top" type="button">Change my answers</button><span class="ok" id="copied" role="status"></span></div>`;
   $("planbody").innerHTML = h;
-  planTxt = planText(p);
+  planTxt = planText(p) + (apps.text ? `\nYOUR APPS\n${apps.text}\n` : "");
   $("biz").className = `biz${a.audience === "owner" ? " on" : ""}`;
   $("copy").onclick = () => copyText(planTxt, $("copied"));
   $("top").onclick = () => openModal();
@@ -612,35 +654,44 @@ function renderIssue() {
   $("tryWeek").innerHTML = i.tryThisWeek.map(x => `<li>${esc(x)}</li>`).join("");
   $("issueDate").textContent = longDate(i.date);
 }
-/* The stories as cards, each with an image slot (stories.json "images"). The first one leads, across the column;
-   placeholder tints take turns so a page of them still has some rhythm. A story tagged with places says where it's
-   from, and on an edition the ones from nearby go first (src/editions.js). */
+/* The stories as cards, each with an image slot (stories.json "images", else its kind of work's photo: cardImages()
+   in src/match.js). The first one leads, across the column; placeholder tints take turns for a card that still has
+   no photo. A story tagged with places says where it's from, and on an edition the ones from nearby go first
+   (src/editions.js). */
 // The world the page is tailored to: the "Pick your world" chips where This week is on the page, else this (the
 // dashboard's READ carousel, set by tailor()).
-let world = "all";
+// The kind of work the page is tailored to (a key of work.json, "" for none): its own stories, reading and tools come
+// first everywhere. One kept from earlier in the visit (or this page's own) counts from the first render, so lists
+// don't reorder once the page has drawn them.
+let tRole = (() => {
+  const k = document.documentElement.dataset.kind;
+  if (k && Object.hasOwn(WORK, k)) return k;
+  try { const s = sessionStorage.getItem("hiaiWork"); return s && Object.hasOwn(WORK, s) ? s : ""; } catch { return ""; }
+})();
+let world = tRole ? WORK[tRole].world : "all";
 function renderStories() {
   const w = $("worldf") ? val("world", "all") : world;
   renderDNews(w);
   if (!$("stories")) return;
-  const list = localFirst(ISSUE.stories, ED?.near).filter(s => w === "all" || s.worlds.includes(w));
+  const list = localFirst(forWork(ISSUE.stories, tRole, w), ED?.near).filter(s => w === "all" || s.worlds.includes(w) || s.roles?.includes(tRole));
   $("stories").innerHTML = list.map((s, i) => {
     const where = placeLabel(s.places);
-    return `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(s.images, { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
-    + `<div class="body"><span class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
+    return `<article class="mcard story${i === 0 ? " lead" : ""}">${mediaHtml(cardImages(s, ROLES), { tone: STORY_TONES[i % 3], sizes: SIZES.half })}`
+    + `<div class="body"><span class="tys"><span class="ty">${esc(s.type)}</span>${where ? `<span class="where">${esc(where)}</span>` : ""}${s.date ? `<span class="when">${esc(shortDate(s.date))}</span>` : ""}</span><h3>${esc(s.title)}</h3><p>${esc(s.story)}</p>`
     + `<div class="so"><b>So what for you:</b> ${esc(s.soWhat)}</div><p class="keep2"><b>Keep in mind:</b> ${esc(s.keepInMind)}</p>`
     + `<p class="srcs">${s.links.map(x => ext(x.url, esc(x.text), "src")).join("")}</p></div></article>`;
   }).join("") || '<p class="empty">Nothing for this world this week.</p>';
   clip("stories");
 }
-/* The reading list as compact cards with a square thumbnail (feed.json "images"), tinted by topic. Each source line
-   already says where it's from; on an edition, nearby items go first. */
+/* The reading list as compact cards with a square thumbnail (feed.json "images", else its kind of work's photo), tinted
+   by topic. Each source line already says where it's from; on an edition, nearby items go first. */
 const FEED_TONES = { design: "sun", business: "human", skills: "blue" };
 function renderFeed() {
   if (!$("feed")) return;
   const f = val("nf", "all");
-  $("feed").innerHTML = localFirst(FEED.items, ED?.near).filter(n => f === "all" || n.tags.includes(f)).map(n =>
+  $("feed").innerHTML = localFirst(forWork(FEED.items, tRole), ED?.near).filter(n => f === "all" || n.tags.includes(f) || n.roles?.includes(tRole)).map(n =>
     ext(n.url, `<span class="txt"><span class="dt">${esc(n.label)}</span><b>${esc(n.title)}</b><span class="gist">${esc(n.summary)}</span><em>${esc(n.source)}</em></span>`
-      + mediaHtml(n.images, { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
+      + mediaHtml(cardImages(n, ROLES), { ratio: "1x1", tone: FEED_TONES[n.tags[0]] || "blue", sizes: SIZES.thumb, cls: "thumb" }), "lk"),
   ).join("");
   clip("feed");
 }
@@ -671,10 +722,10 @@ renderPods();
 const toolId = t => `review-${t.slug}`;
 const siteOf = url => new URL(url).hostname.replace(/^www\./, "");
 const bullets = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-function toolCard(t) {
+function toolCard(t, withId = true) {
   const r = t.review;
-  return `<article class="tc" id="${toolId(t)}">
-    <h3>${toolIconHtml(t.slug, 32)}<span>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></span></h3>
+  return `<article class="tc"${withId ? ` id="${toolId(t)}"` : ""}>
+    <h4>${toolIconHtml(t.slug, 32)}<span>${esc(t.name)} <span class="dby">from ${esc(t.by)}</span></span></h4>
     <p class="tnew"><b>New:</b> ${esc(t.latest.what)}. ${ext(t.latest.url, `Announced ${esc(shortDate(t.latest.date))}<span class="vh"> by ${esc(t.by)}, opens in a new tab</span>`, "src")}</p>
     <dl class="tprice"><div><dt>Free</dt><dd>${esc(t.price.free)}</dd></div><div><dt>Paid from</dt><dd>${esc(t.price.paid)}</dd></div></dl>
     <p class="tps">${ext(t.price.url, `Prices on ${esc(siteOf(t.price.url))}<span class="vh">, opens in a new tab</span>`, "src")}, as shown in ${esc(t.price.shown)}</p>
@@ -685,12 +736,27 @@ function toolCard(t) {
     + `<p>${esc(r.gist)}</p>${ext(r.url, `Read the review<span class="vh"> of ${esc(t.name)}</span> on ${esc(r.outlet)}<span class="vh">, opens in a new tab</span>`, "src")}</div>
   </article>`;
 }
+// The assistants anyone can use (tools.json entries with no "roles"), and the groups of tools made for each kind of
+// work, in the chips' order: a tool made for two kinds of work shows in both, with its id (the review's address) on
+// the first. The picked kind of work's group comes first, before the assistants.
+const GENERAL = TOOLS.tools.filter(t => !t.roles?.length);
+function toolGroups(role) {
+  const kinds = Object.keys(WORK).filter(k => roleTools(k).length);
+  const groups = kinds.map(k => ({ key: k, title: `For ${WORK[k].chip.toLowerCase()}`, tools: roleTools(k) }));
+  const all = { key: "", title: "The assistants anyone can use", tools: GENERAL };
+  const mine = groups.find(g => g.key === role);
+  return mine ? [mine, all, ...groups.filter(g => g !== mine)] : [all, ...groups];
+}
 function renderTools() {
   if ($("toolsList")) {
-    $("toolsList").innerHTML = TOOLS.tools.map(toolCard).join("");
+    const seen = new Set();
+    $("toolsList").innerHTML = toolGroups(tRole).map(g => `<div class="tgroup"><div class="tgh"><h3>${esc(g.title)}</h3>`
+      + (g.key ? `<a href="${esc(fromHere(workHref(g.key, ED?.key)))}">Everything for ${esc(WORK[g.key].chip.toLowerCase())}</a>` : "") + `</div>`
+      + `<div class="tgrid">${g.tools.map(t => toolCard(t, !seen.has(t.slug) && seen.add(t.slug))).join("")}</div></div>`).join("");
     $("toolsDate").textContent = longDate(TOOLS.checked);
   }
-  if (DASH) $("dTools").innerHTML = TOOLS.tools.map(t => `<a class="tm" ${goAttrs(toolId(t))}>`
+  // The dashboard's strip: six, the picked kind of work's own first, then the assistants.
+  if (DASH) $("dTools").innerHTML = [...(tRole ? roleTools(tRole) : []), ...GENERAL].slice(0, 6).map(t => `<a class="tm" ${goAttrs(toolId(t))}>`
     + `<span class="tmh">${toolIconHtml(t.slug, 24)}<b>${esc(t.name)}</b></span><span class="tmby">${esc(t.by)}</span><span class="tmnew">${esc(t.latest.what)}</span><span class="tmp">${esc(t.price.short)}</span></a>`).join("");
 }
 renderTools();
@@ -752,9 +818,17 @@ function setAnswers(a, only) {
   for (const k of new Set(only)) set[k]?.();
 }
 
+/* The broad world for some answers: the kind of work's own (work.json "world"), unless they're starting out or run
+   the business, which have worlds of their own; no kind of work falls back to worldFor(). One answer for the home
+   page and the work pages. */
+const worldOf = a => (a.audience === "early" || a.audience === "owner" || !Object.hasOwn(WORK, a.role) ? worldFor(a) : WORK[a.role].world);
+
 /* Pick the "This week" world and the reading-list filter that fit this plan, wherever they are on this page. */
 function tailor(a) {
-  world = worldFor(a);
+  const was = tRole;
+  tRole = Object.hasOwn(WORK, a.role) ? a.role : "";
+  world = worldOf(a);
+  if (tRole !== was) renderTools();
   const w = $(`world-${world}`);
   if (w) w.checked = true;
   renderStories();
@@ -780,10 +854,10 @@ function showReply(a, known, welcome, lang) {
   for (const k of a.timeSinks) bits.push(OPTIONS.timeSinks[k]);
   $("picked").innerHTML = bits.map(b => `<span>${esc(b)}</span>`).join("");
   $("picked").parentNode.hidden = !bits.length;
-  const w = worldFor(a), f = feedFor(a);
+  const w = worldOf(a), f = feedFor(a), r = Object.hasOwn(WORK, a.role) ? WORK[a.role].chip : "";
   const links = [
     ["plan", "Your plan"],
-    ["weekly", w === "all" ? "This week in AI" : `This week: ${ISSUE.worlds[w]}`],
+    ["weekly", r ? `This week: ${r}` : w === "all" ? "This week in AI" : `This week: ${ISSUE.worlds[w]}`],
     ["news", f === "all" ? "More to read" : `Reading: ${FEED.filters[f]}`],
     ["local", place === "other" ? "Help near you" : `Help near you: ${PLACES[place]}`],
   ];
@@ -953,7 +1027,8 @@ function showWork(role, open = false) {
   turnTo(work); // the headline stops on it: "Your design skills," (src/turn.js)
   const kit = $("kit");
   if (kit && work && open) {
-    kit.innerHTML = kitHtml(work, fromHere(workHref(work, ED?.key)));
+    kit.innerHTML = kitHtml(work, fromHere(workHref(work, ED?.key)), { photo: imgHtml(ROLES[work].images?.[0], SIZES.kit), to: siteHref });
+    fillIcons(kit);
     kit.hidden = false;
   } else if (kit && !work) kit.hidden = true;
   if ($("workNote")) {
@@ -961,6 +1036,7 @@ function showWork(role, open = false) {
       : `${WORK[work].chip}: stories, prompts and reading for your work come first.`;
   }
   renderDTry(work);
+  renderDPro(work);
   try {
     if (work) sessionStorage.setItem(WORK_KEY, work);
     else sessionStorage.removeItem(WORK_KEY);
@@ -975,10 +1051,12 @@ function pickWork(role, open = false) {
 }
 document.querySelectorAll("[data-work]").forEach(b => b.addEventListener("click", () => pickWork(b.dataset.work === work ? "" : b.dataset.work, true)));
 
-/* A kind of work's page (/for/creative/…): this week's stories with the ones for that work first, four of them. */
+/* A kind of work's page (/for/creative/…): the stories for that work first, newest first, then its world's; all of
+   its own (up to six), and never fewer than four. */
 function renderWorkNews(role) {
-  const w = WORK[role].world, all = localFirst(ISSUE.stories, ED?.near);
-  $("wNews").innerHTML = [...all.filter(s => s.worlds.includes(w)), ...all.filter(s => !s.worlds.includes(w))].slice(0, 4).map(dnCard).join("");
+  const list = localFirst(forWork(ISSUE.stories, role, WORK[role].world), ED?.near);
+  const own = list.filter(s => s.roles?.includes(role)).length;
+  $("wNews").innerHTML = list.slice(0, Math.min(6, Math.max(4, own))).map(dnCard).join("");
 }
 // On one, that work is the visitor's for the rest of the visit, so the home page and the other pages follow it.
 const PAGE_WORK = document.documentElement.dataset.kind;
@@ -986,8 +1064,11 @@ if (PAGE_WORK && Object.hasOwn(WORK, PAGE_WORK)) {
   showWork(PAGE_WORK);
   renderWorkNews(PAGE_WORK);
 }
-// Each tool's own icon where we have one; the spark stays for the rest (src/work.js).
-document.querySelectorAll(".wti[data-icon]").forEach(s => { const h = toolIconHtml(s.dataset.icon, 28); if (h) s.innerHTML = h; });
+/* Each tool's own icon where we have one; the spark stays for the rest (src/work.js). */
+function fillIcons(root = document) {
+  root.querySelectorAll(".wti[data-icon]").forEach(s => { const h = toolIconHtml(s.dataset.icon, 28); if (h) s.innerHTML = h; });
+}
+fillIcons();
 
 /* ---------- the question sheet and the nudge ---------- */
 let lastFocus = null;
@@ -1090,12 +1171,16 @@ function offerEdition(where) {
 $("edNo").onclick = hideEdition;
 $("edGo").addEventListener("click", hideEdition);
 
-document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", () => {
-  copyText($(b.getAttribute("data-src")).textContent, b.parentNode.querySelector(".ok"));
-}));
+// Every Copy button copies the text of the element it names, including ones put on the page later (the plan's prompts,
+// the quick start's), so one listener on the page serves them all.
+document.addEventListener("click", e => {
+  const b = e.target.closest?.(".cp");
+  if (b && $(b.getAttribute("data-src"))) copyText($(b.getAttribute("data-src")).textContent, b.parentNode.querySelector(".ok"));
+});
 
 /* ---------- images, ads and the weekly email ---------- */
-fillSlots(SECTION_IMAGES);
+// The sections' pictures, and each kind of work's photo on its page (roles.json "images", slot data-img="role-<key>").
+fillSlots({ ...SECTION_IMAGES, ...Object.fromEntries(Object.entries(ROLES).map(([k, r]) => [`role-${k}`, r])) });
 
 /* Today as "YYYY-MM-DD" in the visitor's time zone, for ads' from and until dates. */
 function today() {
@@ -1132,6 +1217,8 @@ $("nlEmail").addEventListener("keydown", e => { if (e.key === "Enter") { e.preve
 
 // A kind of work picked earlier in the visit, on this page or another.
 try { const saved = sessionStorage.getItem(WORK_KEY); if (saved) pickWork(saved); } catch { /* private mode: nothing kept */ }
+// The Your apps page, if this is it: its stack starts from the kind of work picked earlier and the place we have.
+appsPlace = mountYourApps({ work: tRole, place, showUnset: __SHOW_UNSET__ });
 build();
 updateCount();
 pointLinks();

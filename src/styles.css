@@ -162,6 +162,19 @@ a.kgo{background:var(--ink);border-color:var(--ink);color:#C9C9D2;text-decoratio
 a.kgo>b{padding:0;font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--paper)}
 a.kgo:hover{transform:translateY(-2px)}
 .kgoa{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#121218;background:var(--hi);border-radius:99px;padding:8px 14px}
+/* The quick start's ready prompt (roles.json "example"): five lines of it, Copy takes the whole; the tools made for the
+   work under the watch-out; and the work's photo on top of the way to its page. */
+.kpr{font-size:13px;line-height:1.5;color:var(--ink);background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:9px 11px;margin-top:2px}
+.kpr span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.kc .row{display:flex;align-items:center;gap:10px;margin-top:auto}
+.kth{margin-top:auto;padding-top:6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.ktools{display:flex;flex-wrap:wrap;gap:6px}
+.ktools a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--edge-line);border-radius:99px;padding:3px 10px 3px 4px}
+.ktools a:hover{border-color:var(--ink)}
+.ktools .wti,.ktools .wti img,.ktools .wti svg{width:20px;height:20px}
+.kph{align-self:stretch;margin:-14px -16px 4px;border-radius:var(--r) var(--r) 0 0}
+/* The kit's photo strip is too short for a credit; the same photo shows large, credited, on the work's own page. */
+.kph .credit{display:none}
 @media (max-width:999.98px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599.98px){
   .kit{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -172,6 +185,7 @@ a.kgo:hover{transform:translateY(-2px)}
   a.kgo>b{font-size:17px}
   a.kgo>p{display:none}
   .kgoa{margin:0;flex:none}
+  a.kgo .kph{display:none} /* a.kgo: .media's own display would win over a lone .kph */
 }
 
 /* The hero mark: the split circle ("hi" on lime over "ai" on violet, as in the footer), with HUMAN INTELLIGENCE over the
@@ -259,6 +273,28 @@ a.kgo:hover{transform:translateY(-2px)}
    differently once Figtree arrives ("Your creative skills, supported by AI." did at 1440px). */
 .wland h1 mark{display:block}
 .wtasks .task:last-child{margin-bottom:0}
+/* A week in this work (work.json "week"): three moments, side by side on wide screens. */
+.wweek{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wweek li{display:flex;flex-direction:column;gap:4px;background:var(--hi-soft);border:1px solid var(--hi-line);border-radius:var(--r);padding:14px 16px;font-size:15.5px;line-height:1.4;color:var(--ink)}
+.wweek b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:699.98px){.wweek{grid-template-columns:minmax(0,1fr)}}
+/* "Updated …" under a section's heading, from the data. */
+.upd{margin:-12px 0 16px;font-size:14px;font-weight:600;color:var(--muted)}
+/* How others in this work use it (work.json "others"): real, sourced examples. */
+.wothers{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start}
+.wo{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.wo h3{font-size:18px;line-height:1.25}
+.wo p{font-size:15px}
+.wo .keep2{color:var(--muted)}
+.wo .srcs a{font-weight:600;font-size:14.5px}
+/* The work's photo beside the landing's heading, with the split circle on its corner. Phones: under the heading, and
+   the circle back in the card's corner. */
+.wpic{position:relative;width:min(400px,36vw);margin:4px 18px 18px 0}
+.wpic .media{border-radius:var(--r)}
+.wpic .landmk{position:absolute;left:-30px;bottom:-22px}
+.wpic .credit{max-width:calc(100% - 96px)} /* clear of the hi×ai mark on the photo's corner */
+.wpic .landmk svg{width:104px;height:104px}
+@media (max-width:679.98px){.wpic{position:static;width:auto;margin:4px 0 0}.wpic .landmk{left:auto;bottom:auto;top:18px;right:16px}.wpic .landmk svg{width:60px;height:60px}.wpic .credit{max-width:calc(100% - 16px)}}
 /* Creative's crafts (design, art direction, copywriting…): small cards, three across on wide screens, each with its two
    halves stacked. */
 .wcrafts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
@@ -277,6 +313,9 @@ a.kgo:hover{transform:translateY(-2px)}
 .wt .wtl{margin-top:auto;font-size:14.5px}
 .wt .wtl a{font-weight:600}
 .wt.wfree{background:var(--hi-soft);border-color:var(--hi-line)}
+/* A tool made for this work (tools.json "roles"): its price under what it's good for. */
+.wt .wtp{font-size:14px;font-weight:700;color:var(--ink)}
+.wt .dby{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted)}
 /* Four stories: two by two where there's room, else one under another. */
 .wnews{display:grid;gap:14px}
 @container (min-width:520px){.wnews{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -558,10 +597,15 @@ a.kgo:hover{transform:translateY(-2px)}
    The promise that nothing is sponsored, then a card per tool (src/data/tools.json): what's new, the price, good for
    and watch for side by side, what stays yours, our take, and the independent review in its own box. */
 .indep{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 3px 0 var(--ink);padding:14px 18px;margin:-6px 0 18px;font-size:15.5px;max-width:52em}
+/* The tools page in groups: the assistants anyone can use, then the tools made for each kind of work. */
+.tgroups{display:grid;gap:30px}
+.tgh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+.tgh h3{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.015em}
+.tgh a{font-weight:600;font-size:15px}
 .tgrid{display:grid;gap:14px}
 @container (min-width:640px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tc{position:relative;container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:84px}
-.tc h3{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.015em}
+.tc h4{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.015em}
 /* The maker's own icon beside the name: a fixed box, so the heading doesn't move when it loads. */
 .tc .ticon{flex:none;width:32px;height:32px;object-fit:contain}
 .tc .dby{font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
@@ -585,6 +629,61 @@ a.kgo:hover{transform:translateY(-2px)}
 .tfoot{margin-top:14px;font-size:14.5px;color:var(--muted)}
 .foot .indep{max-width:60em}
 .foot .indep b{color:var(--on-band)}
+
+/* ---------- I'm a pro: keep me in the know (10 Dec 2026) ----------
+   One "Did you know" per AI release in the apps each kind of work uses (src/data/pro.json, src/pro.js). Every sort is
+   AI's, so all three are violet, never lime: a soft violet pill for a new feature, an outlined one for a smart
+   connection, a solid one for an agent. The dashboard tile (.dpro) runs across like TOOLS: a row to swipe on phones,
+   three in a row from 700px, each card a fixed size with clamped lines, so nothing moves as it fills. The pro page and
+   each kind of work's page show the cards in full, two across where there's room. */
+.prok{display:inline-flex;align-items:center;gap:5px;flex:none;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:16px;border-radius:99px;padding:3px 9px 3px 7px;white-space:nowrap}
+.prok svg{flex:none;width:14px;height:14px}
+.prok.k-release{background:var(--ai-soft);color:var(--ai-ink)}
+.prok.k-connection{background:var(--card);color:var(--ai-ink);box-shadow:0 0 0 1.5px var(--ai-ink) inset}
+.prok.k-agent{background:var(--ai-ink);color:#fff}
+@media (min-width:700px){.dpro{grid-column:1/-1}}
+.dpfor{font-size:14px;line-height:20px;height:20px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pml{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:min(78%,280px);grid-template-rows:140px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-padding:0 20px}
+.pml::-webkit-scrollbar{display:none}
+@media (min-width:700px){
+  .pml{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
+  .pml>.pm:nth-child(n+4){display:none}
+}
+.pm{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;color:var(--ink);text-decoration:none}
+.pm:hover{border-color:var(--ink)}
+.pm:hover .pmt{color:var(--ai-ink)}
+.pmh{display:flex;align-items:center;justify-content:space-between;gap:8px;height:22px;min-width:0}
+.pmd{font-size:13px;line-height:17px;color:var(--muted);white-space:nowrap}
+.pmt{font-weight:700;font-size:15.5px;line-height:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+/* The pro page: the three sorts, the chips for each kind of work, then the cards. */
+.pro3{display:grid;gap:10px;margin-bottom:18px}
+@container (min-width:600px){.pro3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pro3>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.pro3 p{font-size:14.5px;line-height:1.45}
+#prof{margin-bottom:18px}
+.progrid{display:grid;gap:14px;align-items:start}
+@container (min-width:640px){.progrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proc{container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:84px}
+.proc:target{box-shadow:0 0 0 3px var(--ai)}
+.prom{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--muted)}
+.prod{font-weight:600;color:var(--ink)}
+.proc h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.proc p,.proc dd{font-size:15px}
+.prodl{display:grid;gap:8px;margin:0}
+@container (min-width:420px){.prodl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prodl>div{background:var(--paper);border-radius:var(--r-sm);padding:9px 12px}
+.prodl dt{font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prodl dd{margin:2px 0 0;line-height:1.45}
+.proc .keep2{color:var(--ink)}
+.proterm{font-size:14px!important;color:var(--muted);border-left:3px solid var(--ai-soft);padding-left:10px}
+.proterm b{color:var(--ink)}
+.prosrc{margin-top:auto}
+.prosrc .src{font-weight:600;font-size:14.5px}
+.pro .indep{margin:18px 0 0}
+/* On a kind of work's page: "I'm a pro" and the key to the three sorts, over its own cards. */
+.prolab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 14px}
+.prot{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:#121218;background:var(--hi);border-radius:6px;padding:4px 9px 3px;box-shadow:0 0 0 1.5px #121218 inset}
+.prokinds{display:flex;flex-wrap:wrap;gap:6px}
 
 /* ---------- From zero to confident, on video (8 Dec 2026) ----------
    A wide card for the basics, then one card per assistant (src/data/videos.json). The note under the heading
@@ -644,6 +743,11 @@ a.kgo:hover{transform:translateY(-2px)}
 .tool{padding:14px 22px;font-size:15px;border-top:1px solid var(--line)}
 .tool b{font-weight:600}
 .tool .tlinks{display:block;margin-top:6px;color:var(--muted)}.tool .tlinks a{font-weight:600}
+/* A plan task's ready prompt, under its tool. */
+.tpr{padding:14px 22px 16px;border-top:1px solid var(--line);font-size:15px}
+.tpr>b{display:block;font-weight:600;margin-bottom:8px}
+.tpr .pr{white-space:pre-wrap;font-size:13.5px;line-height:1.55;background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:11px 13px}
+.tpr .row{display:flex;align-items:center;gap:10px;margin-top:10px}
 .tile .glink{margin-top:10px;font-size:15px}.tile .glink a{font-weight:600}
 @media (max-width:560px){.split{grid-template-columns:1fr}.task header{flex-direction:column}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -1200,9 +1304,84 @@ select{width:100%;max-width:420px;padding:11px 12px;border:1.5px solid var(--lin
 @media (max-width:359px){.mark .edn{font-size:10px;padding:3px 7px 2px;letter-spacing:.03em}.mark{gap:9px}}
 .tys{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .where{display:inline-block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--hi);color:#121218;border-radius:99px;padding:3px 9px 2px;box-shadow:0 0 0 1.5px #121218 inset}
+/* A story's date beside its type: quiet, so the type and place lead. */
+.when{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.2}
 .foot .eds{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
 .foot .eds span{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--band-muted);padding-top:1px}
 .foot .eds a{color:var(--on-band);text-decoration:none}
 .foot .eds a:hover{color:var(--ai-ink)}
 .foot .eds a[aria-current]{text-decoration:underline;text-decoration-color:var(--ai);text-decoration-thickness:2px;text-underline-offset:4px}
 .nudge a.btn{display:inline-block;text-decoration:none}
+
+/* The Your apps page (/your-apps/, src/yourapps.js) and its card at the end of every plan. The questions are in the
+   page from the build; the stack under them is filled as people answer. AI already inside their apps is violet (AI),
+   what stays theirs is lime (human), as everywhere else. */
+.yaform{padding:6px 24px 24px}
+.yasel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;max-width:560px}
+.yasel label{font-size:15px;font-weight:600;color:var(--muted)}
+@media (max-width:560px){.yasel{grid-template-columns:minmax(0,1fr);gap:6px}.yasel select+label{margin-top:8px}}
+.yagrp+.yagrp{margin-top:16px}
+.yagn{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.yaapps{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.yaapp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:4px 7px 4px 4px}
+.yaapp:has(.yaon input:checked){border-color:var(--ink)}
+.yaon{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:7px 8px;font-size:15.5px;font-weight:600;line-height:1.25;cursor:pointer}
+.yaon input,.yapay input{appearance:none;flex:none;display:grid;place-items:center;margin:0;background:var(--card);border:1.5px solid var(--edge-line);cursor:pointer}
+.yaon input{width:20px;height:20px;border-radius:5px}
+.yapay input{width:16px;height:16px;border-radius:4px}
+.yaon input:checked,.yapay input:checked{background:var(--ink);border-color:var(--ink)}
+.yaon input:checked::after,.yapay input:checked::after{content:"";width:9px;height:5px;border:2.5px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.yapay input:checked::after{width:7px;height:4px;border-width:2px}
+.yaon input:focus-visible,.yapay input:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.yapay{flex:none;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;line-height:1.2;background:var(--hi-soft);border:1px solid var(--hi-line);border-radius:99px;padding:6px 11px 6px 7px;cursor:pointer}
+.yapay.yaonly{background:none;border-color:transparent;color:var(--muted);font-weight:500;cursor:default}
+/* "I pay for it" is there once its app is ticked; the space is kept, so nothing moves. */
+.yaapp:not(:has(.yaon input:checked)) .yapay{visibility:hidden}
+.yacard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
+.yahead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.yahead h3{font-size:clamp(21px,2.6vw,26px)}
+.yalv{font-size:13.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:99px;padding:5px 12px}
+.yatold{font-size:15px;color:var(--muted)}
+.yaopen{font-size:17.5px;font-weight:600;line-height:1.45}
+.yayours{background:var(--hi-soft);border-left:4px solid var(--hi-line);border-radius:var(--r-sm);padding:12px 14px;font-size:15.5px}
+.yayours b,.yamoment small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.yaalready{background:var(--ai-soft);border:1px solid #D9D0FF;border-radius:var(--r);padding:18px}
+.yatag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--on-ai);background:var(--ai);border-radius:99px;padding:6px 11px 5px;margin-bottom:10px}
+.yaalready h4,.yacol h4,.yapair h4{font-size:17px;line-height:1.3;margin-bottom:10px}
+.yacol h4 small{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.yatiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));align-items:start}
+.yat{display:grid;gap:6px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.yacol .yat+.yat{margin-top:10px}
+.yat p{font-size:14.5px;line-height:1.45}
+.yat .yain{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ai-ink)}
+.yast{display:inline-block;margin-left:6px;font-size:11.5px;letter-spacing:.04em;color:var(--ai-ink);border:1px solid var(--ai-ink);border-radius:99px;padding:1px 8px}
+.yat .yanm{font-size:17px;font-weight:800;line-height:1.25}
+.yawho,.yakm{color:var(--muted)}
+.yawho b,.yakm b{color:var(--ink);font-weight:600}
+.yaso,.yat .yaso{font-size:13.5px;color:var(--muted)}
+.yaso a{font-weight:600}
+.yanc{margin-top:12px;font-size:14.5px;background:var(--card);border:1px dashed var(--edge-line);border-radius:var(--r-sm);padding:12px 14px}
+.yanc ul{margin:6px 0 0;padding-left:18px}
+.yalayers{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.yacol{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--paper)}
+.yacol.yapaid{background:var(--card);border-style:dashed;border-color:var(--edge-line)}
+.yacard .none{font-size:15px;color:var(--muted)}
+.yapair{display:grid;gap:16px 26px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.yapair ul,.yapair ol{margin:0;padding-left:20px;font-size:15px}
+.yapair li{margin:5px 0}
+.yapair .yakm{display:block;font-size:14px}
+.yacost b{font-size:30px;font-weight:800;line-height:1;margin-right:6px}
+.yanote{font-size:14px;color:var(--muted)}
+.yawords{font-size:15px;border-top:1px dashed var(--line);padding-top:14px}
+.yamoment{font-size:17px;font-weight:600}
+.yafine{font-size:13.5px;color:var(--muted)}
+@media (max-width:700px){.yalayers,.yapair{grid-template-columns:minmax(0,1fr)}.yacard{padding:18px 16px}.yaform{padding:4px 16px 18px}}
+.yaoffer{margin-top:16px;background:var(--card);border:1.5px dashed var(--ink);border-radius:var(--r-lg);padding:20px 22px;display:grid;gap:10px;justify-items:start}
+.yafee{font-size:24px;font-weight:800}
+.yafee small{font-size:14px;font-weight:600;color:var(--muted)}
+.yaoffer .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.yasmall{font-size:13.5px;color:var(--muted)}
+.yaplan .yachips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.yachips li{background:var(--ai-soft);border-radius:99px;padding:6px 12px;font-size:14.5px}
+.yachips span{color:var(--muted);font-size:13px}
+.yaplan .yanote{margin-top:10px}

@@ -19,10 +19,15 @@ const CHANGES = [
   [`'SAY HI AI: PLAN FOR A '`, `'HI AI: PLAN FOR A '`],
   // 8 Dec 2026: Design became Creative, covering design, art direction, copywriting and more (the owner: "add
   // creative and then specify more on the page, so design, art direction, copy writing etc"). Same tasks.
-  [`designer:{n:'designer',craft:'Drawing, typography, composition and critique. The eye that knows why a layout works.'`,
-    `designer:{n:'creative',craft:'The idea, the eye and the craft, from a layout to a headline. Knowing why the work works.'`],
   [`{designer:'Designer',creative:`, `{designer:'Designer or creative',creative:`],
 ];
+
+// 9 Dec 2026: every kind of work's tasks were rewritten in the words of that work, six each with a ready prompt (the
+// owner: "much more relatable, much more refined to the roles"). The prototype's role texts are retired: its ROLES
+// table is swapped for roles.json's before comparing, so the test still checks the ranking, tools, guardrails, weeks,
+// team plan and local help, which is what the prototype is the reference for.
+const ROLES_JS = `var ROLES=${JSON.stringify(Object.fromEntries(Object.entries(ROLES).map(([k, r]) =>
+  [k, { n: r.name, craft: r.craft, t: r.tasks.map(t => [t.sink, t.title, t.ai, t.craft, t.tools, t.free]) }])))};`;
 
 // The prototype's own kinds of work. Ones added since (8 Dec 2026: Project management) have nothing there to compare
 // with, so the random answers pick only from these; engine.test.mjs still builds a plan for every role.
@@ -55,6 +60,9 @@ test("the engine matches the prototype on 400 random sets of answers", () => {
     assert.ok(html.includes(was), `prototype no longer has: ${was.slice(0, 60)}`);
     html = html.replace(was, now);
   }
+  const from = html.indexOf("var ROLES={"), to = html.indexOf("var ROLEORDER=");
+  assert.ok(from > 0 && to > from, "prototype has no ROLES table before ROLEORDER");
+  html = html.slice(0, from) + ROLES_JS.replace(/<\/script/gi, "<\\/script") + "\n" + html.slice(to);
   html = html.replace("initAI();", "window.__aiPrompt=aiPrompt;initAI();");
   const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true });
   const { window } = dom;
