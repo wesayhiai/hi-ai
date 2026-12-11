@@ -117,7 +117,9 @@ What still holds from them:
   of the visitor's ten plan requests a minute (seen on live, 9 Dec 2026). Keep the on-load check off `/api/assist`;
   `tests/status.test.mjs` checks it, and that no page calls the removed paths.
 - Env (Netlify, functions scope): `ANTHROPIC_API_KEY` (via `scripts/set-key.sh`), optional `AI_MODEL`,
-  `AI_MONTHLY_CAP_USD`, `AI_DAILY_ASSIST_CAP`, `AI_OFF=1`.
+  `AI_MONTHLY_CAP_USD`, `AI_DAILY_ASSIST_CAP`, `AI_OFF=1`. Netlify freezes these per deploy, so any change, the
+  `AI_OFF=1` stop included, needs a redeploy (Deploys, Trigger deploy) before it does anything. `AI_DAILY_PLAN_CAP` and
+  `AI_DAILY_SITUATION_CAP` belonged to the removed APIs and do nothing now.
 - AI text is set with `textContent` only. Keep it that way.
 
 ## Counting (no cookies)

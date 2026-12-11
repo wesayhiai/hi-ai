@@ -17,7 +17,8 @@ const num = (v, fallback) => {
   return v !== undefined && v !== "" && Number.isFinite(n) && n >= 0 ? n : fallback;
 };
 
-/* The settings for this deploy, read fresh each call (environment variables can change without a redeploy). */
+/* The settings for this deploy. Netlify freezes environment variables per deploy, so a change (AI_OFF=1 included)
+   takes effect only after a redeploy: Deploys, Trigger deploy, Deploy project. */
 export function settings(env = process.env) {
   const off = env.AI_OFF === "1";
   const apiKey = off ? "" : env.ANTHROPIC_API_KEY || "";
