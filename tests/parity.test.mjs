@@ -20,6 +20,9 @@ const CHANGES = [
   // 8 Dec 2026: Design became Creative, covering design, art direction, copywriting and more (the owner: "add
   // creative and then specify more on the page, so design, art direction, copy writing etc"). Same tasks.
   [`{designer:'Designer',creative:`, `{designer:'Designer or creative',creative:`],
+  // 11 Dec 2026: AI itself is never "a tool" (the owner's voice rule, with the We say HI AI picks): an AI app.
+  [`'Monthly budget for new AI tools: '`, `'Monthly budget for new AI apps: '`],
+  [`Pay for a tool only after it has saved real hours`, `Pay for an AI app only after it has saved real hours`],
 ];
 
 // 9 Dec 2026: every kind of work's tasks were rewritten in the words of that work, six each with a ready prompt (the

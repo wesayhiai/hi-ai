@@ -182,7 +182,7 @@ export function aiPrompt(a, text) {
     `Role: ${ROLES[a.role].label}`,
     `Location: ${PLACES[a.place]}`,
     `Tools already paid for: ${label(OPTIONS.tools, a.tools, "none stated")}`,
-    `Monthly budget for new AI tools: ${OPTIONS.budget[a.budget]}`,
+    `Monthly budget for new AI apps: ${OPTIONS.budget[a.budget]}`,
     `Experience with AI: ${OPTIONS.experience[a.experience]}`,
     `Biggest time sinks: ${label(OPTIONS.timeSinks, a.timeSinks, "not stated")}`,
     `Worries: ${label(OPTIONS.worries, a.worries, "none stated")}`,

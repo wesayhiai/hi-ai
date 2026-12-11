@@ -475,7 +475,7 @@
     "sink": "comms",
     "title": "Emails to parents, learners and colleagues",
     "ai": "Drafts clear, kind emails about trips, worries and changes.",
-    "craft": "Judgement on what to say, and safeguarding. Keep personal details out of any tool.",
+    "craft": "Judgement on what to say, and safeguarding. Keep personal details out of any AI app.",
     "tools": {
      "m365": "Copilot in Word or Outlook, if your licence includes it.",
      "google": "Gemini in Docs or Gmail, if your plan includes it."

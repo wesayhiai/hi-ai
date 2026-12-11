@@ -1,5 +1,5 @@
 {
- "_about": "Latest AI tools, reviewed (the tools page, the Tools tile and each kind of work's page). Checked by hand on the date below: news and prices from each maker's own pages, opened from Spain, and one independent review per tool. Nobody pays to be listed, there are no affiliate links, and the order is alphabetical. roles (9 Dec 2026): the kinds of work a tool is made for (keys of work.json); the assistants anyone can use have none. suite: which kind of tool a task names it stands for (adobe, canva, m365, google). site: its main page. Each tool's icon is src/images/tools/<slug>.png, from its maker. Re-check every price and date before you change 'checked'.",
+ "_about": "Latest AI apps, reviewed (the tools page, the Tools tile and each kind of work's page). Checked by hand on the date below: news and prices from each maker's own pages, opened from Spain, and one independent review per tool. Nobody pays to be listed, there are no affiliate links, and the order is alphabetical. roles (9 Dec 2026): the kinds of work a tool is made for (keys of work.json); the assistants anyone can use have none. suite: which kind of tool a task names it stands for (adobe, canva, m365, google). site: its main page. Each tool's icon is src/images/tools/<slug>.png, from its maker. Re-check every price and date before you change 'checked'.",
  "checked": "2026-12-08",
  "tools": [
   {
@@ -496,7 +496,7 @@
     "AI output can look polished but need checking: a tester found Figma Make buggy and making changes nobody asked for."
    ],
    "staysYours": "The design decisions, the craft, and what you hand to developers.",
-   "ourTake": "If you already design in Figma, the AI tools are worth trying on prototypes and repetitive tasks. Treat what they make as a first draft, and keep an eye on your credits.",
+   "ourTake": "If you already design in Figma, the AI features are worth trying on prototypes and repetitive tasks. Treat what they make as a first draft, and keep an eye on your credits.",
    "review": {
     "outlet": "LogRocket Blog",
     "title": "I tried Figma Make — here’s what it gets right (and what’s still broken)",
