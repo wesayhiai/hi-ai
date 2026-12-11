@@ -40,6 +40,13 @@ export function cardImages(item, roles) {
   return [];
 }
 
+/* The picture on a video card (src/data/videos.json): the course's own YouTube thumbnail, saved on the site by
+   scripts/video-thumbs.mjs, or, when it has none (YouTube gave none, or it couldn't be refreshed for 30 days), the
+   photo of its fallback kind of work, so no video card goes without a picture. */
+export function videoImages(course, roles) {
+  return cardImages({ images: course.images, roles: course.fallback ? [course.fallback] : [] }, roles);
+}
+
 /* The newest date among some items, "" if none: for "Updated …" lines. */
 export function newest(items) {
   const dates = items.map(x => x.date).filter(Boolean).sort();

@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { rolesIn } from "../src/plan/situation.js";
+import { thumbReport, allCourses } from "./video-thumbs.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const readJson = f => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
@@ -127,7 +128,17 @@ function reportText(out) {
   lines.push(`Tool prices and news last checked ${r.toolsChecked.date} (${r.toolsChecked.days} days)${r.toolsChecked.due ? ": due" : ""}`);
   if (r.quietTools.length) lines.push(`Tools with no news for 60+ days: ${r.quietTools.map(t => t.name).join(", ")}`);
   lines.push(`Reading list updated ${r.feed.date}${r.feed.due ? ": due" : ""}; podcasts ${r.podcasts.date}${r.podcasts.due ? ": due" : ""}`);
+  if (out.thumbs) lines.push(thumbLine(out.thumbs));
   return lines.join("\n");
+}
+
+/* The video thumbnails' line in the report (scripts/video-thumbs.mjs): they're refreshed every week, so this says
+   "due" whenever one is over 7 days old, and names any that are missing, past 30 days or left over. */
+export function thumbLine(t) {
+  const bits = [t.missing.length && `missing for ${t.missing.join(", ")}`, t.expired.length && `past 30 days for ${t.expired.join(", ")}`,
+    t.unused.length && `unused files ${t.unused.join(", ")}`].filter(Boolean);
+  const due = t.due.length || bits.length;
+  return `Video thumbnails: ${due ? "due, run node scripts/video-thumbs.mjs" : "fresh"}${bits.length ? ` (${bits.join("; ")})` : ""}`;
 }
 
 async function main(argv) {
@@ -152,7 +163,10 @@ async function main(argv) {
     }
   }
   found.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  const out = { date: today, days, sources: log, candidates: found, stale: staleReport(data, today) };
+  const videos = readJson("src/data/videos.json"), thumbDir = path.join(root, "src/images/videos");
+  const thumbFiles = fs.existsSync(thumbDir) ? fs.readdirSync(thumbDir).filter(f => /\.jpe?g$/.test(f)) : [];
+  const thumbs = { courses: allCourses(videos).length, ...thumbReport(videos, thumbFiles, today) };
+  const out = { date: today, days, sources: log, candidates: found, stale: staleReport(data, today), thumbs };
   if (!dry) {
     const dir = path.join(root, "content/inbox");
     fs.mkdirSync(dir, { recursive: true });

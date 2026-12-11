@@ -7,6 +7,7 @@ import STORIES from "../src/data/stories.json" with { type: "json" };
 import FEED from "../src/data/feed.json" with { type: "json" };
 import ROLES from "../src/data/roles.json" with { type: "json" };
 import SECTIONS from "../src/data/section-images.json" with { type: "json" };
+import VIDEOS from "../src/data/videos.json" with { type: "json" };
 import { cardImages } from "../src/match.js";
 
 const IMAGES = new URL("../src/images/", import.meta.url);
@@ -28,11 +29,12 @@ function checkImages(where, images) {
   }
 }
 
-test("stories, reading list, roles and sections: every image has a file and alt text", () => {
+test("stories, reading list, roles, sections and video thumbnails: every image has a file and alt text", () => {
   STORIES.stories.forEach((s, i) => checkImages(`stories[${i}]`, s.images));
   FEED.items.forEach((n, i) => checkImages(`feed[${i}]`, n.images));
   for (const [k, r] of Object.entries(ROLES)) checkImages(`roles.${k}`, r.images);
   for (const [k, s] of Object.entries(SECTIONS)) checkImages(`section-images.${k}`, s.images);
+  [VIDEOS.basics, ...VIDEOS.courses].forEach((c, i) => checkImages(`videos[${i}] ${c.title}`, c.images ?? []));
 });
 
 test("every story and reading card shows a real photo: its own, or its kind of work's", () => {

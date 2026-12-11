@@ -202,12 +202,13 @@
 <!-- From zero to confident, on video (8 Dec 2026, the owner: "links to zero to hero AI YouTube content for the main
      AI platforms"). Free courses from the company that makes each assistant, from src/data/videos.json: one for
      starting from zero, then one per assistant in alphabetical order. The "AI so far" pick sets the note and puts the
-     basics first or last. Links open YouTube; nothing is embedded. -->
+     basics first or last. Links open YouTube; nothing is embedded. Each card shows its course's YouTube thumbnail,
+     saved on our site by scripts/video-thumbs.mjs (12 Dec 2026), so nothing loads from YouTube. -->
 <section class="learn" id="learn" aria-labelledby="learnH">
   <div class="sechead"><h2 id="learnH">From zero to confident, on video</h2><p class="dek">Free courses on YouTube from the companies that make each assistant.</p></div>
   <p class="lnote" id="learnNote">New to AI? Start with the basics. Already using it? Go to the course for your assistant.</p>
   <div class="vgrid" id="videos"></div>
-  <p class="vfoot">Links open YouTube. Nothing from YouTube loads on this page. Each course checked on <span id="vidDate"></span>.</p>
+  <p class="vfoot">Links open YouTube. The thumbnails are YouTube’s, kept on our site, so nothing loads from YouTube until you click. Each course checked on <span id="vidDate"></span>.</p>
 </section>
 
 <section class="try" id="try">
