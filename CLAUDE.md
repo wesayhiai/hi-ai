@@ -652,9 +652,13 @@ entry in `work.json`, its pill and turning word in `index.html`, its stubs and i
   subject and safety kept as part of the skill where it matters (allergy answers, certifying work, checking facts,
   names out of AI apps). The same goes for each kind of work's own `craft` (under its page's heading, then "That
   stays yours.", and the plan's "Your craft") and Creative's `disciplines` skills. `tests/work.test.mjs` checks all
-  of them for length, full stop, curly apostrophes and the banned words (tool, partner, coach, know-how, will). Still
-  open with the owner: three job titles make AI a person ("A practice partner for learners", "An honest editor for
-  your drafts", "A patient tutor for any new skill"), and three `free` lines say "study partner" or "patient tutor".
+  of them for length, full stop, curly apostrophes and the banned words (tool, partner, coach, know-how, will).
+- No job title, AI line or free way in makes AI a person (the owner, 12 Dec 2026, "Yes, rename them"): "A practice
+  partner for learners" is "Practice questions for learners", "An honest editor for your drafts" is "Honest notes on
+  your drafts", "A patient tutor for any new skill" is "Learn any new skill, step by step", and the free ways in no
+  longer call a free assistant "a study partner" or "a patient tutor". A ready prompt may still ask an assistant to
+  act a part ("Act as a patient tutor for…"). `tests/work.test.mjs` checks titles, AI lines and free ways in for
+  partner, tutor, coach, teammate and sidekick.
 - `src/data/work.json` adds to `roles.json`: the page's slug, the pill's words, the word in the heading ("Your
   <skills> skills, supported by AI.", and in the home page's turning headline unless `word` is shorter), the
   stories' world that goes first, three guardrail keys from

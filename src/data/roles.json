@@ -168,7 +168,7 @@
     "tools": {
      "adobe": "Ask Lightroom’s or Premiere’s in-app help to explain a tool before you use it."
     },
-    "free": "A free assistant as a study partner.",
+    "free": "A free assistant, with your camera’s manual pasted in.",
     "example": "I want to learn [off-camera flash or colour grading in DaVinci Resolve]. Plan four practice shoots, one a week, each building on the last, and tell me what to look for in the results."
    }
   ]
@@ -247,7 +247,7 @@
    },
    {
     "sink": "learning",
-    "title": "An honest editor for your drafts",
+    "title": "Honest notes on your drafts",
     "ai": "Gives line-by-line notes on clarity, rhythm and clichés.",
     "craft": "A voice readers know as yours. Take the notes you agree with and leave the rest.",
     "tools": {
@@ -333,7 +333,7 @@
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
-    "free": "A free assistant as a patient tutor.",
+    "free": "A free assistant. Ask for small examples, one at a time.",
     "example": "I know [JavaScript] well and need to learn [Rust] for [a command-line tool]. Teach me the five concepts that differ most, each with a tiny example, then give me an exercise to write without help."
    }
   ]
@@ -485,7 +485,7 @@
    },
    {
     "sink": "learning",
-    "title": "A practice partner for learners",
+    "title": "Practice questions for learners",
     "ai": "Asks one question at a time, gives hints and explains again another way.",
     "craft": "Sensing when a learner needs a push or a pause, and checking it really went in.",
     "tools": {
@@ -582,7 +582,7 @@
     "tools": {
      "assistant": "Your paid assistant: Claude, ChatGPT or Gemini."
     },
-    "free": "A free assistant as a study partner.",
+    "free": "A free assistant to quiz you before the course.",
     "example": "I’m [an electrician] learning about [heat pump installs]. Explain the five things that are most different from [gas boilers], then quiz me with five questions."
    }
   ]
@@ -1053,7 +1053,7 @@
    },
    {
     "sink": "learning",
-    "title": "A patient tutor for any new skill",
+    "title": "Learn any new skill, step by step",
     "ai": "Explains, quizzes you and sets practice tasks at your level.",
     "craft": "The practice you put in yourself. That’s what makes the skill yours.",
     "tools": {

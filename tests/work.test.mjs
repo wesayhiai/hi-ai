@@ -198,6 +198,20 @@ test("what your skills bring reads as what people are good at, in the site's voi
   }
 });
 
+test("no job makes AI a person: no partner, tutor or coach in a title, an AI line or a free way in", () => {
+  /** AI isn't a person (CLAUDE.md, "Brand voice"). The owner, 12 Dec 2026, renamed "A practice partner for learners",
+      "An honest editor for your drafts" and "A patient tutor for any new skill", and the free ways in that called a
+      free assistant "a study partner" or "a patient tutor" went with them. A ready prompt may still ask an assistant
+      to act a part ("Act as a patient tutor for…"): that's the reader's instruction, not how we describe AI. */
+  for (const [k, r] of Object.entries(ROLES)) {
+    for (const t of r.tasks) {
+      for (const part of [t.title, t.ai, t.free]) {
+        assert.doesNotMatch(part, /\b(partner|tutor|coach\w*|teammate|sidekick)\b/i, `${k}: "${part}"`);
+      }
+    }
+  }
+});
+
 test("a kind of work's page: a week in it, every prompt, and how others do it", () => {
   /** Three moments from a real week sit above the jobs; the prompts section has one per job; the others section is
       there even before its stories are. */
